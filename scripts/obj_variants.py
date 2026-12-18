@@ -122,7 +122,7 @@ TREES_V = {
     "Tree Stump (Small)": lambda: tr.stump(88, size=200),
     "Tree Cluster": lambda: cluster(89, [("leafy", 90, 560, tr.DEEP, 320, 200), ("leafy", 91, 520, tr.OAK, 40, 220), ("leafy", 92, 480, tr.OAK, 200, 0)]),
     "Autumn Cluster": lambda: cluster(93, [("leafy", 94, 520, ORANGE, 340, 220), ("leafy", 95, 500, tr.AUTUMN, 40, 200), ("leafy", 96, 460, YELLOW_AUTUMN, 220, 10)]),
-    "Pine Cluster": lambda: cluster(97, [("pine", 98, 520, DARK_PINE, 340, 220), ("pine", 99, 480, ((rgb("#2c5233"), rgb("#3f6e44"), rgb("#6a9a64")), rgb("#142218")), 40, 230), ("pine", 100, 440, BLUE_SPRUCE, 220, 20)]),
+    "Pine Cluster": lambda: cluster(97, [("pine", 98, 520, DARK_PINE, 340, 220), ("pine", 99, 480, ((rgb("#2c5233"), rgb("#3f6e44"), rgb("#6a9a64")), rgb("#142218")), 40, 230), ("pine", 100, 440, P("#345e36", "#4c8048", "#86b070", "#142616"), 220, 20)]),
     "Twin Oaks": lambda: cluster(101, [("leafy", 102, 520, tr.OAK, 300, 120), ("leafy", 103, 480, tr.OAK, 20, 60)], size=(840, 660)),
 }
 
