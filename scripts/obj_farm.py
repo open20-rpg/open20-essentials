@@ -683,16 +683,31 @@ def owl(seed=1365):
 
 
 def skep(seed=1401):
+    """Straw skep seen from above: a dome of coiled straw bound by ties, with the
+    entrance at the foot and bees about it (concentric rings alone read as hay)."""
     s = 180
     a = Art(s, s, seed)
     m = s / 2
     soft_shadow(a, (m, m), 64, 5, 6)
-    a.shape(ellipse(m, m, 64, 64, 64), STRAW, depth=10, light_k=0.45, detail=lambda art, p: [art.ink(ellipse(m, m, r, r, 48), DETAIL * 0.9, closed=True, color=shade(STRAW, 0.45), alpha=0.85) for r in (14, 28, 42, 56)])
-    for _ in range(5):
-        x, y = m + a.rng.uniform(-70, 70), m + a.rng.uniform(-70, 70)
-        if abs(x - m) + abs(y - m) > 70:
-            dot(a, x, y, 3, rgb("#e6b84a"))
-            dot(a, x, y, 1.4, INK)
+    tie = shade(STRAW, 0.5)
+
+    def coils(art, p):
+        for k, r in enumerate((14, 28, 42, 56)):
+            art.ink(ellipse(m, m, r, r, 48), DETAIL * 0.9, closed=True, color=shade(STRAW, 0.45), alpha=0.85)
+            # the bindings: short ties across each coil, staggered from ring to ring
+            n = 5 + k * 3
+            for i in range(n):
+                t = 2 * math.pi * (i + 0.5 * (k % 2)) / n
+                c, sn = math.cos(t), math.sin(t)
+                art.ink([(m + (r - 6) * c, m + (r - 6) * sn), (m + (r + 6) * c, m + (r + 6) * sn)], DETAIL * 0.8, color=tie, alpha=0.8)
+
+    a.shape(ellipse(m, m, 64, 64, 64), STRAW, depth=10, light_k=0.45, detail=coils)
+    # the entrance: a dark notch at the foot of the dome
+    a.shape(ellipse(m, m + 58, 11, 7, 24), rgb("#2a1d10"), outline=DETAIL * 1.1, depth=0, light_k=0, mottle=0)
+    for (dx, dy) in ((-16, 72), (4, 78), (20, 70), (-4, 66), (30, 80)):
+        x, y = m + dx + a.rng.uniform(-3, 3), m + dy + a.rng.uniform(-3, 3)
+        dot(a, x, y, 3.4, rgb("#e6b84a"))
+        dot(a, x, y, 1.5, INK)
     return a.image()
 
 
