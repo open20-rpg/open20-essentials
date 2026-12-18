@@ -693,15 +693,33 @@ def scorch(seed=1415, burnt=False):
 
 
 def ash_pile(seed=1417):
-    s = 240
+    """Un montón de ceniza: un túmulo blando y claro arriba, con tizones a medio enterrar y hollín alrededor."""
+    s = 260
     a = Art(s, s, seed)
     m = s / 2
-    a.shape(blob(m, m, 84, a.rng, 12, 0.16), ASH, outline=DETAIL, smooth=True, depth=8, shade_k=0.3, light_k=0.4, ao=0, mottle=0.12)
-    for _ in range(40):
-        dot(a, m + a.rng.uniform(-70, 70), m + a.rng.uniform(-70, 70), a.rng.uniform(1.5, 3.5), a.rng.choice([SOOT, shade(ASH, 0.3)]), 0.9)
-    for _ in range(4):
-        x, y = m + a.rng.uniform(-40, 40), m + a.rng.uniform(-40, 40)
-        a.shape(rect(x - 16, y - 5, x + 16, y + 5), SOOT, outline=FINE * 1.2, corner=2, depth=1, mottle=0)
+    for r, al in ((104, 0.22), (86, 0.3)):                       # el hollín que dejó el fuego alrededor
+        a.fill_path(to_path(blob(m, m, r, a.rng, 14, 0.22)), SOOT, al, blur=r * 0.16)
+    base = blob(m, m, 74, a.rng, 20, 0.24)
+    soft_shadow(a, base, dx=5, dy=6, alpha=0.28, blur=6)
+    a.shape(base, shade(ASH, 0.32), outline=DETAIL * 0.8, smooth=True, depth=12, shade_k=0.5, light_k=0, ao=0.25, mottle=0.14, outline_alpha=0.7)
+    sticks = []
+    for _ in range(5):                                            # tizones que asoman de la ceniza
+        t, d = a.rng.uniform(0, 6.28), a.rng.uniform(46, 70)
+        x, y, ang, L = m + d * math.cos(t), m + d * math.sin(t), t + a.rng.uniform(-0.7, 0.7), a.rng.uniform(34, 52)
+        c, sn = math.cos(ang), math.sin(ang)
+        w = a.rng.uniform(3.5, 5.5)
+        pts = [(x - c * L / 2 - sn * w, y - sn * L / 2 + c * w), (x + c * L / 2 - sn * w, y + sn * L / 2 + c * w),
+               (x + c * L / 2 + sn * w, y + sn * L / 2 - c * w), (x - c * L / 2 + sn * w, y - sn * L / 2 - c * w)]
+        a.shape(pts, rgb("#2b2420"), outline=FINE * 1.3, corner=3, depth=2, shade_k=0.3, light_k=0.25, ao=0, mottle=0)
+        sticks.append((x, y))
+    # la ceniza vuelve a tapar los tizones: un túmulo más claro hacia la luz, en capas blandas
+    lx, ly = a.light
+    for k, (r, f, al) in enumerate(((50, -0.2, 0.6), (34, -0.08, 0.5), (20, 0.06, 0.45))):
+        cx, cy = m - lx * 9 * k, m - ly * 9 * k
+        a.fill_path(to_path(blob(cx, cy, r, a.rng, 14, 0.3)), tint(ASH, f) if f > 0 else shade(ASH, -f), al, blur=r * 0.3)
+    for _ in range(70):
+        t, d = a.rng.uniform(0, 6.28), 76 * math.sqrt(a.rng.random())
+        dot(a, m + d * math.cos(t), m + d * math.sin(t), a.rng.uniform(1.0, 2.6), a.rng.choice([SOOT, shade(ASH, 0.5), tint(ASH, 0.2)]), 0.8)
     return a.image()
 
 
