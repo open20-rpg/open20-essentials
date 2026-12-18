@@ -368,8 +368,14 @@ def stream(water, bank, rocks=0, mud=False, ice=False):
     def f(a, top, bot):
         t, b = span(top, bot)
         a.fill_path(to_path(rect(-10, t - 4, PW + 10, b + 4)), C(water), 1.0)
-        mid = [(x, (t + b) / 2 + 4 * math.sin(2 * math.pi * x / PW * 2)) for x in np.linspace(-20, PW + 20, 60)]
-        a.ink(mid, (b - t) * 0.35, color=shade(C(water), 0.2), alpha=0.35, taper=False, wob=0.4)
+        # The deep channel: a band with no ends (a stroke's round caps would
+        # overlap at the seam and leave a dark oval every tile length).
+        xs = np.linspace(0, PW, 61)
+        ph = a.rng.uniform(0, 2 * math.pi)
+        cy = [(t + b) / 2 + 4 * math.sin(2 * math.pi * x / PW * 2) for x in xs]
+        hw = [(b - t) * 0.175 * (1 + 0.12 * math.sin(2 * math.pi * x / PW * 3 + ph)) for x in xs]
+        band = [(x, y - h) for x, y, h in zip(xs, cy, hw)] + [(x, y + h) for x, y, h in zip(xs[::-1], cy[::-1], hw[::-1])]
+        a.fill_path(to_path(band), shade(C(water), 0.2), 0.35)
         for line in (top, bot):
             a.ink(line, 14, color=C(bank), alpha=0.8, taper=False, wob=0.6)
         for _ in range(16):
