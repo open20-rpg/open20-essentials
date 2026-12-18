@@ -14,7 +14,7 @@ OAK = ((rgb("#3b6629"), rgb("#5a8a38"), rgb("#86b04f")), rgb("#1d2e15"))
 DEEP = ((rgb("#24452a"), rgb("#36603a"), rgb("#58855a")), rgb("#132216"))
 AUTUMN = ((rgb("#9a4d1e"), rgb("#cc7a2c"), rgb("#eab25a")), rgb("#3c1f0e"))
 CRIMSON = ((rgb("#7a2622"), rgb("#a83a2e"), rgb("#d26a4c")), rgb("#2e110e"))
-BIRCH = ((rgb("#9a9a2c"), rgb("#c8c24a"), rgb("#ece17c")), rgb("#3a3812"))
+BIRCH = ((rgb("#6e8c2e"), rgb("#9dba48"), rgb("#d2e283")), rgb("#28340f"))   # verde claro: el amarillo se leía como paja
 BLOSSOM = ((rgb("#b8607a"), rgb("#e090a6"), rgb("#f7c6d2")), rgb("#4a2030"))
 # Recolorable: reds with g == b (the editor swaps them for the chosen color).
 COLORABLE = ((rgb("#7a1c1c"), rgb("#b02a2a"), rgb("#dc5050")), rgb("#2c2222"))
