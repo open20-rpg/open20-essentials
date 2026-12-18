@@ -460,14 +460,31 @@ def border_of(kind, cols=("#c8443a",)):
         elif kind == "pebbles":
             stones_in(a, top, bot, cols, (8, 12), rows=3, outline=1.8)
         elif kind == "lavender":
-            for k in range(14):
-                x = (k + 0.5) * PW / 14
-                for j in range(12):
-                    ang = 2 * math.pi * j / 12
-                    L = a.rng.uniform(16, 26)
-                    a.ink([(x, PH / 2), (x + L * math.cos(ang), PH / 2 + L * math.sin(ang))], 2.2, color=C("#6f8a5a"), alpha=0.9)
-                    dot(a, x + L * math.cos(ang), PH / 2 + L * math.sin(ang), 3, C(cols[0]))
+            # Matas de lavanda en hilera: montículos de hoja gris verdosa,
+            # cada uno erizado de espigas violetas que salen del centro.
+            from kit import scallop
 
+            n = 6
+            for k in range(n):
+                x = (k + 0.5) * PW / n + a.rng.uniform(-4, 4)
+                y = PH / 2 + a.rng.uniform(-3, 3)
+                r = a.rng.uniform(44, 49)
+                a.shape(scallop(x, y, r, a.rng, 11, 0.14), vary(a.rng, C("#7e9268"), 0.05), outline=2.0, corner=0, wob=0.3, depth=5, shade_k=0.5, light_k=0.35, ao=0.25, mottle=0.05)
+                for j in range(34):   # hojitas finas, grises
+                    ang, d = a.rng.uniform(0, 2 * math.pi), a.rng.uniform(0.2, 0.8) * r
+                    a.ink([(x + d * math.cos(ang), y + d * math.sin(ang)), (x + (d + 9) * math.cos(ang), y + (d + 9) * math.sin(ang))], 1.3, color=C("#a9b896"), alpha=0.7)
+                spikes = []
+                for j in range(40):
+                    ang = a.rng.uniform(0, 2 * math.pi)
+                    d0 = a.rng.uniform(0.25, 0.85) * r
+                    L = a.rng.uniform(12, 18)
+                    sx, sy = x + d0 * math.cos(ang), y + d0 * math.sin(ang)
+                    spikes.append((d0, ang, sx, sy, L))
+                for d0, ang, sx, sy, L in sorted(spikes):
+                    a.ink([(x + 0.1 * r * math.cos(ang), y + 0.1 * r * math.sin(ang)), (sx, sy)], 1.1, color=C("#5e7448"), alpha=0.8, taper=False)
+                    cx, cy = sx + L * 0.5 * math.cos(ang), sy + L * 0.5 * math.sin(ang)
+                    c = vary(a.rng, C(a.rng.choice(cols + ("#8a68c4", "#a688dc"))), 0.05)
+                    a.shape(ellipse(cx, cy, L * 0.5, 3.0, 14, rot=ang), c, outline=1.0, corner=0, wob=0.2, depth=1.5, shade_k=0.35, light_k=0.4, ao=0, mottle=0)
     return f
 
 
@@ -589,6 +606,6 @@ PATHS2 = {
     "Picket Border": P(595, "#000000", border_of("picket", ("#ece4d3",)), fill=False, edge_ink=False, margin=30, amp=0),
     "Log Edging": P(596, "#000000", border_of("logs", ("#7a5a3e",)), fill=False, edge_ink=False, margin=40, amp=0),
     "Pebble Edging": P(597, "#000000", border_of("pebbles", GREYS), fill=False, edge_ink=False, margin=40, amp=0),
-    "Lavender Row": P(598, "#000000", border_of("lavender", ("#9a7ad0",)), fill=False, edge_ink=False, margin=30, amp=0),
+    "Lavender Row": P(598, "#000000", border_of("lavender", ("#9a7ad0",)), fill=False, edge_ink=False, margin=8, amp=0),
     "Brick Edging": P(599, "#000000", border_of("curb", ("#a8503b",)), fill=False, edge_ink=False, margin=50, amp=0),
 }
