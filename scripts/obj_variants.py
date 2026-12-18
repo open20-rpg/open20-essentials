@@ -258,6 +258,26 @@ def rock_cluster(seed, color=STONE, count=5, size=320):
     return a.image()
 
 
+def pebble_patch(seed, color=GRANITE, size=260):
+    """Piedritas sueltas de varios tamaños, desparramadas (no un montón apretado, que se leía como una flor)."""
+    a = Art(size, size, seed)
+    m = size / 2
+    placed = []
+    for _ in range(200):
+        if len(placed) >= 30:
+            break
+        r = a.rng.choice([a.rng.uniform(4, 7)] * 3 + [a.rng.uniform(8, 13)] * 3 + [a.rng.uniform(14, 20)] * 2 + [a.rng.uniform(22, 27)])
+        x, y = m + a.rng.gauss(0, size * 0.15), m + a.rng.gauss(0, size * 0.13)
+        if math.hypot(x - m, y - m) + r > size * 0.46 or any(math.hypot(x - px, y - py) < r + pr - min(r, pr) * 0.25 for px, py, pr in placed):
+            continue
+        placed.append((x, y, r))
+    for x, y, r in sorted(placed, key=lambda q: q[1]):
+        pts = blob(x, y, r, a.rng, 7, 0.2)
+        soft_shadow(a, pts, dx=2 + r * 0.08, dy=3 + r * 0.1, alpha=0.3, blur=2 + r * 0.1)
+        stone_block(a, pts, vary(a.rng, color, 0.1), outline=DETAIL * (0.8 if r < 8 else 1.0 if r < 14 else 1.3), smooth=True, cracks=0, light_k=0.45, depth=max(2.0, r * 0.18))
+    return a.image()
+
+
 def jagged_rock(seed, color=SLATE, size=280):
     a = Art(size, size, seed)
     m = size / 2
@@ -289,7 +309,7 @@ ROCKS_V = {
     "Jagged Basalt": lambda: jagged_rock(147, BASALT, 320),
     "Rock (Pale)": lambda: boulder_v(148, rgb("#c9c3b8"), size=260),
     "Rock (Reddish)": lambda: boulder_v(149, rgb("#a8806a"), size=260),
-    "Pebble Patch": lambda: rock_cluster(150, GRANITE, 11, 260),
+    "Pebble Patch": lambda: pebble_patch(150),
 }
 
 # -- plants ---------------------------------------------------------------------------------------
