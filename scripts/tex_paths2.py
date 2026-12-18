@@ -276,6 +276,22 @@ def ice_cracks(a, top, bot):
         a.ink([(x, y), (x + 18, y - 4)], 2.2, color=C("#f4fbff"), alpha=0.85)
 
 
+def skate_marks(a, top, bot):
+    """Rayas de patines sobre el hielo: finas, a tramos más y menos marcados, que se cruzan; repiten justo en el borde de la tira."""
+    for k in range(10):
+        y0 = PH / 2 + a.rng.uniform(-34, 34)
+        amp, ph = a.rng.uniform(3, 14), a.rng.uniform(0, 2 * math.pi)
+        x = a.rng.uniform(-200, 0)
+        while x < PW + 8:
+            L = a.rng.uniform(50, 190)
+            xs = np.linspace(x, x + L, max(6, int(L / 6)))
+            line = [(t, y0 + amp * math.sin(2 * math.pi * t / PW + ph)) for t in xs]
+            w, al = a.rng.uniform(0.8, 1.6), a.rng.uniform(0.35, 0.85)
+            a.ink([(t, y + w) for t, y in line], w, color=C("#7f98aa"), alpha=al * 0.35, taper=True, wob=0.25)
+            a.ink(line, w, color=C("#fbfdff"), alpha=al, taper=True, wob=0.25)
+            x += L + a.rng.uniform(-30, 18)
+
+
 def embers(a, top, bot):
     t, b = span(top, bot)
     for _ in range(40):
@@ -559,6 +575,7 @@ PATHS2 = {
     "Sand Footprints": P(553, "#dcc48f", footprints("#a88e5a"), margin=26, amp=8),
     "Hoofprint Trail": P(554, "#a68660", combine(dirt_content, footprints("#5e4630", 16, True)), margin=22, amp=7),
     "Icy Path": P(555, "#cfe2ee", ice_cracks, edge_col="#7f98aa"),
+    "Skate Marks": P(600, "#000000", skate_marks, fill=False, edge_ink=False, margin=6, amp=0),
     "Ember Ash Trail": P(556, "#4e4a46", combine(specks(("#2e2a28",), 400), embers)),
     "Mossy Trail": P(557, "#5e7040", combine(specks(("#7a9a50", "#4e6a34"), 400, (1, 2.5), 0.8), grass_trail_content), margin=28, amp=9),
     "Worn Grass Trail": P(558, "#a8a070", combine(grass_trail_content, needles(("#6a8a44", "#8aa65a"), 260, (4, 8)), specks(("#7a6a44",), 300)), margin=34, amp=10),
