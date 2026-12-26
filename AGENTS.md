@@ -1,9 +1,10 @@
 # Open20 Essentials
 
-El pack de assets de Open20: un `.dungeondraft_pack` para Dungeondraft y el pack
-integrado de Open20 Battle Maps (que incluye este repo como submódulo de git en
-`src-tauri/resources/open20-essentials`). Textos para usuarios en español
-neutro (tú), como el resto de la suite.
+El pack de assets de Open20: un `.dungeondraft_pack` para Dungeondraft y para
+Open20 Battle Maps. Battle Maps no lo trae incluido: se descarga de
+[open20.app/essentials](https://open20.app/essentials) y se instala como
+cualquier pack. Textos para usuarios en español neutro (tú), como el resto de
+la suite.
 
 ## Estructura
 
@@ -13,8 +14,7 @@ neutro (tú), como el resto de la suite.
 - `pack/`: el pack ya dibujado, sin empaquetar y commiteado, tal como va
   adentro del `.dungeondraft_pack` (`open20-essentials.json` +
   `open20-essentials/textures/...`, `.../data/...`, `.../thumbnails/...`).
-- `scripts/pack.mjs`: empaqueta `pack/` en el `.dungeondraft_pack` (los mismos
-  bytes que el `build.rs` de Battle Maps).
+- `scripts/pack.mjs`: empaqueta `pack/` en el `.dungeondraft_pack`.
 
 ## Comandos
 
@@ -30,14 +30,13 @@ el autor lo apruebe visualmente.
 
 - **No toques la `version` a mano.** semantic-release la escribe en
   `pack/open20-essentials.json`, `scripts/build.py` y `package.json`
-  (`scripts/bump-version.mjs`). Battle Maps reinstala su copia integrada cuando
-  cambia; desactivarlo o desinstalarlo se respeta hasta la próxima versión.
+  (`scripts/bump-version.mjs`). Battle Maps compara la versión
+  instalada con la última release de este repo y avisa si hay una más nueva.
 - Cada release sube el pack dos veces: `Open20-Essentials.dungeondraft_pack`
   (nombre fijo, al que enlazan open20.app y el README vía
   `releases/latest/download/...`) y `open20-essentials-X.Y.Z.dungeondraft_pack`.
-- Para llevar una versión nueva a Battle Maps: en ese repo,
-  `git submodule update --remote src-tauri/resources/open20-essentials` y
-  commitear el cambio del submódulo.
+- Battle Maps no necesita ningún cambio cuando sale una versión: quien ya
+  tiene el pack recibe el aviso y lo descarga de open20.app.
 
 ## Commits
 
