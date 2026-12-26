@@ -941,15 +941,23 @@ def wheat_sheaf(seed=1431):
 # -- harbor & water --------------------------------------------------------------------------------
 
 
+def hull_half(t, bow=0.32, stern=0.12):
+    """Half-width of a boat hull (0 to 1) at `t` of its length, from the bow's
+    tip to the transom: a rounded bow, straight sides that ease in aft."""
+    if t < bow:
+        return math.sin(t / bow * math.pi / 2) ** 0.9
+    aft = 1 - stern * 3.2
+    return 1.0 if t < aft else 1 - 0.34 * ((t - aft) / (1 - aft)) ** 1.7
+
+
 def hull(cx, cy, L, W, bow=0.32, stern=0.12):
-    """A boat hull outline from above: pointed bow at the top, squarer stern."""
-    top, bot = cy - L / 2, cy + L / 2
-    pts = [(cx, top)]
-    for k in range(1, 9):
-        t = k / 8
-        pts.append((cx + W / 2 * math.sin(t * math.pi / 2), top + L * bow * t))
-    pts += [(cx + W / 2, top + L * bow), (cx + W / 2, bot - L * stern), (cx + W * 0.38, bot)]
-    return chaikin(pts + [(x, y) for x, y in mirror_x(pts, cx)[1:]] + [], True, 1)
+    """A boat hull outline from above, the same on both sides: pointed bow at
+    the top, a narrower square stern with rounded corners."""
+    top, n = cy - L / 2, 28
+    side = [(W / 2 * hull_half(k / n, bow, stern), top + L * k / n) for k in range(1, n)]
+    e = W / 2 * hull_half(1, bow, stern)
+    side += [(e + 1, top + L * 0.988), (e * 0.9, top + L)]
+    return [(cx, top)] + [(cx + x, y) for x, y in side] + [(cx - x, y) for x, y in side[::-1]]
 
 
 def boat(L, W, paint=RED, seats=3, oars=True, sail=False, canoe=False):
@@ -968,17 +976,41 @@ def boat(L, W, paint=RED, seats=3, oars=True, sail=False, canoe=False):
                 handle(a, cx + side * W * 0.1, y - 20, cx + side * (W / 2 + 70), y + 30, 9, WOOD_LIGHT)
                 a.shape(ellipse(cx + side * (W / 2 + 76), y + 34, 12, 26, 20, rot=side * -0.5), WOOD_LIGHT, outline=DETAIL * 1.4, depth=2, mottle=0)
         a.shape(outer, paint, outline=OUTLINE, corner=0, wob=0.4, depth=8, light_k=0.4)
-        inner = [(cx + (x - cx) * 0.84, cy + (y - cy) * 0.92) for x, y in outer]
+        rim = W * 0.08
+        inner = [(cx + (x - cx) * 0.84, cy + (y - cy) * 0.92) for x, y in outer] if canoe else hull(cx, cy + rim * 0.35, L - rim * 2.7, W - rim * 2)
         a.shape(inner, WOOD, outline=DETAIL * 1.3, corner=0, wob=0.3, depth=8, shade_k=0.3, light_k=0, ao=0.45, detail=lambda art, p: boards(art, cx - W / 2, cy - L / 2, cx + W / 2, cy + L / 2, WOOD, 5, vertical=True))
         for k in range(seats):
             y = cy - L * 0.25 + k * L * 0.5 / max(1, seats - 1) if seats > 1 else cy
-            half = W * 0.42 * (0.85 if abs(y - cy) > L * 0.2 else 1)
+            half = max(x - cx for x, yy in inner if abs(yy - y) < L * 0.05) + 1  # from side to side of the hull
             a.shape(rect(cx - half, y - 10, cx + half, y + 10), WOOD_LIGHT, outline=DETAIL * 1.2, corner=3, depth=3)
         if sail:
-            a.shape(rect(cx - 7, cy - L * 0.42, cx + 7, cy + L * 0.25), WOOD_DARK, outline=DETAIL * 1.3, corner=3, depth=3)  # boom/mast line
-            s_pts = [(cx + 8, cy - L * 0.4), (cx + W * 0.9, cy + L * 0.18), (cx + 8, cy + L * 0.22)]
-            a.shape(s_pts, rgb("#ece4d3"), outline=DETAIL * 1.4, corner=4, depth=4, light_k=0.4, detail=lambda art, p: [art.ink([(cx + 10, cy - L * 0.4 + k * 30), (cx + W * 0.5, cy + k * 10)], FINE, color=shade(rgb("#ece4d3"), 0.3), alpha=0.6) for k in range(4)])
-            a.shape(ellipse(cx, cy - L * 0.15, 11, 11, 20), WOOD_DARK, outline=DETAIL, depth=2, mottle=0)
+            # From above: a round mast on the centerline, the boom swung out over the
+            # quarter with the mainsail bellied along it, and a jib from bow to mast.
+            my, canvas = cy - L * 0.16, rgb("#ece4d3")
+
+            def bellied(x0, y0, x1, y1, belly, seams):
+                """A full sail from above: the spar's line and the cloth curved to leeward of it."""
+                dx, dy = x1 - x0, y1 - y0
+                d = math.hypot(dx, dy)
+                nx, ny = -dy / d * -belly, dx / d * -belly  # leeward: away from the boat's middle
+
+                def at(t, k):
+                    q = math.sin(math.pi * t ** 0.8) * k
+                    return x0 + dx * t + nx * q, y0 + dy * t + ny * q
+
+                cloth = [at(t / 16, 1) for t in range(17)] + [at(t / 16, -0.08) for t in range(15, 0, -1)]
+                soft_shadow(a, cloth, dx=8, dy=10, alpha=0.3, blur=7)
+                a.shape(cloth, canvas, outline=DETAIL * 1.5, corner=2, wob=0.4, depth=8, light_k=0.45, shade_k=0.35,
+                        detail=lambda art, p: [art.ink([at(t, -0.08), at(t, 0.5), at(t, 1)], FINE * 1.2, color=shade(canvas, 0.35), alpha=0.6) for t in seams])
+
+            a.shape(rect(cx - 5, cy + L / 2 - 6, cx + 5, cy + L / 2 + 18), WOOD_DARK, outline=DETAIL * 1.3, corner=3, depth=2, mottle=0)  # rudder
+            handle(a, cx, cy + L / 2 - 4, cx - W * 0.1, cy + L * 0.37, 9, WOOD_LIGHT)  # tiller
+            bx, by = cx + W * 0.38, cy + L * 0.34  # the boom's end
+            a.ink([(bx, by), (cx + W * 0.12, cy + L * 0.455)], DETAIL * 1.2, color=ROPE, taper=False)  # sheet
+            bellied(cx + 2, my, bx, by, W * 0.36, (0.2, 0.4, 0.6, 0.8))
+            handle(a, cx, my, bx, by, 11, WOOD_DARK)
+            bellied(cx, cy - L * 0.455, cx + W * 0.25, my - L * 0.015, W * 0.2, (0.35, 0.65))
+            a.shape(ellipse(cx, my, 14, 14, 24), WOOD_DARK, outline=DETAIL * 1.4, depth=3, light_k=0.4, mottle=0, detail=lambda art, p: art.ink(ellipse(cx, my, 6, 6, 14), FINE, closed=True, color=shade(WOOD_DARK, 0.45)))
             return autocrop(a.image(), 14)
         return a.image()
 
@@ -1245,6 +1277,106 @@ def water_rocks(seed=1544):
     return a.image()
 
 
+# -- coast rocks -----------------------------------------------------------------------------------
+# Dark, sea-worn boulders in the pen style of the other rocks (a rounded
+# outline and a lighter top), alone or heaped: big ones first, smaller ones
+# tucked around and over them, the way a rocky shore piles up.
+
+COAST_STONE = rgb("#757b84")
+
+
+def coast_rock(a, x, y, rx, ry, rot, color=COAST_STONE, foot=False):
+    rng = a.rng
+    n = rng.randint(7, 10)
+    raw = []
+    for i in range(n):
+        t = 2 * math.pi * i / n + rng.uniform(-0.2, 0.2)
+        k = rng.uniform(0.82, 1.1)
+        u, v = rx * k * math.cos(t), ry * k * math.sin(t)
+        raw.append((x + u * math.cos(rot) - v * math.sin(rot), y + u * math.sin(rot) + v * math.cos(rot)))
+    pts = chaikin(raw, True, 1)
+    r = min(rx, ry)
+    if foot:  # standing in water: its foot shows dark under the surface
+        a.fill_path(to_path(chaikin([(x + (px - x) * 1.22 + r * 0.1, y + (py - y) * 1.22 + r * 0.12) for px, py in raw], True, 2)), rgb("#152c38"), 0.5, blur=r * 0.1)
+    else:
+        soft_shadow(a, pts, dx=r * 0.1, dy=r * 0.13)
+    color = vary(rng, color, 0.06)
+
+    def detail(art, path):
+        cx, cy = x - r * rng.uniform(0.1, 0.24), y - r * rng.uniform(0.12, 0.26)
+        top = [(cx + (px - x) * k, cy + (py - y) * k) for px, py in raw[:: 2 if n > 8 else 1] for k in (rng.uniform(0.3, 0.62),)]
+        art.shape(top, tint(color, 0.2), outline=DETAIL if r > 30 else FINE * 1.3, corner=r * 0.1, depth=max(2, r * 0.06), shade_k=0.2, light_k=0.3, ao=0, mottle=0.05, outline_alpha=0.85)
+        for px, py in raw:  # a few edges run down from the top
+            if rng.random() < 0.45 and r > 26:
+                k0, k1 = rng.uniform(0.62, 0.7), rng.uniform(0.84, 0.97)
+                art.ink([(x + (px - x) * k0 - r * 0.04, y + (py - y) * k0 - r * 0.05), (x + (px - x) * k1, y + (py - y) * k1)], FINE * 1.5, alpha=0.6)
+        if r > 55:
+            t = rng.uniform(0, 6.28)
+            art.ink([(cx + r * 0.3 * math.cos(t), cy + r * 0.3 * math.sin(t)), (cx + rng.uniform(-5, 5), cy + rng.uniform(-5, 5)), (cx - r * 0.22 * math.cos(t + 0.7), cy - r * 0.22 * math.sin(t + 0.7))], FINE * 1.4, alpha=0.6)
+
+    a.shape(pts, color, outline=OUTLINE if r > 60 else (DETAIL * 1.7 if r > 28 else DETAIL * 1.25), corner=r * 0.12, wob=1.0, depth=r * 0.2, shade_k=0.55, light_k=0.3, ao=0.25, mottle=0.08, detail=detail)
+    if foot:
+        for _ in range(rng.randint(2, 4)):  # broken foam against the stone, never a full ring
+            t0, d = rng.uniform(0, 6.28), rng.uniform(0.25, 0.6)
+            arc = [(x + rx * 1.13 * math.cos(t0 + d * q / 4) * math.cos(rot) - ry * 1.13 * math.sin(t0 + d * q / 4) * math.sin(rot), y + rx * 1.13 * math.cos(t0 + d * q / 4) * math.sin(rot) + ry * 1.13 * math.sin(t0 + d * q / 4) * math.cos(rot)) for q in range(5)]
+            a.ink(arc, DETAIL * 1.6, color=FOAM, alpha=0.8, wob=1.2)
+
+
+def coast_single(seed, w, h, rx, ry, rot=0.0, foot=False, more=(), color=COAST_STONE):
+    def make():
+        a = Art(w, h, seed)
+        coast_rock(a, w / 2 if not more else w * 0.42, h / 2, rx, ry, rot, color, foot=foot)
+        for x, y, r2x, r2y, r2 in more:
+            coast_rock(a, x, y, r2x, r2y, r2, color, foot=foot)
+        return a.image()
+
+    return make
+
+
+def coast_pile(seed, w=470, h=800, big=3, color=COAST_STONE, wide=False):
+    """A heap that runs top to bottom, ragged on both sides: the big stones
+    touch, and the smaller ones sit against them and over the gaps. wide: left
+    to right instead."""
+
+    def make():
+        a = Art(h, w, seed) if wide else Art(w, h, seed)
+        rng = a.rng
+        bigs, rocks = [], []
+        y = 150.0
+        for i in range(big):
+            rx, ry = rng.uniform(108, 150), rng.uniform(92, 124)
+            bigs.append((w / 2 + rng.uniform(-46, 46), y, rx, ry))
+            y += ry * rng.uniform(1.5, 1.8)
+        for _ in range(big * 3):
+            bx, by, brx, bry = rng.choice(bigs)
+            t, rx = rng.uniform(0, 6.28), rng.uniform(44, 78)
+            rocks.append((bx + brx * 0.95 * math.cos(t), by + bry * 0.95 * math.sin(t), rx, rx * rng.uniform(0.7, 0.9)))
+        for _ in range(big * 2):
+            bx, by, brx, bry = rng.choice(bigs + rocks)
+            t, rx = rng.uniform(0, 6.28), rng.uniform(15, 32)
+            rocks.append((bx + brx * 1.05 * math.cos(t), by + bry * 1.05 * math.sin(t), rx, rx * rng.uniform(0.7, 0.9)))
+        for x, y, rx, ry in bigs + rocks:
+            x, y = min(max(x, rx * 1.15 + 6), w - rx * 1.25 - 6), min(max(y, ry * 1.15 + 6), h - ry * 1.25 - 6)
+            coast_rock(a, *((y, x) if wide else (x, y)), rx, ry, rng.uniform(-0.6, 0.6), color)
+        return a.image()
+
+    return make
+
+
+COAST_ROCKS = {
+    "Coast Rock": coast_single(1601, 340, 300, 136, 108, 0.3),
+    "Coast Rock (Long)": coast_single(1602, 440, 260, 176, 84, -0.15),
+    "Coast Rock (Small)": coast_single(1603, 200, 180, 70, 58, 0.5),
+    "Coast Rocks": coast_single(1604, 460, 340, 120, 96, -0.3, more=((330, 110, 66, 52, 0.4), (318, 232, 50, 40, 0.1), (226, 290, 26, 22, 0))),
+    "Coast Rock Pile": coast_pile(1605),
+    "Coast Rock Pile 2": coast_pile(1606),
+    "Coast Rock Pile 3": coast_pile(1607, 440, 560, big=2),
+    "Coast Rock Pile 4": coast_pile(1608, 500, 1010, big=4),
+    "Coast Rock in Water": coast_single(1609, 360, 320, 112, 90, 0.2, foot=True),
+    "Coast Rocks in Water": coast_single(1610, 480, 380, 96, 78, -0.3, foot=True, more=((336, 138, 54, 44, 0.5), (300, 266, 38, 30, 0.2))),
+}
+
+
 def dock_crates(seed=1545):
     w, h = 320, 240
     a = Art(w, h, seed)
@@ -1382,6 +1514,7 @@ FARM = {
     "Lily Pads": lily_pads,
     "Reed Clump": reeds_clump,
     "Rocks in Water": water_rocks,
+    **COAST_ROCKS,
     "Dock Crates": dock_crates,
     "Gangplank": gangplank,
     "Oars": oars,

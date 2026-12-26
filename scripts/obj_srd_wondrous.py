@@ -778,12 +778,13 @@ def folding_boat(seed=4045, form="box"):
             handle(a, cx + side * W * 0.3, y, cx + side * (W / 2 + 110), y + 30, 9, WOOD_LIGHT)
             a.shape(ellipse(cx + side * (W / 2 + 116), y + 33, 12, 26, 20, rot=side * -0.5), WOOD_LIGHT, outline=DETAIL * 1.3, depth=2, mottle=0)
     a.shape(outer, WOOD, outline=OUTLINE, corner=0, wob=0.4, depth=10, light_k=0.4)
-    inner = [(cx + (x - cx) * 0.86, cy + (y - cy) * 0.94) for x, y in outer]
+    rim = W * 0.07
+    inner = hull(cx, cy + rim * 0.35, L - rim * 2.7, W - rim * 2, bow=0.3, stern=0.12)
     a.shape(inner, WOOD_LIGHT, outline=DETAIL * 1.3, corner=0, wob=0.3, depth=8, shade_k=0.3, light_k=0, ao=0.4, detail=lambda art, p: boards(art, cx - W / 2, cy - L / 2, cx + W / 2, cy + L / 2, WOOD_LIGHT, 7, vertical=True))
     for j in range(5):
         y = cy - L * 0.28 + j * L * 0.13
         a.shape(rect(cx - W * 0.38, y - 12, cx + W * 0.38, y + 12), WOOD, outline=DETAIL * 1.2, corner=3, depth=3)
-    board(a, cx - W * 0.36, cy + L * 0.3, cx + W * 0.36, cy + L * 0.42, WOOD_DARK, n=3, corner=4)  # stern deck
+    board(a, cx - W * 0.33, cy + L * 0.3, cx + W * 0.33, cy + L * 0.42, WOOD_DARK, n=3, corner=4)  # stern deck
     a.shape(ellipse(cx, cy - L * 0.1, 16, 16, 24), WOOD_DARK, outline=DETAIL * 1.4, depth=3, mottle=0)  # mast
     a.shape(rect(cx - W * 0.42, cy - L * 0.1 - 8, cx + W * 0.42, cy - L * 0.1 + 8), WOOD_DARK, outline=DETAIL * 1.2, corner=4, depth=2, mottle=0)  # yard
     return a.image()
