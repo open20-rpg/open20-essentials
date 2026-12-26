@@ -1,7 +1,7 @@
 // Sets the pack version (run by semantic-release before each release). Two
 // places carry it and must match: the manifest Dungeondraft and Battle Maps
 // read (pack/open20-essentials.json) and the one build.py writes it from.
-// A new version also makes Battle Maps reinstall the built-in copy.
+// Battle Maps compares it with the latest release to tell users to update.
 // Usage: node scripts/bump-version.mjs <version>
 import { readFileSync, writeFileSync } from "node:fs"
 

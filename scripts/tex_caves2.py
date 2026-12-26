@@ -1,4 +1,4 @@
-"""More cave styles and light shapes for the built-in pack.
+"""More cave styles and light shapes for the pack.
 
 CAVES2: each style returns (floor 512x512 seamless, wall strip 512xH periodic
 along x), light greys so the cave's colour tints them. Floors are built from

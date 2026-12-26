@@ -1,4 +1,4 @@
-"""More walls for the built-in pack (strip + end cap, like tex_build.WALLS):
+"""More walls for the pack (strip + end cap, like tex_build.WALLS):
 stone in many colours and sizes, brick bonds, timber, plaster, fences,
 fantasy materials. Each strip repeats along x (512 px); 256 px = 1 tile."""
 

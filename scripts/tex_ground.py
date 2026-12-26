@@ -1,4 +1,4 @@
-"""Ground textures for the built-in pack: 20 floors (seamless tilesets), 20
+"""Ground textures for the pack: 20 floors (seamless tilesets), 20
 recolorable patterns, 20 terrains (alpha = height), 20 paths (strips periodic
 along x) and 20 light shapes. Same hand-inked look as floors.py."""
 

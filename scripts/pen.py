@@ -1,4 +1,4 @@
-"""Hand-inked drawing engine for the built-in pack (skia).
+"""Hand-inked drawing engine for the pack (skia).
 
 The look we're after is a neat hand-inked battle map:
 - one confident ink outline per shape, thick on the silhouette, with a slow

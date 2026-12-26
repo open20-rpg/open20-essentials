@@ -1,4 +1,4 @@
-"""Structural textures for the built-in pack: walls (strip + end cap),
+"""Structural textures for the pack: walls (strip + end cap),
 portals (doors/windows/arches), caves (floor + wall) and roofs (tiles + edge,
 ridge and hip lines). Same pen style as floors.py: hand-inked, flat colours,
 subtle shading. Strips repeat along x; floors and roof tiles are seamless.

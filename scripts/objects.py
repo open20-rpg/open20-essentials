@@ -1,4 +1,4 @@
-"""The built-in pack's objects, drawn top-down with the ink engine (pen.py).
+"""The pack's objects, drawn top-down with the ink engine (pen.py).
 256 px = 1 map tile; light from the top-left. Colorable parts are painted in
 pure red (g == b): the editor recolors them with the object's color."""
 

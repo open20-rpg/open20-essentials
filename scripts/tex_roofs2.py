@@ -1,4 +1,4 @@
-"""More roof styles for the built-in pack (on top of tex_build.ROOFS): each a
+"""More roof styles for the pack (on top of tex_build.ROOFS): each a
 tuple (tiles 512x512 seamless, edge 512x30, ridge 512x40, hip 512x34), the
 same shape tex_build.roof() returns. Reuses tex_build's tile and line
 drawing for the classic kinds and adds new kinds (hexagonal, barrel and flat

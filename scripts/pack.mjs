@@ -1,7 +1,6 @@
-// Packs pack/ into a .dungeondraft_pack: a Godot 3 PCK (format 1), the same
-// bytes Open20 Battle Maps' build.rs writes. Header, index of
-// `res://packs/<relative path>` entries, then the files back to back; MD5s are
-// left zero, which the format allows.
+// Packs pack/ into a .dungeondraft_pack: a Godot 3 PCK (format 1). Header,
+// index of `res://packs/<relative path>` entries, then the files back to back;
+// MD5s are left zero, which the format allows.
 //
 //   node scripts/pack.mjs   ->  dist/Open20-Essentials.dungeondraft_pack
 //                               dist/open20-essentials-<version>.dungeondraft_pack

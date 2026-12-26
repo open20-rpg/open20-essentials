@@ -1,4 +1,4 @@
-"""More floor tilesets for the built-in pack (512x512 seamless), in the same
+"""More floor tilesets for the pack (512x512 seamless), in the same
 hand-inked look as floors.py / tex_ground.FLOORS: woods, stones, tiles,
 carpets, loose floors and fantasy materials. Exported as FLOORS2."""
 

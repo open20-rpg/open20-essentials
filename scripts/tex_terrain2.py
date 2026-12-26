@@ -1,4 +1,4 @@
-"""More terrains for the built-in pack (seamless 512x512, alpha = height):
+"""More terrains for the pack (seamless 512x512, alpha = height):
 grass, dirt, sand, stone, snow, ice, swamp, forest, volcanic and fantasy
 grounds. Same look and helpers as tex_ground.TERRAINS, plus a few extra
 detail kinds (needles, clover, footprints, furrows, shards, crystals,

@@ -1,4 +1,4 @@
-"""Every asset of the built-in pack, grouped as the review page and the
+"""Every asset of the pack, grouped as the review page and the
 pack builder see them: (section title, kind, ID prefix, {name: fn},
 colorable names). A module that doesn't exist yet is skipped, so this works
 while sections are still being drawn."""

@@ -32,8 +32,12 @@ Gratis, para Dungeondraft y para Open20 Battle Maps.
 2. Cópialo a la carpeta de assets que configuraste en Dungeondraft.
 3. Abre Dungeondraft, activa **Open20 Essentials** en la lista de packs y empieza un mapa.
 
-**En Open20 Battle Maps** ya viene incluido: no tienes que instalar nada.
-[Descarga Battle Maps](https://open20.app/battle-maps).
+**En Open20 Battle Maps** ([descárgalo aquí](https://open20.app/battle-maps))
+
+1. Descarga [`Open20-Essentials.dungeondraft_pack`](https://github.com/open20-rpg/open20-essentials/releases/latest/download/Open20-Essentials.dungeondraft_pack).
+2. Abre **Activos**, elige **Instalar** y selecciona el archivo.
+
+Cuando salga una versión nueva, Battle Maps te avisa para que la descargues.
 
 Todas las versiones y sus novedades están en [Releases](https://github.com/open20-rpg/open20-essentials/releases).
 

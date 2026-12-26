@@ -6,9 +6,8 @@ Every texture is drawn by code (pen.py + the obj_*/tex_* modules, listed in
 catalog.py). The output is the pack's files, unpacked, laid out as in the
 pack (`<id>.json` manifest + `<id>/textures/...`, `<id>/data/...`) and
 committed: drawing takes a while, so CI never does it. `npm run pack` turns
-that folder into the `.dungeondraft_pack` (and so does Open20 Battle Maps,
-which includes this repo as a submodule). Only files whose bytes
-changed are rewritten, so a commit shows exactly which assets changed.
+that folder into the `.dungeondraft_pack`. Only files whose bytes changed are
+rewritten, so a commit shows exactly which assets changed.
 """
 
 import io

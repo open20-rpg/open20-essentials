@@ -1,4 +1,4 @@
-"""More portals for the built-in pack (doors, windows, arches, gates and
+"""More portals for the pack (doors, windows, arches, gates and
 doorways), seen from above for placing in walls. Same conventions as
 tex_build.PORTALS: ~256 px wide (single) or ~512 (double), the wall line runs
 along the middle (y = h / 2), frame posts at both ends."""
