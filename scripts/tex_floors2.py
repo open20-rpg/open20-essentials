@@ -8,7 +8,7 @@ import numpy as np
 
 from floors import crack, inset, speckles, split, voronoi_cells
 from pen import DETAIL, FINE, INK, JOINT, JOINT_ALPHA, Art, grout, joint_color, blob, chaikin, ellipse, mix, rect, rgb, shade, tint, to_path, vary
-from tex_ground import S2, ashlar, brick_floor, carpet_floor, cobbles, dot, flag_floor, herringbone, parquet, planks, tiles
+from tex_ground import S2, ashlar, brick_floor, carpet_floor, cobbles, dot, flag_floor, herringbone, parquet, planks, terrain, tiles
 
 
 def rgbs(cols):
@@ -765,6 +765,9 @@ GREY_WOOD = ("#9c958a", "#8f887e", "#a8a196")
 TEAK = ("#a87a44", "#9c6f3c", "#b4864e")
 
 FLOORS2 = {
+    # Grass as a floor, for gardens, courtyards and beds inside paved places
+    "Lawn": lambda: terrain(1701, "#7aa152", ("#6f9a48", "#86ad5d"), strokes=[(800, "#4d7232", (5, 10), 1.6), (240, "#a9c77c", (4, 8), 1.4)], lo=0.6),
+    "Dark Lawn": lambda: terrain(1702, "#5f8a44", ("#557e3c", "#6c964e"), strokes=[(800, "#3d6228", (5, 10), 1.6), (200, "#8db468", (4, 8), 1.4)], lo=0.6),
     # Wood: species
     "Walnut Planks": lambda: wood_floor(2001, WALNUT, gap="#21160f"),
     "Maple Planks": lambda: wood_floor(2002, MAPLE, gap="#6a5238"),

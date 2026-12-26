@@ -1283,6 +1283,8 @@ def water_rocks(seed=1544):
 # tucked around and over them, the way a rocky shore piles up.
 
 COAST_STONE = rgb("#757b84")
+RED_STONE = rgb("#a0705f")
+DARK_ROCK = rgb("#4f4f5a")
 
 
 def coast_rock(a, x, y, rx, ry, rot, color=COAST_STONE, foot=False):
@@ -1372,6 +1374,18 @@ COAST_ROCKS = {
     "Coast Rock Pile 2": coast_pile(1606),
     "Coast Rock Pile 3": coast_pile(1607, 440, 560, big=2),
     "Coast Rock Pile 4": coast_pile(1608, 500, 1010, big=4),
+    "Red Rock": coast_single(1611, 340, 300, 134, 106, -0.2, color=RED_STONE),
+    "Red Rock (Long)": coast_single(1612, 440, 260, 172, 84, 0.1, color=RED_STONE),
+    "Red Rock (Small)": coast_single(1613, 200, 180, 70, 58, 0.2, color=RED_STONE),
+    "Red Rocks": coast_single(1614, 460, 340, 116, 94, 0.2, more=((334, 124, 62, 50, -0.3), (306, 240, 48, 38, 0.4), (212, 286, 26, 22, 0)), color=RED_STONE),
+    "Red Rock Ridge": coast_pile(1615, 480, 860, big=3, color=RED_STONE, wide=True),
+    "Red Rock Ridge 2": coast_pile(1616, 460, 1000, big=4, color=RED_STONE, wide=True),
+    "Red Rock Ridge 3": coast_pile(1617, 440, 620, big=2, color=RED_STONE, wide=True),
+    "Dark Rock Ridge": coast_pile(1618, 480, 860, big=3, color=DARK_ROCK, wide=True),
+    "Dark Rock Ridge 2": coast_pile(1619, 460, 1000, big=4, color=DARK_ROCK, wide=True),
+    "Dark Rock Pile": coast_pile(1620, 480, 860, big=3, color=DARK_ROCK),
+    "Dark Rock Pile 2": coast_pile(1621, 460, 1000, big=4, color=DARK_ROCK),
+    "Dark Rocks": coast_single(1622, 460, 340, 116, 94, 0.2, more=((334, 124, 62, 50, -0.3), (306, 240, 48, 38, 0.4), (212, 286, 26, 22, 0)), color=DARK_ROCK),
     "Coast Rock in Water": coast_single(1609, 360, 320, 112, 90, 0.2, foot=True),
     "Coast Rocks in Water": coast_single(1610, 480, 380, 96, 78, -0.3, foot=True, more=((336, 138, 54, 44, 0.5), (300, 266, 38, 30, 0.2))),
 }
