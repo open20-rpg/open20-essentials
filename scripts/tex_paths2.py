@@ -504,6 +504,25 @@ def border_of(kind, cols=("#c8443a",)):
     return f
 
 
+def sea_foam(a, top, bot):
+    """Foam drifting on the water: soft broken patches, thicker along the middle."""
+    rng = a.rng
+    t, b = span(top, bot)
+    mid = (t + b) / 2
+    white = C("#eef6f7")
+    for _ in range(46):
+        x, r = rng.uniform(0, PW), rng.uniform(9, 24)
+        y = min(max(mid + rng.gauss(0, 15), t + 26), b - 26)
+        a.fill_path(to_path(chaikin(blob(x, y, r, rng, 9, 0.35, ry=r * rng.uniform(0.35, 0.6)), True, 2)), white, rng.uniform(0.22, 0.5), blur=2.0)
+    for _ in range(30):
+        x, r = rng.uniform(0, PW), rng.uniform(5, 15)
+        y = min(max(mid + rng.gauss(0, 9), t + 28), b - 28)
+        a.fill_path(to_path(chaikin(blob(x, y, r, rng, 8, 0.4, ry=r * rng.uniform(0.35, 0.55)), True, 2)), white, rng.uniform(0.65, 0.92), blur=0.7)
+    for _ in range(12):
+        x, y = rng.uniform(0, PW), mid + rng.uniform(-34, 34)
+        a.ink([(x, y), (x + 14, y - 2), (x + 30, y + 1)], 1.6, color=white, alpha=0.7)
+
+
 # -- the catalog ----------------------------------------------------------------------------------
 
 
@@ -614,6 +633,8 @@ PATHS2 = {
     "Minecart Track": P(587, "#6e6a62", rails("gravel", "#6e4a2f"), margin=8, amp=2),
     "Dark Minecart Track": P(588, "#3e3a36", rails("none", "#4e3624", "#5a5c62"), margin=8, amp=2),
     "Overgrown Track": P(589, "#6e7a50", rails("none", "#6e5a44", "#7a6e62", overgrown=True), margin=8, amp=2),
+    # Foam on open water
+    "Sea Foam": P(601, "#000000", sea_foam, fill=False, margin=6, amp=0, edge_ink=False),
     # Borders & edgings
     "Stone Curb": P(590, "#000000", border_of("curb", ("#9a958e",)), fill=False, edge_ink=False, margin=40, amp=0),
     "Red Flower Border": P(591, "#5f7a3c", border_of("flowers", ("#c8443a", "#d8584a")), margin=28, amp=8),
