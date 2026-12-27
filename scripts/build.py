@@ -55,6 +55,7 @@ OBJECT_GROUPS = {
     "obj_decor": "Decor and Castle",
     "obj_shop": "Shops and Graveyard",
     "obj_variants": "Variants",
+    "obj_shading": "Shading and Foliage",
     "obj_srd_weapons": "SRD Weapons",
     "obj_srd_armor": "SRD Armor and Apparel",
     "obj_srd_gear": "SRD Adventuring Gear",
