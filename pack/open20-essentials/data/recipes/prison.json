@@ -471,14 +471,13 @@
       "side": ["s", "w", "e"],
       "count": "2+floor(w/4)",
       "align": "random",
-      "light": {"range": 4.2, "intensity": 1, "color": "#ff9240", "at": [0, 0.2]}
+      "light": {"range": 4.2, "intensity": 0.88, "color": "#ff9240", "at": [0, 0.2]}
     },
     {
       "where": "scatter",
       "item": ["Dungeon/Floor Chains", "Cave and Ruins/Blood Splatter Small", "Shops and Graveyard/Bone Scatter"],
       "in": "hall",
       "count": "floor(w/5)",
-      "solid": false,
       "jitter": 180
     },
     {
@@ -488,7 +487,7 @@
       "count": 2,
       "face": "in",
       "solid": false,
-      "gap": -0.02,
+      "gap": -0.05,
       "layer": 700
     }
   ]

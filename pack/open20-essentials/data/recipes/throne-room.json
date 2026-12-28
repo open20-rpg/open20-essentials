@@ -21,12 +21,9 @@
     {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true},
     {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
   ],
-  "vars": {
-    "cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}},
-    "carpet": {"by": "variant", "cases": {"red": "Red Carpet", "blue": "Blue Carpet", "green": "Green Carpet"}}
-  },
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
   "shape": {"type": "rect"},
-  "floor": {"by": "variant", "cases": {"red": "Cathedral Marble", "blue": "Marble", "green": "Granite Slabs"}},
+  "floor": {"by": "variant", "cases": {"red": "Long Ashlar", "blue": "Long Ashlar", "green": "Granite Slabs"}},
   "wall": {
     "by": "variant",
     "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
@@ -45,7 +42,12 @@
       "outline": true,
       "shadow": true
     },
-    {"area": {"type": "rect", "rect": ["w/2-1.1", 0.6, 2.2, "h-0.9"]}, "asset": "$carpet", "outline": true}
+    {
+      "area": {"type": "rect", "rect": ["w/2-1.1", 0.6, 2.2, "h-0.9"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}}
+    }
   ],
   "place": [
     {
@@ -55,7 +57,7 @@
       "at": ["w/2", 1.6],
       "scale": 1.3,
       "pad": 0.05,
-      "light": {"range": 5, "intensity": 0.5, "color": "#ffd58a"}
+      "light": {"range": 5, "intensity": 0.23, "color": "#ffd58a"}
     },
     {
       "where": "wall",
@@ -63,7 +65,7 @@
       "side": "any",
       "count": "2+floor((w+h)/6)",
       "align": "random",
-      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+      "light": {"range": 4, "intensity": 0.44, "color": "#ff9c4a", "at": [0, 0.2]}
     },
     {
       "where": "at",
@@ -89,31 +91,19 @@
       "scale": 1.2,
       "color": "$cloth"
     },
-    {
-      "when": "w>=9",
-      "where": "at",
-      "item": "Decor and Castle/Lion Banner",
-      "at": ["w*0.24", 1.1],
-      "color": "$cloth"
-    },
-    {
-      "when": "w>=9",
-      "where": "at",
-      "item": "Decor and Castle/Lion Banner",
-      "at": ["w*0.76", 1.1],
-      "color": "$cloth"
-    },
+    {"when": "w>=9", "where": "at", "item": "Temple/Tall Candelabrum", "at": ["w*0.24", 0.9]},
+    {"when": "w>=9", "where": "at", "item": "Temple/Tall Candelabrum", "at": ["w*0.76", 0.9]},
     {
       "where": "at",
       "item": "Stone and Fountains/Stone Brazier",
       "at": ["w/2-1.7", 3.3],
-      "light": {"range": 4.5, "intensity": 0.8, "color": "#ff9c4a"}
+      "light": {"range": 4.5, "intensity": 0.37, "color": "#ff9c4a"}
     },
     {
       "where": "at",
       "item": "Stone and Fountains/Stone Brazier",
       "at": ["w/2+1.7", 3.3],
-      "light": {"range": 4.5, "intensity": 0.8, "color": "#ff9c4a"}
+      "light": {"range": 4.5, "intensity": 0.37, "color": "#ff9c4a"}
     },
     {
       "id": "pil",
@@ -136,11 +126,10 @@
     },
     {
       "where": "wall",
-      "item": "Weapons and War/War Banner",
+      "item": "Decor and Castle/Wall Tapestry",
       "side": ["w", "e"],
       "count": "2+floor(h/8)",
       "align": "spread",
-      "pad": 0.05,
       "solid": true,
       "color": "$cloth"
     },

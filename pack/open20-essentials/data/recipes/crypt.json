@@ -44,7 +44,7 @@
   "shape": {"type": "rect"},
   "floor": {
     "by": "variant",
-    "cases": {"stone": "Dungeon Stone", "noble": "Marble", "ruined": "Broken Mossy Flagstones"}
+    "cases": {"stone": "Dungeon Stone", "noble": "Granite Slabs", "ruined": "Broken Mossy Flagstones"}
   },
   "wall": {
     "by": "variant",
@@ -65,7 +65,7 @@
       "area": {"type": "rect", "rect": ["w/2-1.5", 0.7, 3, 3.2]},
       "asset": {
         "by": "variant",
-        "cases": {"stone": "Slate Slabs", "noble": "Black and White Checker", "ruined": "Slate Slabs"}
+        "cases": {"stone": "Slate Slabs", "noble": "Granite Slabs", "ruined": "Slate Slabs"}
       },
       "outline": true,
       "shadow": true
@@ -79,10 +79,10 @@
       "at": ["w/2", 2.1],
       "scale": 1.3,
       "pad": 0.1,
-      "light": {"range": 4, "intensity": 0.8, "color": "$glow"},
+      "light": {"range": 4, "intensity": 0.35, "color": "$glow"},
       "with": [
-        {"item": "$cand", "at": [-1.05, 1], "light": {"range": 2.6, "intensity": 0.8, "color": "$glow"}},
-        {"item": "$cand", "at": [1.05, 1], "light": {"range": 2.6, "intensity": 0.8, "color": "$glow"}}
+        {"item": "$cand", "at": [-1.05, 1], "light": {"range": 2.6, "intensity": 0.35, "color": "$glow"}},
+        {"item": "$cand", "at": [1.05, 1], "light": {"range": 2.6, "intensity": 0.35, "color": "$glow"}}
       ]
     },
     {
@@ -141,7 +141,7 @@
       "where": "corner",
       "item": "Stone and Fountains/Stone Brazier",
       "corner": ["nw", "ne"],
-      "light": {"range": 4, "intensity": 1, "color": "$glow"}
+      "light": {"range": 4, "intensity": 0.44, "color": "$glow"}
     },
     {
       "when": "webs",
@@ -151,7 +151,7 @@
       "count": 3,
       "face": "in",
       "solid": false,
-      "gap": -0.02,
+      "gap": -0.05,
       "layer": 700
     },
     {
@@ -160,7 +160,7 @@
       "side": "any",
       "count": "2+floor(area/22)",
       "align": "random",
-      "light": {"range": 2.6, "intensity": 0.85, "color": "$glow"}
+      "light": {"range": 2.6, "intensity": 0.37, "color": "$glow"}
     },
     {
       "where": "scatter",

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "forest-shrine",
+  "name": {"es": "Santuario del bosque", "en": "Forest shrine"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["naturaleza", "druida", "espiritu", "nature", "druid", "spirit", "outdoor"],
+  "size": {"default": [10, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "autumn", "name": {"es": "Otoñal", "en": "Autumn"}},
+        {"id": "snow", "name": {"es": "Nevado", "en": "Snowy"}}
+      ]
+    },
+    {
+      "id": "trees",
+      "type": "number",
+      "name": {"es": "Árboles", "en": "Trees"},
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 7
+    },
+    {"id": "lanterns", "type": "toggle", "name": {"es": "Faroles", "en": "Lanterns"}, "default": true}
+  ],
+  "vars": {
+    "cloth": "#8a3a3a",
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "green": ["Trees/Oak Tree", "Trees/Forest Tree", "Essentials/Tree", "Trees/Blossom Tree"],
+        "autumn": ["Trees/Autumn Tree", "Variants/Golden Autumn Tree", "Trees/Crimson Tree"],
+        "snow": ["Variants/Snowy Pine", "Variants/Snowy Tree"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "green": ["Essentials/Bush", "Nature/Fern", "Variants/Pink Flower Bush", "Variants/White Flower Bush"],
+        "autumn": ["Variants/Autumn Bush", "Variants/Crimson Bush"],
+        "snow": ["Variants/Snowy Bush", "Variants/Rock (Pale)"]
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.27", "h*0.45-min(w,h)*0.27", "min(w,h)*0.54", "min(w,h)*0.54"]
+      },
+      "asset": "Mossy Flagstones",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Stepping Stones",
+      "points": [["w*0.5", "h*0.99"], ["w*0.44", "h*0.86"], ["w*0.5", "h*0.72"]],
+      "width": 1.1
+    }
+  ],
+  "place": [
+    {
+      "id": "sh",
+      "where": "at",
+      "item": "Temple/Wayside Shrine",
+      "at": ["w/2", "h*0.41"],
+      "scale": "clamp(min(w,h)*0.22,1.4,2.8)",
+      "pad": 0.35,
+      "light": {"range": 4, "intensity": 0.57, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "where": "near",
+      "item": ["Temple/Votive Candles", "Temple/Offering Bowl", "Decor and Castle/White Flower Arrangement"],
+      "to": "sh",
+      "by": ["left", "right"],
+      "count": 2,
+      "gap": 0.2,
+      "align": "center",
+      "light": {"range": 2.4, "intensity": 0.53, "color": "#ffb45c"}
+    },
+    {
+      "where": "ring",
+      "item": ["Stone and Fountains/Standing Stone", "Stone and Fountains/Small Standing Stone"],
+      "count": 6,
+      "at": ["w/2", "h*0.45"],
+      "radius": "min(w,h)*0.31",
+      "from": 0,
+      "face": "none",
+      "scale": 1.1
+    },
+    {
+      "when": "lanterns",
+      "where": "scatter",
+      "item": "Decor and Castle/Garden Lantern",
+      "count": "2+floor(area/40)",
+      "edge": 1.8,
+      "light": {"range": 3, "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "id": "tr",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "trees",
+      "edge": 0.3,
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.1],
+      "pad": -0.6
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "count": "4+floor(area/12)",
+      "edge": 1.6,
+      "turn": [0, 360],
+      "scale": [0.75, 1.1]
+    },
+    {
+      "where": "scatter",
+      "item": ["Stone and Fountains/Mossy Boulder", "Essentials/Rock", "Nature/Mossy Log"],
+      "count": "1+floor(area/40)",
+      "edge": 1.5,
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/White Flowers", "Nature/Clover", "Nature/Pebbles", "Nature/Grass Tuft"],
+      "count": "floor(area/6)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

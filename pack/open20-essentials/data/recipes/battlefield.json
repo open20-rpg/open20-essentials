@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "battlefield",
+  "name": {"es": "Campo de batalla", "en": "Battlefield"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["guerra", "ruinas", "armas", "war", "aftermath", "siege"],
+  "size": {"default": [15, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "carnage",
+      "type": "number",
+      "name": {"es": "Estragos (%)", "en": "Carnage (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "id": "siege",
+      "type": "toggle",
+      "name": {"es": "Máquinas de asedio", "en": "Siege engines"},
+      "default": true
+    }
+  ],
+  "vars": {"cloth": "#7a2a2a"},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.14, "rect": ["w*0.02", "h*0.02", "w*0.96", "h*0.96"]},
+      "asset": "Dark Earth",
+      "layer": -400
+    }
+  ],
+  "place": [
+    {
+      "id": "cat",
+      "when": "siege",
+      "where": "at",
+      "item": "Weapons and War/Catapult",
+      "at": ["w*0.24", "h*0.34"],
+      "turn": 100,
+      "scale": 1.5,
+      "pad": 0.2
+    },
+    {
+      "when": "siege && w>=11",
+      "where": "at",
+      "item": "Weapons and War/Ballista",
+      "at": ["w*0.76", "h*0.7"],
+      "turn": -60,
+      "scale": 1.4,
+      "pad": 0.2
+    },
+    {
+      "where": "at",
+      "item": "Cave and Ruins/Wrecked Cart",
+      "at": ["w*0.56", "h*0.42"],
+      "turn": 25,
+      "scale": 1.3
+    },
+    {
+      "id": "bar",
+      "where": "scatter",
+      "item": ["Weapons and War/Cheval de Frise", "Weapons and War/Palisade"],
+      "count": "2+floor(area*carnage/3600)",
+      "jitter": 35,
+      "pad": 0.15,
+      "scale": 1.1
+    },
+    {
+      "where": "scatter",
+      "item": "Shops and Graveyard/Meteor Crater",
+      "count": "1+floor(area/70)",
+      "turn": [0, 360],
+      "pad": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Torn Cloth",
+      "count": "2+floor(area*carnage/3500)",
+      "jitter": 60,
+      "color": "#7a2a2a"
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Skeleton"],
+      "count": "2+floor(area*carnage/2600)",
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Longsword",
+        "Weapons and War/Spear",
+        "Weapons and War/Heater Shield (Flat)",
+        "Weapons and War/Round Shield (Flat)",
+        "Weapons and War/Helmet",
+        "Weapons and War/Arrows",
+        "Weapons and War/Halberd",
+        "Weapons and War/Kite Shield (Flat)"
+      ],
+      "count": "5+floor(area*carnage/1100)",
+      "jitter": 180,
+      "color": "#7a2a2a"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Blood Splatter Large",
+        "Cave and Ruins/Blood Splatter",
+        "Cave and Ruins/Scorch Mark",
+        "Cave and Ruins/Burnt Floor",
+        "Shading and Foliage/Ground Cracks 3"
+      ],
+      "count": "4+floor(area*carnage/1600)",
+      "flat": true,
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Fire Pit", "Shops and Graveyard/Signal Fire"],
+      "count": "1+floor(area/110)",
+      "scale": 0.9,
+      "light": {"range": 5, "intensity": 0.79, "color": "#ff8a3a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": ["Trees/Dead Tree", "Variants/Withered Tree", "Trees/Tree Stump"],
+      "count": "2+floor((w+h)/12)",
+      "edge": 1,
+      "turn": [0, 360]
+    },
+    {"where": "scatter", "item": "Farm and Harbor/Crow", "count": "3+floor(area/50)", "turn": [0, 360]},
+    {
+      "where": "scatter",
+      "item": ["Stone and Fountains/Boulder", "Cave and Ruins/Rubble Medium", "Variants/Jagged Rock"],
+      "count": "2+floor(area/45)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Twigs", "Variants/Dry Grass Tuft"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

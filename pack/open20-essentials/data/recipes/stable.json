@@ -144,14 +144,23 @@
       "corner": ["se", "sw"]
     },
     {
+      "id": "cart",
+      "when": "w>=10",
+      "where": "at",
+      "item": "Town/Cart",
+      "at": ["w*0.38", "d+(h-d)*0.5"],
+      "turn": 82,
+      "pad": 0.15
+    },
+    {
       "where": "wall",
       "item": "Cave and Ruins/Hook Lantern",
       "in": "aisle",
-      "side": ["s", "e", "w"],
-      "count": "2+floor(w/8)",
-      "align": "random",
+      "side": ["e", "w"],
+      "count": "2+2*floor(h/12)",
+      "align": "center",
       "scale": 0.8,
-      "light": {"range": 3.8, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.8, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "where": "scatter",

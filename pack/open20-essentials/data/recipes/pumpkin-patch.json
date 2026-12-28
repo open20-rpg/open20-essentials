@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "pumpkin-patch",
+  "name": {"es": "Calabazar", "en": "Pumpkin patch"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["calabazas", "otoño", "espantapajaros", "halloween", "autumn", "scarecrow"],
+  "size": {"default": [11, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "pumpkins",
+      "type": "number",
+      "name": {"es": "Calabazas (%)", "en": "Pumpkins (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "fence", "type": "toggle", "name": {"es": "Cerca", "en": "Fence"}, "default": true},
+    {"id": "spooky", "type": "toggle", "name": {"es": "Tenebroso", "en": "Spooky"}, "default": false}
+  ],
+  "vars": {"cloth": "#a5622f"},
+  "shape": {"type": "rect"},
+  "floor": "Lawn",
+  "wall": {"by": "fence", "cases": {"true": "Wood Picket Fence"}},
+  "wallInset": 0.12,
+  "openings": [{"when": "fence", "item": "Wooden Picket Gate", "side": "s", "clear": 1.3}],
+  "ground": [{"area": {"type": "rect", "rect": ["w*0.06", "h*0.08", "w*0.88", "h*0.7"]}, "asset": "Dirt Floor"}],
+  "place": [
+    {
+      "id": "sc",
+      "where": "at",
+      "item": "Farm and Harbor/Scarecrow",
+      "at": ["w/2", "h*0.42"],
+      "scale": 1.5,
+      "pad": 0.3
+    },
+    {
+      "id": "pp",
+      "where": "grid",
+      "item": "Farm and Harbor/Pumpkin Patch",
+      "in": ["w*0.07", "h*0.09", "w*0.86", "h*0.68"],
+      "cell": [2, 1.75],
+      "pack": true,
+      "aisle": 1.4,
+      "chance": "min(100,pumpkins+10)/100"
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Pumpkin", "Farm and Harbor/Big Pumpkin", "Farm and Harbor/Small Pumpkin"],
+      "count": "4+floor(area*pumpkins/900)",
+      "turn": [0, 360],
+      "scale": [1, 1.4]
+    },
+    {
+      "where": "at",
+      "item": "Town/Wheelbarrow",
+      "at": ["w*0.24", "h*0.87"],
+      "turn": 12,
+      "with": [{"item": "Farm and Harbor/Big Pumpkin", "at": [-0.1, 0], "scale": 0.8}]
+    },
+    {
+      "where": "scatter",
+      "item": ["Town/Round Hay Bale", "Town/Square Hay Bale", "Essentials/Crate", "Storage and Kitchen/Basket"],
+      "in": ["w*0.05", "h*0.78", "w*0.9", "h*0.18"],
+      "count": "2+floor(w/6)",
+      "jitter": 30
+    },
+    {
+      "when": "spooky",
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Skull Candle",
+        "Magic and Alchemy/Candle Cluster",
+        "Shops and Graveyard/Bone Pile"
+      ],
+      "count": "4+floor(area/20)",
+      "light": {"range": 2.4, "intensity": 0.53, "color": "#ffa040", "outdoor": true}
+    },
+    {"where": "scatter", "item": "Farm and Harbor/Crow", "count": "2+floor(area/45)", "turn": [0, 360]},
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Variants/Dry Grass Tuft", "Nature/Clover"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

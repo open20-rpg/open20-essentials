@@ -1,0 +1,186 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "hunting-lodge",
+  "name": {"es": "Refugio de caza", "en": "Hunting lodge"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["cazador", "trofeos", "pieles", "hunter", "trophies", "cabin", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "log",
+      "options": [
+        {"id": "log", "name": {"es": "De troncos", "en": "Log"}},
+        {"id": "snow", "name": {"es": "De montaña", "en": "Mountain"}},
+        {"id": "noble", "name": {"es": "Noble", "en": "Noble"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "trophies",
+      "type": "number",
+      "name": {"es": "Trofeos", "en": "Trophies"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"log": "#6b4428", "snow": "#4d5f73", "noble": "#6d2b2b"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"log": "Split Log Floor", "snow": "Worn Oak Planks", "noble": "Chevron Walnut"}
+  },
+  "wall": {"by": "variant", "cases": {"log": "Log Wall", "snow": "Three-Log Wall", "noble": "Dark Log Wall"}},
+  "openings": [
+    {
+      "item": {"by": "variant", "cases": {"log": "Rustic Door", "snow": "Rustic Door", "noble": "Oak Double Door"}},
+      "side": "s"
+    },
+    {"when": "windows", "item": "Four Pane Window", "side": "w", "clear": 0, "every": 3.6},
+    {"when": "windows", "item": "Four Pane Window", "side": "e", "clear": 0, "every": 3.6}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"log": "Bark", "snow": "Heavy Snow Roof", "noble": "Dark Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "n",
+      "align": "center",
+      "front": 1,
+      "light": {"range": 6.5, "intensity": 1.1, "color": "#ff9040", "at": [0, 0.4]}
+    },
+    {
+      "id": "skin",
+      "where": "near",
+      "item": "Furniture/Bearskin Rug",
+      "to": "fire",
+      "by": "front",
+      "gap": 0.25,
+      "flat": true
+    },
+    {
+      "when": "w>=8",
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["w/2-1.9", "2.5"],
+      "turn": -60,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=8",
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["w/2+1.9", "2.5"],
+      "turn": 60,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Trophy Shelf",
+        "Decor and Castle/Weapon Display",
+        "Shops and Graveyard/Dragon Skull",
+        "Tavern and Treasure/Trophy Shelf"
+      ],
+      "side": ["n", "e", "w"],
+      "count": "trophies",
+      "align": "random",
+      "scale": 0.85,
+      "front": 0.2,
+      "color": "#5a3b28"
+    },
+    {
+      "id": "t",
+      "when": "h>=7",
+      "where": "at",
+      "item": "Essentials/Long Table",
+      "at": ["w*0.5", "h*0.7"],
+      "pad": 0.1,
+      "with": [
+        {"item": "Essentials/Bench", "side": ["front", "back"], "count": 1, "gap": 0.02},
+        {
+          "item": ["Tavern and Treasure/Roast Pig", "Tavern and Treasure/Ham Platter"],
+          "at": [-0.35, 0],
+          "scale": 0.7
+        },
+        {"item": "Tavern and Treasure/Tankards", "at": [0.5, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.15, -0.2],
+          "light": {"range": 2.6, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Bed", "Camp and Travel/Sleeping Fur"],
+      "side": "w",
+      "align": "end",
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Tanning Rack",
+        "Weapons and War/Spear Stand",
+        "Shops and Graveyard/Arrow Barrel",
+        "Weapons and War/Weapon Rack"
+      ],
+      "side": ["e", "s"],
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.9,
+      "front": 0.2
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Barrel",
+        "Decor and Castle/Coat Rack",
+        "Essentials/Chest",
+        "Storage and Kitchen/Keg"
+      ],
+      "side": "any",
+      "count": "3+floor(area/26)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Hound", "Farm and Harbor/Dog"],
+      "count": "1+floor(area/90)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Decor and Castle/Wolf Fur Rug", "Decor and Castle/Dark Fur Rug"],
+      "count": "floor(area/45)",
+      "flat": true,
+      "jitter": 180
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

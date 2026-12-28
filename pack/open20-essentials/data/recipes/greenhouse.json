@@ -1,0 +1,186 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "greenhouse",
+  "name": {"es": "Invernadero", "en": "Greenhouse"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["plantas", "flores", "vivero", "plants", "flowers", "botanic", "conservatory"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "flowers",
+      "options": [
+        {"id": "flowers", "name": {"es": "Flores", "en": "Flowers"}},
+        {"id": "herbs", "name": {"es": "Huerta", "en": "Kitchen garden"}},
+        {"id": "exotic", "name": {"es": "Exótico", "en": "Exotic"}}
+      ]
+    },
+    {
+      "id": "plants",
+      "type": "number",
+      "name": {"es": "Plantas (%)", "en": "Plants (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    }
+  ],
+  "vars": {
+    "cloth": "#a34a5a",
+    "bed": {
+      "by": "variant",
+      "cases": {
+        "flowers": [
+          "Decor and Castle/Flower Bed",
+          "Decor and Castle/Blue Flower Bed",
+          "Decor and Castle/White Flower Bed",
+          "Decor and Castle/Yellow Flower Bed",
+          "Decor and Castle/Purple Flower Bed"
+        ],
+        "herbs": ["Decor and Castle/Vegetable Bed", "Pots and Vases/Planter Box"],
+        "exotic": [
+          "Decor and Castle/Vegetable Bed",
+          "Decor and Castle/Round Flower Bed",
+          "Decor and Castle/Purple Flower Bed"
+        ]
+      }
+    },
+    "pot": {
+      "by": "variant",
+      "cases": {
+        "flowers": [
+          "Pots and Vases/Red Flower Pot",
+          "Pots and Vases/Purple Flower Pot",
+          "Pots and Vases/Yellow Flower Pot",
+          "Pots and Vases/Fern Pot",
+          "Pots and Vases/Flower Vase"
+        ],
+        "herbs": [
+          "Pots and Vases/Herb Pot",
+          "Pots and Vases/Terracotta Pot",
+          "Pots and Vases/Succulent Pot",
+          "Pots and Vases/Herb Pot"
+        ],
+        "exotic": [
+          "Pots and Vases/Cactus Pot",
+          "Decor and Castle/Potted Palm",
+          "Pots and Vases/Potted Tree",
+          "Pots and Vases/Succulent Pot",
+          "Pots and Vases/Fern Pot"
+        ]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"flowers": "Cream Flagstones", "herbs": "Brick Floor", "exotic": "Terracotta Hexagons"}
+  },
+  "wall": "White Brick Wall",
+  "openings": [
+    {"item": "White Painted Door", "side": "s"},
+    {"item": "Wide Window", "side": "n", "every": 2.4, "clear": 0},
+    {"item": "Wide Window", "side": "w", "every": 2.4, "clear": 0},
+    {"item": "Wide Window", "side": "e", "every": 2.4, "clear": 0},
+    {"item": "Wide Window", "side": "s", "at": "w*0.2", "clear": 0},
+    {"item": "Wide Window", "side": "s", "at": "w*0.8", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.7", 0.12, 1.4, "h-0.24"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"flowers": "Small Paving Stones", "herbs": "Grey Flagstones", "exotic": "Small Paving Stones"}
+      },
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "flowers": "Stone and Fountains/Round Fountain",
+          "herbs": "Essentials/Well",
+          "exotic": "Stone and Fountains/Garden Pool"
+        }
+      },
+      "at": ["w/2", "h*0.42"],
+      "scale": "clamp(min(w,h)/8,0.7,1.3)",
+      "pad": 0.45,
+      "light": {"range": 4, "intensity": 0.44, "color": "#fff0c8"}
+    },
+    {
+      "id": "beds",
+      "where": "grid",
+      "item": "$bed",
+      "in": [1.05, 1.15, "w-2.1", "h-2.3"],
+      "cell": [1.55, 1.6],
+      "aisle": 1.7,
+      "scale": 0.9,
+      "chance": "plants/100",
+      "pad": 0.02
+    },
+    {
+      "where": "wall",
+      "item": "$pot",
+      "side": "any",
+      "count": "floor((w+h)*plants/75)",
+      "align": "random",
+      "scale": [0.9, 1.1],
+      "gap": 0.03
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["e", "w"],
+      "align": "end",
+      "front": 0.5,
+      "scale": 0.9,
+      "with": [
+        {"item": "Pots and Vases/Stacked Pots", "at": [-0.5, 0], "scale": 0.6},
+        {"item": "Pots and Vases/Herb Pot", "at": [0.1, 0], "scale": 0.7},
+        {"item": "Storage and Kitchen/Potion", "at": [0.6, 0], "scale": 0.8, "color": "$cloth"}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Trellis", "Farm and Harbor/Grape Trellis"],
+      "side": "n",
+      "count": "floor(w/4)",
+      "align": "spread"
+    },
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Potted Tree", "Decor and Castle/Potted Palm"],
+      "corner": "any",
+      "count": 4,
+      "scale": 1.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Basket",
+        "Workshop/Shovel",
+        "Nature/Green Leaf Pile"
+      ],
+      "count": "1+floor(area/40)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Nature/Clover"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

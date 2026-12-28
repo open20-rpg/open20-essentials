@@ -46,8 +46,7 @@
         "dark": "Variants/Bookshelf (Dark)",
         "pale": "Variants/Bookshelf (Pale)"
       }
-    },
-    "rug": {"by": "variant", "cases": {"oak": "Red Carpet", "dark": "Purple Carpet", "pale": "Blue Carpet"}}
+    }
   },
   "shape": {"type": "rect"},
   "floor": "$floor",
@@ -66,8 +65,9 @@
     {
       "when": "w>=8 && h>=6",
       "area": {"type": "rect", "rect": ["w/2-1.1", 1, 2.2, "h-1.6"]},
-      "asset": "$rug",
-      "outline": true
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"oak": "#9b3b69", "dark": "#6c4fe2", "pale": "#3c6ef9"}}
     }
   ],
   "place": [
@@ -85,7 +85,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.68, -0.2],
-          "light": {"range": 3.2, "intensity": 0.9, "color": "#ffb45c"}
+          "light": {"range": 3.2, "intensity": 0.79, "color": "#ffb45c"}
         }
       ]
     },
@@ -139,7 +139,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.35, 0.25],
-          "light": {"range": 3, "intensity": 0.9, "color": "#ffb45c"}
+          "light": {"range": 3, "intensity": 0.79, "color": "#ffb45c"}
         }
       ]
     },
@@ -155,7 +155,7 @@
       "where": "corner",
       "item": "Cave and Ruins/Gold Floor Candelabra",
       "corner": ["sw", "se"],
-      "light": {"range": 3.4, "intensity": 0.95, "color": "#ffb45c"}
+      "light": {"range": 3.4, "intensity": 0.84, "color": "#ffb45c"}
     },
     {
       "where": "corner",
@@ -173,8 +173,7 @@
       "count": "floor(area/18)",
       "edge": 0.8,
       "jitter": 180,
-      "scale": 0.8,
-      "solid": false
+      "scale": 0.8
     }
   ]
 }

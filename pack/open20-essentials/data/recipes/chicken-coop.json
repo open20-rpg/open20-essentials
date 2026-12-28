@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "chicken-coop",
+  "name": {"es": "Gallinero", "en": "Chicken coop"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["gallinas", "huevos", "granja", "hens", "eggs", "poultry"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "hens",
+      "type": "number",
+      "name": {"es": "Gallinas", "en": "Hens"},
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "id": "nests",
+      "type": "number",
+      "name": {"es": "Ponederos", "en": "Nests"},
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "let": {"d": "h*0.42"},
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": "Dirt Floor",
+  "wall": "Wattle Fence",
+  "wallInset": 0.12,
+  "zones": [{"id": "yard", "rect": ["w*0.05", "h*0.42", "w*0.9", "h*0.5"]}],
+  "openings": [{"item": "Wooden Picket Gate", "side": "s", "at": "w*0.7", "clear": 1.2}],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.12", 0.35, "w*0.76", "h*0.32"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "nest",
+      "where": "grid",
+      "item": ["Shops and Graveyard/Egg Nest", "Dungeon/Straw Pile", "Shops and Graveyard/Speckled Egg Nest"],
+      "in": ["w*0.14", 0.4, "w*0.72", "h*0.3"],
+      "cell": [1.35, 1.1],
+      "count": "nests*2",
+      "scale": 0.9
+    },
+    {
+      "id": "feed",
+      "where": "at",
+      "item": "Farm and Harbor/Feed Trough",
+      "at": ["w*0.32", "h*0.66"],
+      "scale": 1.15,
+      "pad": 0.2
+    },
+    {"where": "at", "item": "Farm and Harbor/Water Pump", "at": ["w*0.86", "h*0.5"]},
+    {
+      "id": "hn",
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Brown Hen",
+        "Farm and Harbor/Chicken",
+        "Farm and Harbor/Chicken",
+        "Farm and Harbor/Rooster",
+        "Farm and Harbor/Chicks"
+      ],
+      "count": "hens",
+      "turn": [0, 360],
+      "scale": 1.1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Grain Sack",
+        "Essentials/Barrel",
+        "Town/Square Hay Bale",
+        "Farm and Harbor/Egg Basket",
+        "Storage and Kitchen/Bucket"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Straw Pile", "Nature/Grass Tuft"],
+      "count": "2+floor(area/22)",
+      "turn": [0, 360],
+      "scale": 0.7
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Twigs"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

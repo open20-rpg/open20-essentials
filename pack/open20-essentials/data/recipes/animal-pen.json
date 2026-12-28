@@ -138,7 +138,6 @@
       "where": "scatter",
       "item": ["Nature/Grass Tuft", "Nature/Pebbles", "Nature/Clover"],
       "count": "floor(area/10)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

@@ -59,7 +59,7 @@
       "where": "at",
       "item": "Essentials/Campfire",
       "scale": 1.05,
-      "light": {"range": 6.5, "intensity": 1.3, "color": "#ff9c4a"},
+      "light": {"range": 6.5, "intensity": 0.85, "color": "#ff9c4a"},
       "pad": 0.35
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "where": "scatter",
-      "item": ["Storage and Kitchen/Firewood", "Workshop/Chopping Block", "Camp and Travel/Firewood Bundle"],
+      "item": ["Camp and Travel/Firewood Bundle", "Workshop/Chopping Block"],
       "in": ["w*0.12", "h*0.12", "w*0.76", "h*0.76"],
       "count": 2,
       "jitter": 40
@@ -160,7 +160,6 @@
       "where": "scatter",
       "item": ["Nature/Grass Tuft", "Nature/Pebbles", "Nature/Twigs", "Nature/Clover"],
       "count": "floor(area/7)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

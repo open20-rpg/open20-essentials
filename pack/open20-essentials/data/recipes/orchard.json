@@ -55,7 +55,7 @@
       "cases": {
         "apple": ["Storage and Kitchen/Apple Basket", "Storage and Kitchen/Apple Barrel", "Town/Ladder"],
         "blossom": ["Farm and Harbor/Beehive Box", "Farm and Harbor/Straw Skep", "Storage and Kitchen/Basket"],
-        "olive": ["Storage and Kitchen/Amphora", "Storage and Kitchen/Basket", "Town/Ladder"]
+        "olive": ["Storage and Kitchen/Urn", "Storage and Kitchen/Basket", "Town/Ladder"]
       }
     }
   },
@@ -92,7 +92,6 @@
       "where": "scatter",
       "item": ["Nature/Leaf", "Nature/Grass Tuft", "Nature/Clover", "Nature/White Flowers"],
       "count": "floor(area/7)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

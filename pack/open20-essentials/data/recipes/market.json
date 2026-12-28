@@ -64,7 +64,7 @@
       "area": {"type": "blob", "roughness": 0.05, "rect": ["0", "0", "w", "h"]},
       "asset": {
         "by": "variant",
-        "cases": {"town": "Cobblestone", "village": "Packed Earth", "port": "Warm River Stones"}
+        "cases": {"town": "Cobblestone", "village": "Packed Earth", "port": "Small Flagstones"}
       },
       "layer": -400
     }
@@ -176,14 +176,12 @@
         "Tavern and Treasure/Letters"
       ],
       "count": "1+floor(area/40)",
-      "solid": false,
       "turn": [0, 360]
     },
     {
       "where": "scatter",
       "item": ["Nature/Pebbles", "Nature/Leaf", "Nature/Grass Tuft"],
       "count": "floor(area/12)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

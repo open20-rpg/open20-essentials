@@ -1,0 +1,177 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "arena",
+  "name": {"es": "Arena de gladiadores", "en": "Gladiator arena"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["coliseo", "combate", "gladiadores", "colosseum", "fight", "pit", "coliseum"],
+  "size": {"default": [16, 14], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sand",
+      "options": [
+        {"id": "sand", "name": {"es": "De arena", "en": "Sand"}},
+        {"id": "blood", "name": {"es": "Sangrienta", "en": "Bloody"}},
+        {"id": "beast", "name": {"es": "De bestias", "en": "Beast pit"}}
+      ]
+    },
+    {
+      "id": "faction",
+      "type": "choice",
+      "name": {"es": "Bando", "en": "Faction"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}}
+      ]
+    },
+    {
+      "id": "traps",
+      "type": "number",
+      "name": {"es": "Obstáculos (%)", "en": "Hazards (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    }
+  ],
+  "vars": {"cloth": {"by": "faction", "cases": {"red": "#8f2a2a", "blue": "#2b4f8a", "green": "#3f6b35"}}},
+  "shape": {"type": "ellipse"},
+  "floor": "Packed Earth",
+  "wall": "Sandstone Ashlar Wall",
+  "wallInset": 0.2,
+  "openings": [
+    {"item": "Portcullis", "side": "n", "clear": 1.6},
+    {"item": "Portcullis", "side": "s", "clear": 1.6},
+    {"item": "Iron Gate", "side": "w", "clear": 1},
+    {"item": "Iron Gate", "side": "e", "clear": 1}
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w*0.14", "h*0.14", "w*0.72", "h*0.72"]},
+      "asset": "Sand Floor",
+      "color": "#d8c4a4",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "sand": "Stone and Fountains/Obelisk",
+          "blood": "Dungeon/Execution Block",
+          "beast": "Cave and Ruins/Deep Pit"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)/9,1,2)",
+      "pad": 0.5
+    },
+    {
+      "id": "cov",
+      "where": "ring",
+      "item": [
+        "Stone and Fountains/Broken Pillar",
+        "Cave and Ruins/Column Drums",
+        "Stone and Fountains/Square Pillar",
+        "Weapons and War/Cheval de Frise"
+      ],
+      "count": "floor(traps/12)",
+      "radius": "min(w,h)*0.29",
+      "face": "none",
+      "from": 22,
+      "jitter": 50,
+      "scale": 1.1
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "sand": ["Weapons and War/Cheval de Frise", "Stone and Fountains/Boulder"],
+          "blood": ["Dungeon/Spike Trap", "Dungeon/Pit Trap"],
+          "beast": ["Dungeon/Hanging Cage", "Shops and Graveyard/Giant Ribcage", "Stone and Fountains/Boulder"]
+        }
+      },
+      "count": "floor(area*traps/6000)",
+      "edge": 2.5,
+      "jitter": 60,
+      "pad": 0.3
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": "any",
+      "count": "5+floor((w+h)/6)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Weapons and War/Spear Stand"],
+      "side": "any",
+      "count": "2+floor(area/120)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Longsword",
+        "Weapons and War/Round Shield (Flat)",
+        "Weapons and War/Helmet",
+        "Weapons and War/Spear",
+        "Weapons and War/Mace",
+        "Weapons and War/Heater Shield (Flat)"
+      ],
+      "count": "4+floor(area/36)",
+      "edge": 1.5,
+      "jitter": 180,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Blood Splatter",
+        "Cave and Ruins/Blood Splatter Small",
+        "Dungeon/Blood Stain",
+        "Shops and Graveyard/Bone Scatter"
+      ],
+      "count": "variant=='blood' ? 4+floor(area/18) : 2+floor(area/45)",
+      "edge": 1.2,
+      "flat": true,
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Shops and Graveyard/Bone Scatter 2"],
+      "count": "variant=='sand' ? 1 : 2+floor(area/70)",
+      "edge": 1.5,
+      "jitter": 180
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Brazier",
+      "side": "any",
+      "count": "5+floor(area/60)",
+      "align": "random",
+      "gap": 0.15,
+      "light": {"range": 3.6, "intensity": 0.66, "color": "#ff9040", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": "Nature/Pebbles",
+      "count": "floor(area/16)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "hovel",
+  "name": {"es": "Choza", "en": "Hovel"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["pobre", "rancho", "cabaña", "shack", "poor", "hut", "building"],
+  "size": {"default": [6, 5], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "mud",
+      "options": [
+        {"id": "mud", "name": {"es": "De barro", "en": "Mud"}},
+        {"id": "planks", "name": {"es": "De tablas", "en": "Planks"}},
+        {"id": "ruined", "name": {"es": "En ruinas", "en": "Derelict"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false}
+  ],
+  "vars": {"cloth": "#74573f"},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"mud": "Dirt Floor", "planks": "Rushes Floor", "ruined": "Mud Floor"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"mud": "Mud Wall", "planks": "Weathered Plank Wall", "ruined": "Ruined Brick Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"mud": "Hide Curtain Doorway", "planks": "Weathered Plank Door", "ruined": "Broken Door"}
+      },
+      "side": "s"
+    },
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"mud": "Shuttered Window", "planks": "Shuttered Window", "ruined": "Broken Window"}
+      },
+      "side": "e",
+      "clear": 0
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"mud": "Old Thatch", "planks": "Damaged Planks", "ruined": "Damaged Thatch"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Camp and Travel/Cooking Fire",
+      "at": ["w*0.52", "h*0.5"],
+      "scale": 0.85,
+      "pad": 0.35,
+      "light": {"range": 5, "intensity": 1.01, "color": "#ff9040"},
+      "with": [{"item": "Shops and Graveyard/Kettle", "at": [0, 0], "scale": 0.7}]
+    },
+    {
+      "where": "wall",
+      "item": ["Dungeon/Straw Pile", "Furniture/Bedroll", "Camp and Travel/Sleeping Fur"],
+      "side": ["n", "w"],
+      "count": "1+floor(area/18)",
+      "align": "start",
+      "jitter": 6,
+      "scale": 1.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": ["Essentials/Stool", "Variants/Tree Stump (Small)"],
+      "to": "fire",
+      "by": ["left", "right"],
+      "count": 2,
+      "gap": 0.35,
+      "align": "center"
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Broken Table", "Decor and Castle/Wall Shelf"],
+      "side": ["e", "n"],
+      "align": "random",
+      "front": 0.3,
+      "with": [
+        {"item": "Storage and Kitchen/Soup Bowl", "at": [0.1, 0], "scale": 0.6},
+        {"item": "Storage and Kitchen/Mug", "at": [-0.3, 0.05]}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Broken Pot",
+        "Storage and Kitchen/Bucket",
+        "Essentials/Sack",
+        "Essentials/Crate"
+      ],
+      "side": "any",
+      "count": "3+floor(area/14)",
+      "align": "random",
+      "scale": 0.85,
+      "jitter": 10
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Scatter",
+        "Farm and Harbor/Rat",
+        "Dungeon/Straw Pile",
+        "Cave and Ruins/Broken Pottery"
+      ],
+      "count": "1+floor(area/16)",
+      "jitter": 180,
+      "scale": 0.65
+    },
+    {
+      "when": "variant=='ruined'",
+      "where": "scatter",
+      "item": ["Cave and Ruins/Rubble Small", "Cave and Ruins/Small Wood Debris"],
+      "count": "2+floor(area/12)",
+      "turn": [0, 360]
+    },
+    {"where": "wall", "item": "Pots and Vases/Herb Pot", "side": "any", "count": 1, "align": "random"},
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

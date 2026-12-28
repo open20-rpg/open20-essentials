@@ -22,7 +22,7 @@
   ],
   "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
   "shape": {"type": "rect"},
-  "floor": "Grey Flagstones",
+  "floor": "Rough Stone",
   "wall": {
     "by": "variant",
     "cases": {"red": "Castle Ashlar Wall", "blue": "Grey Stone Wall", "green": "Mossy Fieldstone"}
@@ -45,7 +45,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.1, 0.1],
-          "light": {"range": 3.4, "intensity": 0.95, "color": "#ffb45c"}
+          "light": {"range": 3, "intensity": 0.53, "color": "#ffb45c"}
         }
       ]
     },
@@ -70,7 +70,7 @@
       "item": "Cave and Ruins/Brazier",
       "corner": ["se", "sw"],
       "count": 1,
-      "light": {"range": 4, "intensity": 1.1, "color": "#ff8f3f"}
+      "light": {"range": 3.6, "intensity": 0.7, "color": "#ff8f3f"}
     },
     {
       "where": "wall",
@@ -87,10 +87,9 @@
     },
     {
       "where": "wall",
-      "item": "Weapons and War/War Banner",
+      "item": "Decor and Castle/Wall Tapestry",
       "side": "n",
       "align": "center",
-      "scale": 0.8,
       "solid": true,
       "color": "$cloth"
     },
@@ -100,7 +99,7 @@
       "side": "any",
       "count": 2,
       "align": "random",
-      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+      "light": {"range": 4, "intensity": 0.84, "color": "#ff9c4a", "at": [0, 0.2]}
     }
   ]
 }

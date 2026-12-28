@@ -1,0 +1,143 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "infirmary",
+  "name": {"es": "Enfermería", "en": "Infirmary"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["hospital", "curandero", "camas", "healer", "hospital", "beds", "clinic"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "clean",
+      "options": [
+        {"id": "clean", "name": {"es": "Pulcra", "en": "Clean"}},
+        {"id": "temple", "name": {"es": "Monástica", "en": "Monastic"}},
+        {"id": "field", "name": {"es": "De campaña", "en": "Field"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas (%)", "en": "Beds (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"clean": "#5f8fa8", "temple": "#a8823f", "field": "#7a5a3a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"clean": "Limestone Slabs", "temple": "Limestone Ashlar", "field": "Rushes Floor"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"clean": "White Plaster Wall", "temple": "Limestone Wall", "field": "Weathered Plank Wall"}
+  },
+  "openings": [
+    {"item": "White Painted Door", "side": "e"},
+    {"when": "windows", "item": "White Frame Window", "side": "n", "clear": 0, "every": 2.7},
+    {"when": "windows", "item": "White Frame Window", "side": "s", "clear": 0, "every": 2.7}
+  ],
+  "place": [
+    {
+      "id": "bn",
+      "where": "wall",
+      "item": "Variants/Bed (Pale)",
+      "side": ["n", "s"],
+      "count": "fill",
+      "pad": 0.42,
+      "chance": "beds/100",
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Side Table",
+      "to": "bn",
+      "each": true,
+      "count": 1,
+      "by": "right",
+      "gap": 0.04,
+      "scale": 0.75,
+      "with": [
+        {
+          "item": ["Storage and Kitchen/Potion", "Storage and Kitchen/Candle", "Storage and Kitchen/Soup Bowl"],
+          "at": [0, 0],
+          "scale": 0.8,
+          "color": "#5fa87a"
+        }
+      ]
+    },
+    {
+      "id": "op",
+      "when": "h>=7",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w*0.42", "h/2"],
+      "scale": 0.85,
+      "pad": 0.2,
+      "with": [
+        {"item": "Magic and Alchemy/Mortar and Pestle", "at": [-0.5, 0]},
+        {"item": "Storage and Kitchen/Potion", "at": [0, -0.1], "color": "#c0504a"},
+        {"item": "Cave and Ruins/Torn Cloth", "at": [0.45, 0.05], "scale": 0.5, "color": "$cloth"}
+      ],
+      "light": {"range": 4, "intensity": 0.55, "color": "#fff0d0"},
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Potion Shelf", "Magic and Alchemy/Ingredient Jars"],
+      "side": "w",
+      "align": "center",
+      "count": 2,
+      "front": 0.4,
+      "scale": 0.95
+    },
+    {
+      "when": "w>=10 && h>=7",
+      "where": "at",
+      "item": "Furniture/Folding Screen",
+      "at": ["w*0.72", "h/2"],
+      "turn": 90,
+      "scale": 0.8,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Pots and Vases/Herb Pot",
+        "Shops and Graveyard/Washing Tub",
+        "Storage and Kitchen/Basket",
+        "Furniture/Cabinet",
+        "Pots and Vases/Water Jug"
+      ],
+      "side": "any",
+      "count": "2+floor(area/26)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Fern Pot", "Decor and Castle/Potted Palm"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/30)",
+      "align": "random",
+      "scale": 0.7,
+      "solid": false,
+      "light": {"range": 4, "intensity": 0.63, "color": "#ffe2b0", "at": [0, 0.1]}
+    }
+  ]
+}

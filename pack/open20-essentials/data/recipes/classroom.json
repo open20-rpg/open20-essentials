@@ -69,7 +69,7 @@
       ]
     },
     {"when": "w>=6", "where": "at", "item": "Tavern and Treasure/Lectern with Book", "at": ["w*0.72", 1.3]},
-    {"where": "wall", "item": "Tavern and Treasure/Menu Board", "side": "n", "align": 0.8, "scale": 1.1},
+    {"where": "wall", "item": "Decor and Castle/Wall Shelf", "side": "n", "align": 0.8, "scale": 1.1},
     {
       "id": "desks",
       "where": "grid",
@@ -125,7 +125,7 @@
       "count": "3+floor(area/50)",
       "align": "random",
       "scale": 0.75,
-      "light": {"range": 3.8, "intensity": 0.95, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.8, "intensity": 0.84, "color": "#ffb45c", "at": [0, 0.1]}
     },
     {
       "where": "corner",

@@ -34,7 +34,10 @@
     "glow": {"by": "variant", "cases": {"royal": "#ffd27a", "dwarven": "#ffb45c", "cursed": "#8dff9a"}}
   },
   "shape": {"type": "rect"},
-  "floor": {"by": "variant", "cases": {"royal": "Marble", "dwarven": "Basalt Ashlar", "cursed": "Mossy Flagstones"}},
+  "floor": {
+    "by": "variant",
+    "cases": {"royal": "Granite Slabs", "dwarven": "Basalt Ashlar", "cursed": "Mossy Flagstones"}
+  },
   "wall": {
     "by": "variant",
     "cases": {"royal": "White Ashlar Wall", "dwarven": "Large Grey Blocks", "cursed": "Mossy Stone Wall"}
@@ -43,9 +46,14 @@
   "ground": [
     {
       "area": {"type": "rect", "rect": ["w/2-1.6", "h*0.36-1.1", 3.2, 2.2]},
-      "asset": {"by": "variant", "cases": {"dwarven": "Gold Temple Floor", "cursed": "Runes"}, "else": "Red Carpet"},
+      "asset": {
+        "by": "variant",
+        "cases": {"dwarven": "Slate Flagstones", "cursed": "Slate Slabs"},
+        "else": "Straw Floor"
+      },
       "outline": true,
-      "shadow": true
+      "shadow": true,
+      "color": {"by": "variant", "cases": {"dwarven": "#ffffff", "cursed": "#ffffff"}, "else": "#9b3b69"}
     }
   ],
   "place": [
@@ -55,7 +63,7 @@
       "item": "Tavern and Treasure/Large Gold Pile",
       "at": ["w/2", "h*0.36"],
       "scale": 1.25,
-      "light": {"range": 5, "intensity": 1, "color": "$glow"},
+      "light": {"range": 5, "intensity": 0.88, "color": "$glow"},
       "with": [
         {"item": "Tavern and Treasure/Crown on Cushion", "at": [0, -0.05], "scale": 0.8, "color": "$cloth"},
         {"item": "Tavern and Treasure/Chalice", "at": [0.6, 0.45]},
@@ -117,7 +125,6 @@
       "where": "scatter",
       "item": "Tavern and Treasure/Scattered Coins",
       "count": "1+floor(area*wealth/1000)",
-      "solid": false,
       "jitter": 180
     },
     {
@@ -125,7 +132,7 @@
       "item": "Cave and Ruins/Gold Floor Candelabra",
       "corner": "any",
       "count": 4,
-      "light": {"range": 3.6, "intensity": 1, "color": "$glow"}
+      "light": {"range": 3.6, "intensity": 0.88, "color": "$glow"}
     }
   ]
 }

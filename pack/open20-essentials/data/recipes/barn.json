@@ -136,7 +136,7 @@
       "count": "2+floor(area/60)",
       "align": "random",
       "scale": 0.8,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
     }
   ]
 }

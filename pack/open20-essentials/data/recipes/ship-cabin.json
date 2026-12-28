@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "ship-cabin",
+  "name": {"es": "Camarote del capitán", "en": "Captain's cabin"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["barco", "pirata", "ship", "pirate", "boat", "quarters"],
+  "size": {"default": [8, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "pirate",
+      "options": [
+        {"id": "pirate", "name": {"es": "Pirata", "en": "Pirate"}},
+        {"id": "navy", "name": {"es": "De la armada", "en": "Navy"}},
+        {"id": "merchant", "name": {"es": "Mercante", "en": "Merchant"}}
+      ]
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"pirate": "#7c2434", "navy": "#27457f", "merchant": "#4f6d3a"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.17"},
+  "floor": {"by": "variant", "cases": {"pirate": "Ship Deck", "navy": "Pale Ship Deck", "merchant": "Teak Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"pirate": "Dark Plank Wall", "navy": "Light Plank Wall", "merchant": "Board and Batten"}
+  },
+  "openings": [
+    {"item": "Rustic Door", "side": "s"},
+    {"item": "Bay Window", "side": "n", "clear": 0},
+    {"item": "Round Window", "side": "w", "clear": 0},
+    {"item": "Round Window", "side": "e", "clear": 0}
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": "Decor and Castle/Diamond Rug",
+      "flat": true,
+      "at": ["w/2", "h*0.47"],
+      "turn": 90,
+      "scale": 1.15,
+      "color": "$cloth"
+    },
+    {
+      "id": "desk",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w/2", "h*0.4"],
+      "scale": 1.15,
+      "front": 0.6,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.05, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Compass", "at": [-0.6, 0.1], "scale": 0.7},
+        {"item": "Camp and Travel/Map on the Ground", "at": [-0.05, 0], "scale": 0.65},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.15],
+          "light": {"range": 4, "intensity": 0.84, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "side": "e",
+      "align": "center",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=9",
+      "where": "wall",
+      "item": "Tavern and Treasure/Map Table",
+      "side": "w",
+      "align": "end",
+      "front": 0.3,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Treasure Chest", "Tavern and Treasure/Iron-bound Chest"],
+      "side": "w",
+      "align": "center",
+      "front": 0.4,
+      "light": {"range": 1.8, "intensity": 0.35, "color": "#ffd070"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Globe",
+        "Tavern and Treasure/Telescope",
+        "Furniture/Wardrobe",
+        "Decor and Castle/Weapon Display",
+        "Essentials/Bookshelf",
+        "Storage and Kitchen/Wine Rack",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "side": "any",
+      "count": "3+floor(area/16)",
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.92,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Town/Rope Coil", "Farm and Harbor/Anchor"],
+      "side": ["s", "w", "e"],
+      "count": 2,
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Wine Bottle",
+        "Storage and Kitchen/Coin Pouch",
+        "Tavern and Treasure/Letters",
+        "Magic and Alchemy/Rolled Scroll"
+      ],
+      "count": "2+floor(area/24)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

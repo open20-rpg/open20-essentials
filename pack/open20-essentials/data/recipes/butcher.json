@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "butcher",
+  "name": {"es": "Carnicería", "en": "Butcher shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["carne", "jamon", "meat", "ham", "shop", "building"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "tiled",
+      "options": [
+        {"id": "tiled", "name": {"es": "Azulejada", "en": "Tiled"}},
+        {"id": "rustic", "name": {"es": "Rústica", "en": "Rustic"}},
+        {"id": "grim", "name": {"es": "Siniestra", "en": "Grim"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "meat",
+      "type": "number",
+      "name": {"es": "Mercadería (%)", "en": "Stock (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#8a3030"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"tiled": "Terracotta Tiles", "rustic": "Large Flagstones", "grim": "Slate Slabs"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"tiled": "White Brick Wall", "rustic": "Fieldstone Wall", "grim": "Black Brick Wall"}
+  },
+  "openings": [
+    {"item": "Red Painted Door", "side": "s"},
+    {"item": "Wide Window", "side": "s", "at": "w*0.17", "clear": 0},
+    {"item": "Oak Plank Door", "side": "n", "at": "w*0.85"}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"tiled": "Red Flat Tiles", "rustic": "Stone Slabs", "grim": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Shops and Graveyard/Butcher Counter",
+      "in": [0.4, "h*0.5", "w-2", 0.9],
+      "cell": [1.85, 0.9],
+      "pack": true,
+      "rows": 1,
+      "with": [
+        {
+          "item": ["Shops and Graveyard/Ham Leg", "Farm and Harbor/Fish"],
+          "at": [-0.45, 0],
+          "scale": 0.7,
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "where": "at",
+      "item": "Shops and Graveyard/Butcher Block",
+      "at": ["w*0.42", "h*0.27"],
+      "pad": 0.3,
+      "with": [
+        {"item": "Shops and Graveyard/Ham Leg", "at": [-0.05, 0.05], "scale": 0.7},
+        {"item": "Workshop/Axe", "at": [0.25, -0.1], "scale": 0.6}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Spit Roast",
+      "side": "w",
+      "align": "start",
+      "gap": 0.1,
+      "front": 0.4,
+      "light": {"range": 4.4, "intensity": 0.81, "color": "#ff8a3a"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Pantry Shelf",
+        "Shops and Graveyard/Salt Fish Barrel",
+        "Essentials/Barrel",
+        "Essentials/Crate"
+      ],
+      "side": ["n", "e"],
+      "count": "fill",
+      "pad": 0.06,
+      "chance": "meat/115",
+      "scale": 0.95
+    },
+    {
+      "where": "scatter",
+      "item": "Shops and Graveyard/Ham Leg",
+      "in": ["w*0.58", 0.9, "w*0.34", "h*0.24"],
+      "count": "floor(meat/22)",
+      "layer": 300,
+      "jitter": 25,
+      "scale": 1.05
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Display Table",
+      "side": "s",
+      "align": "end",
+      "front": 0.2,
+      "with": [
+        {"item": "Tavern and Treasure/Ham Platter", "at": [-0.35, 0], "scale": 0.7},
+        {"item": "Tavern and Treasure/Roast Chicken Platter", "at": [0.35, 0], "scale": 0.6}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Blood Splatter Small", "Dungeon/Blood Stain"],
+      "in": [0.4, 0.4, "w-0.8", "h*0.45"],
+      "count": "variant=='grim' ? 5 : 1",
+      "flat": true,
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Pots and Vases/Wooden Tub",
+        "Storage and Kitchen/Basket",
+        "Essentials/Sack"
+      ],
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Dog", "Farm and Harbor/Cat"],
+      "count": 1,
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/36)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.73, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

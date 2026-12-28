@@ -193,7 +193,7 @@
       "align": "random",
       "scale": 0.75,
       "solid": false,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
     }
   ]
 }

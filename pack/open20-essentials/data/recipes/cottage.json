@@ -70,7 +70,7 @@
       "side": "n",
       "align": "center",
       "front": 0.8,
-      "light": {"range": 5.5, "intensity": 1.15, "color": "#ff9c4a", "at": [0, 0.35]},
+      "light": {"range": 5.5, "intensity": 1.01, "color": "#ff9c4a", "at": [0, 0.35]},
       "with": [{"item": "Shops and Graveyard/Hearth Pot", "at": [0, 0.5], "scale": 0.6, "loose": true}]
     },
     {
@@ -92,7 +92,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"}
         }
       ]
     },
@@ -147,7 +147,7 @@
         },
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"},
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
           "at": [0.25, -0.2]
         }
       ]
@@ -182,7 +182,7 @@
       "where": "wall",
       "item": [
         "Decor and Castle/Coat Rack",
-        "Storage and Kitchen/Firewood",
+        "Camp and Travel/Firewood Bundle",
         "Essentials/Barrel",
         "Workshop/Spinning Wheel",
         "Storage and Kitchen/Basket",

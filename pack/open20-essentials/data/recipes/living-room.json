@@ -64,7 +64,7 @@
       "side": "n",
       "align": "center",
       "front": 1,
-      "light": {"range": 5.5, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+      "light": {"range": 5.5, "intensity": 1.06, "color": "#ff9c4a", "at": [0, 0.4]}
     },
     {"where": "at", "item": "$rug", "flat": true, "at": ["w/2", 2.75], "turn": 90, "color": "$cloth"},
     {
@@ -121,13 +121,7 @@
       "turn": [-20, 20],
       "gap": 0.1
     },
-    {
-      "where": "wall",
-      "item": "Decor and Castle/Grandfather Clock",
-      "side": ["s", "w"],
-      "align": "random",
-      "tall": true
-    },
+    {"where": "wall", "item": "Furniture/Side Table", "side": ["s", "w"], "align": "random", "tall": true},
     {
       "where": "wall",
       "item": "Furniture/Side Table",
@@ -138,7 +132,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Oil Lamp",
-          "light": {"range": 3, "intensity": 0.9, "color": "#ffb45c"}
+          "light": {"range": 3, "intensity": 0.79, "color": "#ffb45c"}
         }
       ]
     },

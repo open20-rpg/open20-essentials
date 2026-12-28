@@ -1,0 +1,181 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bandit-hideout",
+  "name": {"es": "Guarida de bandidos", "en": "Bandit hideout"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["ladrones", "botin", "escondite", "thieves", "loot", "gang"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "cellar",
+      "options": [
+        {"id": "cellar", "name": {"es": "Sótano", "en": "Cellar"}},
+        {"id": "ruin", "name": {"es": "Ruinas", "en": "Ruins"}},
+        {"id": "cave", "name": {"es": "Cueva", "en": "Cave"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Catres", "en": "Bedrolls"},
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "loot",
+      "type": "number",
+      "name": {"es": "Botín (%)", "en": "Loot (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    }
+  ],
+  "vars": {"cloth": "#5f3a2a"},
+  "shape": {"by": "variant", "cases": {"cave": {"type": "blob", "roughness": 0.12}}, "else": {"type": "rect"}},
+  "floor": {"by": "variant", "cases": {"cellar": "Worn Dark Planks", "ruin": "Dungeon Stone", "cave": "Rough Stone"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"cellar": "Brown Brick Wall", "ruin": "Ruined Stone Wall", "cave": "Cave Rock Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"cellar": "Barricaded Door", "ruin": "Broken Arch", "cave": "Hide Curtain Doorway"}
+      },
+      "side": "s",
+      "clear": 1.2
+    }
+  ],
+  "place": [
+    {
+      "id": "t",
+      "where": "at",
+      "item": "Tavern and Treasure/Round Table (Ale)",
+      "at": ["w*0.45", "h*0.5"],
+      "scale": 1.05,
+      "with": [
+        {
+          "item": ["Essentials/Stool", "Variants/Chair (Dark)", "Essentials/Stool"],
+          "ring": true,
+          "count": 5,
+          "gap": 0.02,
+          "jitter": 20
+        },
+        {"item": "Weapons and War/Dagger", "at": [0.2, 0.15], "turn": 40, "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.2, -0.2],
+          "light": {"range": 4, "intensity": 0.88, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": ["Furniture/Bedroll", "Camp and Travel/Sleeping Fur", "Camp and Travel/Sleeping Bag"],
+      "side": ["w", "n"],
+      "count": "beds",
+      "align": "spread",
+      "jitter": 5,
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "plan",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Tavern and Treasure/Map Table",
+      "at": ["w*0.8", "h*0.38"],
+      "turn": 90,
+      "scale": 0.9,
+      "pad": 0.15,
+      "with": [
+        {"item": "Weapons and War/Dagger", "at": [0.3, 0.1], "turn": 60},
+        {"item": "Storage and Kitchen/Coin Pouch", "at": [-0.5, 0.2], "scale": 0.8}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Treasure Chest",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Tavern and Treasure/Treasure Sack",
+        "Storage and Kitchen/Crate Stack",
+        "Essentials/Chest"
+      ],
+      "side": ["e", "s"],
+      "count": "1+floor(area*loot/2200)",
+      "align": "random"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Treasure Sack",
+        "Storage and Kitchen/Coin Pile",
+        "Tavern and Treasure/Scattered Coins",
+        "Storage and Kitchen/Coin Pouch"
+      ],
+      "count": "floor(area*loot/2000)",
+      "edge": 1.5,
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Weapon Rack",
+        "Shops and Graveyard/Arrow Barrel",
+        "Storage and Kitchen/Keg",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Weapons and War/Spear Stand"
+      ],
+      "side": "any",
+      "count": "3+floor(area/22)",
+      "align": "random",
+      "scale": 0.95,
+      "front": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Camp and Travel/Backpack",
+        "Tavern and Treasure/Spilled Ale",
+        "Storage and Kitchen/Bottle",
+        "Tavern and Treasure/Ale Mug",
+        "Farm and Harbor/Dog",
+        "Weapons and War/Crossbow"
+      ],
+      "count": "3+floor(area/22)",
+      "jitter": 180,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Standing Torch", "Cave and Ruins/Hook Lantern"],
+      "side": "any",
+      "count": "3+floor(area/35)",
+      "align": "random",
+      "light": {"range": 4.2, "intensity": 0.84, "color": "#ff9c4a"}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

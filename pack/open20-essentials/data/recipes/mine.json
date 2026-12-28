@@ -139,7 +139,7 @@
       "side": "any",
       "count": "3+floor(area/28)",
       "align": "random",
-      "light": {"range": 4.2, "intensity": 1, "color": "#ffb050"}
+      "light": {"range": 4.2, "intensity": 0.88, "color": "#ffb050"}
     },
     {
       "where": "wall",
@@ -173,7 +173,6 @@
         "Variants/Pebble Patch"
       ],
       "count": "1+floor(area/14)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 1]

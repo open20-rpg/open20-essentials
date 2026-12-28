@@ -32,7 +32,7 @@
   "vars": {
     "floor": {
       "by": "variant",
-      "cases": {"green": "Green Painted Planks", "dark": "Ebony Planks", "bright": "White Hexagons"}
+      "cases": {"green": "Green Painted Planks", "dark": "Ebony Planks", "bright": "Limestone Slabs"}
     },
     "wall": {
       "by": "variant",
@@ -106,15 +106,9 @@
       "side": ["w", "e"],
       "align": "center",
       "front": 0.6,
-      "light": {"range": 3, "intensity": 0.8, "color": "$glow", "at": [0.4, 0]}
+      "light": {"range": 3, "intensity": 0.7, "color": "$glow", "at": [0.4, 0]}
     },
-    {
-      "where": "wall",
-      "item": "Magic and Alchemy/Drying Herbs",
-      "side": "any",
-      "count": 2,
-      "align": "random"
-    },
+    {"where": "wall", "item": "Pots and Vases/Herb Pot", "side": "any", "count": 2, "align": "random"},
     {
       "where": "at",
       "item": "$rug",
@@ -129,7 +123,7 @@
       "corner": ["ne", "nw"],
       "count": 1,
       "gap": 0.15,
-      "light": {"range": 3.2, "intensity": 1, "color": "$glow"}
+      "light": {"range": 3.2, "intensity": 0.88, "color": "$glow"}
     },
     {
       "where": "corner",
@@ -159,7 +153,7 @@
       "count": "2+floor(area/50)",
       "align": "random",
       "scale": 0.8,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
     }
   ]
 }

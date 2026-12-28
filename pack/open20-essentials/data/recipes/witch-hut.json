@@ -1,0 +1,166 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "witch-hut",
+  "name": {"es": "Cabaña de la bruja", "en": "Witch's hut"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["bruja", "pantano", "caldero", "swamp", "cauldron", "hag", "building"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "swamp",
+      "options": [
+        {"id": "swamp", "name": {"es": "Del pantano", "en": "Swamp"}},
+        {"id": "candy", "name": {"es": "Colorida", "en": "Colorful"}},
+        {"id": "dark", "name": {"es": "Tenebrosa", "en": "Dark"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"swamp": "#4c5f35", "candy": "#8a3f7a", "dark": "#3f2f4f"}},
+    "glow": {"by": "variant", "cases": {"swamp": "#a4ff7a", "candy": "#ff9ae0", "dark": "#b98cff"}}
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.24"},
+  "floor": {
+    "by": "variant",
+    "cases": {"swamp": "Grey Weathered Planks", "candy": "Cherry Planks", "dark": "Ebony Planks"}
+  },
+  "wall": {"by": "variant", "cases": {"swamp": "Mossy Log Wall", "candy": "Living Roots", "dark": "Dark Log Wall"}},
+  "openings": [
+    {"item": "Round Door", "side": "s"},
+    {"item": "Round Window", "side": "w", "clear": 0},
+    {"item": "Round Window", "side": "e", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"swamp": "Mossy Thatch", "candy": "Heather Thatch", "dark": "Dark Bark Roof"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "where": "at",
+      "item": "Decor and Castle/Round Patterned Rug",
+      "flat": true,
+      "at": ["w*0.48", "h*0.52"],
+      "scale": 1.5,
+      "color": "$cloth"
+    },
+    {
+      "id": "cal",
+      "where": "at",
+      "item": "Magic and Alchemy/Bubbling Cauldron",
+      "at": ["w*0.48", "h*0.52"],
+      "scale": 1.5,
+      "pad": 0.45,
+      "light": {"range": 5.5, "intensity": 0.92, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": "n",
+      "align": "center",
+      "front": 0.5,
+      "scale": 0.95,
+      "light": {"range": 4.4, "intensity": 0.84, "color": "#ff8a3a", "at": [0, 0.3]}
+    },
+    {
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "side": "e",
+      "align": "start",
+      "front": 0.2,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Magic and Alchemy/Alchemy Table",
+      "side": "w",
+      "align": "center",
+      "front": 0.6,
+      "scale": 0.95,
+      "with": [
+        {
+          "item": "Magic and Alchemy/Crystal Ball",
+          "at": [0.5, 0],
+          "scale": 0.8,
+          "light": {"range": 2.4, "intensity": 0.62, "color": "$glow"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Furniture/Potion Shelf",
+        "Magic and Alchemy/Ingredient Jars",
+        "Tavern and Treasure/Specimen Jars",
+        "Pots and Vases/Herb Pot"
+      ],
+      "side": "any",
+      "count": "4+floor(area/22)",
+      "align": "random",
+      "tall": true,
+      "front": 0.2,
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Dungeon/Skull Pile",
+        "Cave and Ruins/Glowing Giant Mushroom",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Herb Pot",
+        "Farm and Harbor/Pumpkin",
+        "Farm and Harbor/Big Pumpkin",
+        "Storage and Kitchen/Urn"
+      ],
+      "side": "any",
+      "count": "4+floor(area/16)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Black Cat", "Farm and Harbor/Crow", "Farm and Harbor/Owl"],
+      "count": "1+floor(area/50)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Spellbook",
+        "Tavern and Treasure/Melted Candles",
+        "Magic and Alchemy/Bones",
+        "Nature/Red Mushrooms",
+        "Magic and Alchemy/Skull Candle"
+      ],
+      "count": "3+floor(area/18)",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Floor Candelabra", "Tavern and Treasure/Candle Stand"],
+      "count": "1+floor(area/45)",
+      "edge": 0.5,
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

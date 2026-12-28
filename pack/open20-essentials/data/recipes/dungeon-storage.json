@@ -38,7 +38,7 @@
           "Storage and Kitchen/Keg",
           "Storage and Kitchen/Wine Rack",
           "Essentials/Barrel",
-          "Storage and Kitchen/Amphora"
+          "Storage and Kitchen/Urn"
         ],
         "store": [
           "Essentials/Crate",
@@ -118,7 +118,7 @@
       "side": "any",
       "count": "2+floor(area/35)",
       "align": "random",
-      "light": {"range": 3.8, "intensity": 0.95, "color": "#ff9240", "at": [0, 0.2]}
+      "light": {"range": 3.8, "intensity": 0.84, "color": "#ff9240", "at": [0, 0.2]}
     },
     {
       "where": "corner",
@@ -127,14 +127,13 @@
       "count": 2,
       "face": "in",
       "solid": false,
-      "gap": -0.02,
+      "gap": -0.05,
       "layer": 700
     },
     {
       "where": "scatter",
       "item": ["Cave and Ruins/Small Wood Debris", "Farm and Harbor/Rat", "Cave and Ruins/Rubble Small"],
       "count": "floor(area/20)",
-      "solid": false,
       "jitter": 180
     }
   ]

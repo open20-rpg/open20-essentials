@@ -72,7 +72,7 @@
       "align": "random",
       "scale": [1.1, 1.5],
       "turn": [0, 360],
-      "light": {"range": 2.6, "intensity": 0.7, "color": "#9dffb0"}
+      "light": {"range": 2.6, "intensity": 0.62, "color": "#9dffb0"}
     },
     {
       "where": "scatter",
@@ -117,9 +117,18 @@
       "side": "any",
       "count": "2+floor(area/30)",
       "align": "random",
-      "light": {"range": 3.2, "intensity": 0.8, "color": "#8dffb8"}
+      "light": {"range": 3.2, "intensity": 0.7, "color": "#8dffb8"}
     },
-    {"where": "corner", "item": "Dungeon/Cobweb", "corner": "any", "count": 4, "face": "in", "solid": false},
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 4,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    },
     {
       "where": "scatter",
       "item": [
@@ -129,7 +138,6 @@
         "Variants/Pebble Patch"
       ],
       "count": "1+floor(area/14)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 1]

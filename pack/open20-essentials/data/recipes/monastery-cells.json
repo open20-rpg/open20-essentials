@@ -1,0 +1,1033 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "monastery-cells",
+  "name": {"es": "Celdas monásticas", "en": "Monastery cells"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["monjes", "claustro", "dormitorio", "monks", "cloister", "dormitory", "building"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "white", "name": {"es": "Encalado", "en": "Whitewashed"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "people",
+      "type": "number",
+      "name": {"es": "Celdas ocupadas (%)", "en": "Occupied (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "let": {"n": "clamp(floor(w/3.2),2,10)", "c": "(h-2)/2"},
+  "vars": {"cloth": "#6b4a2f"},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"stone": "Large Flagstones", "white": "Terracotta Tiles"}},
+  "wall": {"by": "variant", "cases": {"stone": "Fieldstone Wall", "white": "White Plaster Wall"}},
+  "zones": [
+    {
+      "id": "hall",
+      "rect": [0, "c", "w", 2],
+      "floor": {"by": "variant", "cases": {"stone": "Slate Flagstones", "white": "Sandstone Blocks"}}
+    }
+  ],
+  "partitions": [
+    {"id": "up", "points": [[0, "c"], ["w", "c"]]},
+    {"id": "dn", "points": [[0, "c+2"], ["w", "c+2"]]},
+    {"id": "u1", "when": "n>1", "points": [["1*w/n", 0], ["1*w/n", "c"]]},
+    {"id": "u2", "when": "n>2", "points": [["2*w/n", 0], ["2*w/n", "c"]]},
+    {"id": "u3", "when": "n>3", "points": [["3*w/n", 0], ["3*w/n", "c"]]},
+    {"id": "u4", "when": "n>4", "points": [["4*w/n", 0], ["4*w/n", "c"]]},
+    {"id": "u5", "when": "n>5", "points": [["5*w/n", 0], ["5*w/n", "c"]]},
+    {"id": "u6", "when": "n>6", "points": [["6*w/n", 0], ["6*w/n", "c"]]},
+    {"id": "u7", "when": "n>7", "points": [["7*w/n", 0], ["7*w/n", "c"]]},
+    {"id": "u8", "when": "n>8", "points": [["8*w/n", 0], ["8*w/n", "c"]]},
+    {"id": "u9", "when": "n>9", "points": [["9*w/n", 0], ["9*w/n", "c"]]},
+    {"id": "d1", "when": "n>1", "points": [["1*w/n", "c+2"], ["1*w/n", "h"]]},
+    {"id": "d2", "when": "n>2", "points": [["2*w/n", "c+2"], ["2*w/n", "h"]]},
+    {"id": "d3", "when": "n>3", "points": [["3*w/n", "c+2"], ["3*w/n", "h"]]},
+    {"id": "d4", "when": "n>4", "points": [["4*w/n", "c+2"], ["4*w/n", "h"]]},
+    {"id": "d5", "when": "n>5", "points": [["5*w/n", "c+2"], ["5*w/n", "h"]]},
+    {"id": "d6", "when": "n>6", "points": [["6*w/n", "c+2"], ["6*w/n", "h"]]},
+    {"id": "d7", "when": "n>7", "points": [["7*w/n", "c+2"], ["7*w/n", "h"]]},
+    {"id": "d8", "when": "n>8", "points": [["8*w/n", "c+2"], ["8*w/n", "h"]]},
+    {"id": "d9", "when": "n>9", "points": [["9*w/n", "c+2"], ["9*w/n", "h"]]}
+  ],
+  "openings": [
+    {"item": "Studded Door", "side": "w", "at": "h/2", "clear": 1},
+    {"item": "Studded Door", "side": "e", "at": "h/2", "clear": 1},
+    {"when": "n>0", "on": "up", "item": "Oak Plank Door", "at": "(0+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>0", "on": "dn", "item": "Oak Plank Door", "at": "(0+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>1", "on": "up", "item": "Oak Plank Door", "at": "(1+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>1", "on": "dn", "item": "Oak Plank Door", "at": "(1+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>2", "on": "up", "item": "Oak Plank Door", "at": "(2+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>2", "on": "dn", "item": "Oak Plank Door", "at": "(2+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>3", "on": "up", "item": "Oak Plank Door", "at": "(3+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>3", "on": "dn", "item": "Oak Plank Door", "at": "(3+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>4", "on": "up", "item": "Oak Plank Door", "at": "(4+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>4", "on": "dn", "item": "Oak Plank Door", "at": "(4+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>5", "on": "up", "item": "Oak Plank Door", "at": "(5+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>5", "on": "dn", "item": "Oak Plank Door", "at": "(5+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>6", "on": "up", "item": "Oak Plank Door", "at": "(6+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>6", "on": "dn", "item": "Oak Plank Door", "at": "(6+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>7", "on": "up", "item": "Oak Plank Door", "at": "(7+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>7", "on": "dn", "item": "Oak Plank Door", "at": "(7+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>8", "on": "up", "item": "Oak Plank Door", "at": "(8+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>8", "on": "dn", "item": "Oak Plank Door", "at": "(8+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>9", "on": "up", "item": "Oak Plank Door", "at": "(9+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>9", "on": "dn", "item": "Oak Plank Door", "at": "(9+0.68)*w/n", "scale": 0.8, "clear": 0.7},
+    {"when": "n>0", "item": "Barred Window", "side": "n", "at": "(0+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>0", "item": "Barred Window", "side": "s", "at": "(0+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>1", "item": "Barred Window", "side": "n", "at": "(1+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>1", "item": "Barred Window", "side": "s", "at": "(1+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>2", "item": "Barred Window", "side": "n", "at": "(2+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>2", "item": "Barred Window", "side": "s", "at": "(2+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>3", "item": "Barred Window", "side": "n", "at": "(3+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>3", "item": "Barred Window", "side": "s", "at": "(3+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>4", "item": "Barred Window", "side": "n", "at": "(4+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>4", "item": "Barred Window", "side": "s", "at": "(4+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>5", "item": "Barred Window", "side": "n", "at": "(5+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>5", "item": "Barred Window", "side": "s", "at": "(5+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>6", "item": "Barred Window", "side": "n", "at": "(6+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>6", "item": "Barred Window", "side": "s", "at": "(6+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>7", "item": "Barred Window", "side": "n", "at": "(7+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>7", "item": "Barred Window", "side": "s", "at": "(7+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>8", "item": "Barred Window", "side": "n", "at": "(8+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>8", "item": "Barred Window", "side": "s", "at": "(8+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>9", "item": "Barred Window", "side": "n", "at": "(9+0.62)*w/n", "scale": 0.75, "clear": 0},
+    {"when": "n>9", "item": "Barred Window", "side": "s", "at": "(9+0.62)*w/n", "scale": 0.75, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"stone": "Slate", "white": "Terracotta Pantiles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bu0",
+      "when": "n>0 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["0*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd0",
+      "when": "n>0 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["0*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu1",
+      "when": "n>1 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["1*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd1",
+      "when": "n>1 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["1*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu2",
+      "when": "n>2 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["2*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd2",
+      "when": "n>2 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["2*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu3",
+      "when": "n>3 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["3*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd3",
+      "when": "n>3 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["3*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu4",
+      "when": "n>4 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["4*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd4",
+      "when": "n>4 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["4*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu5",
+      "when": "n>5 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["5*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd5",
+      "when": "n>5 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["5*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu6",
+      "when": "n>6 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["6*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd6",
+      "when": "n>6 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["6*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu7",
+      "when": "n>7 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["7*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd7",
+      "when": "n>7 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["7*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu8",
+      "when": "n>8 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["8*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd8",
+      "when": "n>8 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["8*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bu9",
+      "when": "n>9 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["9*w/n+0.72", "1.05"],
+      "turn": 0,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "bd9",
+      "when": "n>9 && c>=2.4",
+      "where": "at",
+      "item": "Variants/Bed (Pale)",
+      "chance": "people/100",
+      "at": ["9*w/n+0.72", "h-1.05"],
+      "turn": 180,
+      "scale": 0.85,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "when": "n>0 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(0+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>0 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(0+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>1 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(1+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>1 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(1+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>2 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(2+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>2 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(2+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>3 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(3+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>3 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(3+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>4 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(4+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>4 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(4+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>5 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(5+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>5 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(5+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>6 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(6+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>6 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(6+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>7 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(7+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>7 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(7+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>8 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(8+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>8 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(8+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>9 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(9+1)*w/n-0.5", "0.5"],
+      "turn": 0,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>9 && c>=2.4",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["(9+1)*w/n-0.5", "h-0.5"],
+      "turn": 180,
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "chance": 0.8
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Open Book",
+            "Shops and Graveyard/Skull and Bones",
+            "Pots and Vases/Water Jug"
+          ],
+          "at": [0.05, 0.1],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "when": "n>0 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(0+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>0 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(0+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>1 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(1+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>1 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(1+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>2 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(2+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>2 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(2+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>3 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(3+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>3 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(3+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>4 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(4+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>4 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(4+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>5 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(5+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>5 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(5+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>6 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(6+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>6 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(6+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>7 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(7+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>7 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(7+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>8 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(8+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>8 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(8+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>9 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(9+0.68)*w/n", "c*0.55"],
+      "turn": 0,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>9 && c>=3",
+      "where": "at",
+      "item": ["Temple/Prayer Mat", "Temple/Kneeler", "Decor and Castle/Small Rug"],
+      "at": ["(9+0.68)*w/n", "h-c*0.55"],
+      "turn": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Essentials/Chest", "Storage and Kitchen/Basket", "Essentials/Stool", "Storage and Kitchen/Bucket"],
+      "count": "n*2",
+      "edge": 0.6,
+      "jitter": 20,
+      "scale": 0.75
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "in": "hall",
+      "side": ["n", "s"],
+      "count": "2+floor(w/5)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.79, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

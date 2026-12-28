@@ -49,7 +49,7 @@
       "at": ["w/2", "h/2"],
       "scale": 1.2,
       "pad": 0.4,
-      "light": {"range": 6.5, "intensity": 1.25, "color": "#ff9c4a"}
+      "light": {"range": 6.5, "intensity": 0.72, "color": "#ff9c4a"}
     },
     {
       "where": "ring",
@@ -112,7 +112,7 @@
         "Storage and Kitchen/Sack Pile",
         "Town/Produce Crates",
         "Camp and Travel/Backpack",
-        "Storage and Kitchen/Amphora"
+        "Storage and Kitchen/Urn"
       ],
       "count": "3+floor(area/22)",
       "jitter": 40,
@@ -142,7 +142,6 @@
       "where": "scatter",
       "item": ["Nature/Pebbles", "Nature/Grass Tuft", "Nature/Twigs"],
       "count": "floor(area/9)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

@@ -1,0 +1,344 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "manor",
+  "name": {"es": "Mansión", "en": "Manor house"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["casa", "noble", "ambientes", "house", "rooms", "estate", "building"],
+  "size": {"default": [18, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"a": "w*0.34", "b": "w*0.66", "d": "h*0.46"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"stone": "#7c2434", "brick": "#2f5f57", "timber": "#8a5a2a"}},
+    "win": {
+      "by": "variant",
+      "cases": {"stone": "Stone Frame Window", "brick": "White Frame Window", "timber": "Lattice Window"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Herringbone Oak 45", "brick": "Chevron Oak", "timber": "Wide Oak Boards"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Castle Ashlar Wall", "brick": "Red Brick Wall", "timber": "Half-Timber, Dark Posts"}
+  },
+  "zones": [
+    {"id": "bed", "rect": [0, 0, "a", "d"], "floor": "Herringbone Walnut 45"},
+    {"id": "study", "rect": ["a", 0, "b-a", "d"], "floor": "Basket Parquet Walnut"},
+    {"id": "kitchen", "rect": ["b", 0, "w-b", "d"], "floor": "Terracotta Tiles"},
+    {"id": "living", "rect": [0, "d", "a", "h-d"]},
+    {"id": "hall", "rect": ["a", "d", "b-a", "h-d"], "floor": "Limestone Slabs"},
+    {"id": "dining", "rect": ["b", "d", "w-b", "h-d"]}
+  ],
+  "partitions": [
+    {"id": "l", "points": [[0, "d"], ["a", "d"]]},
+    {"id": "m", "points": [["a", "d"], ["b", "d"]]},
+    {"id": "r", "points": [["b", "d"], ["w", "d"]]},
+    {"id": "v1", "points": [["a", 0], ["a", "d"]]},
+    {"id": "v2", "points": [["b", 0], ["b", "d"]]},
+    {"id": "v3", "points": [["a", "d"], ["a", "h"]]},
+    {"id": "v4", "points": [["b", "d"], ["b", "h"]]}
+  ],
+  "openings": [
+    {"item": "Oak Double Door", "side": "s", "clear": 1.4},
+    {"on": "v3", "item": "Double Door", "at": "(h-d)*0.5"},
+    {"on": "v4", "item": "Double Door", "at": "(h-d)*0.5"},
+    {"on": "m", "item": "Walnut Panel Door"},
+    {"on": "v1", "item": "Walnut Panel Door", "at": "d*0.72"},
+    {"on": "r", "item": "Oak Plank Door", "at": "(w-b)*0.3"},
+    {"item": "Oak Plank Door", "side": "e", "at": "d*0.7"},
+    {"when": "windows", "item": "$win", "side": "n", "clear": 0, "every": 3.4},
+    {"when": "windows", "item": "$win", "side": "s", "clear": 0, "every": 3.4},
+    {"when": "windows", "item": "$win", "side": "w", "clear": 0, "every": 4},
+    {"when": "windows", "item": "$win", "side": "e", "clear": 0, "at": "h*0.75"}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"stone": "Blue Slate", "brick": "Red Clay Tiles", "timber": "Wood Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": "Decor and Castle/Canopy Bed",
+      "in": "bed",
+      "side": "w",
+      "align": "center",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed",
+      "count": 2,
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Diamond Rug",
+      "in": "bed",
+      "flat": true,
+      "at": ["a*0.58", "d*0.5"],
+      "turn": 90,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Foot Chest", "Furniture/Armchair", "Essentials/Potted Plant"],
+      "in": "bed",
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Wardrobe", "Decor and Castle/Vanity Table"],
+      "in": "bed",
+      "side": ["s", "n", "e"],
+      "count": 2,
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "in": "study",
+      "side": "n",
+      "align": "center",
+      "front": 0.5,
+      "light": {"range": 4.8, "intensity": 0.88, "color": "#ff9c4a", "at": [0, 0.3]}
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Diamond Rug",
+      "in": "study",
+      "flat": true,
+      "at": ["w/2", "d*0.6"],
+      "turn": 90,
+      "color": "$cloth"
+    },
+    {
+      "id": "desk",
+      "where": "at",
+      "item": "Variants/Desk (Dark)",
+      "at": ["w/2", "d*0.58"],
+      "pad": 0.1,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.02, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Open Book", "at": [-0.35, 0], "scale": 0.7},
+        {"item": "Tavern and Treasure/Quill and Inkwell", "at": [0.2, 0], "scale": 0.7},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.6, -0.2],
+          "light": {"range": 2.8, "intensity": 0.75, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Variants/Bookshelf (Dark)",
+      "in": "study",
+      "side": ["w", "e"],
+      "count": 3,
+      "align": "random",
+      "scale": 0.9,
+      "front": 0.3
+    },
+    {
+      "id": "hearth",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "in": "kitchen",
+      "side": "n",
+      "align": "center",
+      "front": 0.8,
+      "light": {"range": 5, "intensity": 0.97, "color": "#ff9040", "at": [0, 0.3]},
+      "with": [{"item": "Shops and Graveyard/Hearth Pot", "at": [0, 0.5], "scale": 0.6, "loose": true}]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "in": "kitchen",
+      "side": "w",
+      "align": "start",
+      "front": 0.6,
+      "scale": 0.85,
+      "with": [
+        {"item": "Shops and Graveyard/Veggie Board", "at": [-0.5, 0], "scale": 0.7},
+        {"item": "Shops and Graveyard/Plate Stack", "at": [0.6, 0], "scale": 0.8}
+      ]
+    },
+    {
+      "where": "at",
+      "item": "Shops and Graveyard/Butcher Block",
+      "in": "kitchen",
+      "at": ["(w+b)/2", "d*0.55"],
+      "with": [{"item": "Storage and Kitchen/Bread and Cheese", "at": [0, 0], "scale": 0.6}]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Pantry Shelf",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Water Barrel",
+        "Essentials/Crate"
+      ],
+      "in": "kitchen",
+      "side": "any",
+      "count": 5,
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Royal Runner",
+      "flat": true,
+      "in": "hall",
+      "at": ["w/2", "(h+d)/2"],
+      "scale": "(h-d)*0.3",
+      "color": "$cloth"
+    },
+    {"where": "corner", "item": "Decor and Castle/Potted Palm", "in": "hall", "corner": "any", "count": 4},
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Armor Display", "Furniture/Side Table"],
+      "in": "hall",
+      "side": ["w", "e"],
+      "count": 4,
+      "align": "random"
+    },
+    {
+      "id": "lf",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "in": "living",
+      "side": "w",
+      "align": "center",
+      "front": 0.5,
+      "scale": 0.85,
+      "light": {"range": 5.5, "intensity": 0.97, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Medallion Rug",
+      "flat": true,
+      "at": ["a*0.55", "(h+d)/2"],
+      "color": "$cloth"
+    },
+    {
+      "id": "lt",
+      "where": "at",
+      "item": "Furniture/Small Round Table",
+      "at": ["a*0.55", "(h+d)/2"],
+      "with": [{"item": "Shops and Graveyard/Tea Set", "at": [0, 0], "scale": 0.55}]
+    },
+    {
+      "where": "at",
+      "item": "Furniture/Sofa",
+      "at": ["a*0.55", "(h+d)/2+1.45"],
+      "turn": 180,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["a*0.55", "(h+d)/2-1.45"],
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Bookshelf", "Furniture/Cabinet", "Essentials/Potted Plant"],
+      "in": "living",
+      "side": ["n", "s", "e"],
+      "count": 4,
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.9
+    },
+    {
+      "id": "dt",
+      "where": "at",
+      "item": "Furniture/Clothed Table",
+      "at": ["(w+b)/2", "(h+d)/2"],
+      "turn": 90,
+      "scale": 1.15,
+      "pad": 0.05,
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "side": ["front", "back"],
+          "count": 3,
+          "gap": -0.05,
+          "color": "$cloth"
+        },
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "side": ["left", "right"],
+          "count": 1,
+          "gap": -0.05,
+          "color": "$cloth"
+        },
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0, 0],
+          "scale": 0.8,
+          "light": {"range": 4, "intensity": 0.88, "color": "#ffb45c"}
+        },
+        {"item": "Tavern and Treasure/Roast Chicken Platter", "at": [-0.6, 0], "scale": 0.5},
+        {"item": "Storage and Kitchen/Fruit Bowl", "at": [0.55, 0], "scale": 0.55}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Dresser", "Furniture/Cabinet", "Storage and Kitchen/Wine Rack", "Essentials/Potted Plant"],
+      "in": "dining",
+      "side": "any",
+      "count": 4,
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "in": "hall",
+      "side": ["n", "s"],
+      "count": 2,
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    }
+  ]
+}

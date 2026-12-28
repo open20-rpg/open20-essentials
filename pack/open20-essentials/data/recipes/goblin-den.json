@@ -54,7 +54,7 @@
       "at": ["w/2", "h/2"],
       "scale": 1.2,
       "pad": 0.35,
-      "light": {"range": 6.5, "intensity": 1.25, "color": "#ff8f3f"}
+      "light": {"range": 6.5, "intensity": 1.1, "color": "#ff8f3f"}
     },
     {
       "where": "ring",
@@ -119,7 +119,7 @@
       "side": "any",
       "count": "2+floor(area/35)",
       "align": "random",
-      "light": {"range": 3.6, "intensity": 0.95, "color": "#ff8f3f"}
+      "light": {"range": 3.6, "intensity": 0.84, "color": "#ff8f3f"}
     },
     {
       "where": "scatter",
@@ -131,7 +131,6 @@
         "Shops and Graveyard/Ham Leg"
       ],
       "count": "2+floor(area/16)",
-      "solid": false,
       "jitter": 180,
       "scale": 0.9
     },
@@ -160,7 +159,6 @@
         "Variants/Pebble Patch"
       ],
       "count": "1+floor(area/14)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 1]

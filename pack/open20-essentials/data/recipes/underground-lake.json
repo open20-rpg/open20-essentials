@@ -1,0 +1,187 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "underground-lake",
+  "name": {"es": "Lago subterráneo", "en": "Underground lake"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["agua", "cueva", "bote", "water", "grotto", "boat", "cave"],
+  "size": {"default": [14, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {"id": "boat", "type": "toggle", "name": {"es": "Bote", "en": "Boat"}, "default": true},
+    {
+      "id": "glow",
+      "type": "number",
+      "name": {"es": "Cristales (%)", "en": "Crystals (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    }
+  ],
+  "vars": {"gl": {"by": "variant", "cases": {"grey": "#6fc6ff", "mossy": "#7dffc0", "ice": "#a8e0ff"}}},
+  "shape": {"type": "blob", "roughness": 0.12},
+  "floor": {"by": "variant", "cases": {"grey": "Rough Stone", "mossy": "Root-Laced Earth", "ice": "Deep Ice"}},
+  "wall": {"by": "variant", "cases": {"grey": "Cave Rock Wall", "mossy": "Mossy Cave Wall", "ice": "Icy Cave Wall"}},
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "at": "w*0.3", "clear": 1.4}],
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          [-1, -1],
+          ["w+1", -1],
+          ["w*1.050", "h*0.575"],
+          ["w*1.017", "h*0.588"],
+          ["w*0.983", "h*0.589"],
+          ["w*0.950", "h*0.583"],
+          ["w*0.917", "h*0.575"],
+          ["w*0.883", "h*0.572"],
+          ["w*0.850", "h*0.575"],
+          ["w*0.817", "h*0.582"],
+          ["w*0.783", "h*0.586"],
+          ["w*0.750", "h*0.582"],
+          ["w*0.717", "h*0.568"],
+          ["w*0.683", "h*0.547"],
+          ["w*0.650", "h*0.526"],
+          ["w*0.617", "h*0.514"],
+          ["w*0.583", "h*0.515"],
+          ["w*0.550", "h*0.528"],
+          ["w*0.517", "h*0.545"],
+          ["w*0.483", "h*0.560"],
+          ["w*0.450", "h*0.567"],
+          ["w*0.417", "h*0.567"],
+          ["w*0.383", "h*0.563"],
+          ["w*0.350", "h*0.563"],
+          ["w*0.317", "h*0.569"],
+          ["w*0.283", "h*0.582"],
+          ["w*0.250", "h*0.596"],
+          ["w*0.217", "h*0.603"],
+          ["w*0.183", "h*0.598"],
+          ["w*0.150", "h*0.582"],
+          ["w*0.117", "h*0.559"],
+          ["w*0.083", "h*0.538"],
+          ["w*0.050", "h*0.526"],
+          ["w*0.017", "h*0.525"],
+          ["w*-0.017", "h*0.534"],
+          ["w*-0.050", "h*0.544"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "#5f9cc4",
+      "outline": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w*0.5-0.65", "h*0.4", 1.3, "clamp(h*0.28,1.8,4)"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true,
+      "layer": -90
+    }
+  ],
+  "place": [
+    {
+      "id": "boat",
+      "when": "boat",
+      "where": "at",
+      "item": "Farm and Harbor/Rowboat",
+      "at": ["w*0.5+1.8", "h*0.38"],
+      "turn": 12,
+      "scale": 0.95,
+      "color": "#7a4a34"
+    },
+    {
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["w*0.5-0.45", "h*0.4+0.35"],
+      "light": {"range": 4, "intensity": 0.84, "color": "#ffb45c"}
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "grey": "Cave and Ruins/Blue Crystal Formation",
+          "mossy": "Cave and Ruins/Green Crystal Formation",
+          "ice": "Cave and Ruins/White Crystal Formation"
+        }
+      },
+      "side": ["n", "w", "e"],
+      "count": "2+floor(area*glow/1800)",
+      "align": "random",
+      "scale": [1.3, 2.1],
+      "gap": -0.05,
+      "light": {"range": 4.4, "intensity": 0.79, "color": "$gl"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Rocks in Water", "Variants/Lily Pads", "Farm and Harbor/Rocks in Water"],
+      "in": ["w*0.12", "h*0.12", "w*0.76", "h*0.34"],
+      "count": "2+floor(area/45)",
+      "turn": [0, 360],
+      "scale": [0.8, 1.2]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Coast Rock",
+        "Stone and Fountains/Boulder",
+        "Cave and Ruins/Rock Formation",
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Farm and Harbor/Net Pile"
+      ],
+      "in": ["w*0.12", "h*0.66", "w*0.76", "h*0.26"],
+      "count": "3+floor(area/35)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Magic and Alchemy/Glowing Mushrooms", "Variants/Blue Mushrooms", "Cave and Ruins/Blue Glowing Moss"],
+      "in": ["w*0.08", "h*0.62", "w*0.84", "h*0.32"],
+      "count": "3+floor(area/28)",
+      "turn": [0, 360],
+      "light": {"range": 1.8, "intensity": 0.48, "color": "$gl"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "3+floor(area/22)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

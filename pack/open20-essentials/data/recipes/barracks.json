@@ -103,10 +103,9 @@
     },
     {
       "where": "wall",
-      "item": "Weapons and War/War Banner",
+      "item": "Decor and Castle/Wall Tapestry",
       "side": ["w"],
       "align": "random",
-      "scale": 0.8,
       "solid": true,
       "color": "$cloth"
     },
@@ -116,7 +115,7 @@
       "side": "any",
       "count": "2+floor(area/30)",
       "align": "random",
-      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+      "light": {"range": 4, "intensity": 0.84, "color": "#ff9c4a", "at": [0, 0.2]}
     }
   ]
 }

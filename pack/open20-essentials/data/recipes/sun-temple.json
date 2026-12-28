@@ -1,0 +1,178 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "sun-temple",
+  "name": {"es": "Templo del sol", "en": "Sun temple"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["altar", "oraculo", "clerigo", "altar", "cleric", "oracle", "holy", "building"],
+  "size": {"default": [13, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sun",
+      "options": [
+        {"id": "sun", "name": {"es": "Solar", "en": "Sun"}},
+        {"id": "moon", "name": {"es": "Lunar", "en": "Moon"}},
+        {"id": "earth", "name": {"es": "De la tierra", "en": "Earth"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "mats",
+      "type": "number",
+      "name": {"es": "Tapetes de oración (%)", "en": "Prayer mats (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"sun": "#b5812a", "moon": "#3a5590", "earth": "#4f7038"}},
+    "glow": {"by": "variant", "cases": {"sun": "#ffd27a", "moon": "#a8ccff", "earth": "#bfe88a"}}
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.22"},
+  "floor": {
+    "by": "variant",
+    "cases": {"sun": "Sandstone Blocks", "moon": "Blue-Grey Flagstones", "earth": "Green Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"sun": "Sandstone Ashlar Wall", "moon": "White Ashlar Wall", "earth": "Green Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"sun": "Temple Gold Door", "moon": "Temple Double Door", "earth": "Temple Double Door"}
+      },
+      "side": "s",
+      "clear": 1.6
+    },
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"sun": "Wide Stained Glass", "moon": "Blue Stained Glass", "earth": "Green Stained Glass"}
+      },
+      "side": "n",
+      "clear": 0
+    }
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.24", "h*0.42-min(w,h)*0.24", "min(w,h)*0.48", "min(w,h)*0.48"]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"sun": "Slate Flagstones", "moon": "Slate Flagstones", "earth": "Slate Flagstones"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"sun": "Gold Roof", "moon": "Pale Blue Slate", "earth": "Green Copper"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "altar",
+      "where": "at",
+      "item": "Temple/Sun Altar",
+      "at": ["w/2", "h*0.42"],
+      "scale": "clamp(min(w,h)*0.14,1,2.6)",
+      "pad": 0.4,
+      "light": {"range": "clamp(min(w,h)*0.42,4,9)", "intensity": 0.84, "color": "$glow"}
+    },
+    {
+      "id": "can",
+      "where": "ring",
+      "item": "Temple/Tall Candelabrum",
+      "count": 6,
+      "at": ["w/2", "h*0.42"],
+      "radius": "min(w,h)*0.205",
+      "face": "none",
+      "from": 30,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "$glow"}
+    },
+    {
+      "id": "mats",
+      "where": "grid",
+      "item": "Temple/Prayer Mat",
+      "in": [1.8, "h*0.72", "w-3.6", "h*0.19"],
+      "cell": [1.55, 1.9],
+      "aisle": 1.4,
+      "chance": "mats/100",
+      "flat": true,
+      "turn": 180,
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": "Stone and Fountains/Square Pillar",
+      "corner": "any",
+      "count": 8,
+      "scale": 1.1,
+      "gap": 0.15
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Goddess Statue",
+      "side": "w",
+      "align": "center",
+      "scale": 1.15,
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Goddess Statue",
+      "side": "e",
+      "align": "center",
+      "scale": 1.15,
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Votive Candles",
+      "side": ["w", "e"],
+      "count": 2,
+      "align": "random",
+      "light": {"range": 3.2, "intensity": 0.66, "color": "#ffb45c"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Temple/Offering Table",
+        "Temple/Holy Water Basin",
+        "Temple/Gong",
+        "Temple/Reliquary",
+        "Temple/Temple Bell"
+      ],
+      "side": ["n", "e", "w"],
+      "count": "3+floor(area/50)",
+      "align": "random",
+      "front": 0.2
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Tall Candelabrum",
+      "side": "any",
+      "count": "4+floor(area/40)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.7, "color": "#ffc478"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Temple/Offering Bowl", "Decor and Castle/White Flower Arrangement"],
+      "count": "2+floor(area/45)",
+      "edge": 1,
+      "scale": 0.9
+    }
+  ]
+}

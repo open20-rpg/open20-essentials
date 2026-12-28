@@ -60,6 +60,11 @@ primera línea, el editor los autocompleta y marca los errores.
 - **Techo opcional**: una propiedad `toggle` llamada `roof` y
   `"roof": {"when": "roof", "style": "Thatch"}`.
 - **Al aire libre**: sin `shape`, `floor` ni `wall`.
+- **Pisos tranquilos**: el suelo se ve debajo de todo, así que nada de dameros,
+  mosaicos ni alfombras estampadas. Piedra o madera de poco contraste, y las
+  alfombras como paño liso: `Straw Floor` con `color`.
+- **Todo visto desde arriba**: nada dibujado de frente (estandartes, blancos de
+  tiro, pizarrones). En la pared, un tapiz se ve como `Wall Tapestry`.
 - **Luces cálidas y en fuentes reales** (chimenea, antorcha, vela), pocas y con
   zonas de sombra.
 - El azar depende de la semilla y del `id` de cada regla. Ponle `id` a las que

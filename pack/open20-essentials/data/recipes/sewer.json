@@ -110,14 +110,13 @@
       "side": ["n", "s"],
       "count": "2+floor(w/4)",
       "align": "random",
-      "light": {"range": 4, "intensity": 0.95, "color": "#ff9240", "at": [0, 0.2]}
+      "light": {"range": 4, "intensity": 0.84, "color": "#ff9240", "at": [0, 0.2]}
     },
     {
       "where": "scatter",
       "item": ["Dungeon/Slime Puddle", "Nature/Puddle", "Farm and Harbor/Rat", "Cave and Ruins/Glowing Moss"],
       "in": "top",
       "count": "1+floor(w/5)",
-      "solid": false,
       "jitter": 180,
       "scale": 0.8
     },
@@ -126,7 +125,6 @@
       "item": ["Dungeon/Slime Puddle", "Nature/Puddle", "Farm and Harbor/Rat", "Dungeon/Floor Grate"],
       "in": "bottom",
       "count": "1+floor(w/5)",
-      "solid": false,
       "jitter": 180,
       "scale": 0.8
     },
@@ -137,7 +135,7 @@
       "count": 3,
       "face": "in",
       "solid": false,
-      "gap": -0.02,
+      "gap": -0.05,
       "layer": 700
     }
   ]

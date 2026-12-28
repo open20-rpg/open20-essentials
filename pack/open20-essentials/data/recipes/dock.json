@@ -71,49 +71,49 @@
   "ground": [
     {
       "area": "quay",
-      "asset": {"by": "variant", "cases": {"town": "Large Flagstones", "fishing": "Boardwalk"}},
+      "asset": {"by": "variant", "cases": {"town": "Large Flagstones", "fishing": "Ship Deck"}},
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=1",
       "area": {"type": "rect", "rect": ["(0+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=2",
       "area": {"type": "rect", "rect": ["(1+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=3",
       "area": {"type": "rect", "rect": ["(2+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=4",
       "area": {"type": "rect", "rect": ["(3+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=5",
       "area": {"type": "rect", "rect": ["(4+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     },
     {
       "when": "n>=6",
       "area": {"type": "rect", "rect": ["(5+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
-      "asset": "Grey Boardwalk",
+      "asset": "Grey Weathered Planks",
       "outline": true,
       "shadow": true
     }
@@ -150,7 +150,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(0+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "when": "n>=2",
@@ -172,7 +172,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(1+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "when": "n>=3",
@@ -194,7 +194,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(2+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "when": "n>=4",
@@ -216,7 +216,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(3+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "when": "n>=5",
@@ -238,7 +238,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(4+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "when": "n>=6",
@@ -260,7 +260,7 @@
       "item": "Storage and Kitchen/Lantern",
       "at": ["(5+0.5)*w/n+0.5", "q+0.4"],
       "solid": false,
-      "light": {"range": 3.6, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
     },
     {
       "id": "boats",
@@ -269,8 +269,7 @@
         "Farm and Harbor/Rowboat",
         "Farm and Harbor/Green Rowboat",
         "Farm and Harbor/Small Boat",
-        "Farm and Harbor/Canoe",
-        "Farm and Harbor/Sailboat"
+        "Farm and Harbor/Canoe"
       ],
       "in": "water",
       "count": "boats",
@@ -308,7 +307,6 @@
       ],
       "in": "quay",
       "count": "floor(w/5)",
-      "solid": false,
       "jitter": 180,
       "color": "$cloth"
     },

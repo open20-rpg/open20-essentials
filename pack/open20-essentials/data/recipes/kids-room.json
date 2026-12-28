@@ -1,0 +1,175 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "kids-room",
+  "name": {"es": "Cuarto infantil", "en": "Children's room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["niños", "cuna", "juguetes", "nursery", "toys", "bedroom"],
+  "size": {"default": [7, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Celeste", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "rose", "name": {"es": "Rosa", "en": "Rose"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas", "en": "Beds"},
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"blue": "#3f6fa0", "green": "#5c8a4a", "rose": "#b5607a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"blue": "Maple Planks", "green": "Pale Planks", "rose": "White Painted Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"blue": "Sky Plaster Wall", "green": "Sage Plaster Wall", "rose": "Rose Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"blue": "Blue Painted Door", "green": "Green Painted Door", "rose": "White Painted Door"}
+      },
+      "side": "s",
+      "at": "w*0.75"
+    },
+    {"when": "windows", "item": "Flower Box Window", "side": "n", "clear": 0},
+    {"when": "windows", "item": "Round Window", "side": "e", "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": "Variants/Bed (Pale)",
+      "side": "n",
+      "count": "beds",
+      "align": "spread",
+      "scale": 0.85,
+      "pad": 0.1,
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Side Table",
+      "to": "beds",
+      "each": true,
+      "count": 1,
+      "scale": 0.7,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "rug",
+      "where": "at",
+      "item": ["Decor and Castle/Small Round Rug", "Furniture/Round Rug"],
+      "flat": true,
+      "at": ["w/2", "h*0.62"],
+      "scale": 1.25,
+      "color": "$cloth"
+    },
+    {
+      "id": "t",
+      "where": "at",
+      "item": "Furniture/Small Round Table",
+      "at": ["w/2", "h*0.62"],
+      "scale": 0.85,
+      "with": [
+        {
+          "item": ["Variants/Stool (Painted Blue)", "Variants/Stool (Painted Green)"],
+          "ring": true,
+          "count": 3,
+          "gap": -0.03,
+          "scale": 0.8,
+          "jitter": 20
+        },
+        {"item": "Tavern and Treasure/Checkers Board", "at": [0, 0], "scale": 0.45}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Wardrobe",
+      "side": ["e", "w"],
+      "align": "random",
+      "front": 0.4,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": ["Variants/Chest (Painted Blue)", "Variants/Chest (Painted Green)", "Variants/Chest (Pale)"],
+      "side": ["w", "s", "e"],
+      "count": "1+floor(beds/2)",
+      "align": "random",
+      "front": 0.3,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Books with Bookends", "Decor and Castle/Wall Shelf"],
+      "side": ["w", "s"],
+      "align": "random",
+      "front": 0.2
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Music Box", "Decor and Castle/Bird Cage", "Tavern and Treasure/Hand Drum"],
+      "side": "any",
+      "count": 1,
+      "align": "random",
+      "gap": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Hand Drum",
+        "Tavern and Treasure/Blue Book",
+        "Tavern and Treasure/Red Book",
+        "Pots and Vases/Yellow Flower Pot",
+        "Farm and Harbor/Cat",
+        "Farm and Harbor/Orange Cat"
+      ],
+      "count": "2+floor(area/14)",
+      "jitter": 180,
+      "scale": 0.8,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Large Floor Cushion", "Decor and Castle/Pillow Pile"],
+      "corner": ["sw", "se"],
+      "count": 1,
+      "gap": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

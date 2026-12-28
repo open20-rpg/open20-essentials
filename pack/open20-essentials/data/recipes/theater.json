@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "theater",
+  "name": {"es": "Teatro", "en": "Theater"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["escenario", "bardos", "publico", "stage", "bard", "audience", "playhouse", "building"],
+  "size": {"default": [13, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "rustic", "name": {"es": "Popular", "en": "Rustic"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Butacas (%)", "en": "Seating (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "let": {"s": "clamp(h*0.3,2.6,6)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8a1f2c", "blue": "#27457f", "rustic": "#7a5a2f"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"red": "Walnut Planks", "blue": "Dark Planks", "rustic": "Rushes Floor"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Dark Red Brick Wall", "blue": "Blue Stone Wall", "rustic": "Timber Frame Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"red": "Red Double Door", "blue": "Blue Double Door", "rustic": "Double Door"}
+      },
+      "side": "s",
+      "clear": 1.5
+    },
+    {"item": "Dark Wooden Door", "side": "e", "at": "s*0.5"},
+    {"item": "Dark Wooden Door", "side": "w", "at": "s*0.5"}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.08", 0.12, "w*0.84", "s"]},
+      "asset": "Oak Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.65", "s+0.6", 1.3, "h-s-0.75"]},
+      "asset": {"by": "variant", "cases": {"red": "Straw Floor", "blue": "Straw Floor", "rustic": "Oak Planks"}},
+      "outline": true,
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "rustic": "#ffffff"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"red": "Dark Red Pantiles", "blue": "Blue Slate", "rustic": "Thatch"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "cur",
+      "where": "wall",
+      "item": "Decor and Castle/Curtains",
+      "side": "n",
+      "count": "floor(w*0.84/1.7)",
+      "align": "spread",
+      "gap": 0.05,
+      "scale": 1.1,
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Curtains",
+      "at": ["w*0.12", "s*0.55"],
+      "turn": 90,
+      "scale": 1.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Curtains",
+      "at": ["w*0.88", "s*0.55"],
+      "turn": -90,
+      "scale": 1.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": "Furniture/Throne",
+      "at": ["w*0.5", "s*0.5"],
+      "light": {"range": 5.5, "intensity": 0.72, "color": "#ffe0a8"},
+      "color": "$cloth"
+    },
+    {"where": "at", "item": ["Pots and Vases/Potted Tree", "Trees/Young Tree"], "at": ["w*0.3", "s*0.5"]},
+    {"where": "at", "item": "Stone and Fountains/Broken Pillar", "at": ["w*0.7", "s*0.55"], "jitter": 20},
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Crown",
+        "Weapons and War/Longsword",
+        "Decor and Castle/Red Rose Arrangement",
+        "Tavern and Treasure/Lute"
+      ],
+      "in": ["w*0.25", "s*0.3", "w*0.5", "s*0.6"],
+      "count": 3,
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "id": "foot",
+      "where": "grid",
+      "item": "Magic and Alchemy/Candle Cluster",
+      "in": ["w*0.1", "s-0.35", "w*0.8", 0.5],
+      "cell": [1.6, 0.5],
+      "scale": 0.7,
+      "light": {"range": 2.6, "intensity": 0.52, "color": "#ffcf8a"}
+    },
+    {
+      "id": "seats",
+      "where": "grid",
+      "item": {
+        "by": "variant",
+        "cases": {"red": "Furniture/Pew", "blue": "Furniture/Pew", "rustic": "Essentials/Bench"}
+      },
+      "in": [0.8, "s+1.1", "w-1.6", "h-s-2.4"],
+      "cell": [2.15, 1.05],
+      "aisle": 1.7,
+      "chance": "seats/100",
+      "turn": 180
+    },
+    {"where": "corner", "item": "Decor and Castle/Potted Palm", "corner": ["sw", "se"]},
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["w", "e", "s"],
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.6, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "gambling-den",
+  "name": {"es": "Garito", "en": "Gambling den"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["juego", "cartas", "dados", "apuestas", "casino", "cards", "dice"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "smoky",
+      "options": [
+        {"id": "smoky", "name": {"es": "Sórdido", "en": "Seedy"}},
+        {"id": "lavish", "name": {"es": "Lujoso", "en": "Lavish"}}
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"smoky": "#3f5a36", "lavish": "#7a1f38"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"smoky": "Worn Dark Planks", "lavish": "Mahogany Planks"}},
+  "wall": {"by": "variant", "cases": {"smoky": "Brown Brick Wall", "lavish": "Rose Marble Wall"}},
+  "openings": [
+    {"item": "Bead Curtain", "side": "s", "clear": 1.2},
+    {"item": "Dark Wooden Door", "side": "n", "at": "w*0.85"}
+  ],
+  "place": [
+    {
+      "id": "bar",
+      "where": "wall",
+      "item": "Furniture/Bar Counter",
+      "side": "w",
+      "align": "center",
+      "gap": 0.95,
+      "with": [
+        {
+          "item": "Tavern and Treasure/Cushioned Bar Stool",
+          "side": "front",
+          "count": 4,
+          "gap": 0.08,
+          "color": "$cloth"
+        },
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [-0.8, 0]},
+        {"item": "Storage and Kitchen/Goblet", "at": [-0.2, 0.1]},
+        {"item": "Tavern and Treasure/Tankards", "at": [0.4, 0]},
+        {
+          "item": "Storage and Kitchen/Oil Lamp",
+          "at": [1, 0],
+          "light": {"range": 3.2, "intensity": 0.79, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Wine Rack", "Storage and Kitchen/Keg"],
+      "side": "w",
+      "count": 3,
+      "align": "spread",
+      "scale": 0.75
+    },
+    {
+      "id": "bank",
+      "when": "h>=7",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.55", 1.55],
+      "scale": 0.85,
+      "front": 0.5,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.05, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Coin Stacks", "at": [-0.4, 0]},
+        {"item": "Shops and Graveyard/Ledger", "at": [0.1, 0], "scale": 0.6},
+        {"item": "Shops and Graveyard/Cash Box", "at": [0.6, 0], "scale": 0.55}
+      ]
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": [
+        "Tavern and Treasure/Card Table",
+        "Tavern and Treasure/Tavern Table (Cards)",
+        "Tavern and Treasure/Tavern Table (Dice)",
+        "Tavern and Treasure/Card Table"
+      ],
+      "in": [2.2, "h*0.35", "w-2.6", "h*0.58"],
+      "cell": [2.6, 2.2],
+      "chance": "tables/100",
+      "jitter": 10,
+      "with": [
+        {"item": "Variants/Chair (Dark)", "side": ["front", "back"], "count": 2, "gap": -0.02, "jitter": 16},
+        {"item": "Storage and Kitchen/Coin Pile", "at": [0.3, -0.2], "scale": 0.5},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.35, 0.1],
+          "light": {"range": 2.9, "intensity": 0.79, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Checkers Board", "Tavern and Treasure/Chess Board", "Furniture/Sofa"],
+      "side": ["e", "s"],
+      "count": 1,
+      "align": "random",
+      "gap": 0.1,
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Coat Rack",
+        "Essentials/Barrel",
+        "Decor and Castle/Umbrella Stand",
+        "Tavern and Treasure/Iron-bound Chest"
+      ],
+      "side": "any",
+      "count": "2+floor(area/30)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Scattered Coins",
+        "Tavern and Treasure/Spilled Ale",
+        "Tavern and Treasure/Dice Set",
+        "Tavern and Treasure/Letters"
+      ],
+      "count": "2+floor(area/22)",
+      "shadow": false,
+      "jitter": 180,
+      "scale": 0.7
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Fern Pot", "Decor and Castle/Potted Palm"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.9
+    }
+  ]
+}

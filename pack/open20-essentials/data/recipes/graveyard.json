@@ -89,7 +89,7 @@
       "at": ["w/2", 1.6],
       "scale": 1.4,
       "pad": 0.2,
-      "light": {"range": 3.4, "intensity": 0.8, "color": "#ffd08a", "at": [0, 1.1], "outdoor": true}
+      "light": {"range": 3.4, "intensity": 0.7, "color": "#ffd08a", "at": [0, 1.1], "outdoor": true}
     },
     {
       "id": "g",
@@ -139,7 +139,7 @@
       "side": ["w", "e", "n"],
       "count": "floor((w+h)/8)",
       "align": "random",
-      "light": {"range": 2.8, "intensity": 0.8, "color": "#ffb45c", "outdoor": true}
+      "light": {"range": 2.8, "intensity": 0.7, "color": "#ffb45c", "outdoor": true}
     },
     {
       "where": "scatter",
@@ -157,7 +157,6 @@
         }
       },
       "count": "floor(area/9)",
-      "solid": false,
       "turn": [0, 360],
       "scale": [0.6, 0.95]
     },
@@ -166,8 +165,7 @@
       "where": "scatter",
       "item": "Farm and Harbor/Crow",
       "count": "1+floor(area/60)",
-      "jitter": 180,
-      "solid": false
+      "jitter": 180
     }
   ]
 }

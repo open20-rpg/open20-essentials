@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "laundry",
+  "name": {"es": "Lavadero", "en": "Laundry"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["ropa", "agua", "lavanderia", "washing", "clothes"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "tiled", "name": {"es": "Azulejado", "en": "Tiled"}},
+        {"id": "rustic", "name": {"es": "Rústico", "en": "Rustic"}}
+      ]
+    },
+    {
+      "id": "tubs",
+      "type": "number",
+      "name": {"es": "Tinas", "en": "Tubs"},
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": "#5b7f9a"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Grey Flagstones", "tiled": "Blue-Grey Flagstones", "rustic": "Small Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Fieldstone Wall", "tiled": "White Plaster Wall", "rustic": "Wattle and Daub"}
+  },
+  "openings": [
+    {"item": "Pine Plank Door", "side": "s"},
+    {"when": "windows", "item": "Two Pane Window", "side": "n", "clear": 0, "every": 3.5},
+    {"when": "windows", "item": "Two Pane Window", "side": "w", "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": "e",
+      "align": "center",
+      "front": 0.8,
+      "light": {"range": 5, "intensity": 0.85, "color": "#ff9c4a", "at": [0, 0.3]},
+      "with": [{"item": "Shops and Graveyard/Soup Cauldron", "at": [0, 0.55], "scale": 0.7, "loose": true}]
+    },
+    {
+      "id": "tub",
+      "where": "wall",
+      "item": "Shops and Graveyard/Washing Tub",
+      "side": "n",
+      "count": "tubs",
+      "align": "spread",
+      "scale": 1.1,
+      "front": 0.45,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.02, "chance": 0.6}]
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Sink", "Farm and Harbor/Water Pump"],
+      "side": "w",
+      "align": "start",
+      "front": 0.5
+    },
+    {
+      "id": "lines",
+      "where": "grid",
+      "item": "Town/Laundry Line",
+      "in": [0.9, "h*0.48", "w-2.6", "h*0.36"],
+      "cell": [2.3, 1],
+      "layer": 300,
+      "solid": true,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Kitchen Counter", "Shops and Graveyard/Dough Table"],
+      "side": "s",
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {"item": "Shops and Graveyard/Fabric Stack", "at": [-0.45, 0], "scale": 0.6, "color": "$cloth"},
+        {"item": "Cave and Ruins/Torn Cloth", "at": [0.4, 0], "scale": 0.6, "color": "$cloth"}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Bucket",
+        "Shops and Graveyard/Fabric Stack"
+      ],
+      "side": "any",
+      "count": "3+floor(area/14)",
+      "align": "random",
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": "Nature/Puddle",
+      "count": "1+floor(area/24)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.73, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

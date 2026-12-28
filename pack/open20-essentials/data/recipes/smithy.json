@@ -74,7 +74,7 @@
       "align": "center",
       "scale": 1.25,
       "front": 1.4,
-      "light": {"range": 6.5, "intensity": 1.4, "color": "#ff7f32", "at": [0, 0.3]}
+      "light": {"range": 6.5, "intensity": 0.91, "color": "#ff7f32", "at": [0, 0.3]}
     },
     {
       "where": "near",
@@ -176,7 +176,11 @@
     },
     {
       "where": "wall",
-      "item": ["Weapons and War/Heater Shield", "Weapons and War/Kite Shield", "Weapons and War/Round Shield"],
+      "item": [
+        "Weapons and War/Heater Shield (Flat)",
+        "Weapons and War/Kite Shield (Flat)",
+        "Weapons and War/Round Shield (Flat)"
+      ],
       "in": "shop",
       "side": ["n", "e"],
       "count": 2,
@@ -191,7 +195,7 @@
       "count": "1+floor(area/40)",
       "align": "random",
       "scale": 0.8,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.59, "color": "#ffb45c", "at": [0, 0.1]}
     },
     {
       "where": "scatter",

@@ -89,7 +89,7 @@
       "at": ["w/2", "h*0.45"],
       "scale": "clamp(min(w,h)*0.32,1.4,4)",
       "pad": 0.15,
-      "light": {"range": 6.5, "intensity": 1.1, "color": "$glow"}
+      "light": {"range": 6.5, "intensity": 0.97, "color": "$glow"}
     },
     {
       "where": "ring",
@@ -99,7 +99,7 @@
       "face": "none",
       "jitter": 60,
       "scale": [0.8, 1.2],
-      "light": {"range": 2, "intensity": 0.6, "color": "$glow"}
+      "light": {"range": 2, "intensity": 0.53, "color": "$glow"}
     },
     {
       "where": "wall",
@@ -110,7 +110,7 @@
       "scale": [1.2, 2.2],
       "turn": [-25, 25],
       "gap": -0.08,
-      "light": {"range": 3, "intensity": 0.85, "color": "$glow"}
+      "light": {"range": 3, "intensity": 0.75, "color": "$glow"}
     },
     {
       "where": "scatter",
@@ -118,7 +118,7 @@
       "count": "2+floor(area*crystals/1200)",
       "edge": 1.5,
       "turn": [0, 360],
-      "light": {"range": 1.8, "intensity": 0.6, "color": "$glow"}
+      "light": {"range": 1.8, "intensity": 0.53, "color": "$glow"}
     },
     {
       "where": "wall",
@@ -145,7 +145,6 @@
         "Variants/Pebble Patch"
       ],
       "count": "1+floor(area/14)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 1]

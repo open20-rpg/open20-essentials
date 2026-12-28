@@ -66,7 +66,7 @@
       "align": "spread",
       "scale": 1.1,
       "front": 0.9,
-      "light": {"range": 4.5, "intensity": 1.2, "color": "#ff8f3f", "at": [0, 0.45]}
+      "light": {"range": 4.5, "intensity": 0.7, "color": "#ff8f3f", "at": [0, 0.45]}
     },
     {
       "id": "dough",
@@ -154,7 +154,13 @@
       "count": "1+floor(area/70)",
       "tall": true
     },
-    {"where": "wall", "item": "Storage and Kitchen/Firewood", "side": "n", "align": "random", "scale": 0.75},
+    {
+      "where": "wall",
+      "item": "Camp and Travel/Firewood Bundle",
+      "side": "n",
+      "align": "random",
+      "scale": 0.75
+    },
     {
       "where": "corner",
       "item": ["Pots and Vases/Red Flower Pot", "Pots and Vases/Yellow Flower Pot"],
@@ -167,7 +173,7 @@
       "count": "2+floor(area/60)",
       "align": "random",
       "scale": 0.8,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.52, "color": "#ffb45c", "at": [0, 0.1]}
     },
     {
       "where": "scatter",

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "vineyard",
+  "name": {"es": "Viñedo", "en": "Vineyard"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["uvas", "vino", "parras", "grapes", "wine", "rows"],
+  "size": {"default": [14, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "vines",
+      "type": "number",
+      "name": {"es": "Parras (%)", "en": "Vines (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    },
+    {"id": "fence", "type": "toggle", "name": {"es": "Cerca", "en": "Fence"}, "default": true},
+    {"id": "harvest", "type": "toggle", "name": {"es": "Cosecha", "en": "Harvest"}, "default": true}
+  ],
+  "vars": {"cloth": "#6d2b4a"},
+  "shape": {"type": "rect"},
+  "floor": "Lawn",
+  "wall": {"by": "fence", "cases": {"true": "Split-Rail Fence"}},
+  "wallInset": 0.15,
+  "openings": [{"when": "fence", "item": "Farm Gate", "side": "s", "clear": 1.5}],
+  "ground": [{"area": {"type": "rect", "rect": ["w*0.04", "h*0.06", "w*0.92", "h*0.76"]}, "asset": "Dirt Floor"}],
+  "place": [
+    {
+      "id": "v",
+      "where": "grid",
+      "item": "Farm and Harbor/Grape Trellis",
+      "in": ["w*0.06", "h*0.08", "w*0.88", "h*0.7"],
+      "cell": [1.72, 1.35],
+      "aisle": 1.6,
+      "chance": "vines/100",
+      "scale": 1.08
+    },
+    {
+      "id": "cart",
+      "when": "harvest",
+      "where": "at",
+      "item": "Town/Cart",
+      "at": ["w*0.72", "h*0.89"],
+      "scale": 1.1,
+      "turn": 8
+    },
+    {
+      "when": "harvest",
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Fruit Bowl",
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Keg",
+        "Essentials/Barrel",
+        "Essentials/Crate"
+      ],
+      "in": ["w*0.05", "h*0.8", "w*0.9", "h*0.17"],
+      "count": "3+floor(w/3)",
+      "jitter": 30,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Hay Fork", "Storage and Kitchen/Bucket", "Workshop/Shovel", "Town/Wheelbarrow"],
+      "in": ["w*0.05", "h*0.8", "w*0.9", "h*0.17"],
+      "count": "1+floor(w/9)",
+      "jitter": 60
+    },
+    {
+      "where": "corner",
+      "item": "Variants/Olive Tree",
+      "corner": "any",
+      "count": 4,
+      "layer": 900,
+      "gap": -0.3,
+      "pad": -0.6,
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Clover", "Nature/Grass Tuft", "Nature/Yellow Flowers"],
+      "count": "floor(area/9)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

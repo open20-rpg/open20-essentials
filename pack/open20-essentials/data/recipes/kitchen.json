@@ -38,7 +38,7 @@
   "vars": {
     "floor": {
       "by": "variant",
-      "cases": {"rustic": "Terracotta Tiles", "manor": "Black and White Checker", "stone": "Large Flagstones"}
+      "cases": {"rustic": "Terracotta Tiles", "manor": "Limestone Slabs", "stone": "Large Flagstones"}
     },
     "wall": {
       "by": "variant",
@@ -62,7 +62,7 @@
       "align": "start",
       "front": 0.8,
       "gap": 0,
-      "light": {"range": 4, "intensity": 1.1, "color": "#ff8f3f", "at": [0, 0.4]}
+      "light": {"range": 4, "intensity": 0.72, "color": "#ff8f3f", "at": [0, 0.4]}
     },
     {
       "id": "hearth",
@@ -71,7 +71,7 @@
       "side": ["w"],
       "align": "center",
       "front": 0.7,
-      "light": {"range": 4.5, "intensity": 1.1, "color": "#ff9c4a", "at": [0, 0.3]},
+      "light": {"range": 4.5, "intensity": 0.72, "color": "#ff9c4a", "at": [0, 0.3]},
       "with": [{"item": "Shops and Graveyard/Hearth Pot", "at": [0, 0.5], "scale": 0.7, "loose": true}]
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "where": "wall",
-      "item": "Storage and Kitchen/Firewood",
+      "item": "Camp and Travel/Firewood Bundle",
       "side": ["w", "n"],
       "align": "random",
       "scale": 0.8

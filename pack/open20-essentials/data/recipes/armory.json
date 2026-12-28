@@ -49,7 +49,7 @@
       "side": "any",
       "count": "2+floor(area/22)",
       "align": "random",
-      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+      "light": {"range": 4, "intensity": 0.84, "color": "#ff9c4a", "at": [0, 0.2]}
     },
     {
       "where": "wall",
@@ -126,7 +126,6 @@
       "where": "scatter",
       "item": ["Weapons and War/Quiver", "Weapons and War/Arrows", "Weapons and War/Helmet"],
       "count": "floor(area/25)",
-      "solid": false,
       "edge": 1,
       "jitter": 180
     }

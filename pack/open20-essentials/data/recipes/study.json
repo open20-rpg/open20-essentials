@@ -100,7 +100,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.65, -0.2],
-          "light": {"range": 3.2, "intensity": 0.95, "color": "#ffb45c"}
+          "light": {"range": 3.2, "intensity": 0.84, "color": "#ffb45c"}
         }
       ]
     },
@@ -111,7 +111,7 @@
       "side": "w",
       "align": "center",
       "front": 0.6,
-      "light": {"range": 4.8, "intensity": 1.1, "color": "#ff9c4a", "at": [0, 0.35]}
+      "light": {"range": 4.8, "intensity": 0.97, "color": "#ff9c4a", "at": [0, 0.35]}
     },
     {
       "where": "wall",
@@ -132,7 +132,7 @@
     },
     {
       "where": "corner",
-      "item": ["Decor and Castle/Globe", "Decor and Castle/Grandfather Clock"],
+      "item": ["Decor and Castle/Globe", "Furniture/Side Table"],
       "corner": ["ne", "nw"],
       "count": 1
     },
@@ -146,7 +146,7 @@
         {
           "item": [
             "Tavern and Treasure/Wine Bottles",
-            "Decor and Castle/Table Clock",
+            "Decor and Castle/Large Hourglass",
             "Tavern and Treasure/Compass"
           ],
           "at": [0, 0],
@@ -166,7 +166,6 @@
       "item": ["Tavern and Treasure/Book Pile", "Tavern and Treasure/Letters"],
       "count": "1+floor(area/30)",
       "edge": 0.6,
-      "solid": false,
       "jitter": 180,
       "scale": 0.8
     }

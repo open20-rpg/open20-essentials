@@ -144,7 +144,6 @@
       "where": "scatter",
       "item": "$bits",
       "count": "floor(area*density/500)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

@@ -146,7 +146,7 @@
       "side": "any",
       "count": "2+floor(area/40)",
       "align": "random",
-      "light": {"range": 3.4, "intensity": 0.8, "color": "#ffb45c", "outdoor": true}
+      "light": {"range": 3.4, "intensity": 0.7, "color": "#ffb45c", "outdoor": true}
     },
     {
       "where": "wall",
@@ -165,7 +165,6 @@
       "where": "scatter",
       "item": ["Nature/White Flowers", "Variants/Pink Flowers", "Nature/Clover", "Nature/Stepping Stone"],
       "count": "floor(area/10)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

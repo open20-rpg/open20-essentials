@@ -86,7 +86,6 @@
         "Weapons and War/Arrows"
       ],
       "count": "1+floor(area/22)",
-      "solid": false,
       "jitter": 180
     },
     {
@@ -107,7 +106,7 @@
       "side": "any",
       "count": "2+floor(w/5)",
       "align": "random",
-      "light": {"range": 3.8, "intensity": 0.95, "color": "#ff9240", "at": [0, 0.2]}
+      "light": {"range": 3.8, "intensity": 0.84, "color": "#ff9240", "at": [0, 0.2]}
     },
     {
       "where": "corner",
@@ -116,7 +115,7 @@
       "count": 3,
       "face": "in",
       "solid": false,
-      "gap": -0.02,
+      "gap": -0.05,
       "layer": 700
     }
   ]

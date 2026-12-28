@@ -58,7 +58,7 @@
   "shape": {"type": "rect"},
   "floor": {
     "by": "variant",
-    "cases": {"forest": "Broken Mossy Flagstones", "desert": "Sandstone Flagstones", "snow": "Ruined Flagstones"}
+    "cases": {"forest": "Mossy Flagstones", "desert": "Sandstone Flagstones", "snow": "Rough Stone"}
   },
   "wall": {
     "by": "variant",
@@ -105,12 +105,7 @@
     },
     {
       "where": "wall",
-      "item": [
-        "Cave and Ruins/Rubble Large",
-        "Cave and Ruins/Large Collapsed Wall",
-        "Cave and Ruins/Collapsed Wall",
-        "Cave and Ruins/Rubble Medium"
-      ],
+      "item": ["Cave and Ruins/Rubble Large", "Cave and Ruins/Rubble Medium"],
       "side": "any",
       "count": "2+floor((w+h)*decay/500)",
       "align": "random"
@@ -135,8 +130,7 @@
       "count": "2+floor(area/16)",
       "edge": 1.6,
       "turn": [0, 360],
-      "scale": [0.7, 1],
-      "solid": false
+      "scale": [0.7, 1]
     },
     {
       "where": "scatter",
@@ -155,7 +149,6 @@
       "where": "scatter",
       "item": ["Nature/Pebbles", "Nature/Twigs", "Nature/Grass Tuft"],
       "count": "floor(area/8)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]

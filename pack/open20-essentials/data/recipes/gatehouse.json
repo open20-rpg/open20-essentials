@@ -1,0 +1,171 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "gatehouse",
+  "name": {"es": "Puerta fortificada", "en": "Gatehouse"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["muralla", "rastrillo", "torre", "gate", "portcullis", "wall", "building"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Gris", "en": "Grey"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "faction",
+      "type": "choice",
+      "name": {"es": "Bando", "en": "Faction"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}}
+      ]
+    }
+  ],
+  "let": {"p": "clamp(w*0.3,2.4,5)", "a": "(w-clamp(w*0.3,2.4,5))/2"},
+  "vars": {"cloth": {"by": "faction", "cases": {"red": "#8f2a2a", "blue": "#2b4f8a", "green": "#3f6b35"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Granite Ashlar", "dark": "Basalt Ashlar", "sand": "Sandstone Blocks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"grey": "Castle Ashlar Wall", "dark": "Dark Ashlar Wall", "sand": "Sandstone Ashlar Wall"}
+  },
+  "zones": [
+    {"id": "west", "rect": [0, 0, "a", "h"], "floor": "Worn Oak Planks"},
+    {"id": "way", "rect": ["a", 0, "p", "h"], "floor": "Cobblestone"},
+    {"id": "east", "rect": ["a+p", 0, "a", "h"], "floor": "Worn Oak Planks"}
+  ],
+  "partitions": [{"id": "l", "points": [["a", 0], ["a", "h"]]}, {"id": "r", "points": [["a+p", 0], ["a+p", "h"]]}],
+  "openings": [
+    {"item": "Raised Portcullis", "side": "n", "clear": 1.6},
+    {"item": "Reinforced Gate", "side": "s", "clear": 1.6},
+    {"on": "l", "item": "Studded Door", "at": "h*0.5"},
+    {"on": "r", "item": "Studded Door", "at": "h*0.5"},
+    {"item": "Arrow Slit", "side": "w", "every": 2.4, "clear": 0},
+    {"item": "Arrow Slit", "side": "e", "every": 2.4, "clear": 0},
+    {"item": "Cross Arrow Slit", "side": "n", "at": "a*0.5", "clear": 0},
+    {"item": "Cross Arrow Slit", "side": "n", "at": "w-a*0.5", "clear": 0},
+    {"item": "Cross Arrow Slit", "side": "s", "at": "a*0.5", "clear": 0},
+    {"item": "Cross Arrow Slit", "side": "s", "at": "w-a*0.5", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"grey": "Slate", "dark": "Black Slate", "sand": "Red Clay Tiles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "in": "way",
+      "side": ["w", "e"],
+      "count": 4,
+      "align": "spread",
+      "light": {"range": 4.4, "intensity": 0.84, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "id": "gt",
+      "where": "at",
+      "item": "Furniture/Square Table",
+      "in": "west",
+      "at": ["a/2", "h*0.3"],
+      "with": [
+        {"item": "Essentials/Stool", "ring": true, "count": 3, "jitter": 20},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0, 0],
+          "light": {"range": 3.2, "intensity": 0.79, "color": "#ffb45c"}
+        },
+        {"item": "Tavern and Treasure/Dice Set", "at": [0.25, 0.2], "scale": 0.6}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Weapons and War/Spear Stand", "Weapons and War/Armor Stand"],
+      "in": "west",
+      "side": ["w", "s", "n"],
+      "count": 3,
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Barrel", "Essentials/Crate", "Essentials/Chest"],
+      "in": "west",
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "east",
+      "side": "n",
+      "count": "floor(a/1.6)",
+      "align": "spread",
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {"where": "at", "item": "Town/Rope Coil", "in": "east", "at": ["w-a*0.5", "h*0.55"]},
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Arrow Barrel",
+        "Shops and Graveyard/Arrow Barrel",
+        "Essentials/Chest",
+        "Weapons and War/Weapon Rack"
+      ],
+      "in": "east",
+      "side": ["e", "s"],
+      "count": 4,
+      "align": "random",
+      "front": 0.15,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "east",
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "in": "way",
+      "side": ["w", "e"],
+      "count": 2,
+      "align": "random",
+      "solid": false,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Leaf"],
+      "in": "way",
+      "count": 4,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

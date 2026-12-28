@@ -25,17 +25,13 @@
   "vars": {
     "floor": {
       "by": "variant",
-      "cases": {"elegant": "Framed Parquet", "dwarven": "Granite Slabs", "exotic": "Roman Mosaic"}
+      "cases": {"elegant": "Parquet", "dwarven": "Granite Slabs", "exotic": "Sandstone Blocks"}
     },
     "wall": {
       "by": "variant",
       "cases": {"elegant": "White Brick Wall", "dwarven": "Large Grey Blocks", "exotic": "Sandstone Ashlar Wall"}
     },
-    "cloth": {"by": "variant", "cases": {"elegant": "#304f86", "dwarven": "#7d2f2f", "exotic": "#7a3f86"}},
-    "carpet": {
-      "by": "variant",
-      "cases": {"elegant": "Blue Carpet", "dwarven": "Red Carpet", "exotic": "Purple Carpet"}
-    }
+    "cloth": {"by": "variant", "cases": {"elegant": "#304f86", "dwarven": "#7d2f2f", "exotic": "#7a3f86"}}
   },
   "shape": {"type": "rect"},
   "floor": "$floor",
@@ -54,8 +50,9 @@
   "ground": [
     {
       "area": {"type": "rect", "rect": ["vw+0.6", "h*0.5", "w-vw-1.2", "h*0.5-0.4"]},
-      "asset": "$carpet",
-      "outline": true
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"elegant": "#3c6ef9", "dwarven": "#9b3b69", "exotic": "#6c4fe2"}}
     }
   ],
   "roof": {
@@ -94,7 +91,7 @@
       "side": "w",
       "align": "center",
       "front": 0.2,
-      "light": {"range": 2.6, "intensity": 0.7, "color": "#ffe08a"}
+      "light": {"range": 2.6, "intensity": 0.62, "color": "#ffe08a"}
     },
     {
       "where": "wall",
@@ -126,15 +123,9 @@
       "item": "Cave and Ruins/Gold Floor Candelabra",
       "in": "shop",
       "corner": ["ne", "nw"],
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c"}
     },
-    {
-      "where": "corner",
-      "item": "Decor and Castle/Potted Palm",
-      "in": "shop",
-      "corner": ["se", "sw"],
-      "scale": 0.9
-    },
+    {"where": "corner", "item": "Decor and Castle/Potted Palm", "in": "shop", "corner": "se", "scale": 0.9},
     {
       "where": "wall",
       "item": "Cave and Ruins/Hook Lantern",
@@ -143,7 +134,7 @@
       "count": 2,
       "align": "random",
       "scale": 0.75,
-      "light": {"range": 3.2, "intensity": 0.9, "color": "#ffb45c"}
+      "light": {"range": 3.2, "intensity": 0.79, "color": "#ffb45c"}
     }
   ]
 }

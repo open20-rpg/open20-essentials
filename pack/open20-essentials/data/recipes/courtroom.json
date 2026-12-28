@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "courtroom",
+  "name": {"es": "Sala de justicia", "en": "Courtroom"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["juez", "juicio", "tribunal", "judge", "trial", "council", "building"],
+  "size": {"default": [11, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "grim", "name": {"es": "Sombría", "en": "Grim"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "benches",
+      "type": "number",
+      "name": {"es": "Público (%)", "en": "Audience (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"stone": "#27457f", "wood": "#6d2b2b", "grim": "#3a2a4a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"stone": "Granite Slabs", "wood": "Wide Oak Boards", "grim": "Slate Slabs"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "White Ashlar Wall", "wood": "Timber Frame Wall", "grim": "Dark Ashlar Wall"}
+  },
+  "openings": [
+    {"item": "Studded Double Door", "side": "s", "clear": 1.4},
+    {"item": "Iron Door", "side": "e", "at": "h*0.36"},
+    {"item": "Stone Frame Window", "side": "w", "every": 3.4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.18", 0.12, "w*0.64", "max(2.1,h*0.2)"]},
+      "asset": {"by": "variant", "cases": {"stone": "Walnut Planks", "wood": "Dark Planks", "grim": "Ebony Planks"}},
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.7", "h*0.56", 1.4, "h*0.44-0.12"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"stone": "#3c6ef9", "wood": "#9b3b69", "grim": "#6c4fe2"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"stone": "Green Copper", "wood": "Dark Shingles", "grim": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "judge",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w/2", "1.45"],
+      "scale": 1.25,
+      "with": [
+        {"item": "Furniture/Throne", "side": "back", "gap": -0.12, "scale": 0.75, "color": "$cloth"},
+        {"item": "Shops and Graveyard/Ledger", "at": [-0.3, 0], "scale": 0.6},
+        {"item": "Workshop/Hammer", "at": [0.35, 0.05], "scale": 0.7},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.7, -0.15],
+          "light": {"range": 3.6, "intensity": 0.84, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {"when": "w>=8", "where": "at", "item": "Temple/Tall Candelabrum", "at": ["w*0.23", "0.9"]},
+    {"when": "w>=8", "where": "at", "item": "Temple/Tall Candelabrum", "at": ["w*0.77", "0.9"]},
+    {
+      "id": "dock",
+      "where": "at",
+      "item": "Dungeon/Stocks",
+      "at": ["w/2", "h*0.42"],
+      "pad": 0.55,
+      "with": [{"item": "Dungeon/Ball and Chain", "at": [0.65, 0.35], "scale": 0.7, "loose": true}]
+    },
+    {
+      "id": "pro",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Furniture/Desk",
+      "at": ["w*0.23", "h*0.4"],
+      "turn": -90,
+      "pad": 0.1,
+      "scale": 0.9,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.08, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Letters", "at": [0.2, 0], "scale": 0.8}
+      ]
+    },
+    {
+      "id": "def",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Furniture/Desk",
+      "at": ["w*0.77", "h*0.4"],
+      "turn": 90,
+      "pad": 0.1,
+      "scale": 0.9,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.08, "color": "$cloth"},
+        {"item": "Magic and Alchemy/Open Scroll", "at": [0.1, 0], "scale": 0.7}
+      ]
+    },
+    {
+      "id": "pub",
+      "where": "grid",
+      "item": "Essentials/Bench",
+      "in": [0.7, "h*0.57", "w-1.4", "h*0.36"],
+      "cell": [2.2, 1.05],
+      "aisle": 1.8,
+      "chance": "benches/100",
+      "turn": 180
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Armor Stand",
+        "Tavern and Treasure/Scroll Rack",
+        "Variants/Bookshelf (Dark)",
+        "Stone and Fountains/Statue"
+      ],
+      "side": ["w", "e"],
+      "count": "2+floor(h/4)",
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "4+floor(area/50)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

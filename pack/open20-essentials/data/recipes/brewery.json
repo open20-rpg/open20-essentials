@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "brewery",
+  "name": {"es": "Cervecería", "en": "Brewery"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["cerveza", "barriles", "destileria", "beer", "ale", "distillery", "building"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "brick",
+      "options": [
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "dwarven", "name": {"es": "Enana", "en": "Dwarven"}},
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "kegs",
+      "type": "number",
+      "name": {"es": "Barriles (%)", "en": "Barrels (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    }
+  ],
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"brick": "Grey Brick Floor", "dwarven": "Granite Slabs", "wood": "Oak Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"brick": "Orange Brick Wall", "dwarven": "Large Grey Blocks", "wood": "Dark Log Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"brick": "Barn Door Open", "dwarven": "Dwarven Double Door", "wood": "Barn Door Open"}
+      },
+      "side": "s",
+      "at": "w*0.7",
+      "clear": 1.5
+    },
+    {"item": "Barred Window", "side": "n", "every": 4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.05", "h*0.26", "w*0.48", "h*0.38"]},
+      "asset": "Grey Flagstones",
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"brick": "Brown Clay Tiles", "dwarven": "Dark Stone Slabs", "wood": "Cedar Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "vats",
+      "where": "grid",
+      "item": "Shops and Graveyard/Soup Cauldron",
+      "in": ["w*0.05", "h*0.26", "w*0.48", "h*0.38"],
+      "cell": [1.75, 1.6],
+      "scale": 1.75,
+      "pad": 0.1,
+      "light": {"range": 3.6, "intensity": 0.53, "color": "#ff9c4a"}
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Keg",
+      "side": "n",
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "kegs/100",
+      "scale": 1.05
+    },
+    {
+      "where": "wall",
+      "item": "Essentials/Barrel",
+      "side": "e",
+      "count": "fill",
+      "pad": 0.02,
+      "chance": "kegs/110"
+    },
+    {
+      "id": "st",
+      "where": "grid",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Storage and Kitchen/Grain Sack"],
+      "in": ["w*0.6", "h*0.3", "w*0.27", "h*0.3"],
+      "cell": [1, 0.95],
+      "pack": true,
+      "chance": "kegs/110",
+      "jitter": 6
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Oven",
+      "side": "w",
+      "align": "start",
+      "front": 0.6,
+      "light": {"range": 4.6, "intensity": 0.62, "color": "#ff8a3a", "at": [0, 0.4]}
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Dough Table", "Workshop/Workbench"],
+      "side": ["s", "w"],
+      "align": "start",
+      "front": 0.5,
+      "with": [
+        {"item": "Tavern and Treasure/Tankards", "at": [-0.4, 0]},
+        {"item": "Tavern and Treasure/Pewter Mug", "at": [0.1, 0.1]},
+        {"item": "Shops and Graveyard/Ledger", "at": [0.45, 0], "scale": 0.55}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Bucket",
+        "Town/Ladder"
+      ],
+      "side": "any",
+      "count": "3+floor(area/22)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Nature/Puddle",
+        "Tavern and Treasure/Spilled Ale",
+        "Farm and Harbor/Black Cat"
+      ],
+      "count": "1+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.56, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

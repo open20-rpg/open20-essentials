@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "music-room",
+  "name": {"es": "Sala de música", "en": "Music room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["arpa", "baile", "concierto", "harp", "ballroom", "bard"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "noble",
+      "options": [
+        {"id": "noble", "name": {"es": "Noble", "en": "Noble"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "warm", "name": {"es": "Cálida", "en": "Warm"}}
+      ]
+    },
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Asientos", "en": "Seats"},
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 14
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"noble": "#7c2434", "blue": "#2f4f87", "warm": "#a0632a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"noble": "Herringbone Walnut 45", "blue": "Parquet", "warm": "Chevron Oak"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"noble": "Rose Marble Wall", "blue": "Sky Plaster Wall", "warm": "Ochre Plaster Wall"}
+  },
+  "openings": [
+    {"item": "Walnut Double Door", "side": "s"},
+    {"when": "windows", "item": "Tied Curtains", "side": "w", "clear": 0, "every": 3},
+    {"when": "windows", "item": "Tied Curtains", "side": "e", "clear": 0, "every": 3}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.2", 0.12, "w*0.6", "h*0.36"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"noble": "#9b3b69", "blue": "#3c6ef9", "warm": "#9b3b69"}}
+    }
+  ],
+  "place": [
+    {
+      "id": "harp",
+      "where": "at",
+      "item": "SRD Tools/Drum",
+      "at": ["w*0.38", "h*0.22"],
+      "scale": 1.35,
+      "turn": 20,
+      "with": [{"item": "Tavern and Treasure/Cushioned Bar Stool", "at": [0.6, 0], "scale": 1.4, "color": "$cloth"}],
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=6",
+      "where": "at",
+      "item": "Tavern and Treasure/Lectern with Book",
+      "at": ["w*0.58", "h*0.26"],
+      "scale": 0.95
+    },
+    {
+      "id": "st",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Essentials/Stool",
+      "at": ["w*0.7", "h*0.18"],
+      "with": [{"item": "Tavern and Treasure/Lute", "at": [0, 0], "turn": 40}]
+    },
+    {
+      "id": "seats",
+      "where": "grid",
+      "item": "Decor and Castle/High-Backed Chair",
+      "in": [1.1, "h*0.5", "w-2.2", "h*0.36"],
+      "cell": [0.95, 1.05],
+      "count": "seats",
+      "turn": 180,
+      "jitter": 5,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Dresser", "Furniture/Cabinet"],
+      "side": ["w", "e"],
+      "align": "center",
+      "front": 0.4,
+      "with": [
+        {"item": ["Tavern and Treasure/Lute", "Tavern and Treasure/Flute"], "at": [-0.2, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0.5, 0],
+          "scale": 0.7,
+          "light": {"range": 3, "intensity": 0.75, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Side Table", "Tavern and Treasure/Books with Bookends"],
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "front": 0.2
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Cave and Ruins/Gold Floor Candelabra"],
+      "corner": "any",
+      "count": 4
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "side": "any",
+      "count": "3+floor(area/35)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.79, "color": "#ffc478"}
+    }
+  ]
+}

@@ -104,7 +104,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -138,7 +138,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -172,7 +172,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -206,7 +206,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -240,7 +240,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -274,7 +274,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -308,7 +308,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -342,7 +342,7 @@
       "with": [
         {
           "item": "Storage and Kitchen/Candle",
-          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
@@ -363,7 +363,7 @@
       "side": "w",
       "align": "center",
       "front": 0.9,
-      "light": {"range": 6, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+      "light": {"range": 6, "intensity": 0.89, "color": "#ff9c4a", "at": [0, 0.4]}
     },
     {
       "where": "near",
@@ -395,7 +395,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.7, 0],
-          "light": {"range": 3, "intensity": 0.85, "color": "#ffb45c"}
+          "light": {"range": 3, "intensity": 0.63, "color": "#ffb45c"}
         }
       ]
     },
@@ -421,18 +421,13 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.05, 0],
-          "light": {"range": 2.8, "intensity": 0.8, "color": "#ffb45c"}
+          "light": {"range": 2.8, "intensity": 0.59, "color": "#ffb45c"}
         }
       ]
     },
     {
       "where": "wall",
-      "item": [
-        "Decor and Castle/Coat Rack",
-        "Essentials/Barrel",
-        "Essentials/Potted Plant",
-        "Tavern and Treasure/Menu Board"
-      ],
+      "item": ["Decor and Castle/Coat Rack", "Essentials/Barrel", "Essentials/Potted Plant"],
       "in": "hall",
       "side": ["s", "w", "e"],
       "count": "2+floor(w/6)",
@@ -446,7 +441,7 @@
       "side": ["s", "w", "n"],
       "count": "2+floor(w/6)",
       "align": "random",
-      "light": {"range": 3.8, "intensity": 0.9, "color": "#ff9c4a", "at": [0, 0.2]}
+      "light": {"range": 3.8, "intensity": 0.67, "color": "#ff9c4a", "at": [0, 0.2]}
     }
   ]
 }

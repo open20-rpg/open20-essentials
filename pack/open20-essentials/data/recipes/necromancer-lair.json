@@ -1,0 +1,182 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "necromancer-lair",
+  "name": {"es": "Guarida del nigromante", "en": "Necromancer's lair"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["muertos", "ritual", "lich", "undead", "ritual", "dark magic"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "violet", "name": {"es": "Violeta", "en": "Violet"}},
+        {"id": "blood", "name": {"es": "Sangre", "en": "Blood"}}
+      ]
+    },
+    {
+      "id": "coffins",
+      "type": "number",
+      "name": {"es": "Ataúdes", "en": "Coffins"},
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"green": "#2f4a35", "violet": "#4b2560", "blood": "#6d1f28"}},
+    "glow": {"by": "variant", "cases": {"green": "#8dff8a", "violet": "#c08bff", "blood": "#ff6a5a"}}
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.14"},
+  "floor": "Basalt Ashlar",
+  "wall": {
+    "by": "variant",
+    "cases": {"green": "Mossy Basalt Wall", "violet": "Obsidian Wall", "blood": "Basalt Wall"}
+  },
+  "openings": [{"item": "Ebony Double Door", "side": "s", "clear": 1.5}],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w*0.42-min(w,h)*0.26", "h*0.52-min(w,h)*0.26", "min(w,h)*0.52", "min(w,h)*0.52"]
+      },
+      "asset": "Slate Slabs",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": "Magic and Alchemy/Summoning Circle",
+      "flat": true,
+      "at": ["w*0.42", "h*0.52"],
+      "scale": "min(w,h)*0.24",
+      "color": "$glow"
+    },
+    {
+      "id": "alt",
+      "where": "at",
+      "item": "Stone and Fountains/Sacrificial Altar",
+      "at": ["w*0.42", "h*0.52"],
+      "scale": 1.35,
+      "pad": 0.4,
+      "light": {"range": 5.5, "intensity": 0.92, "color": "$glow"},
+      "with": [{"item": "Dungeon/Skeleton", "at": [0, 0], "turn": 90, "scale": 0.75}]
+    },
+    {
+      "where": "ring",
+      "item": ["Magic and Alchemy/Skull Candle", "Magic and Alchemy/Candle Cluster"],
+      "count": 6,
+      "at": ["w*0.42", "h*0.52"],
+      "radius": "min(w,h)*0.235",
+      "face": "none",
+      "scale": 1.1,
+      "light": {"range": 1.8, "intensity": 0.44, "color": "$glow"}
+    },
+    {
+      "id": "cof",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Open Coffin",
+        "Shops and Graveyard/Coffin with Skeleton",
+        "Shops and Graveyard/Coffin"
+      ],
+      "side": ["w", "n"],
+      "count": "coffins",
+      "align": "spread",
+      "front": 0.2
+    },
+    {
+      "where": "wall",
+      "item": "Magic and Alchemy/Alchemy Table",
+      "side": "e",
+      "align": "center",
+      "front": 0.7,
+      "light": {"range": 3.4, "intensity": 0.7, "color": "$glow"},
+      "with": [
+        {"item": "Shops and Graveyard/Skull and Bones", "at": [-0.5, 0], "scale": 0.7},
+        {"item": "Essentials/Stool", "side": "front"}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Tall Bookcase",
+        "Tavern and Treasure/Specimen Jars",
+        "Furniture/Potion Shelf",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "side": ["e", "n"],
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "tall": true,
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": ["Magic and Alchemy/Bubbling Cauldron", "Dungeon/Hanging Cage", "Stone and Fountains/Statue"],
+      "side": ["s", "e"],
+      "count": 2,
+      "align": "random",
+      "light": {"range": 2.6, "intensity": 0.53, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": ["Shops and Graveyard/Bone Pile", "Dungeon/Skull Pile", "Cave and Ruins/Stalagmite Cluster"],
+      "corner": "any",
+      "count": 4,
+      "scale": 1.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Scatter 2",
+        "Shops and Graveyard/Skull and Bones",
+        "Dungeon/Skeleton",
+        "Magic and Alchemy/Spellbook",
+        "Magic and Alchemy/Open Scroll"
+      ],
+      "count": "2+floor(area/24)",
+      "edge": 1.2,
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Blood Splatter", "Dungeon/Blood Stain"],
+      "count": "1+floor(area/45)",
+      "flat": true,
+      "jitter": 180
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "green": "Cave and Ruins/Green Fire Brazier",
+          "violet": "Cave and Ruins/Purple Fire Brazier",
+          "blood": "Cave and Ruins/Brazier"
+        }
+      },
+      "side": "any",
+      "count": "3+floor(area/40)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.84, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

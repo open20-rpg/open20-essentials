@@ -1,0 +1,158 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "training-yard",
+  "name": {"es": "Patio de entrenamiento", "en": "Training yard"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["armas", "arqueria", "soldados", "archery", "soldiers", "barracks", "yard"],
+  "size": {"default": [13, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "faction",
+      "type": "choice",
+      "name": {"es": "Bando", "en": "Faction"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}}
+      ]
+    },
+    {
+      "id": "dummies",
+      "type": "number",
+      "name": {"es": "Muñecos", "en": "Dummies"},
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "targets",
+      "type": "number",
+      "name": {"es": "Blancos", "en": "Targets"},
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {"id": "fence", "type": "toggle", "name": {"es": "Cerca", "en": "Fence"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "faction", "cases": {"red": "#8f2a2a", "blue": "#2b4f8a", "green": "#3f6b35"}}},
+  "shape": {"type": "rect"},
+  "floor": "Packed Earth",
+  "wall": {"by": "fence", "cases": {"true": "Wood Rail Fence"}},
+  "wallInset": 0.15,
+  "openings": [{"when": "fence", "item": "Farm Gate", "side": "s", "clear": 1.5}],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": [
+          "w*0.3-min(w*0.24,h*0.32)",
+          "h*0.56-min(w*0.24,h*0.32)",
+          "2*min(w*0.24,h*0.32)",
+          "2*min(w*0.24,h*0.32)"
+        ]
+      },
+      "asset": "Sand Floor",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "tg",
+      "where": "wall",
+      "item": "Town/Square Hay Bale",
+      "side": "n",
+      "count": "targets",
+      "align": "spread",
+      "gap": 0.15,
+      "scale": 1.15,
+      "front": 2.2,
+      "with": [{"item": "Weapons and War/Arrows", "at": [0, 0], "scale": 0.45}]
+    },
+    {
+      "id": "dm",
+      "where": "ring",
+      "item": "Weapons and War/Training Dummy",
+      "count": "dummies",
+      "at": ["w*0.3", "h*0.56"],
+      "radius": "min(w*0.24,h*0.32)*0.72",
+      "face": "in",
+      "scale": 1.15,
+      "jitter": 10,
+      "pad": 0.05
+    },
+    {
+      "id": "wr",
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": "e",
+      "count": "1+floor(h/7)",
+      "align": "spread",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Spear Stand",
+        "Shops and Graveyard/Arrow Barrel",
+        "Weapons and War/Armor Stand",
+        "Essentials/Barrel",
+        "Town/Hitching Post"
+      ],
+      "side": ["e", "w", "s"],
+      "count": "3+floor(area/30)",
+      "align": "random",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": "Essentials/Bench",
+      "in": ["w*0.62", "h*0.35", "w*0.3", "h*0.5"],
+      "count": "1+floor(area/70)",
+      "turn": [0, 20],
+      "pad": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Longsword",
+        "Weapons and War/Round Shield (Flat)",
+        "Weapons and War/Bow",
+        "Weapons and War/Arrows",
+        "Weapons and War/Helmet"
+      ],
+      "count": "3+floor(area/26)",
+      "jitter": 180,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {"where": "corner", "item": "Weapons and War/Spear Stand", "corner": "any", "count": 4},
+    {
+      "where": "scatter",
+      "item": ["Town/Square Hay Bale", "Town/Round Hay Bale"],
+      "count": "1+floor(area/50)",
+      "edge": 1.3,
+      "jitter": 40
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Standing Torch",
+      "side": "any",
+      "count": "3+floor(area/50)",
+      "align": "random",
+      "light": {"range": 4.2, "intensity": 0.65, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Grass Tuft"],
+      "count": "floor(area/10)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

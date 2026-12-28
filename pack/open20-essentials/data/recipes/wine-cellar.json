@@ -1,0 +1,141 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "wine-cellar",
+  "name": {"es": "Bodega", "en": "Wine cellar"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["vino", "barricas", "sotano", "wine", "barrels", "basement"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "brick",
+      "options": [
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "vault", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "kegs",
+      "type": "number",
+      "name": {"es": "Barricas (%)", "en": "Casks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": "#6d2b3a"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"brick": "Grey Flagstones", "stone": "Packed Earth", "vault": "Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"brick": "Pale Brick Wall", "stone": "Fieldstone Wall", "vault": "Dark Stone Wall"}
+  },
+  "openings": [{"item": "Wooden Arch", "side": "s", "clear": 1.3}],
+  "place": [
+    {
+      "id": "kegs",
+      "where": "wall",
+      "item": "Storage and Kitchen/Keg",
+      "side": ["n", "w"],
+      "count": "fill",
+      "pad": 0.05,
+      "chance": "kegs/100",
+      "scale": 1.2,
+      "front": 0.3
+    },
+    {
+      "id": "racks",
+      "where": "wall",
+      "item": "Storage and Kitchen/Wine Rack",
+      "side": "e",
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "kegs/100",
+      "front": 0.3
+    },
+    {
+      "id": "isle",
+      "where": "grid",
+      "item": ["Storage and Kitchen/Wine Rack", "Storage and Kitchen/Keg"],
+      "in": [2, "h*0.36", "w-3.6", "h*0.28"],
+      "cell": [1.2, 1],
+      "pack": true,
+      "rows": "floor(h/7)",
+      "chance": "kegs/110",
+      "front": 0.3
+    },
+    {
+      "id": "t",
+      "where": "wall",
+      "item": "Furniture/Square Table",
+      "side": "s",
+      "align": "start",
+      "gap": 0.25,
+      "front": 0.3,
+      "with": [
+        {"item": "Essentials/Stool", "side": ["right", "front"], "count": 1},
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [-0.2, 0]},
+        {"item": "Storage and Kitchen/Goblet", "at": [0.2, 0.15]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.2, -0.2],
+          "light": {"range": 3.8, "intensity": 0.84, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Urn",
+        "Storage and Kitchen/Straw Crate",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": ["s", "e"],
+      "count": "3+floor(area/20)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bottle",
+        "Storage and Kitchen/Wine Bottle",
+        "Farm and Harbor/Rat",
+        "Dungeon/Straw Pile"
+      ],
+      "count": "2+floor(area/24)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/35)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

@@ -122,7 +122,6 @@
       "where": "scatter",
       "item": ["Cave and Ruins/Small Wood Debris", "Nature/Twigs"],
       "count": "floor(area/18)",
-      "solid": false,
       "turn": [0, 360],
       "scale": 0.7
     },
@@ -133,7 +132,7 @@
       "count": "2+floor(area/50)",
       "align": "random",
       "scale": 0.8,
-      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
     }
   ]
 }

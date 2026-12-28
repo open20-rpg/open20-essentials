@@ -66,7 +66,7 @@
         {
           "item": "Storage and Kitchen/Candle",
           "at": [0.6, -0.2],
-          "light": {"range": 3.6, "intensity": 0.95, "color": "#ffb45c"}
+          "light": {"range": 3.6, "intensity": 0.84, "color": "#ffb45c"}
         }
       ]
     },
@@ -116,13 +116,12 @@
       "align": "random",
       "scale": 0.75,
       "solid": false,
-      "light": {"range": 4, "intensity": 0.95, "color": "#ffb45c", "at": [0, 0.1]}
+      "light": {"range": 4, "intensity": 0.84, "color": "#ffb45c", "at": [0, 0.1]}
     },
     {
       "where": "scatter",
       "item": ["Farm and Harbor/Rat", "Cave and Ruins/Small Wood Debris"],
       "count": "1+floor(area/50)",
-      "solid": false,
       "turn": [0, 360]
     }
   ]

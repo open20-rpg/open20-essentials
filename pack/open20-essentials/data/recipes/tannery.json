@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "tannery",
+  "name": {"es": "Curtiduría", "en": "Tannery"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["cuero", "pieles", "leather", "hides", "workshop", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "racks",
+      "type": "number",
+      "name": {"es": "Bastidores", "en": "Racks"},
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "vars": {"cloth": "#8a5a34"},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"wood": "Packed Earth", "stone": "Mixed Cobbles"}},
+  "wall": {"by": "variant", "cases": {"wood": "Weathered Plank Wall", "stone": "Fieldstone Wall"}},
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "clear": 1.6},
+    {"item": "Shuttered Window", "side": "w", "every": 3.6, "clear": 0},
+    {"item": "Shuttered Window", "side": "e", "every": 3.6, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.52", "h*0.3", "w*0.4", "h*0.34"]},
+      "asset": "Grey Flagstones",
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"wood": "Weathered Shingles", "stone": "Grey Thatch"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "vats",
+      "where": "grid",
+      "item": "Shops and Graveyard/Washing Tub",
+      "in": ["w*0.52", "h*0.3", "w*0.4", "h*0.34"],
+      "cell": [1.3, 1.25],
+      "scale": 1.35,
+      "pad": 0.04
+    },
+    {
+      "id": "racks",
+      "where": "wall",
+      "item": "Workshop/Tanning Rack",
+      "side": "n",
+      "count": "racks",
+      "align": "spread",
+      "pad": 0.1,
+      "front": 0.3
+    },
+    {
+      "id": "wb",
+      "where": "at",
+      "item": "Workshop/Workbench",
+      "at": ["w*0.27", "h*0.5"],
+      "pad": 0.3,
+      "with": [
+        {"item": "Weapons and War/Dagger", "at": [-0.5, 0], "turn": 60},
+        {"item": "Camp and Travel/Saddlebags", "at": [0.15, 0], "scale": 0.75},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Saddle",
+        "Shops and Graveyard/Rug Pile",
+        "Shops and Graveyard/Fabric Stack",
+        "Shops and Graveyard/Clothes Rack"
+      ],
+      "side": ["w", "s"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Storage and Kitchen/Water Barrel",
+        "Shops and Graveyard/Salt Fish Barrel",
+        "Essentials/Sack",
+        "Essentials/Crate",
+        "Storage and Kitchen/Bucket"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "scatter",
+      "item": ["Camp and Travel/Sleeping Fur", "Decor and Castle/Wolf Fur Rug", "Decor and Castle/Dark Fur Rug"],
+      "count": "1+floor(area/40)",
+      "jitter": 40,
+      "scale": 0.8,
+      "flat": true
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Puddle", "Shops and Graveyard/Bone Scatter"],
+      "count": "2+floor(area/40)",
+      "flat": true,
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

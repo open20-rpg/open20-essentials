@@ -106,14 +106,12 @@
       "where": "scatter",
       "item": ["Farm and Harbor/Crow", "Farm and Harbor/Chicken"],
       "count": "1+floor(area/50)",
-      "solid": false,
       "turn": [0, 360]
     },
     {
       "where": "scatter",
       "item": ["Nature/Pebbles", "Nature/Grass Tuft"],
       "count": "floor(area/14)",
-      "solid": false,
       "shadow": false,
       "turn": [0, 360],
       "scale": [0.6, 0.9]
