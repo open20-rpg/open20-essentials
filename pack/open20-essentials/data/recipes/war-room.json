@@ -1,0 +1,124 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "war-room",
+  "name": {"es": "Sala de guerra", "en": "War room"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["mapa", "estrategia", "consejo", "map", "council", "strategy"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"red": "Dark Planks", "blue": "Slate Flagstones", "green": "Walnut Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {"item": "Studded Double Door", "side": "s"},
+    {"when": "windows", "item": "Cross Arrow Slit", "side": "n", "every": 2.6, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "rect",
+        "rect": ["w/2-min(2.6,w*0.36)", "h/2-min(2,h*0.34)", "2*min(2.6,w*0.36)", "2*min(2,h*0.34)"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}}
+    }
+  ],
+  "place": [
+    {
+      "id": "map",
+      "where": "at",
+      "item": "Tavern and Treasure/Map Table",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(w/5.5,1,1.7)",
+      "light": {"range": 5, "intensity": 0.44, "color": "#ffb45c"},
+      "pad": 0.05,
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "side": ["back", "front"],
+          "count": 2,
+          "gap": 0.02,
+          "jitter": 8,
+          "color": "$cloth"
+        },
+        {"item": "Essentials/Chair", "side": ["left", "right"], "gap": 0.02, "jitter": 8}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "w",
+      "align": "center",
+      "scale": 0.85,
+      "front": 0.5,
+      "light": {"range": 5, "intensity": 0.48, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": "n",
+      "count": "floor(w/3)",
+      "align": "spread",
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Armor Display",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack",
+        "Tavern and Treasure/Tall Bookcase"
+      ],
+      "side": ["e", "w", "n"],
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "tall": true,
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Cabinet",
+      "side": "s",
+      "align": "start",
+      "with": [
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [-0.3, 0], "scale": 0.8},
+        {"item": "Storage and Kitchen/Goblet", "at": [0.2, 0]}
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": "any",
+      "count": 3,
+      "light": {"range": 3.4, "intensity": 0.42, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Letters", "Magic and Alchemy/Rolled Scroll"],
+      "count": "1+floor(area/30)",
+      "edge": 1,
+      "jitter": 180
+    }
+  ]
+}

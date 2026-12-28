@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "trap-corridor",
+  "name": {"es": "Sala de trampas", "en": "Trap room"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["pasillo", "pinches", "corridor", "spikes", "traps"],
+  "size": {"default": [13, 5], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "mossy", "name": {"es": "Húmeda", "en": "Damp"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "traps",
+      "type": "number",
+      "name": {"es": "Trampas (%)", "en": "Traps (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    },
+    {"id": "victims", "type": "toggle", "name": {"es": "Víctimas", "en": "Victims"}, "default": true}
+  ],
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Dungeon Stone", "mossy": "Mossy Flagstones", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Grey Stone Wall", "mossy": "Mossy Stone Wall", "dark": "Dark Stone Wall"}
+  },
+  "openings": [{"item": "Banded Door", "side": "w"}, {"item": "Iron Rivet Door", "side": "e"}],
+  "place": [
+    {
+      "where": "grid",
+      "item": [
+        "Dungeon/Spike Trap",
+        "Dungeon/Pressure Plate",
+        "Dungeon/Pit Trap",
+        "Dungeon/Floor Grate",
+        "Dungeon/Spike Trap"
+      ],
+      "in": [1.4, 0.5, "w-2.8", "h-1"],
+      "cell": [1.9, 1.6],
+      "chance": "traps/100",
+      "jitter": 4,
+      "flat": false,
+      "shadow": false
+    },
+    {
+      "where": "wall",
+      "item": "Dungeon/Arrow Trap",
+      "side": ["n", "s"],
+      "count": "1+floor(w*traps/500)",
+      "align": "random",
+      "pad": 0.2
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Stone and Fountains/Square Pillar",
+        "Stone and Fountains/Stone Brazier"
+      ],
+      "side": ["n", "s"],
+      "count": "floor(w/4)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "when": "victims",
+      "where": "scatter",
+      "item": [
+        "Dungeon/Skeleton",
+        "Shops and Graveyard/Bone Pile",
+        "Shops and Graveyard/Bone Scatter 2",
+        "Weapons and War/Arrows"
+      ],
+      "count": "1+floor(area/22)",
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Dungeon/Blood Stain",
+        "Cave and Ruins/Cracked Tiles",
+        "Shading and Foliage/Ground Cracks 2",
+        "Cave and Ruins/Scorch Mark"
+      ],
+      "count": "1+floor(area/16)",
+      "flat": true,
+      "jitter": 180
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(w/5)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.84, "color": "#ff9240", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 3,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

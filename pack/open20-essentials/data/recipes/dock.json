@@ -1,0 +1,322 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dock",
+  "name": {"es": "Muelle", "en": "Dock"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["puerto", "barcos", "agua", "harbor", "boats", "water", "pier"],
+  "size": {"default": [12, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "town",
+      "options": [
+        {"id": "town", "name": {"es": "De ciudad", "en": "Town"}},
+        {"id": "fishing", "name": {"es": "De pescadores", "en": "Fishing"}}
+      ]
+    },
+    {
+      "id": "boats",
+      "type": "number",
+      "name": {"es": "Botes", "en": "Boats"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "water",
+      "type": "toggle",
+      "name": {"es": "Dibujar el agua", "en": "Draw the water"},
+      "default": true
+    },
+    {
+      "id": "cargo",
+      "type": "number",
+      "name": {"es": "Carga (%)", "en": "Cargo (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "let": {"q": "h*0.42", "n": "clamp(floor(w/5),1,6)"},
+  "vars": {
+    "cloth": "#2f5f7a",
+    "cargo": {
+      "by": "variant",
+      "cases": {
+        "town": [
+          "Storage and Kitchen/Crate Stack",
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Farm and Harbor/Dock Crates",
+          "Storage and Kitchen/Sack Pile",
+          "Town/Rope Coil"
+        ],
+        "fishing": [
+          "Farm and Harbor/Fish Barrel",
+          "Farm and Harbor/Net Pile",
+          "Farm and Harbor/Lobster Trap",
+          "Farm and Harbor/Fishing Net",
+          "Essentials/Barrel",
+          "Town/Fish Stall"
+        ]
+      }
+    }
+  },
+  "zones": [{"id": "quay", "rect": [0, 0, "w", "q"]}, {"id": "water", "rect": [0, "q", "w", "h-q"]}],
+  "ground": [
+    {
+      "area": "quay",
+      "asset": {"by": "variant", "cases": {"town": "Large Flagstones", "fishing": "Ship Deck"}},
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["(0+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["(1+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["(2+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["(3+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["(4+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["(5+0.5)*w/n-0.65", "q-0.05", 1.3, "(h-q)*0.86"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "paths": [
+    {
+      "when": "water",
+      "asset": "Wide River",
+      "points": [[0, "q+(h-q)/2"], ["w/2", "q+(h-q)/2"], ["w", "q+(h-q)/2"]],
+      "width": "(h-q)*1.12",
+      "layer": -399,
+      "transitionIn": "fade",
+      "transitionOut": "fade"
+    }
+  ],
+  "place": [
+    {
+      "when": "n>=1",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(0+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=1",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(0+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=1",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(0+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "when": "n>=2",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(1+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=2",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(1+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=2",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(1+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "when": "n>=3",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(2+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=3",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(2+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=3",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(2+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "when": "n>=4",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(3+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=4",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(3+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=4",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(3+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "when": "n>=5",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(4+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=5",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(4+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=5",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(4+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "when": "n>=6",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(5+0.5)*w/n-0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=6",
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["(5+0.5)*w/n+0.55", "q+(h-q)*0.8"],
+      "solid": false
+    },
+    {
+      "when": "n>=6",
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["(5+0.5)*w/n+0.5", "q+0.4"],
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {
+      "id": "boats",
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Rowboat",
+        "Farm and Harbor/Green Rowboat",
+        "Farm and Harbor/Small Boat",
+        "Farm and Harbor/Canoe"
+      ],
+      "in": "water",
+      "count": "boats",
+      "jitter": 12,
+      "pad": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "$cargo",
+      "in": "quay",
+      "side": "n",
+      "count": "fill",
+      "pad": 0.15,
+      "chance": "cargo/110",
+      "jitter": 8,
+      "gap": 0.1
+    },
+    {"where": "scatter", "item": "$cargo", "in": "quay", "count": "floor(w*cargo/300)", "jitter": 30},
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Bollard", "Farm and Harbor/Rope Pile", "Farm and Harbor/Anchor"],
+      "in": "quay",
+      "count": "1+floor(w/5)",
+      "jitter": 180,
+      "scale": 0.95
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Life Ring",
+        "Farm and Harbor/Crab",
+        "Farm and Harbor/Oars",
+        "Farm and Harbor/Seaweed"
+      ],
+      "in": "quay",
+      "count": "floor(w/5)",
+      "jitter": 180,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Buoy", "Variants/Lily Pads", "Farm and Harbor/Rocks in Water"],
+      "in": "water",
+      "count": "floor(w/5)",
+      "jitter": 180,
+      "color": "$cloth"
+    }
+  ]
+}

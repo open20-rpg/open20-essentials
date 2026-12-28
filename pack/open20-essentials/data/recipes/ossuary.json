@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "ossuary",
+  "name": {"es": "Osario", "en": "Ossuary"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["huesos", "calaveras", "catacumba", "bones", "skulls", "catacomb", "undead"],
+  "size": {"default": [10, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "old",
+      "options": [
+        {"id": "old", "name": {"es": "Antiguo", "en": "Ancient"}},
+        {"id": "cursed", "name": {"es": "Maldito", "en": "Cursed"}},
+        {"id": "sacred", "name": {"es": "Sagrado", "en": "Sacred"}}
+      ]
+    },
+    {
+      "id": "bones",
+      "type": "number",
+      "name": {"es": "Huesos (%)", "en": "Bones (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {
+    "cloth": "#4a3040",
+    "glow": {"by": "variant", "cases": {"old": "#ffb45c", "cursed": "#8dff8a", "sacred": "#ffd9a0"}}
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.2"},
+  "floor": {"by": "variant", "cases": {"old": "Dungeon Stone", "cursed": "Basalt Ashlar", "sacred": "Slate Slabs"}},
+  "wall": "Bone Wall",
+  "openings": [{"item": "Pointed Stone Arch", "side": "s", "clear": 1.4}],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.22", "h*0.44-min(w,h)*0.22", "min(w,h)*0.44", "min(w,h)*0.44"]
+      },
+      "asset": "Rough Stone",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "old": "Stone and Fountains/Sarcophagus",
+          "cursed": "Stone and Fountains/Sacrificial Altar",
+          "sacred": "Temple/Reliquary"
+        }
+      },
+      "at": ["w/2", "h*0.44"],
+      "scale": {"by": "variant", "cases": {"sacred": 1.9}, "else": 1.2},
+      "pad": 0.35,
+      "light": {"range": 4.5, "intensity": 0.45, "color": "$glow"}
+    },
+    {
+      "where": "ring",
+      "item": "Magic and Alchemy/Skull Candle",
+      "count": 8,
+      "at": ["w/2", "h*0.44"],
+      "radius": "min(w,h)*0.19",
+      "face": "none",
+      "scale": 1.1,
+      "light": {"range": 1.6, "intensity": 0.26, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": "Dungeon/Skull Pile",
+      "side": "any",
+      "count": "fill",
+      "pad": 0.02,
+      "chance": "bones/125",
+      "scale": 1.05,
+      "jitter": 12
+    },
+    {
+      "where": "corner",
+      "item": "Shops and Graveyard/Bone Pile",
+      "corner": "any",
+      "count": 8,
+      "scale": 1.3,
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Coffin with Skeleton",
+        "Shops and Graveyard/Open Coffin",
+        "Storage and Kitchen/Urn"
+      ],
+      "side": ["w", "e", "n"],
+      "count": "1+floor(area/35)",
+      "align": "random",
+      "gap": 0.5
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Dungeon/Skeleton",
+        "Shops and Graveyard/Bone Scatter",
+        "Shops and Graveyard/Bone Scatter 2",
+        "Magic and Alchemy/Bones",
+        "Shops and Graveyard/Skull and Bones"
+      ],
+      "count": "2+floor(area*bones/1500)",
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Floor Candelabra", "Cave and Ruins/Many Candles"],
+      "count": "3+floor(area/28)",
+      "edge": 0.9,
+      "light": {"range": 3.4, "intensity": 0.45, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 3,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

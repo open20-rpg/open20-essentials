@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "cartographer",
+  "name": {"es": "Cartografía", "en": "Cartographer"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["mapas", "navegacion", "globo", "maps", "explorer", "navigation", "shop"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sea",
+      "options": [
+        {"id": "sea", "name": {"es": "Marinera", "en": "Nautical"}},
+        {"id": "scholar", "name": {"es": "Erudita", "en": "Scholarly"}}
+      ]
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true},
+    {
+      "id": "maps",
+      "type": "number",
+      "name": {"es": "Mapas (%)", "en": "Maps (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 75
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"sea": "#2b567c", "scholar": "#6d3a2a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"sea": "Pale Ship Deck", "scholar": "Walnut Planks"}},
+  "wall": {"by": "variant", "cases": {"sea": "Light Plank Wall", "scholar": "Brown Brick Wall"}},
+  "openings": [
+    {"item": "Blue Painted Door", "side": "s"},
+    {"when": "windows", "item": "Round Window", "side": "n", "clear": 0, "every": 2.8},
+    {"when": "windows", "item": "Wide Window", "side": "s", "clear": 0, "at": "w*0.82"}
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {"sea": "Decor and Castle/Blue Oval Rug", "scholar": "Decor and Castle/Oval Rug"}
+      },
+      "flat": true,
+      "at": ["w*0.5", "h*0.5"],
+      "scale": 1.7,
+      "color": "$cloth"
+    },
+    {
+      "id": "map",
+      "where": "at",
+      "item": "Tavern and Treasure/Map Table",
+      "at": ["w*0.5", "h*0.5"],
+      "scale": 1.25,
+      "pad": 0.45,
+      "light": {"range": 4, "intensity": 0.43, "color": "#ffb45c"},
+      "with": [
+        {"item": "Tavern and Treasure/Compass", "at": [-0.7, -0.3], "scale": 0.7},
+        {"item": "Tavern and Treasure/Magnifying Glass", "at": [0.6, 0.3], "scale": 0.6, "turn": 30},
+        {"item": "Essentials/Stool", "side": ["front", "back"], "count": 1, "gap": 0.05}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Scroll Rack",
+      "side": ["n", "w", "e"],
+      "count": "1+floor((w+h)*maps/500)",
+      "align": "random",
+      "front": 0.35,
+      "tall": true
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Study Desk", "Tavern and Treasure/Reading Desk"],
+      "side": "w",
+      "align": "center",
+      "front": 0.7,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front"},
+        {"item": "Magic and Alchemy/Open Scroll", "at": [-0.2, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.1],
+          "light": {"range": 3, "intensity": 0.41, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {"where": "corner", "item": "Decor and Castle/Globe", "corner": ["ne", "se"], "scale": 1.2, "gap": 0.1},
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": "Tavern and Treasure/Telescope",
+      "at": ["w*0.84", "h*0.3"],
+      "jitter": 20
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Bookshelf", "Tavern and Treasure/Tall Bookcase"],
+      "side": ["e", "s"],
+      "count": 2,
+      "align": "random",
+      "front": 0.3,
+      "tall": true
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Rolled Scroll",
+        "Magic and Alchemy/Open Scroll",
+        "Magic and Alchemy/Scroll Pile",
+        "Tavern and Treasure/Letters"
+      ],
+      "count": "2+floor(area*maps/1400)",
+      "jitter": 180,
+      "scale": 0.75
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Anchor",
+        "Essentials/Chest",
+        "Magic and Alchemy/Astrolabe",
+        "Essentials/Barrel",
+        "Town/Rope Coil"
+      ],
+      "side": "any",
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.43, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

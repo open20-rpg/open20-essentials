@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "execution-square",
+  "name": {"es": "Plaza del patíbulo", "en": "Execution square"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["horca", "verdugo", "pueblo", "gallows", "hangman", "town", "justice"],
+  "size": {"default": [12, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "cobble",
+      "options": [
+        {"id": "cobble", "name": {"es": "Empedrada", "en": "Cobbled"}},
+        {"id": "dirt", "name": {"es": "De tierra", "en": "Dirt"}}
+      ]
+    },
+    {
+      "id": "device",
+      "type": "choice",
+      "name": {"es": "Instrumento", "en": "Device"},
+      "default": "gallows",
+      "options": [
+        {"id": "gallows", "name": {"es": "Horca", "en": "Gallows"}},
+        {"id": "block", "name": {"es": "Tajo", "en": "Block"}}
+      ]
+    },
+    {"id": "stocks", "type": "toggle", "name": {"es": "Cepos", "en": "Stocks"}, "default": true}
+  ],
+  "vars": {"cloth": "#5a2a2a"},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.05, "rect": [0, 0, "w", "h"]},
+      "asset": {"by": "variant", "cases": {"cobble": "Cobblestone", "dirt": "Packed Earth"}},
+      "layer": -400
+    },
+    {
+      "area": {
+        "type": "rect",
+        "rect": ["w/2-min(w*0.2,2.6)", "h*0.42-min(h*0.18,2)", "2*min(w*0.2,2.6)", "2*min(h*0.18,2)"]
+      },
+      "asset": "Worn Oak Planks",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {"by": "device", "cases": {"gallows": "Town/Gallows", "block": "Dungeon/Execution Block"}},
+      "at": ["w/2", "h*0.42-0.1"],
+      "scale": {"by": "device", "cases": {"gallows": 1.75}, "else": 1.6},
+      "pad": 0.1
+    },
+    {
+      "where": "at",
+      "item": "Town/Ladder",
+      "at": ["w/2", "h*0.42+min(h*0.18,2)+0.3"],
+      "scale": 0.6,
+      "turn": 0
+    },
+    {
+      "id": "rail",
+      "where": "ring",
+      "item": "Town/Short Fence",
+      "at": ["w/2", "h*0.42"],
+      "count": 10,
+      "radius": "min(w,h)*0.34",
+      "face": "in",
+      "scale": 1
+    },
+    {
+      "when": "stocks",
+      "where": "at",
+      "item": "Dungeon/Stocks",
+      "at": ["w*0.25", "h*0.86"],
+      "scale": 1.05,
+      "turn": -8
+    },
+    {
+      "when": "stocks",
+      "where": "at",
+      "item": "Dungeon/Stocks",
+      "at": ["w*0.75", "h*0.86"],
+      "scale": 1.05,
+      "turn": 8
+    },
+    {
+      "where": "scatter",
+      "item": "Town/Street Lamp",
+      "count": "3+floor(area/45)",
+      "edge": 1,
+      "scale": 1.2,
+      "light": {"range": 3.6, "intensity": 0.62, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": ["Town/Cart", "Dungeon/Hanging Cage", "Town/Broken Cart", "Storage and Kitchen/Crate Stack"],
+      "count": "2+floor(area/60)",
+      "edge": 1.6,
+      "jitter": 30
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Storage and Kitchen/Basket",
+        "Town/Square Hay Bale",
+        "Storage and Kitchen/Bucket"
+      ],
+      "count": "3+floor(area/28)",
+      "edge": 1.6,
+      "jitter": 40
+    },
+    {
+      "where": "scatter",
+      "item": "Farm and Harbor/Crow",
+      "count": "3+floor(area/45)",
+      "turn": [0, 360],
+      "scale": 1.1
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Straw Pile", "Cave and Ruins/Broken Pottery", "Tavern and Treasure/Letters"],
+      "count": "2+floor(area/30)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Leaf", "Nature/Grass Tuft"],
+      "count": "floor(area/10)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

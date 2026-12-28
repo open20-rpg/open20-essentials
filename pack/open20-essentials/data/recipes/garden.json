@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "garden",
+  "name": {"es": "Jardín", "en": "Formal garden"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["flores", "fuente", "setos", "flowers", "hedge", "park"],
+  "size": {"default": [13, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "formal",
+      "options": [
+        {"id": "formal", "name": {"es": "Formal", "en": "Formal"}},
+        {"id": "rose", "name": {"es": "De rosas", "en": "Rose"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Evergreen"}}
+      ]
+    },
+    {
+      "id": "hedge",
+      "type": "toggle",
+      "name": {"es": "Seto alrededor", "en": "Surrounding hedge"},
+      "default": true
+    },
+    {
+      "id": "center",
+      "type": "choice",
+      "name": {"es": "Centro", "en": "Centerpiece"},
+      "default": "fountain",
+      "options": [
+        {"id": "fountain", "name": {"es": "Fuente", "en": "Fountain"}},
+        {"id": "gazebo", "name": {"es": "Glorieta", "en": "Gazebo"}},
+        {"id": "statue", "name": {"es": "Estatua", "en": "Statue"}}
+      ]
+    }
+  ],
+  "vars": {
+    "cloth": "#8a3f5a",
+    "bed": {
+      "by": "variant",
+      "cases": {
+        "formal": [
+          "Decor and Castle/Blue Flower Bed",
+          "Decor and Castle/White Flower Bed",
+          "Decor and Castle/Purple Flower Bed",
+          "Decor and Castle/Yellow Flower Bed"
+        ],
+        "rose": ["Decor and Castle/Red Flower Bed", "Decor and Castle/Flower Bed"],
+        "green": ["Variants/Hedge", "Decor and Castle/Red Flower Bed"]
+      }
+    },
+    "round": {
+      "by": "variant",
+      "cases": {
+        "formal": ["Decor and Castle/Round Flower Bed", "Decor and Castle/Round Yellow Flower Bed"],
+        "rose": "Decor and Castle/Round Red Flower Bed",
+        "green": "Decor and Castle/Large Topiary"
+      }
+    },
+    "mid": {
+      "by": "center",
+      "cases": {
+        "fountain": "Stone and Fountains/Tiered Fountain",
+        "gazebo": "Decor and Castle/Gazebo",
+        "statue": "Temple/Goddess Statue"
+      }
+    },
+    "top": ["Decor and Castle/Topiary Ball", "Decor and Castle/Spiral Topiary", "Decor and Castle/Small Topiary"]
+  },
+  "shape": {"type": "rect"},
+  "floor": "Lawn",
+  "wall": {
+    "by": "hedge",
+    "cases": {
+      "true": {"by": "variant", "cases": {"formal": "Hedge", "rose": "Flowering Hedge", "green": "Dark Hedge"}}
+    }
+  },
+  "wallInset": 0.3,
+  "openings": [{"when": "hedge", "item": "White Picket Gate Open", "side": "s", "clear": 1}],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.75", 0.2, 1.5, "h-0.2"]},
+      "asset": "Cream Flagstones",
+      "outline": true
+    },
+    {
+      "area": {"type": "rect", "rect": [0.2, "h/2-0.75", "w-0.4", 1.5]},
+      "asset": "Cream Flagstones",
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(2.6,h*0.3)", "h/2-min(2.6,h*0.3)", "2*min(2.6,h*0.3)", "2*min(2.6,h*0.3)"]
+      },
+      "asset": "Cream Flagstones",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": "$mid",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)/6.5,0.9,2)",
+      "pad": 0.3
+    },
+    {
+      "when": "h>=8",
+      "where": "ring",
+      "item": "Decor and Castle/Garden Bench",
+      "count": 4,
+      "radius": "min(2.6,h*0.3)-0.35",
+      "from": 45,
+      "face": "in"
+    },
+    {
+      "id": "beds",
+      "where": "grid",
+      "item": "$bed",
+      "in": [0.7, 0.7, "w-1.4", "h-1.4"],
+      "cell": [2.1, 1.75],
+      "aisle": 2,
+      "pack": false,
+      "flat": false,
+      "shadow": false
+    },
+    {"where": "scatter", "item": "$round", "count": "1+floor(area/50)", "edge": 2, "pad": 0.1},
+    {
+      "where": "corner",
+      "item": ["Trees/Blossom Tree", "Trees/Young Tree", "Variants/Oak Tree (Small)"],
+      "corner": "any",
+      "count": 4,
+      "layer": 900,
+      "gap": 0.1,
+      "turn": [0, 360],
+      "pad": -0.5
+    },
+    {"where": "wall", "item": "$top", "side": "any", "count": "4+floor(area/25)", "align": "random"},
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Garden Lantern",
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "light": {"range": 3.4, "intensity": 0.7, "color": "#ffb45c", "outdoor": true}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Birdbath",
+        "Decor and Castle/Sundial",
+        "Decor and Castle/Small Pond",
+        "Decor and Castle/Rose Arch"
+      ],
+      "side": "any",
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "gap": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/White Flowers", "Variants/Pink Flowers", "Nature/Clover", "Nature/Stepping Stone"],
+      "count": "floor(area/10)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "graveyard",
+  "name": {"es": "Cementerio", "en": "Graveyard"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["tumbas", "lapidas", "cemetery", "graves"],
+  "size": {"default": [13, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "kept",
+      "options": [
+        {"id": "kept", "name": {"es": "Cuidado", "en": "Well kept"}},
+        {"id": "haunted", "name": {"es": "Embrujado", "en": "Haunted"}},
+        {"id": "autumn", "name": {"es": "Otoñal", "en": "Autumnal"}}
+      ]
+    },
+    {
+      "id": "graves",
+      "type": "number",
+      "name": {"es": "Tumbas (%)", "en": "Graves (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {"id": "fence", "type": "toggle", "name": {"es": "Reja", "en": "Fence"}, "default": true},
+    {"id": "mausoleum", "type": "toggle", "name": {"es": "Mausoleo", "en": "Mausoleum"}, "default": true}
+  ],
+  "vars": {
+    "cloth": "#7a2f3a",
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "kept": ["Variants/Oak Tree (Small)", "Trees/Small Pine"],
+        "haunted": ["Trees/Dead Tree", "Variants/Withered Tree", "Variants/Dead Pine"],
+        "autumn": ["Trees/Autumn Tree", "Variants/Orange Autumn Tree", "Variants/Golden Autumn Tree"]
+      }
+    },
+    "stone": {
+      "by": "variant",
+      "cases": {
+        "kept": [
+          "Stone and Fountains/Tombstone",
+          "Shops and Graveyard/Marble Gravestone",
+          "Shops and Graveyard/Rounded Gravestone",
+          "Shops and Graveyard/Cross Gravestone",
+          "Shops and Graveyard/Pointed Gravestone"
+        ],
+        "haunted": [
+          "Shops and Graveyard/Broken Gravestone",
+          "Shops and Graveyard/Dark Gravestone",
+          "Shops and Graveyard/Open Grave",
+          "Shops and Graveyard/Mossy Gravestone",
+          "Stone and Fountains/Cross Grave"
+        ],
+        "autumn": [
+          "Shops and Graveyard/Mossy Gravestone",
+          "Shops and Graveyard/Mossy Cross",
+          "Shops and Graveyard/Celtic Cross",
+          "Shops and Graveyard/Square Gravestone"
+        ]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"kept": "Lawn", "haunted": "Dark Lawn", "autumn": "Lawn"}},
+  "wall": {"by": "fence", "cases": {"true": "Wrought Iron Fence"}},
+  "wallInset": 0.05,
+  "openings": [{"when": "fence", "item": "Spear Gate Open", "side": "s", "clear": 1.2}],
+  "paths": [
+    {
+      "asset": {"by": "variant", "cases": {"haunted": "Dark Gravel Path"}, "else": "Gravel Path"},
+      "points": [["w/2", "h-0.1"], ["w/2", "h*0.6"], ["w/2", "2.6"]],
+      "width": 1.1,
+      "transitionOut": "fade",
+      "transitionIn": "fade"
+    }
+  ],
+  "place": [
+    {
+      "id": "mau",
+      "when": "mausoleum && w>=8",
+      "where": "at",
+      "item": "Shops and Graveyard/Mausoleum Roof",
+      "at": ["w/2", 1.6],
+      "scale": 1.4,
+      "pad": 0.2,
+      "light": {"range": 3.4, "intensity": 0.7, "color": "#ffd08a", "at": [0, 1.1], "outdoor": true}
+    },
+    {
+      "id": "g",
+      "where": "grid",
+      "item": "$stone",
+      "in": [0.8, 0.8, "w-1.6", "h-1.8"],
+      "cell": [1.7, 2.1],
+      "aisle": 1.8,
+      "pack": false,
+      "chance": "graves/100",
+      "jitter": 5,
+      "with": [
+        {
+          "item": [
+            "Nature/White Flowers",
+            "Shops and Graveyard/Grave Candles",
+            "Nature/Red Flowers",
+            "Shops and Graveyard/Flower Wreath"
+          ],
+          "at": [0, 0.75],
+          "scale": 0.6,
+          "chance": 0.35,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "$tree",
+      "corner": "any",
+      "count": 4,
+      "layer": 900,
+      "gap": 0.1,
+      "scale": [0.9, 1.15],
+      "turn": [0, 360],
+      "pad": -0.4
+    },
+    {
+      "when": "!mausoleum && w>=8",
+      "where": "at",
+      "item": "Shops and Graveyard/Angel Statue",
+      "at": ["w/2", 1.6]
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Garden Bench", "Shops and Graveyard/Grave Lantern"],
+      "side": ["w", "e", "n"],
+      "count": "floor((w+h)/8)",
+      "align": "random",
+      "light": {"range": 2.8, "intensity": 0.7, "color": "#ffb45c", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "kept": ["Nature/White Flowers", "Variants/Bush (Small)", "Nature/Grass Tuft"],
+          "haunted": [
+            "Shops and Graveyard/Bone Scatter",
+            "Shops and Graveyard/Dirt Pile",
+            "Variants/Dry Grass Tuft",
+            "Nature/Twigs"
+          ],
+          "autumn": ["Nature/Fallen Leaves", "Nature/Dry Leaves", "Variants/Autumn Bush", "Nature/Leaf"]
+        }
+      },
+      "count": "floor(area/9)",
+      "turn": [0, 360],
+      "scale": [0.6, 0.95]
+    },
+    {
+      "when": "variant=='haunted'",
+      "where": "scatter",
+      "item": "Farm and Harbor/Crow",
+      "count": "1+floor(area/60)",
+      "jitter": 180
+    }
+  ]
+}

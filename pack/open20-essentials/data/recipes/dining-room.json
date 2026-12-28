@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dining-room",
+  "name": {"es": "Comedor", "en": "Dining room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["mesa", "comida", "table", "banquet"],
+  "size": {"default": [9, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "family",
+      "options": [
+        {"id": "family", "name": {"es": "Familiar", "en": "Family"}},
+        {"id": "noble", "name": {"es": "Noble", "en": "Noble"}},
+        {"id": "dark", "name": {"es": "Gótico", "en": "Gothic"}}
+      ]
+    },
+    {"id": "fireplace", "type": "toggle", "name": {"es": "Chimenea", "en": "Fireplace"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor((w-2.6)/2.05), 1, 6)"},
+  "vars": {
+    "floor": {"by": "variant", "cases": {"family": "Oak Planks", "noble": "Parquet", "dark": "Basalt Ashlar"}},
+    "wall": {
+      "by": "variant",
+      "cases": {"family": "Half-Timber, Ochre", "noble": "White Plaster Wall", "dark": "Dark Ashlar Wall"}
+    },
+    "cloth": {"by": "variant", "cases": {"family": "#9a5b32", "noble": "#2f5f7f", "dark": "#6b1f2a"}},
+    "table": {
+      "by": "variant",
+      "cases": {
+        "family": "Essentials/Long Table",
+        "noble": "Furniture/Clothed Table",
+        "dark": "Variants/Long Table (Dark)"
+      }
+    },
+    "chair": {
+      "by": "variant",
+      "cases": {
+        "family": "Essentials/Chair",
+        "noble": "Decor and Castle/High-Backed Chair",
+        "dark": "Decor and Castle/High-Backed Chair"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"family": "Oak Double Door", "noble": "Panelled Double Door", "dark": "Ebony Double Door"}
+      },
+      "side": "s"
+    },
+    {"when": "windows", "item": "Four Pane Window", "side": "n", "every": 3, "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "variant != 'family'",
+      "area": {"type": "rect", "rect": ["w/2-n*1.02-1.1", "h*0.5-1.35", "n*2.04+2.2", 2.7]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"noble": "#3c6ef9", "dark": "#9b3b69"}}
+    }
+  ],
+  "place": [
+    {
+      "id": "table",
+      "where": "grid",
+      "item": "$table",
+      "cols": "n",
+      "rows": 1,
+      "cell": [2.0, 1.1],
+      "pack": true,
+      "color": "$cloth",
+      "margin": 0,
+      "solid": true,
+      "with": [
+        {
+          "item": "$chair",
+          "side": ["front", "back"],
+          "count": 2,
+          "gap": -0.05,
+          "color": "$cloth",
+          "jitter": 6
+        },
+        {
+          "item": [
+            "Storage and Kitchen/Plate of Food",
+            "Storage and Kitchen/Soup Bowl",
+            "Tavern and Treasure/Bread Basket"
+          ],
+          "at": [-0.5, 0.05],
+          "scale": 0.6
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Roast Chicken Platter",
+            "Tavern and Treasure/Ham Platter",
+            "Storage and Kitchen/Fruit Bowl"
+          ],
+          "at": [0.2, -0.05],
+          "scale": 0.7
+        },
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0.72, 0],
+          "scale": 0.7,
+          "light": {"range": 2.6, "intensity": 0.7, "color": "#ffb45c"}
+        },
+        {"item": ["Storage and Kitchen/Goblet", "Storage and Kitchen/Mug"], "top": 0.12, "count": 3}
+      ]
+    },
+    {
+      "when": "fireplace",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "w",
+      "align": "center",
+      "scale": "clamp(h/8,0.7,1)",
+      "front": 0.4,
+      "light": {"range": 5, "intensity": 0.97, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Cabinet", "Furniture/Dresser"],
+      "side": "e",
+      "count": "max(1,floor(h/4))",
+      "align": "spread",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Cabinet", "Storage and Kitchen/Wine Rack", "Tavern and Treasure/Trophy Shelf"],
+      "side": ["s", "n"],
+      "count": "floor(w/5)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Cave and Ruins/Floor Candelabra", "Pots and Vases/Potted Tree"],
+      "corner": "any",
+      "count": 4,
+      "scale": 0.9
+    }
+  ]
+}

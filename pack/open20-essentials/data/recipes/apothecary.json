@@ -1,0 +1,159 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "apothecary",
+  "name": {"es": "Botica", "en": "Apothecary"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["pociones", "herbolario", "potions", "herbalist", "shop", "building"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Herbolario", "en": "Herbalist"}},
+        {"id": "dark", "name": {"es": "Esotérica", "en": "Esoteric"}},
+        {"id": "bright", "name": {"es": "Luminosa", "en": "Bright"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "shelves",
+      "type": "number",
+      "name": {"es": "Estanterías", "en": "Shelves"},
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"green": "Green Painted Planks", "dark": "Ebony Planks", "bright": "Limestone Slabs"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"green": "Half-Timber, Sage", "dark": "Dark Plank Wall", "bright": "White Plaster Wall"}
+    },
+    "glow": {"by": "variant", "cases": {"green": "#9be27a", "dark": "#b98cff", "bright": "#8fd8ff"}},
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "green": "Decor and Castle/Green Round Rug",
+        "dark": "Decor and Castle/Round Patterned Rug",
+        "bright": "Decor and Castle/Blue Oval Rug"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "Green Painted Door", "side": "s"},
+    {"item": "Wide Window", "side": "s", "at": "w*0.17", "clear": 0},
+    {"item": "Four Pane Window", "side": "e", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"green": "Mossy Shingles", "dark": "Purple Slate", "bright": "Blue Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "at",
+      "item": "Shops and Graveyard/Apothecary Counter",
+      "at": ["w/2", "max(2.35,h*0.38)"],
+      "front": 1,
+      "pad": 0.02,
+      "with": [
+        {"item": "Shops and Graveyard/Balance Scale", "at": [-0.45, 0], "scale": 0.55},
+        {"item": "Magic and Alchemy/Mortar and Pestle", "at": [0.2, 0.05]},
+        {"item": "Storage and Kitchen/Potion", "at": [0.6, -0.05], "color": "#3fa86b"},
+        {"item": "Essentials/Stool", "side": "back", "gap": 0.2}
+      ]
+    },
+    {
+      "id": "shelf",
+      "where": "wall",
+      "item": "Furniture/Potion Shelf",
+      "side": "n",
+      "count": "min(shelves,floor((w-0.4)/1.6))",
+      "align": "spread",
+      "tall": true,
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Magic and Alchemy/Ingredient Jars",
+        "Tavern and Treasure/Specimen Jars",
+        "Furniture/Potion Shelf",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "side": ["w", "e"],
+      "count": "shelves-3",
+      "align": "random",
+      "tall": true,
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": "Magic and Alchemy/Alchemy Table",
+      "side": ["w", "e"],
+      "align": "center",
+      "front": 0.6,
+      "light": {"range": 3, "intensity": 0.7, "color": "$glow", "at": [0.4, 0]}
+    },
+    {"where": "wall", "item": "Pots and Vases/Herb Pot", "side": "any", "count": 2, "align": "random"},
+    {
+      "where": "at",
+      "item": "$rug",
+      "flat": true,
+      "at": ["w/2", "h*0.72"],
+      "scale": 0.95,
+      "color": "#6d3f86"
+    },
+    {
+      "where": "corner",
+      "item": "Magic and Alchemy/Bubbling Cauldron",
+      "corner": ["ne", "nw"],
+      "count": 1,
+      "gap": 0.15,
+      "light": {"range": 3.2, "intensity": 0.88, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Herb Pot", "Pots and Vases/Fern Pot", "Pots and Vases/Succulent Pot"],
+      "corner": ["sw", "se"],
+      "scale": 1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Herb Sack",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Herb Pot",
+        "Pots and Vases/Lidded Jar",
+        "Essentials/Crate",
+        "Magic and Alchemy/Skull Candle"
+      ],
+      "side": "any",
+      "count": "2+floor(area/16)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "scale": 0.8,
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

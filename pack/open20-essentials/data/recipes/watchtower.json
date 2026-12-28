@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "watchtower",
+  "name": {"es": "Torre de vigilancia", "en": "Watchtower"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["almenas", "vigia", "torre", "tower", "lookout", "battlements"],
+  "size": {"default": [7, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Gris", "en": "Grey"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {
+      "id": "top",
+      "type": "choice",
+      "name": {"es": "Arriba", "en": "On top"},
+      "default": "fire",
+      "options": [
+        {"id": "fire", "name": {"es": "Almenara", "en": "Beacon"}},
+        {"id": "ballista", "name": {"es": "Balista", "en": "Ballista"}},
+        {"id": "bell", "name": {"es": "Campana", "en": "Bell"}}
+      ]
+    },
+    {
+      "id": "faction",
+      "type": "choice",
+      "name": {"es": "Bando", "en": "Faction"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}}
+      ]
+    }
+  ],
+  "vars": {"cloth": {"by": "faction", "cases": {"red": "#8f2a2a", "blue": "#2b4f8a", "green": "#3f6b35"}}},
+  "shape": {"type": "ellipse"},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Granite Ashlar", "dark": "Basalt Ashlar", "sand": "Sandstone Blocks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"grey": "Grey Battlements", "dark": "Dark Battlements", "sand": "Sandstone Battlements"}
+  },
+  "wallInset": 0.15,
+  "place": [
+    {
+      "id": "fire",
+      "when": "top=='fire'",
+      "where": "at",
+      "item": "Shops and Graveyard/Signal Fire",
+      "at": ["w/2", "h/2"],
+      "scale": 1.5,
+      "pad": 0.5,
+      "light": {"range": 6.5, "intensity": 0.75, "color": "#ff8a3a", "outdoor": true}
+    },
+    {
+      "id": "bal",
+      "when": "top=='ballista'",
+      "where": "at",
+      "item": "Weapons and War/Ballista",
+      "at": ["w/2", "h/2"],
+      "scale": 1.7,
+      "pad": 0.35,
+      "turn": 0
+    },
+    {
+      "id": "bell",
+      "when": "top=='bell'",
+      "where": "at",
+      "item": "Temple/Temple Bell",
+      "at": ["w/2", "h/2"],
+      "scale": 1.7,
+      "pad": 0.35
+    },
+    {"id": "hatch", "where": "at", "item": "Dungeon/Trapdoor", "at": ["w*0.5", "h*0.82"], "pad": 0.1},
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Arrow Barrel",
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Weapons and War/Spear Stand"
+      ],
+      "side": "any",
+      "count": "3+floor(area/14)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "when": "top=='fire'",
+      "where": "wall",
+      "item": "Camp and Travel/Firewood Bundle",
+      "side": "any",
+      "count": 2,
+      "align": "random"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "gap": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=6",
+      "where": "at",
+      "item": "Tavern and Treasure/Telescope",
+      "at": ["w*0.76", "h*0.36"],
+      "turn": 45,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "light": {"range": 3, "intensity": 0.53, "color": "#ff9c4a", "at": [0, 0.2], "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": ["Weapons and War/Arrows", "Town/Rope Coil", "Weapons and War/Bow", "Essentials/Stool"],
+      "count": "2+floor(area/24)",
+      "jitter": 180,
+      "scale": 0.85
+    }
+  ]
+}

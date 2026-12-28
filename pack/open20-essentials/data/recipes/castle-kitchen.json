@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "castle-kitchen",
+  "name": {"es": "Cocina de castillo", "en": "Castle kitchen"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["banquete", "horno", "despensa", "feast", "oven", "pantry", "cook"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}}
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesadas (%)", "en": "Worktables (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Despensa (%)", "en": "Pantry (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"stone": "Large Flagstones", "brick": "Brick Floor"}},
+  "wall": {"by": "variant", "cases": {"stone": "Castle Ashlar Wall", "brick": "Brown Brick Wall"}},
+  "openings": [
+    {"item": "Oak Double Door", "side": "s"},
+    {"item": "Oak Plank Door", "side": "w", "at": "h*0.75"},
+    {"item": "Barred Window", "side": "e", "every": 3, "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "n",
+      "align": "center",
+      "count": "1+floor(w/12)",
+      "scale": 1.2,
+      "front": 0.9,
+      "light": {"range": 5.5, "intensity": 0.7, "color": "#ff8a3a", "at": [0, 0.4]},
+      "with": [{"item": "Storage and Kitchen/Spit Roast", "at": [0, 0.75], "scale": 0.95, "loose": true}]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Oven",
+      "side": "n",
+      "count": 2,
+      "align": "spread",
+      "front": 0.7,
+      "light": {"range": 4, "intensity": 0.7, "color": "#ff8a3a", "at": [0, 0.45]}
+    },
+    {
+      "id": "tb",
+      "where": "grid",
+      "item": ["Essentials/Long Table", "Shops and Graveyard/Dough Table", "Essentials/Long Table"],
+      "in": [1.6, "h*0.38", "w-3.2", "h*0.4"],
+      "cell": [2.9, 1.8],
+      "chance": "tables/100",
+      "pad": 0.08,
+      "with": [
+        {
+          "item": [
+            "Shops and Graveyard/Veggie Board",
+            "Tavern and Treasure/Roast Chicken Platter",
+            "Tavern and Treasure/Bread Basket",
+            "Tavern and Treasure/Ham Platter",
+            "Storage and Kitchen/Bread and Cheese"
+          ],
+          "at": [-0.4, 0],
+          "scale": 0.65
+        },
+        {
+          "item": [
+            "Shops and Graveyard/Cutlery",
+            "Shops and Graveyard/Plate Stack",
+            "Tavern and Treasure/Pie",
+            "Storage and Kitchen/Soup Bowl",
+            "Pots and Vases/Jug"
+          ],
+          "at": [0.45, 0.05],
+          "scale": 0.75,
+          "color": "$cloth"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "side": "e",
+      "align": "center",
+      "front": 0.6,
+      "with": [
+        {"item": "Shops and Graveyard/Plate Stack", "at": [-0.7, 0]},
+        {"item": "Shops and Graveyard/Kettle", "at": [0.1, 0]},
+        {"item": "Shops and Graveyard/Spice Jars", "at": [0.8, 0], "scale": 0.7}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Pantry Shelf",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Shops and Graveyard/Flour Barrel",
+        "Essentials/Crate",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Wine Rack",
+        "Shops and Graveyard/Apple Barrel (Open)"
+      ],
+      "side": ["w", "s", "e"],
+      "count": "fill",
+      "pad": 0.08,
+      "chance": "stock/110",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Pot Rack", "Camp and Travel/Firewood Bundle", "Storage and Kitchen/Sink"],
+      "side": "n",
+      "count": 3,
+      "align": "random"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Bucket",
+        "Farm and Harbor/Cat",
+        "Farm and Harbor/Egg Basket",
+        "Farm and Harbor/Pumpkin"
+      ],
+      "count": "1+floor(area/30)",
+      "edge": 1,
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["e", "w", "s"],
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.68, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

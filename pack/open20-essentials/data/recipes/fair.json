@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "fair",
+  "name": {"es": "Feria", "en": "Fairground"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["circo", "festival", "juegos", "circus", "carnival", "festival", "stage"],
+  "size": {"default": [16, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Roja", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "gold", "name": {"es": "Dorada", "en": "Gold"}}
+      ]
+    },
+    {
+      "id": "stalls",
+      "type": "number",
+      "name": {"es": "Puestos (%)", "en": "Stalls (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#a5322f", "blue": "#2f5f91", "gold": "#c08a2f"}}},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.08, "rect": ["w*0.02", "h*0.02", "w*0.96", "h*0.96"]},
+      "asset": "Packed Earth",
+      "layer": -400
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.2", "h*0.52-min(w,h)*0.2", "min(w,h)*0.4", "min(w,h)*0.4"]
+      },
+      "asset": "Straw Floor",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "stage",
+      "where": "at",
+      "item": "Tavern and Treasure/Bard Stage",
+      "at": ["w/2", "max(1.5,h*0.14)"],
+      "scale": "clamp(w/9,1.2,2.2)",
+      "pad": 0.4,
+      "light": {"range": 4.5, "intensity": 0.32, "color": "#ffd9a0", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "at": ["w/2", "h*0.52"],
+      "scale": 1.1,
+      "pad": 0.4,
+      "light": {"range": 6, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "id": "pub",
+      "where": "ring",
+      "item": "Essentials/Bench",
+      "count": 6,
+      "at": ["w/2", "h*0.52"],
+      "radius": "min(w,h)*0.235",
+      "from": 0,
+      "face": "in",
+      "scale": 0.75
+    },
+    {
+      "id": "s0",
+      "where": "grid",
+      "item": ["Town/Market Stall", "Town/Parasol", "Town/Fruit Stall", "Town/Market Stall"],
+      "in": ["w*0.03", "h*0.24", "w*0.26", "h*0.72"],
+      "cell": [2.8, 2.7],
+      "chance": "stalls/100",
+      "scale": 1.2,
+      "jitter": 8,
+      "with": [
+        {
+          "item": ["Essentials/Barrel", "Essentials/Crate", "Storage and Kitchen/Basket", "Storage and Kitchen/Keg"],
+          "at": [1.05, 0.15],
+          "scale": 0.75,
+          "chance": 0.7
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "s1",
+      "where": "grid",
+      "item": ["Town/Market Stall", "Town/Parasol", "Town/Fruit Stall", "Town/Market Stall"],
+      "in": ["w*0.71", "h*0.24", "w*0.26", "h*0.72"],
+      "cell": [2.8, 2.7],
+      "chance": "stalls/100",
+      "scale": 1.2,
+      "jitter": 8,
+      "with": [
+        {
+          "item": ["Essentials/Barrel", "Essentials/Crate", "Storage and Kitchen/Basket", "Storage and Kitchen/Keg"],
+          "at": [1.05, 0.15],
+          "scale": 0.75,
+          "chance": 0.7
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Bench Table Set",
+        "Tavern and Treasure/Round Table (Ale)",
+        "Tavern and Treasure/Tavern Table (Dice)"
+      ],
+      "in": ["w*0.3", "h*0.72", "w*0.4", "h*0.26"],
+      "count": "2+floor(w/9)",
+      "jitter": 12,
+      "pad": 0.15
+    },
+    {
+      "where": "scatter",
+      "item": ["Town/Covered Wagon", "Camp and Travel/Round Tent"],
+      "count": "1+floor(area/90)",
+      "edge": 1.5,
+      "jitter": 20,
+      "scale": 1.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Town/Round Hay Bale", "Essentials/Crate"],
+      "count": "3+floor(area/35)",
+      "edge": 1.8,
+      "jitter": 30
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Paper Lantern", "Cave and Ruins/Standing Torch"],
+      "count": "5+floor(area/32)",
+      "edge": 1.2,
+      "light": {"range": 3.2, "intensity": 0.32, "color": "#ffc478", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Hand Drum",
+        "Tavern and Treasure/Lute",
+        "Farm and Harbor/Dog",
+        "Farm and Harbor/Chicken",
+        "Tavern and Treasure/Spilled Ale"
+      ],
+      "count": "3+floor(area/45)",
+      "jitter": 180,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Leaf", "Nature/Grass Tuft"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

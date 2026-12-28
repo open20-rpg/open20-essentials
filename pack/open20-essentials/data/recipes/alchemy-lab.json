@@ -1,0 +1,172 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "alchemy-lab",
+  "name": {"es": "Laboratorio alquímico", "en": "Alchemy lab"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["pociones", "alambique", "experimentos", "potions", "alembic", "laboratory"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "crimson", "name": {"es": "Carmesí", "en": "Crimson"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {
+      "id": "mess",
+      "type": "number",
+      "name": {"es": "Desorden (%)", "en": "Mess (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 50
+    }
+  ],
+  "vars": {
+    "cloth": "#5a3a2a",
+    "glow": {"by": "variant", "cases": {"green": "#8dff8a", "crimson": "#ff7a6a", "blue": "#7fc8ff"}},
+    "pot": {"by": "variant", "cases": {"green": "#3fa86b", "crimson": "#b0303a", "blue": "#3a78c0"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"green": "Slate Flagstones", "crimson": "Red Flagstones", "blue": "Blue-Grey Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"green": "Mossy Stone Wall", "crimson": "Dark Red Brick Wall", "blue": "Blue Stone Wall"}
+  },
+  "openings": [
+    {"item": "Iron Rivet Door", "side": "s"},
+    {"item": "Barred Window", "side": "n", "at": "w*0.2", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.27", "h*0.5-min(w,h)*0.27", "min(w,h)*0.54", "min(w,h)*0.54"]
+      },
+      "asset": "Slate Slabs",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "cauldron",
+      "where": "at",
+      "item": "Magic and Alchemy/Bubbling Cauldron",
+      "at": ["w/2", "h/2"],
+      "scale": 1.6,
+      "pad": 0.5,
+      "light": {"range": 5.5, "intensity": 0.97, "color": "$glow"}
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": "Magic and Alchemy/Alchemy Table",
+      "in": [0.8, "h*0.34", "w-1.6", "h*0.32"],
+      "cell": [2.2, 1.4],
+      "aisle": "min(w,h)*0.5",
+      "turn": 0,
+      "front": 0.4,
+      "with": [
+        {"item": "Magic and Alchemy/Alembic", "at": [-0.45, -0.05], "scale": 0.8},
+        {"item": "Magic and Alchemy/Flasks", "at": [0.4, 0], "scale": 0.7},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05, "chance": 0.7}
+      ],
+      "light": {"range": 2.6, "intensity": 0.53, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Furniture/Potion Shelf",
+        "Magic and Alchemy/Ingredient Jars",
+        "Tavern and Treasure/Specimen Jars",
+        "Magic and Alchemy/Alchemy Table",
+        "Tavern and Treasure/Tall Bookcase"
+      ],
+      "side": ["n", "e", "w"],
+      "count": "fill",
+      "pad": 0.1,
+      "chance": 0.8,
+      "front": 0.35,
+      "tall": true,
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": ["Workshop/Kiln", "Storage and Kitchen/Oven"],
+      "side": "w",
+      "align": "end",
+      "front": 0.5,
+      "light": {"range": 4.2, "intensity": 0.88, "color": "#ff8a3a", "at": [0, 0.4]}
+    },
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": "s",
+      "align": "start",
+      "front": 0.6,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front"},
+        {"item": "Magic and Alchemy/Spellbook", "at": [-0.2, 0], "scale": 0.8},
+        {
+          "item": "Magic and Alchemy/Skull Candle",
+          "at": [0.6, 0],
+          "light": {"range": 3, "intensity": 0.75, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Pots and Vases/Herb Pot",
+        "Storage and Kitchen/Water Barrel",
+        "Magic and Alchemy/Green Crystals"
+      ],
+      "side": "any",
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Flasks",
+        "Storage and Kitchen/Potion",
+        "Magic and Alchemy/Scroll Pile",
+        "Magic and Alchemy/Tome Stack",
+        "Cave and Ruins/Broken Pottery",
+        "Magic and Alchemy/Bones"
+      ],
+      "count": "floor(area*mess/900)",
+      "jitter": 180,
+      "scale": 0.8,
+      "color": "$pot"
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Slime Puddle", "Cave and Ruins/Scorch Mark", "Magic and Alchemy/Open Scroll"],
+      "count": "1+floor(area*mess/1600)",
+      "flat": true,
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

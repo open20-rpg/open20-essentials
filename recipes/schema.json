@@ -1,0 +1,539 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "title": "Receta de ambiente de Open20",
+  "description": "Cómo se construye y se amuebla un tipo de ambiente a cualquier tamaño. Las lee Open20 Battle Maps de `data/recipes/` de cada pack; Dungeondraft las ignora.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "format": {"const": 1},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Igual al nombre del archivo. No se cambia: los mapas guardados lo usan."
+    },
+    "name": {"$ref": "#/definitions/text"},
+    "category": {"$ref": "#/definitions/text"},
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Palabras por las que se la encuentra al buscar."
+    },
+    "size": {
+      "type": "object",
+      "properties": {
+        "default": {"$ref": "#/definitions/size"},
+        "min": {"$ref": "#/definitions/size"},
+        "max": {"$ref": "#/definitions/size"}
+      },
+      "additionalProperties": false,
+      "required": ["default", "min", "max"],
+      "description": "[ancho, alto] en casillas."
+    },
+    "props": {"type": "array", "items": {"$ref": "#/definitions/prop"}},
+    "let": {
+      "type": "object",
+      "additionalProperties": {"anyOf": [{"type": "number"}, {"type": "boolean"}, {"type": "string"}]},
+      "description": "Números y condiciones con nombre; cada uno puede usar los anteriores."
+    },
+    "vars": {
+      "type": "object",
+      "description": "Valores con nombre: \"$nombre\" en cualquier parte equivale a ellos."
+    },
+    "shape": {"$ref": "#/definitions/shape"},
+    "floor": {"$ref": "#/definitions/look"},
+    "wall": {"$ref": "#/definitions/look"},
+    "wallInset": {
+      "allOf": [{"$ref": "#/definitions/num"}],
+      "description": "Distancia de la línea de la pared a su cara interior."
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "when": {"$ref": "#/definitions/cond"},
+          "rect": {"$ref": "#/definitions/rect"},
+          "floor": {"$ref": "#/definitions/look"}
+        },
+        "additionalProperties": false,
+        "required": ["id", "rect"]
+      },
+      "description": "Partes del ambiente, para colocar cosas en cada una."
+    },
+    "partitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "when": {"$ref": "#/definitions/cond"},
+          "points": {"type": "array", "items": {"$ref": "#/definitions/point"}, "minItems": 2},
+          "wall": {"$ref": "#/definitions/name"},
+          "color": {"$ref": "#/definitions/color"}
+        },
+        "additionalProperties": false,
+        "required": ["points"]
+      },
+      "description": "Paredes interiores."
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {"$ref": "#/definitions/cond"},
+          "item": {"$ref": "#/definitions/names"},
+          "side": {"enum": ["n", "e", "s", "w"]},
+          "on": {"type": "string", "description": "`id` de una pared interior, en vez de un lado."},
+          "at": {
+            "allOf": [{"$ref": "#/definitions/num"}],
+            "description": "Casillas desde la izquierda o desde arriba; por defecto, centrada."
+          },
+          "count": {"$ref": "#/definitions/num"},
+          "every": {"allOf": [{"$ref": "#/definitions/num"}], "description": "Una cada tantas casillas."},
+          "clear": {
+            "allOf": [{"$ref": "#/definitions/num"}],
+            "description": "Cuánto suelo dejar libre delante (0 en las ventanas)."
+          },
+          "scale": {"$ref": "#/definitions/num"},
+          "shadow": {"type": "boolean"}
+        },
+        "additionalProperties": false,
+        "required": ["item"]
+      },
+      "description": "Puertas y ventanas."
+    },
+    "ground": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {"$ref": "#/definitions/cond"},
+          "area": {
+            "anyOf": [{"type": "string"}, {"$ref": "#/definitions/shape"}],
+            "description": "Una zona o una forma propia. Por defecto, todo el ambiente."
+          },
+          "asset": {"$ref": "#/definitions/name"},
+          "color": {"$ref": "#/definitions/color"},
+          "layer": {"$ref": "#/definitions/num"},
+          "inset": {"$ref": "#/definitions/num"},
+          "outline": {"type": "boolean"},
+          "shadow": {"type": "boolean"},
+          "rotation": {"$ref": "#/definitions/num"}
+        },
+        "additionalProperties": false,
+        "required": ["asset"]
+      },
+      "description": "Alfombras, tarimas y suelos sobre el suelo."
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {"$ref": "#/definitions/cond"},
+          "asset": {"$ref": "#/definitions/name"},
+          "points": {"type": "array", "items": {"$ref": "#/definitions/point"}, "minItems": 2},
+          "width": {"$ref": "#/definitions/num"},
+          "smoothness": {"$ref": "#/definitions/num"},
+          "closed": {"type": "boolean"},
+          "layer": {"$ref": "#/definitions/num"},
+          "shadow": {"type": "boolean"},
+          "transitionIn": {"enum": ["none", "fade", "grow"]},
+          "transitionOut": {"enum": ["none", "fade", "grow"]}
+        },
+        "additionalProperties": false,
+        "required": ["asset", "points"]
+      }
+    },
+    "roof": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "when": {"$ref": "#/definitions/cond"},
+            "style": {"$ref": "#/definitions/name"},
+            "type": {"enum": ["gable", "hip"]},
+            "rect": {"$ref": "#/definitions/rect"},
+            "overhang": {"$ref": "#/definitions/num"}
+          },
+          "additionalProperties": false,
+          "required": ["style"]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "when": {"$ref": "#/definitions/cond"},
+              "style": {"$ref": "#/definitions/name"},
+              "type": {"enum": ["gable", "hip"]},
+              "rect": {"$ref": "#/definitions/rect"},
+              "overhang": {"$ref": "#/definitions/num"}
+            },
+            "additionalProperties": false,
+            "required": ["style"]
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "place": {"type": "array", "items": {"$ref": "#/definitions/place"}}
+  },
+  "additionalProperties": false,
+  "required": ["format", "id", "name", "size"],
+  "definitions": {
+    "var": {
+      "type": "string",
+      "pattern": "^\\$[A-Za-z_]\\w*$",
+      "description": "El valor de una entrada de `vars`: \"$madera\"."
+    },
+    "byProp": {
+      "type": "object",
+      "properties": {"by": {"type": "string"}, "cases": {"type": "object"}, "else": {}},
+      "additionalProperties": false,
+      "required": ["by", "cases"],
+      "description": "Un valor distinto según una propiedad: `cases` tiene uno por cada valor posible; `else`, para los demás."
+    },
+    "text": {
+      "description": "Un texto, o uno por idioma: {\"es\": …, \"en\": …}.",
+      "anyOf": [
+        {"type": "string"},
+        {"type": "object", "additionalProperties": {"type": "string"}, "minProperties": 1}
+      ]
+    },
+    "num": {
+      "description": "Un número (en casillas o grados) o una expresión que lo da: \"floor(w / 3)\". Hay `w`, `h` y `area` del ambiente, sus propiedades y lo definido en `let`; + - * / %, comparaciones, && || !, a ? b : c, y min, max, floor, ceil, round, abs, clamp.",
+      "anyOf": [{"type": "number"}, {"type": "string"}, {"$ref": "#/definitions/byProp"}]
+    },
+    "cond": {
+      "description": "true, false o una expresión: \"roof && w >= 8\", \"variant == 'noble'\".",
+      "anyOf": [{"type": "boolean"}, {"type": "string"}]
+    },
+    "range": {
+      "description": "Un número, o [mínimo, máximo] para elegir uno al azar por elemento.",
+      "anyOf": [
+        {"$ref": "#/definitions/num"},
+        {"type": "array", "items": {"$ref": "#/definitions/num"}, "minItems": 2, "maxItems": 2}
+      ]
+    },
+    "point": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/num"},
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[x, y] en casillas desde la esquina superior izquierda."
+    },
+    "rect": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/num"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, ancho, alto] en casillas."
+    },
+    "color": {
+      "anyOf": [
+        {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        {"$ref": "#/definitions/var"},
+        {"$ref": "#/definitions/byProp"}
+      ]
+    },
+    "name": {
+      "anyOf": [{"type": "string"}, {"$ref": "#/definitions/byProp"}],
+      "description": "Nombre de un asset de este pack, sin extensión: \"Furniture/Desk\" para objetos (grupo/nombre); solo el nombre para suelos, paredes, puertas, caminos, techos y luces."
+    },
+    "names": {
+      "anyOf": [{"$ref": "#/definitions/name"}, {"type": "array", "items": {"$ref": "#/definitions/name"}, "minItems": 1}],
+      "description": "Un asset, o varios para elegir uno al azar cada vez (repetir uno lo hace más frecuente)."
+    },
+    "look": {
+      "anyOf": [
+        {"$ref": "#/definitions/name"},
+        {
+          "type": "object",
+          "properties": {
+            "asset": {"$ref": "#/definitions/names"},
+            "color": {"$ref": "#/definitions/color"},
+            "shadow": {"type": "boolean"}
+          },
+          "additionalProperties": false,
+          "required": ["asset"]
+        }
+      ]
+    },
+    "size": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 2, "maxItems": 2},
+    "prop": {
+      "type": "object",
+      "required": ["id", "name", "type", "default"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_]\\w*$",
+          "not": {"enum": ["w", "h", "area", "true", "false"]}
+        },
+        "name": {"$ref": "#/definitions/text"},
+        "type": {"enum": ["toggle", "number", "choice"]}
+      },
+      "oneOf": [
+        {
+          "properties": {"id": {}, "name": {}, "type": {"const": "toggle"}, "default": {"type": "boolean"}},
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "id": {},
+            "name": {},
+            "type": {"const": "number"},
+            "default": {"type": "number"},
+            "min": {"type": "number"},
+            "max": {"type": "number"},
+            "step": {"type": "number", "exclusiveMinimum": 0}
+          },
+          "required": ["min", "max"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "id": {},
+            "name": {},
+            "type": {"const": "choice"},
+            "default": {"type": "string"},
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {"id": {"type": "string"}, "name": {"$ref": "#/definitions/text"}},
+                "additionalProperties": false,
+                "required": ["id", "name"]
+              }
+            }
+          },
+          "required": ["options"],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Algo que se puede cambiar en el panel de propiedades. Su `id` se usa en las expresiones y en {\"by\": …}. En una elección, la opción \"none\" cuenta como falso."
+    },
+    "light": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "range": {"allOf": [{"$ref": "#/definitions/range"}], "description": "Alcance en casillas."},
+            "intensity": {"$ref": "#/definitions/num"},
+            "color": {"$ref": "#/definitions/color"},
+            "at": {
+              "allOf": [{"$ref": "#/definitions/point"}],
+              "description": "Desde el centro del objeto, en su propio marco."
+            },
+            "style": {"$ref": "#/definitions/name"},
+            "outdoor": {"type": "boolean", "description": "Se sigue viendo con el techo puesto."}
+          },
+          "additionalProperties": false,
+          "required": ["range"]
+        },
+        {"$ref": "#/definitions/var"},
+        {"$ref": "#/definitions/byProp"}
+      ]
+    },
+    "shape": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {"enum": ["rect", "chamfer", "ellipse", "blob", "poly"]},
+            "rect": {
+              "allOf": [{"$ref": "#/definitions/rect"}],
+              "description": "La parte del ambiente que ocupa (por defecto, toda)."
+            },
+            "corner": {"allOf": [{"$ref": "#/definitions/num"}], "description": "chamfer: cuánto se corta de cada esquina."},
+            "roughness": {"allOf": [{"$ref": "#/definitions/num"}], "description": "blob: de 0 (liso) a 0.3 (muy irregular)."},
+            "points": {
+              "type": "array",
+              "items": {"$ref": "#/definitions/point"},
+              "minItems": 3,
+              "description": "poly: sus vértices, en el sentido de las agujas del reloj."
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type"]
+        },
+        {"$ref": "#/definitions/var"},
+        {"$ref": "#/definitions/byProp"}
+      ]
+    },
+    "companion": {
+      "type": "object",
+      "properties": {
+        "when": {"allOf": [{"$ref": "#/definitions/cond"}], "description": "Solo si se cumple."},
+        "item": {"allOf": [{"$ref": "#/definitions/names"}], "description": "Qué se coloca."},
+        "scale": {"$ref": "#/definitions/range"},
+        "turn": {
+          "allOf": [{"$ref": "#/definitions/range"}],
+          "description": "Grados que se gira desde su posición natural (de espaldas a la pared)."
+        },
+        "jitter": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Giro al azar de hasta tantos grados hacia cada lado."
+        },
+        "flip": {"enum": [true, false, "random"]},
+        "color": {"$ref": "#/definitions/color"},
+        "layer": {"$ref": "#/definitions/num"},
+        "shadow": {"type": "boolean"},
+        "blockLight": {"type": "boolean"},
+        "chance": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Probabilidad (0 a 1) de que aparezca cada uno."
+        },
+        "light": {"$ref": "#/definitions/light"},
+        "at": {
+          "allOf": [{"$ref": "#/definitions/point"}],
+          "description": "Desde el centro del objeto principal (x a su derecha, y hacia su frente)."
+        },
+        "side": {
+          "anyOf": [
+            {"enum": ["front", "back", "left", "right"]},
+            {"type": "array", "items": {"enum": ["front", "back", "left", "right"]}, "minItems": 1}
+          ],
+          "description": "En uno o varios de sus lados, mirándolo."
+        },
+        "gap": {"$ref": "#/definitions/num"},
+        "count": {
+          "anyOf": [{"$ref": "#/definitions/num"}, {"const": "fill"}],
+          "description": "Cuántos, o \"fill\" para todos los que entren."
+        },
+        "ring": {"type": "boolean", "description": "Repartidos en círculo a su alrededor."},
+        "top": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Al azar sobre su superficie, a esta distancia del borde."
+        },
+        "loose": {"type": "boolean", "description": "No agranda el lugar que ocupa el conjunto."}
+      },
+      "additionalProperties": false,
+      "required": ["item"],
+      "description": "Algo que acompaña a otro objeto y se mueve con él: sillas de una mesa, una vela encima."
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "when": {"allOf": [{"$ref": "#/definitions/cond"}], "description": "Solo si se cumple."},
+        "item": {"allOf": [{"$ref": "#/definitions/names"}], "description": "Qué se coloca."},
+        "scale": {"$ref": "#/definitions/range"},
+        "turn": {
+          "allOf": [{"$ref": "#/definitions/range"}],
+          "description": "Grados que se gira desde su posición natural (de espaldas a la pared)."
+        },
+        "jitter": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Giro al azar de hasta tantos grados hacia cada lado."
+        },
+        "flip": {"enum": [true, false, "random"]},
+        "color": {"$ref": "#/definitions/color"},
+        "layer": {"$ref": "#/definitions/num"},
+        "shadow": {"type": "boolean"},
+        "blockLight": {"type": "boolean"},
+        "chance": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Probabilidad (0 a 1) de que aparezca cada uno."
+        },
+        "light": {"$ref": "#/definitions/light"},
+        "id": {"type": "string"},
+        "in": {
+          "anyOf": [
+            {"type": "string"},
+            {"$ref": "#/definitions/rect"},
+            {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          ],
+          "description": "Zona (o varias, en orden de preferencia: vale la primera que exista) o rectángulo. Por defecto, \"room\", el ambiente; \"site\" es todo el terreno."
+        },
+        "where": {
+          "enum": ["at", "wall", "corner", "grid", "ring", "scatter", "near"],
+          "description": "at: en un punto. wall: contra las paredes. corner: en las esquinas. grid: en filas. ring: en círculo. scatter: al azar. near: junto a lo que puso otra regla."
+        },
+        "with": {"type": "array", "items": {"$ref": "#/definitions/companion"}},
+        "count": {
+          "anyOf": [{"$ref": "#/definitions/num"}, {"const": "fill"}],
+          "description": "Cuántos, o \"fill\" para todos los que entren."
+        },
+        "pad": {"allOf": [{"$ref": "#/definitions/num"}], "description": "Espacio libre alrededor."},
+        "front": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Espacio libre delante (para pararse, para abrir un cajón)."
+        },
+        "solid": {
+          "type": "boolean",
+          "description": "Ocupa lugar: nada se le encima. Por defecto sí, salvo con `flat`."
+        },
+        "flat": {
+          "type": "boolean",
+          "description": "Va sobre el suelo (alfombras, manchas): debajo de todo, sin sombra y sin ocupar lugar."
+        },
+        "tall": {"type": "boolean", "description": "No se pone delante de las ventanas."},
+        "at": {"$ref": "#/definitions/point"},
+        "side": {
+          "anyOf": [
+            {"const": "any"},
+            {
+              "anyOf": [
+                {"enum": ["n", "e", "s", "w"]},
+                {"type": "array", "items": {"enum": ["n", "e", "s", "w"]}, "minItems": 1}
+              ]
+            }
+          ],
+          "description": "wall: contra qué paredes (en orden de preferencia)."
+        },
+        "align": {
+          "anyOf": [{"enum": ["start", "center", "end", "spread", "random"]}, {"$ref": "#/definitions/num"}],
+          "description": "wall: en qué parte de la pared. Un número va de 0 (izquierda o arriba) a 1."
+        },
+        "gap": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "Separación: de la pared, entre filas o del objeto al que acompaña."
+        },
+        "corner": {
+          "anyOf": [
+            {"const": "any"},
+            {
+              "anyOf": [
+                {"enum": ["nw", "ne", "se", "sw"]},
+                {"type": "array", "items": {"enum": ["nw", "ne", "se", "sw"]}, "minItems": 1}
+              ]
+            }
+          ]
+        },
+        "cell": {"allOf": [{"$ref": "#/definitions/point"}], "description": "grid: tamaño de cada celda."},
+        "cols": {"$ref": "#/definitions/num"},
+        "rows": {"$ref": "#/definitions/num"},
+        "aisle": {"allOf": [{"$ref": "#/definitions/num"}], "description": "grid: ancho del pasillo central."},
+        "margin": {"$ref": "#/definitions/num"},
+        "pack": {"type": "boolean", "description": "grid: filas juntas en vez de repartidas."},
+        "radius": {"$ref": "#/definitions/num"},
+        "from": {"allOf": [{"$ref": "#/definitions/num"}], "description": "ring: ángulo del primero (0 es arriba)."},
+        "face": {"enum": ["in", "out", "none"], "description": "ring y corner: hacia dónde miran."},
+        "density": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "scatter: elementos por casilla, en vez de `count`."
+        },
+        "edge": {
+          "allOf": [{"$ref": "#/definitions/num"}],
+          "description": "scatter: solo a esta distancia de las paredes."
+        },
+        "to": {"type": "string", "description": "near: `id` de la regla junto a la que va."},
+        "by": {
+          "anyOf": [
+            {"enum": ["front", "back", "left", "right"]},
+            {"type": "array", "items": {"enum": ["front", "back", "left", "right"]}, "minItems": 1}
+          ],
+          "description": "near: de qué lado."
+        },
+        "each": {"type": "boolean", "description": "near: junto a cada uno, no solo al primero."}
+      },
+      "additionalProperties": false,
+      "required": ["where", "item"],
+      "description": "Una regla. Se aplican en orden: lo importante primero, que lo de después se acomoda a lo que queda libre."
+    }
+  }
+}

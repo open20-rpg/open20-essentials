@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "museum",
+  "name": {"es": "Museo", "en": "Museum"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["galeria", "reliquias", "exposicion", "gallery", "relics", "exhibition", "collection"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "marble",
+      "options": [
+        {"id": "marble", "name": {"es": "De mármol", "en": "Marble"}},
+        {"id": "natural", "name": {"es": "Naturalista", "en": "Natural history"}}
+      ]
+    },
+    {
+      "id": "pieces",
+      "type": "number",
+      "name": {"es": "Piezas (%)", "en": "Exhibits (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {
+    "cloth": "#7c2434",
+    "piece": {
+      "by": "variant",
+      "cases": {
+        "marble": [
+          "Stone and Fountains/Statue",
+          "Temple/Goddess Statue",
+          "Decor and Castle/Armor Display",
+          "Tavern and Treasure/Ornate Urn",
+          "Cave and Ruins/Statue Head",
+          "Temple/Reliquary",
+          "Tavern and Treasure/Crown on Cushion"
+        ],
+        "natural": [
+          "Shops and Graveyard/Dragon Egg",
+          "Shops and Graveyard/Dragon Skull",
+          "Shops and Graveyard/Sapphire Geode",
+          "Shops and Graveyard/Amethyst Geode",
+          "Cave and Ruins/Large Rock Formation",
+          "Decor and Castle/Globe",
+          "Shops and Graveyard/Egg Nest"
+        ]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"marble": "Long Ashlar", "natural": "Herringbone Oak 45"}},
+  "wall": {"by": "variant", "cases": {"marble": "Marble Wall", "natural": "Green Marble Wall"}},
+  "openings": [
+    {"item": "Bronze Double Door", "side": "s", "clear": 1.5},
+    {"item": "Wide Window", "side": "n", "every": 4.5, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-1", "h*0.5", "2", "h*0.5-0.12"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": "#9b3b69"
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-2", "h*0.42-2", 4, 4]},
+      "asset": {"by": "variant", "cases": {"marble": "Granite Slabs", "natural": "Slate Slabs"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {"marble": "Stone and Fountains/Statue Fountain", "natural": "Shops and Graveyard/Giant Ribcage"}
+      },
+      "at": ["w/2", "h*0.42"],
+      "scale": 1.5,
+      "pad": 0.3,
+      "light": {"range": 4.8, "intensity": 0.79, "color": "#fff0d0"}
+    },
+    {
+      "id": "pieces",
+      "where": "grid",
+      "item": "$piece",
+      "in": [1.3, 1.4, "w-2.6", "h-2.6"],
+      "cell": [1.8, 2.1],
+      "aisle": 4.2,
+      "chance": "pieces/100",
+      "scale": 1.05,
+      "pad": 0.2,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "#fff0d0"},
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Jeweler Display",
+        "Shops and Graveyard/Display Table",
+        "Tavern and Treasure/Specimen Jars",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Trophy Shelf"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "fill",
+      "pad": 0.35,
+      "chance": "pieces/110",
+      "front": 0.4,
+      "with": [],
+      "color": "$cloth"
+    },
+    {"where": "wall", "item": "Decor and Castle/Garden Bench", "side": "s", "count": 2, "align": "spread"},
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Stone and Fountains/Square Pillar"],
+      "corner": "any",
+      "count": 4
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "side": "any",
+      "count": "4+floor(area/40)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.75, "color": "#ffd9a0"}
+    }
+  ]
+}

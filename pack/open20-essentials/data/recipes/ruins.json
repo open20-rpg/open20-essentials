@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "ruins",
+  "name": {"es": "Ruinas", "en": "Ruins"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["abandonado", "templo", "derrumbado", "abandoned", "temple"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "forest",
+      "options": [
+        {"id": "forest", "name": {"es": "En el bosque", "en": "Forest"}},
+        {"id": "desert", "name": {"es": "Desérticas", "en": "Desert"}},
+        {"id": "snow", "name": {"es": "Nevadas", "en": "Snowy"}}
+      ]
+    },
+    {
+      "id": "decay",
+      "type": "number",
+      "name": {"es": "Deterioro (%)", "en": "Decay (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    }
+  ],
+  "vars": {
+    "cloth": "#6b4a34",
+    "pillar": {
+      "by": "variant",
+      "cases": {
+        "forest": [
+          "Stone and Fountains/Round Pillar",
+          "Stone and Fountains/Broken Pillar",
+          "Cave and Ruins/Column Drums"
+        ],
+        "desert": [
+          "Stone and Fountains/Square Pillar",
+          "Stone and Fountains/Broken Pillar",
+          "Cave and Ruins/Column Drums"
+        ],
+        "snow": ["Stone and Fountains/Square Pillar", "Stone and Fountains/Broken Pillar"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "forest": ["Nature/Fern", "Essentials/Bush", "Nature/Vines"],
+        "desert": ["Variants/Dry Grass Tuft", "Variants/Flat Sandstone", "Variants/Sandstone Cluster"],
+        "snow": ["Variants/Snowy Bush", "Variants/Rock (Pale)"]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"forest": "Mossy Flagstones", "desert": "Sandstone Flagstones", "snow": "Rough Stone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"forest": "Mossy Ruins", "desert": "Ruined Sandstone Wall", "snow": "Ruined Stone Wall"}
+  },
+  "wallInset": 0.2,
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"forest": "Broken Arch", "desert": "Sandstone Arch", "snow": "Broken Arch"}
+      },
+      "side": "s",
+      "clear": 1.2
+    },
+    {"item": "Broken Arch", "side": "e", "at": "h*0.4", "clear": 1}
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "forest": "Stone and Fountains/Altar",
+          "desert": "Stone and Fountains/Obelisk",
+          "snow": "Stone and Fountains/Rune Stone"
+        }
+      },
+      "at": ["w/2", "h*0.35"],
+      "scale": 1.4,
+      "pad": 0.3,
+      "color": "#5f7a52"
+    },
+    {
+      "id": "pil",
+      "where": "grid",
+      "item": "$pillar",
+      "in": [1.4, 1.4, "w-2.8", "h-2.8"],
+      "cell": [2.6, 2.6],
+      "aisle": 2.2,
+      "jitter": "decay/3",
+      "scale": 1.1
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Rubble Large", "Cave and Ruins/Rubble Medium"],
+      "side": "any",
+      "count": "2+floor((w+h)*decay/500)",
+      "align": "random"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Rubble",
+        "Cave and Ruins/Statue Head",
+        "Cave and Ruins/Rubble Medium",
+        "Cave and Ruins/Overgrown Rubble",
+        "Cave and Ruins/Broken Pottery",
+        "Shops and Graveyard/Statue Hand"
+      ],
+      "count": "2+floor(area*decay/1400)",
+      "turn": [0, 360]
+    },
+    {"where": "corner", "item": "$bush", "corner": "any", "count": 4, "turn": [0, 360], "scale": [1, 1.3]},
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "count": "2+floor(area/16)",
+      "edge": 1.6,
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shading and Foliage/Ground Cracks 2",
+        "Cave and Ruins/Cracked Tiles",
+        "Shading and Foliage/Ground Cracks 3",
+        "Shading and Foliage/Loose Slabs 3"
+      ],
+      "count": "2+floor(area/22)",
+      "flat": true,
+      "turn": [0, 360],
+      "color": "#8a8476"
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Twigs", "Nature/Grass Tuft"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "tea-house",
+  "name": {"es": "Casa de té", "en": "Tea house"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["oriental", "bambu", "te", "bamboo", "quiet", "zen", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "bamboo",
+      "options": [
+        {"id": "bamboo", "name": {"es": "De bambú", "en": "Bamboo"}},
+        {"id": "garden", "name": {"es": "Verde", "en": "Garden"}},
+        {"id": "red", "name": {"es": "Roja", "en": "Red"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"bamboo": "#3f6d5a", "garden": "#6d8a3a", "red": "#9a2f2a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"bamboo": "Basket Parquet Maple", "garden": "Rushes Floor", "red": "Cherry Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"bamboo": "Bamboo Wall", "garden": "Green Bamboo Wall", "red": "Red Painted Planks"}
+  },
+  "openings": [
+    {"item": "Sliding Wood Door", "side": "s", "clear": 1.4},
+    {"item": "Lattice Window", "side": "w", "every": 3, "clear": 0},
+    {"item": "Lattice Window", "side": "e", "every": 3, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.22", 0.12, "w*0.56", "h*0.3"]},
+      "asset": {"by": "variant", "cases": {"bamboo": "Teak Planks", "garden": "Maple Planks", "red": "Ebony Planks"}},
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"bamboo": "Green Oriental Tiles", "garden": "Blue Oriental Tiles", "red": "Red Oriental Tiles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bar",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w/2", "h*0.17"],
+      "with": [
+        {"item": "Shops and Graveyard/Tea Set", "at": [-0.4, 0], "scale": 0.7},
+        {"item": "Shops and Graveyard/Kettle", "at": [0.35, 0], "scale": 0.8},
+        {"item": "Decor and Castle/White Flower Arrangement", "at": [0.8, 0], "scale": 0.6},
+        {"item": "Decor and Castle/Floor Cushion", "side": "back", "gap": 0.05, "color": "$cloth"}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=9",
+      "where": "at",
+      "item": "Furniture/Folding Screen",
+      "at": ["w*0.29", "h*0.3"],
+      "turn": 90,
+      "scale": 0.75,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=9",
+      "where": "at",
+      "item": "Furniture/Folding Screen",
+      "at": ["w*0.71", "h*0.3"],
+      "turn": 90,
+      "scale": 0.75,
+      "color": "$cloth"
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": "Variants/Square Table (Pale)",
+      "in": [0.4, "h*0.38", "w-0.8", "h*0.56"],
+      "cell": [2.2, 2.1],
+      "aisle": 0.4,
+      "chance": "tables/100",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Decor and Castle/Floor Cushion",
+          "side": ["front", "back", "left", "right"],
+          "count": 1,
+          "gap": 0.03,
+          "jitter": 10,
+          "chance": 0.85,
+          "color": "$cloth"
+        },
+        {"item": "Shops and Graveyard/Tea Set", "at": [0, 0], "scale": 0.55},
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0.3, -0.3],
+          "scale": 0.5,
+          "light": {"range": 2.8, "intensity": 0.55, "color": "#ffcf8a"},
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Potted Tree", "Decor and Castle/Potted Palm"],
+      "corner": "any",
+      "count": 4
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Paper Lantern",
+      "side": "any",
+      "count": "3+floor(area/25)",
+      "align": "random",
+      "light": {"range": 3.4, "intensity": 0.55, "color": "#ffcf8a"},
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Shoe Rack",
+        "Temple/Gong",
+        "Pots and Vases/Lidded Jar",
+        "Pots and Vases/Red Vase",
+        "Furniture/Cabinet"
+      ],
+      "side": ["w", "e", "s"],
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    }
+  ]
+}

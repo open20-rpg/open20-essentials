@@ -1,0 +1,168 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "camp",
+  "name": {"es": "Campamento", "en": "Campsite"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["bosque", "viajeros", "tents", "forest", "camp"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "travelers",
+      "options": [
+        {"id": "travelers", "name": {"es": "Viajeros", "en": "Travelers"}},
+        {"id": "hunters", "name": {"es": "Cazadores", "en": "Hunters"}},
+        {"id": "bandits", "name": {"es": "Bandidos", "en": "Bandits"}}
+      ]
+    },
+    {
+      "id": "tents",
+      "type": "number",
+      "name": {"es": "Carpas", "en": "Tents"},
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "trees",
+      "type": "toggle",
+      "name": {"es": "Árboles alrededor", "en": "Surrounding trees"},
+      "default": true
+    }
+  ],
+  "let": {"r": "min(w,h)/2-1.25"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"travelers": "#7c5a34", "hunters": "#5a6a3a", "bandits": "#5b2b2b"}},
+    "tent": {
+      "by": "variant",
+      "cases": {
+        "travelers": ["Camp and Travel/Ridge Tent", "Camp and Travel/Round Tent"],
+        "hunters": ["Camp and Travel/Lean-to", "Camp and Travel/Ridge Tent"],
+        "bandits": ["Camp and Travel/Round Tent", "Camp and Travel/Tarp Shelter"]
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.16, "rect": ["w*0.1", "h*0.1", "w*0.8", "h*0.8"]},
+      "asset": "Packed Earth",
+      "layer": -400
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "scale": 1.05,
+      "light": {"range": 6.5, "intensity": 0.85, "color": "#ff9c4a"},
+      "pad": 0.35
+    },
+    {
+      "id": "tents",
+      "where": "ring",
+      "item": "$tent",
+      "count": "tents",
+      "radius": "r",
+      "from": 20,
+      "face": "in",
+      "scale": 1.25,
+      "color": "$cloth",
+      "jitter": 10,
+      "pad": 0.05
+    },
+    {
+      "where": "ring",
+      "item": "Camp and Travel/Log Seat",
+      "count": "clamp(tents,2,5)",
+      "radius": 1.55,
+      "from": 55,
+      "face": "in",
+      "jitter": 8
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Camp and Travel/Sleeping Bag",
+        "Camp and Travel/Blanket Roll",
+        "Camp and Travel/Backpack",
+        "Camp and Travel/Sleeping Fur"
+      ],
+      "in": ["w*0.18", "h*0.18", "w*0.64", "h*0.64"],
+      "count": "1+tents",
+      "color": "$cloth",
+      "jitter": 180,
+      "pad": 0.05
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "travelers": [
+            "Camp and Travel/Backpack",
+            "Camp and Travel/Saddlebags",
+            "Storage and Kitchen/Basket",
+            "Camp and Travel/Map on the Ground"
+          ],
+          "hunters": [
+            "Workshop/Tanning Rack",
+            "Weapons and War/Bow",
+            "Weapons and War/Quiver",
+            "Weapons and War/Spear Stand"
+          ],
+          "bandits": [
+            "Tavern and Treasure/Iron Treasure Chest",
+            "Essentials/Crate",
+            "Weapons and War/Weapon Rack",
+            "Tavern and Treasure/Treasure Sack"
+          ]
+        }
+      },
+      "count": "2+floor(area/40)",
+      "in": ["w*0.12", "h*0.12", "w*0.76", "h*0.76"],
+      "jitter": 30,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Camp and Travel/Firewood Bundle", "Workshop/Chopping Block"],
+      "in": ["w*0.12", "h*0.12", "w*0.76", "h*0.76"],
+      "count": 2,
+      "jitter": 40
+    },
+    {
+      "id": "trees",
+      "when": "trees",
+      "where": "scatter",
+      "item": ["Essentials/Tree", "Trees/Forest Tree", "Variants/Oak Tree (Small)", "Trees/Young Tree"],
+      "count": "floor((w+h)*0.42)",
+      "edge": 0.1,
+      "layer": 900,
+      "scale": [0.8, 1.1],
+      "turn": [0, 360],
+      "pad": -0.55
+    },
+    {
+      "when": "trees",
+      "where": "scatter",
+      "item": ["Essentials/Bush", "Nature/Fern", "Essentials/Rock", "Nature/Tall Grass", "Variants/Bush (Small)"],
+      "count": "floor((w+h)*0.6)",
+      "edge": 0.4,
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Pebbles", "Nature/Twigs", "Nature/Clover"],
+      "count": "floor(area/7)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

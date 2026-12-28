@@ -1,0 +1,106 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "apiary",
+  "name": {"es": "Apiario", "en": "Apiary"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["abejas", "miel", "flores", "bees", "honey", "flowers"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "hives",
+      "type": "number",
+      "name": {"es": "Colmenas (%)", "en": "Hives (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {
+      "id": "kind",
+      "type": "choice",
+      "name": {"es": "Tipo", "en": "Kind"},
+      "default": "box",
+      "options": [
+        {"id": "box", "name": {"es": "De cajón", "en": "Box"}},
+        {"id": "skep", "name": {"es": "De paja", "en": "Skep"}}
+      ]
+    },
+    {"id": "fence", "type": "toggle", "name": {"es": "Cerca", "en": "Fence"}, "default": true}
+  ],
+  "vars": {"cloth": "#b8862f"},
+  "shape": {"type": "rect"},
+  "floor": "Lawn",
+  "wall": {"by": "fence", "cases": {"true": "White Picket Fence"}},
+  "wallInset": 0.12,
+  "openings": [{"when": "fence", "item": "White Picket Gate", "side": "s", "clear": 1.3}],
+  "paths": [
+    {
+      "asset": "Stepping Stones",
+      "points": [["w/2", "h"], ["w*0.48", "h*0.6"], ["w/2", "h*0.2"]],
+      "width": 1
+    }
+  ],
+  "place": [
+    {
+      "id": "hv",
+      "where": "grid",
+      "item": {"by": "kind", "cases": {"box": "Farm and Harbor/Beehive Box", "skep": "Farm and Harbor/Straw Skep"}},
+      "in": ["w*0.08", "h*0.12", "w*0.84", "h*0.55"],
+      "cell": [1.45, 1.6],
+      "aisle": 1.6,
+      "chance": "hives/100",
+      "scale": 1.2,
+      "jitter": 5,
+      "pad": 0.05
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Red Flower Bed",
+        "Decor and Castle/Blue Flower Bed",
+        "Decor and Castle/Yellow Flower Bed",
+        "Decor and Castle/White Flower Bed",
+        "Decor and Castle/Purple Flower Bed"
+      ],
+      "side": "any",
+      "count": "fill",
+      "pad": 0.2,
+      "chance": 0.75,
+      "gap": 0.05
+    },
+    {
+      "where": "scatter",
+      "item": ["Essentials/Bench", "Storage and Kitchen/Keg", "Essentials/Barrel", "Essentials/Crate"],
+      "in": ["w*0.08", "h*0.68", "w*0.84", "h*0.2"],
+      "count": "2+floor(w/6)",
+      "jitter": 15,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Jar",
+        "Storage and Kitchen/Bucket",
+        "Variants/Lavender",
+        "Variants/Pink Flower Bush"
+      ],
+      "count": "3+floor(area/18)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Yellow Flowers",
+        "Nature/White Flowers",
+        "Variants/Pink Flowers",
+        "Nature/Clover",
+        "Nature/Blue Flowers"
+      ],
+      "count": "floor(area/4)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

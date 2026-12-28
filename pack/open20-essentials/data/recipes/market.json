@@ -1,0 +1,190 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "market",
+  "name": {"es": "Mercado", "en": "Market square"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["plaza", "puestos", "feria", "stalls", "town", "fair"],
+  "size": {"default": [14, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "town",
+      "options": [
+        {"id": "town", "name": {"es": "De ciudad", "en": "Town"}},
+        {"id": "village", "name": {"es": "De pueblo", "en": "Village"}},
+        {"id": "port", "name": {"es": "Portuario", "en": "Harbor"}}
+      ]
+    },
+    {
+      "id": "stalls",
+      "type": "number",
+      "name": {"es": "Puestos (%)", "en": "Stalls (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {
+      "id": "center",
+      "type": "choice",
+      "name": {"es": "Centro", "en": "Centerpiece"},
+      "default": "fountain",
+      "options": [
+        {"id": "fountain", "name": {"es": "Fuente", "en": "Fountain"}},
+        {"id": "well", "name": {"es": "Pozo", "en": "Well"}},
+        {"id": "statue", "name": {"es": "Estatua", "en": "Statue"}},
+        {"id": "none", "name": {"es": "Nada", "en": "Nothing"}}
+      ]
+    }
+  ],
+  "vars": {
+    "cloth": "#a5432f",
+    "stall": {
+      "by": "variant",
+      "cases": {
+        "town": ["Town/Market Stall", "Town/Fruit Stall", "Shops and Graveyard/Pottery Stall", "Town/Flower Cart"],
+        "village": ["Town/Fruit Stall", "Town/Market Stall", "Town/Produce Crates", "Town/Cart"],
+        "port": ["Town/Fish Stall", "Town/Market Stall", "Town/Fruit Stall", "Town/Fish Stall"]
+      }
+    },
+    "mid": {
+      "by": "center",
+      "cases": {
+        "fountain": "Stone and Fountains/Tiered Fountain",
+        "well": "Essentials/Well",
+        "statue": "Stone and Fountains/Statue Fountain"
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.05, "rect": ["0", "0", "w", "h"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"town": "Cobblestone", "village": "Packed Earth", "port": "Small Flagstones"}
+      },
+      "layer": -400
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "when": "center!='none'",
+      "where": "at",
+      "item": "$mid",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)/7,0.9,1.9)",
+      "pad": 0.8
+    },
+    {
+      "id": "red",
+      "where": "grid",
+      "item": "Town/Market Stall",
+      "in": [0.6, 0.6, "w-1.2", "h-1.2"],
+      "cell": [3.3, 3.1],
+      "chance": "stalls/300",
+      "color": "#a5432f",
+      "scale": 1.2,
+      "jitter": 5,
+      "front": 0.4,
+      "with": [
+        {
+          "item": ["Essentials/Crate", "Storage and Kitchen/Basket", "Storage and Kitchen/Apple Basket"],
+          "at": [-1.15, 0.1],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "id": "blue",
+      "where": "grid",
+      "item": "Town/Market Stall",
+      "in": [0.6, 0.6, "w-1.2", "h-1.2"],
+      "cell": [3.3, 3.1],
+      "chance": "stalls/250",
+      "color": "#2f5f91",
+      "scale": 1.2,
+      "jitter": 5,
+      "front": 0.4,
+      "with": [
+        {
+          "item": ["Essentials/Sack", "Essentials/Barrel", "Town/Produce Crates"],
+          "at": [1.2, 0.1],
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "where": "grid",
+      "item": "$stall",
+      "in": [0.6, 0.6, "w-1.2", "h-1.2"],
+      "cell": [3.3, 3.1],
+      "chance": "stalls/100",
+      "color": "#c08a2f",
+      "scale": 1.2,
+      "jitter": 5,
+      "front": 0.4,
+      "with": [
+        {
+          "item": ["Storage and Kitchen/Basket", "Essentials/Crate", "Storage and Kitchen/Grain Sack"],
+          "at": [1.15, 0],
+          "scale": 0.75,
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": ["Town/Cart", "Town/Covered Wagon", "Town/Wheelbarrow"],
+      "count": "floor(area/70)",
+      "edge": 1,
+      "jitter": 25,
+      "pad": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Storage and Kitchen/Crate Stack",
+        "Town/Produce Crates",
+        "Town/Round Hay Bale"
+      ],
+      "count": "1+floor(area/30)",
+      "edge": 1.6,
+      "jitter": 30,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Decor and Castle/Garden Bench", "Town/Street Lamp", "Town/Signpost", "Town/Flower Cart"],
+      "count": "1+floor(area/45)",
+      "edge": 1.2,
+      "jitter": 5
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Pigeon",
+        "Farm and Harbor/Dog",
+        "Farm and Harbor/Cat",
+        "Farm and Harbor/Chicken",
+        "Tavern and Treasure/Letters"
+      ],
+      "count": "1+floor(area/40)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Leaf", "Nature/Grass Tuft"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

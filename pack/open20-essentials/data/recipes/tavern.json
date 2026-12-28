@@ -1,0 +1,262 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "tavern",
+  "name": {"es": "Taberna", "en": "Tavern"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["bar", "posada", "inn", "pub", "building"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "harbor", "name": {"es": "Portuaria", "en": "Harbor"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "stage", "type": "toggle", "name": {"es": "Escenario", "en": "Stage"}, "default": true},
+    {
+      "id": "crowd",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"bars": "clamp(floor((w-3)/3.05),1,4)", "barw": "bars*3+0.5"},
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"timber": "Wide Oak Boards", "stone": "Large Flagstones", "harbor": "Worn Oak Planks"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"timber": "Timber Frame Wall", "stone": "Fieldstone Wall", "harbor": "Weathered Plank Wall"}
+    },
+    "cloth": {"by": "variant", "cases": {"timber": "#8f3a2a", "stone": "#44603a", "harbor": "#2f5a78"}},
+    "chair": {
+      "by": "variant",
+      "cases": {"timber": "Essentials/Chair", "stone": "Variants/Chair (Dark)", "harbor": "Variants/Chair (Pale)"}
+    },
+    "window": {
+      "by": "variant",
+      "cases": {"timber": "Lattice Window", "stone": "Stone Frame Window", "harbor": "Round Window"}
+    },
+    "meals": [
+      "Storage and Kitchen/Plate of Food",
+      "Storage and Kitchen/Soup Bowl",
+      "Tavern and Treasure/Ham Platter",
+      "Storage and Kitchen/Bread and Cheese"
+    ]
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "zones": [{"id": "bar", "rect": [0, 0, "barw+0.5", 2.35]}, {"id": "hall", "rect": [0, 2.4, "w", "h-2.4"]}],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"timber": "Oak Double Door", "stone": "Studded Double Door", "harbor": "Pine Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"when": "windows", "item": "$window", "side": "s", "every": 3.2, "clear": 0},
+    {"when": "windows", "item": "$window", "side": "e", "every": 3.5, "clear": 0},
+    {"item": "Oak Plank Door", "side": "n", "at": "w-1.4", "when": "w>=10"}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": [0, 0, "barw+0.5", 2.5]},
+      "asset": {
+        "by": "variant",
+        "cases": {"timber": "Walnut Planks", "stone": "Dark Planks", "harbor": "Dark Planks"}
+      },
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"timber": "Brown Clay Tiles", "stone": "Slate", "harbor": "Weathered Shingles"}
+    },
+    "type": "gable",
+    "overhang": 0.45
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Furniture/Bar Counter",
+      "in": ["0.35", 1.55, "barw-0.2", 0.95],
+      "cell": [3, 0.9],
+      "pack": true,
+      "solid": true,
+      "with": [
+        {
+          "item": "Tavern and Treasure/Cushioned Bar Stool",
+          "side": "front",
+          "count": 3,
+          "gap": 0.1,
+          "color": "$cloth"
+        },
+        {
+          "item": ["Tavern and Treasure/Tankards", "Tavern and Treasure/Ale Mug", "Tavern and Treasure/Pewter Mug"],
+          "at": [-0.9, 0]
+        },
+        {"item": "Tavern and Treasure/Keg on Bar", "at": [0.95, -0.05], "scale": 0.7, "chance": 0.5},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.1, 0.05],
+          "light": {"range": 2.6, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Wine Rack",
+        "Storage and Kitchen/Keg",
+        "Shops and Graveyard/Pantry Shelf",
+        "Storage and Kitchen/Wine Rack"
+      ],
+      "in": "bar",
+      "side": "n",
+      "count": "fill",
+      "gap": 0,
+      "scale": 0.8,
+      "tall": true
+    },
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "in": "hall",
+      "side": "w",
+      "align": "center",
+      "front": 1,
+      "scale": 0.95,
+      "light": {"range": 6, "intensity": 1.06, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Bearskin Rug",
+      "to": "fire",
+      "by": "front",
+      "flat": true,
+      "gap": 0.2,
+      "scale": 0.85
+    },
+    {
+      "id": "stage",
+      "when": "stage && area>=100",
+      "where": "wall",
+      "item": "Tavern and Treasure/Bard Stage",
+      "in": "hall",
+      "side": "e",
+      "align": "center",
+      "front": 0.6,
+      "color": "$cloth",
+      "with": [
+        {"item": "Tavern and Treasure/Lute", "at": [0.4, 0], "turn": 30},
+        {"item": "Essentials/Stool", "at": [-0.35, -0.05]}
+      ],
+      "light": {"range": 3.5, "intensity": 0.7, "color": "#ffd08a"}
+    },
+    {
+      "id": "nook",
+      "where": "corner",
+      "item": ["Tavern and Treasure/Tavern Table (Cards)", "Tavern and Treasure/Tavern Table (Dice)"],
+      "in": "hall",
+      "corner": ["se", "sw"],
+      "gap": 0.45,
+      "with": [{"item": "$chair", "side": ["front", "back"], "count": 2, "gap": 0.02, "jitter": 14}]
+    },
+    {
+      "id": "round",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Round Table (Ale)", "Tavern and Treasure/Round Table (Meal)"],
+      "in": "hall",
+      "cell": [3, 2.9],
+      "margin": 0.35,
+      "chance": "crowd/100*0.7",
+      "jitter": 20,
+      "with": [
+        {"item": "$chair", "ring": true, "count": 5, "gap": -0.05, "jitter": 16, "chance": 0.88},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.05, 0.02],
+          "light": {"range": 2.7, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Tavern Table (Ale)", "Tavern and Treasure/Tavern Table (Meal)"],
+      "in": "hall",
+      "cell": [2.7, 2.6],
+      "margin": 0.3,
+      "chance": "crowd/100",
+      "jitter": 6,
+      "with": [
+        {"item": "Essentials/Bench", "side": ["front", "back"], "count": 1, "gap": 0.05, "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.1, -0.1],
+          "light": {"range": 2.7, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["n", "e", "s", "w"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "solid": true,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Storage and Kitchen/Crate Stack"],
+      "in": "hall",
+      "side": "any",
+      "count": "floor(area/45)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Essentials/Potted Plant"],
+      "corner": "any",
+      "count": 3,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Coat Rack",
+      "side": "s",
+      "count": 2,
+      "align": "random",
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Spilled Ale", "Tavern and Treasure/Scattered Coins"],
+      "count": "floor(area/70)",
+      "flat": true,
+      "jitter": 180
+    }
+  ]
+}

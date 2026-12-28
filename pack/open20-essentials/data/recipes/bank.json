@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bank",
+  "name": {"es": "Banco", "en": "Bank"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["oro", "boveda", "dinero", "gold", "vault", "money", "treasury", "building"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "marble",
+      "options": [
+        {"id": "marble", "name": {"es": "De mármol", "en": "Marble"}},
+        {"id": "dwarven", "name": {"es": "Enano", "en": "Dwarven"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "gold",
+      "type": "number",
+      "name": {"es": "Oro (%)", "en": "Gold (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "let": {"d": "h*0.36"},
+  "vars": {"cloth": {"by": "variant", "cases": {"marble": "#234a3a", "dwarven": "#7a2a22"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"marble": "Granite Slabs", "dwarven": "Basalt Ashlar"}},
+  "wall": {"by": "variant", "cases": {"marble": "White Ashlar Wall", "dwarven": "Dark Ashlar Wall"}},
+  "zones": [
+    {"id": "vault", "rect": ["w*0.3", 0, "w*0.7", "d"], "floor": "Iron Plates"},
+    {"id": "office", "rect": [0, 0, "w*0.3", "d"], "floor": "Herringbone Walnut 45"},
+    {"id": "hall", "rect": [0, "d", "w", "h-d"]}
+  ],
+  "partitions": [{"id": "p", "points": [[0, "d"], ["w", "d"]]}, {"id": "q", "points": [["w*0.3", 0], ["w*0.3", "d"]]}],
+  "openings": [
+    {"item": "Bronze Double Door", "side": "s", "clear": 1.5},
+    {"on": "q", "item": "Vault Door", "at": "d*0.55"},
+    {"on": "p", "item": "Walnut Panel Door", "at": "w*0.1", "clear": 0.6},
+    {"item": "Wide Barred Window", "side": "s", "at": "w*0.17", "clear": 0},
+    {"item": "Wide Barred Window", "side": "s", "at": "w*0.83", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.9", "d+3", 1.8, "h-d-3.12"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"marble": "#428488", "dwarven": "#9b3b69"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"marble": "Green Copper", "dwarven": "Lead Roof"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Treasure Chest (Gold Only)",
+        "Tavern and Treasure/Iron Treasure Chest",
+        "Tavern and Treasure/Silver Chest",
+        "Tavern and Treasure/Ornate Chest"
+      ],
+      "in": "vault",
+      "side": ["n", "e"],
+      "count": "fill",
+      "pad": 0.06,
+      "chance": "0.25+gold/140",
+      "light": {"range": 1.8, "intensity": 0.31, "color": "#ffd070"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Gold Bars",
+        "Tavern and Treasure/Gold Pile",
+        "Tavern and Treasure/Coin Stacks",
+        "Tavern and Treasure/Silver Pile",
+        "Tavern and Treasure/Treasure Sack"
+      ],
+      "in": "vault",
+      "count": "floor(area*gold/900)",
+      "jitter": 30
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "in": "vault",
+      "side": ["s", "n"],
+      "count": 2,
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.2]}
+    },
+    {
+      "where": "wall",
+      "item": "Variants/Desk (Dark)",
+      "in": "office",
+      "side": "n",
+      "align": "center",
+      "gap": 0.7,
+      "front": 0.4,
+      "scale": 0.9,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.05, "color": "$cloth"},
+        {"item": "Shops and Graveyard/Ledger", "at": [-0.2, 0], "scale": 0.6},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.55, 0],
+          "light": {"range": 3, "intensity": 0.79, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Scroll Rack", "Variants/Bookshelf (Dark)", "Furniture/Cabinet"],
+      "in": "office",
+      "side": ["w", "s"],
+      "count": 2,
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.8
+    },
+    {
+      "id": "tellers",
+      "where": "grid",
+      "item": "Tavern and Treasure/Study Desk",
+      "in": ["w*0.1", "d+1.7", "w*0.8", 1],
+      "cell": [2.1, 1],
+      "rows": 1,
+      "pack": true,
+      "front": 0.9,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.06, "color": "$cloth"},
+        {"item": "Shops and Graveyard/Balance Scale", "at": [-0.4, 0], "scale": 0.45},
+        {"item": "Tavern and Treasure/Coin Stacks", "at": [0.2, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.15],
+          "light": {"range": 2.6, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "pil",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "in": [0.8, "d+3.1", "w-1.6", "h-d-3.6"],
+      "cell": [2.3, 2.4],
+      "aisle": "w*0.4",
+      "scale": 1.1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Garden Bench",
+        "Decor and Castle/Potted Palm",
+        "Decor and Castle/Armor Display",
+        "Furniture/Sofa"
+      ],
+      "in": "hall",
+      "side": ["w", "e"],
+      "count": "2+floor(h/4)",
+      "align": "spread",
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {"where": "corner", "item": "Decor and Castle/Potted Palm", "in": "hall", "corner": ["sw", "se"]},
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "in": "hall",
+      "side": ["w", "e", "s"],
+      "count": "2+floor(w/5)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.79, "color": "#ffc478"}
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dungeon-storage",
+  "name": {"es": "Depósito de mazmorra", "en": "Dungeon storeroom"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["almacen", "sotano", "cellar", "storage", "basement"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "cellar",
+      "options": [
+        {"id": "cellar", "name": {"es": "Bodega", "en": "Wine cellar"}},
+        {"id": "store", "name": {"es": "Depósito", "en": "Storeroom"}},
+        {"id": "ruined", "name": {"es": "Abandonado", "en": "Abandoned"}}
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Ocupación (%)", "en": "Fullness (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "stuff": {
+      "by": "variant",
+      "cases": {
+        "cellar": [
+          "Essentials/Barrel",
+          "Storage and Kitchen/Keg",
+          "Storage and Kitchen/Wine Rack",
+          "Essentials/Barrel",
+          "Storage and Kitchen/Urn"
+        ],
+        "store": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Storage and Kitchen/Sack Pile",
+          "Essentials/Crate",
+          "Storage and Kitchen/Straw Crate",
+          "Storage and Kitchen/Small Crate",
+          "Shops and Graveyard/Grain Barrel"
+        ],
+        "ruined": [
+          "Dungeon/Broken Barrel",
+          "Essentials/Crate",
+          "Cave and Ruins/Rubble Medium",
+          "Cave and Ruins/Broken Table",
+          "Essentials/Barrel",
+          "Cave and Ruins/Broken Chair"
+        ]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"cellar": "Cobblestone", "store": "Grey Flagstones", "ruined": "Ruined Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"cellar": "Fieldstone Wall", "store": "Grey Stone Wall", "ruined": "Ruined Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"cellar": "Oak Plank Door", "store": "Banded Door", "ruined": "Broken Door"}
+      },
+      "side": "s"
+    }
+  ],
+  "place": [
+    {
+      "where": "wall",
+      "item": "$stuff",
+      "side": ["n", "w", "e"],
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "stock/100",
+      "jitter": 6,
+      "scale": [0.9, 1.05]
+    },
+    {
+      "where": "grid",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "cellar": ["Storage and Kitchen/Keg", "Essentials/Barrel"],
+          "store": ["Storage and Kitchen/Crate Stack", "Storage and Kitchen/Sack Pile"],
+          "ruined": ["Cave and Ruins/Crossed Beams", "Cave and Ruins/Rubble Large"]
+        }
+      },
+      "in": [1.7, 1.8, "w-3.4", "h-3.6"],
+      "cell": [1.75, 1.75],
+      "chance": "stock/140",
+      "jitter": 12
+    },
+    {
+      "where": "wall",
+      "item": "$stuff",
+      "side": "s",
+      "count": "floor(w*stock/200)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.84, "color": "#ff9240", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Small Wood Debris", "Farm and Harbor/Rat", "Cave and Ruins/Rubble Small"],
+      "count": "floor(area/20)",
+      "jitter": 180
+    }
+  ]
+}

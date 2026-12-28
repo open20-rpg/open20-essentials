@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "jeweler",
+  "name": {"es": "Joyería", "en": "Jeweler"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["gemas", "oro", "gems", "shop", "building"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "elegant",
+      "options": [
+        {"id": "elegant", "name": {"es": "Elegante", "en": "Elegant"}},
+        {"id": "dwarven", "name": {"es": "Enana", "en": "Dwarven"}},
+        {"id": "exotic", "name": {"es": "Exótica", "en": "Exotic"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "vault", "type": "toggle", "name": {"es": "Bóveda", "en": "Vault"}, "default": true}
+  ],
+  "let": {"vw": "vault && w>=7 ? 2.6 : 0"},
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"elegant": "Parquet", "dwarven": "Granite Slabs", "exotic": "Sandstone Blocks"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"elegant": "White Brick Wall", "dwarven": "Large Grey Blocks", "exotic": "Sandstone Ashlar Wall"}
+    },
+    "cloth": {"by": "variant", "cases": {"elegant": "#304f86", "dwarven": "#7d2f2f", "exotic": "#7a3f86"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "zones": [
+    {"id": "vaultroom", "when": "vw>0", "rect": [0, 0, "vw", "h"], "floor": "Iron Plates"},
+    {"id": "shop", "rect": ["vw", 0, "w-vw", "h"]}
+  ],
+  "partitions": [{"id": "div", "when": "vw>0", "points": [["vw", 0], ["vw", "h"]]}],
+  "openings": [
+    {"on": "div", "item": "Vault Door", "at": "h*0.4", "when": "vw>0"},
+    {"item": "Cherry Panel Door", "side": "s", "at": "vw+(w-vw)*0.5"},
+    {"item": "Barred Window", "side": "s", "at": "vw+(w-vw)*0.2", "clear": 0},
+    {"item": "Barred Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["vw+0.6", "h*0.5", "w-vw-1.2", "h*0.5-0.4"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"elegant": "#3c6ef9", "dwarven": "#9b3b69", "exotic": "#6c4fe2"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"elegant": "Blue Slate", "dwarven": "Dark Stone Slabs", "exotic": "Gold Scale"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Shops and Graveyard/Jeweler Display",
+      "in": ["vw+0.9", "h*0.36", "w-vw-1.8", 0.9],
+      "cell": [1.55, 0.85],
+      "pack": true
+    },
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "in": "shop",
+      "side": "n",
+      "align": "center",
+      "front": 0.5,
+      "with": [
+        {"item": "Tavern and Treasure/Magnifying Glass", "at": [-0.3, 0.05], "scale": 0.8},
+        {"item": "SRD Tools/Jeweler's Tools", "at": [0.4, 0], "scale": 0.55, "color": "$cloth"}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Treasure Chest",
+      "in": "vaultroom",
+      "side": "w",
+      "align": "center",
+      "front": 0.2,
+      "light": {"range": 2.6, "intensity": 0.62, "color": "#ffe08a"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Gold Bars",
+        "Tavern and Treasure/Coin Stacks",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Tavern and Treasure/Silver Chest",
+        "Tavern and Treasure/Gem Pile",
+        "Tavern and Treasure/Jewelry Box"
+      ],
+      "in": "vaultroom",
+      "side": "any",
+      "count": "3+floor(h/2)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Cabinet", "Tavern and Treasure/Trophy Shelf", "Shops and Graveyard/Jeweler Display"],
+      "in": "shop",
+      "side": ["e", "w"],
+      "count": "2+floor(h/6)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "in": "shop",
+      "corner": ["ne", "nw"],
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c"}
+    },
+    {"where": "corner", "item": "Decor and Castle/Potted Palm", "in": "shop", "corner": "se", "scale": 0.9},
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "shop",
+      "side": ["s", "e"],
+      "count": 2,
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.2, "intensity": 0.79, "color": "#ffb45c"}
+    }
+  ]
+}

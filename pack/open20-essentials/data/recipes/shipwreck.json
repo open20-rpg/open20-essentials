@@ -1,0 +1,138 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "shipwreck",
+  "name": {"es": "Naufragio", "en": "Shipwreck beach"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["playa", "barco", "arena", "beach", "ship", "coast", "sea"],
+  "size": {"default": [15, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sand",
+      "options": [
+        {"id": "sand", "name": {"es": "Playa clara", "en": "Pale beach"}},
+        {"id": "rock", "name": {"es": "Costa rocosa", "en": "Rocky coast"}}
+      ]
+    },
+    {
+      "id": "debris",
+      "type": "number",
+      "name": {"es": "Restos (%)", "en": "Debris (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#8a4a34"},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.08, "rect": [0, 0, "w", "h"]},
+      "asset": "Sand Floor",
+      "color": "#f2e6cc",
+      "layer": -400
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Wide River",
+      "points": [[0, "h*0.14"], ["w/2", "h*0.17"], ["w", "h*0.13"]],
+      "width": "h*0.44",
+      "layer": -399,
+      "transitionIn": "fade",
+      "transitionOut": "fade"
+    }
+  ],
+  "place": [
+    {
+      "id": "ship",
+      "where": "at",
+      "item": "SRD Mounts and Vehicles/Longship",
+      "at": ["w*0.44", "h*0.4"],
+      "turn": 62,
+      "scale": "clamp(min(w*0.045,h*0.055),0.28,1.2)",
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Dungeon/Broken Barrel",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Storage and Kitchen/Crate Stack",
+        "Cave and Ruins/Wood Debris",
+        "Essentials/Chest",
+        "Dungeon/Broken Barrel"
+      ],
+      "in": ["w*0.05", "h*0.4", "w*0.9", "h*0.56"],
+      "count": "3+floor(area*debris/1800)",
+      "jitter": 60
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Torn Cloth",
+        "Cave and Ruins/Small Wood Debris",
+        "Farm and Harbor/Rope Pile",
+        "Farm and Harbor/Oars",
+        "Farm and Harbor/Life Ring",
+        "Farm and Harbor/Anchor"
+      ],
+      "in": ["w*0.05", "h*0.36", "w*0.9", "h*0.6"],
+      "count": "3+floor(area*debris/1800)",
+      "jitter": 180,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {"sand": "Trees/Palm Tree", "rock": ["Farm and Harbor/Coast Rocks", "Variants/Boulder (Large)"]}
+      },
+      "in": ["0", "h*0.62", "w", "h*0.38"],
+      "count": "3+floor(w/5)",
+      "layer": 900,
+      "turn": [0, 360],
+      "pad": -0.55
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Coast Rock",
+        "Farm and Harbor/Coast Rocks",
+        "Farm and Harbor/Coast Rock (Long)",
+        "Farm and Harbor/Coast Rock (Small)"
+      ],
+      "in": ["0", "h*0.3", "w", "h*0.7"],
+      "count": "variant=='rock' ? 4+floor(area/18) : 2+floor(area/45)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Coast Rock in Water", "Farm and Harbor/Rocks in Water", "Farm and Harbor/Seaweed"],
+      "in": ["0", "0", "w", "h*0.24"],
+      "count": "2+floor(w/5)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Crab", "Farm and Harbor/Seaweed", "Dungeon/Skeleton"],
+      "in": ["w*0.05", "h*0.45", "w*0.9", "h*0.5"],
+      "count": "2+floor(area/50)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Variants/Pebble Patch"],
+      "in": [0, "h*0.35", "w", "h*0.62"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

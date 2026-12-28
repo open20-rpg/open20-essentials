@@ -1,0 +1,152 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "clearing",
+  "name": {"es": "Claro del bosque", "en": "Forest clearing"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["arboles", "naturaleza", "trees", "nature", "grove"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "summer",
+      "options": [
+        {"id": "summer", "name": {"es": "Verano", "en": "Summer"}},
+        {"id": "autumn", "name": {"es": "Otoño", "en": "Autumn"}},
+        {"id": "winter", "name": {"es": "Invierno", "en": "Winter"}}
+      ]
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "name": {"es": "Vegetación (%)", "en": "Vegetation (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "id": "center",
+      "type": "choice",
+      "name": {"es": "Centro", "en": "Centerpiece"},
+      "default": "pond",
+      "options": [
+        {"id": "pond", "name": {"es": "Estanque", "en": "Pond"}},
+        {"id": "stump", "name": {"es": "Tocón", "en": "Stump"}},
+        {"id": "boulder", "name": {"es": "Roca", "en": "Boulder"}},
+        {"id": "none", "name": {"es": "Nada", "en": "Nothing"}}
+      ]
+    }
+  ],
+  "vars": {
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "summer": [
+          "Trees/Oak Tree",
+          "Trees/Forest Tree",
+          "Essentials/Tree",
+          "Trees/Wide Oak",
+          "Variants/Oak Tree (Large)"
+        ],
+        "autumn": [
+          "Trees/Autumn Tree",
+          "Variants/Golden Autumn Tree",
+          "Variants/Orange Autumn Tree",
+          "Trees/Crimson Tree"
+        ],
+        "winter": ["Variants/Snowy Pine", "Variants/Snowy Tree", "Variants/Dead Tree 2"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "summer": ["Essentials/Bush", "Nature/Fern", "Variants/Fern 2", "Variants/Bush (Large)", "Nature/Tall Grass"],
+        "autumn": ["Variants/Autumn Bush", "Variants/Crimson Bush", "Nature/Fallen Leaves", "Nature/Dry Leaves"],
+        "winter": ["Variants/Snowy Bush", "Variants/Rock (Pale)", "Variants/Dark Twigs"]
+      }
+    },
+    "mid": {
+      "by": "center",
+      "cases": {
+        "pond": "Stone and Fountains/Garden Pool",
+        "stump": "Trees/Tree Stump",
+        "boulder": "Stone and Fountains/Mossy Boulder"
+      }
+    },
+    "bits": {
+      "by": "variant",
+      "cases": {
+        "summer": [
+          "Nature/White Flowers",
+          "Nature/Clover",
+          "Nature/Grass Tuft",
+          "Nature/Yellow Flowers",
+          "Nature/Pebbles"
+        ],
+        "autumn": ["Nature/Leaf", "Nature/Dry Leaves", "Nature/Pebbles", "Nature/Pine Cone"],
+        "winter": ["Nature/Pebbles", "Nature/Twigs", "Nature/Pine Cone"]
+      }
+    }
+  },
+  "place": [
+    {
+      "id": "mid",
+      "when": "center!='none'",
+      "where": "at",
+      "item": "$mid",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)/6.5,1,2)",
+      "pad": 0.4
+    },
+    {
+      "id": "trees",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "floor((w+h)*density/110)",
+      "edge": 0.6,
+      "layer": 900,
+      "scale": [0.9, 1.2],
+      "turn": [0, 360],
+      "pad": -0.5
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Fallen Log",
+        "Nature/Mossy Log",
+        "Nature/Hollow Log",
+        "Stone and Fountains/Boulder",
+        "Essentials/Rock"
+      ],
+      "count": "1+floor(area/35)",
+      "jitter": 60
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "count": "floor(area*density/700)",
+      "edge": 2.4,
+      "turn": [0, 360],
+      "scale": [0.8, 1.15]
+    },
+    {
+      "when": "variant!='winter'",
+      "where": "scatter",
+      "item": ["Nature/Red Mushrooms", "Nature/Brown Mushrooms"],
+      "count": "floor(area/30)",
+      "edge": 2,
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": "$bits",
+      "count": "floor(area*density/500)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

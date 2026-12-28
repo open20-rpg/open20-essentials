@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "scriptorium",
+  "name": {"es": "Escritorio de copistas", "en": "Scriptorium"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["monjes", "manuscritos", "copistas", "monks", "manuscripts", "scribes"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "monastic",
+      "options": [
+        {"id": "monastic", "name": {"es": "Monástico", "en": "Monastic"}},
+        {"id": "royal", "name": {"es": "Real", "en": "Royal"}}
+      ]
+    },
+    {
+      "id": "desks",
+      "type": "number",
+      "name": {"es": "Escritorios (%)", "en": "Desks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"monastic": "#6b4a2f", "royal": "#27457f"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"monastic": "Limestone Ashlar", "royal": "Herringbone Oak 45"}},
+  "wall": {"by": "variant", "cases": {"monastic": "Limestone Wall", "royal": "White Ashlar Wall"}},
+  "openings": [
+    {"item": "Studded Door", "side": "e"},
+    {"when": "windows", "item": "Wide Stained Glass", "side": "n", "clear": 0, "every": 3.2},
+    {"when": "windows", "item": "Stone Frame Window", "side": "s", "clear": 0, "every": 3.2}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.02", "h/2-0.6", "w*0.96", 1.2]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"monastic": "#85676d", "royal": "#3c6ef9"}}
+    }
+  ],
+  "place": [
+    {
+      "id": "lect",
+      "where": "wall",
+      "item": "Temple/Lectern",
+      "side": "w",
+      "align": "center",
+      "gap": 0.5,
+      "scale": 1.2,
+      "front": 0.5,
+      "light": {"range": 4, "intensity": 0.62, "color": "#ffb45c"}
+    },
+    {
+      "id": "desks",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Reading Desk", "Tavern and Treasure/Study Desk"],
+      "in": ["w*0.16", 0.7, "w*0.8", "h/2-1.5"],
+      "cell": [2.15, 1.75],
+      "chance": "desks/100",
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.02},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.55, -0.2],
+          "light": {"range": 2.6, "intensity": 0.52, "color": "#ffb45c"}
+        },
+        {
+          "item": ["Magic and Alchemy/Open Scroll", "Tavern and Treasure/Open Book"],
+          "at": [-0.1, 0.02],
+          "scale": 0.6
+        }
+      ]
+    },
+    {
+      "id": "desks2",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Reading Desk", "Tavern and Treasure/Study Desk"],
+      "in": ["w*0.16", "h/2+0.8", "w*0.8", "h/2-1.5"],
+      "cell": [2.15, 1.75],
+      "chance": "desks/100",
+      "turn": 180,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.02},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.55, -0.2],
+          "light": {"range": 2.6, "intensity": 0.52, "color": "#ffb45c"}
+        },
+        {
+          "item": ["Magic and Alchemy/Open Scroll", "Tavern and Treasure/Open Book"],
+          "at": [-0.1, 0.02],
+          "scale": 0.6
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Scroll Rack", "Tavern and Treasure/Tall Bookcase", "Essentials/Bookshelf"],
+      "side": ["w", "n", "s", "e"],
+      "count": "3+floor(area/22)",
+      "align": "random",
+      "front": 0.25,
+      "tall": true
+    },
+    {
+      "where": "corner",
+      "item": ["Temple/Tall Candelabrum", "Decor and Castle/Globe"],
+      "corner": "any",
+      "count": 4,
+      "light": {"range": 3.4, "intensity": 0.55, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Scroll Pile",
+        "Magic and Alchemy/Tome Stack",
+        "Magic and Alchemy/Rolled Scroll",
+        "Tavern and Treasure/Letters"
+      ],
+      "count": "2+floor(area/20)",
+      "jitter": 180,
+      "scale": 0.8
+    }
+  ]
+}

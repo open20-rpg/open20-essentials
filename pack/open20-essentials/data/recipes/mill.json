@@ -1,0 +1,133 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "mill",
+  "name": {"es": "Molino", "en": "Flour mill"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["harina", "trigo", "grano", "flour", "grain", "windmill", "building"],
+  "size": {"default": [9, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "white", "name": {"es": "Encalado", "en": "Whitewashed"}},
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "sacks",
+      "type": "number",
+      "name": {"es": "Bolsas (%)", "en": "Sacks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#8a6a42"},
+  "shape": {"type": "ellipse"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Large Flagstones", "white": "Oak Planks", "wood": "Worn Oak Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Fieldstone Wall", "white": "White Plaster Wall", "wood": "Dark Plank Wall"}
+  },
+  "openings": [
+    {"item": "Oak Plank Door", "side": "s", "clear": 1.4},
+    {"item": "Two Pane Window", "side": "w", "clear": 0},
+    {"item": "Two Pane Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-1.75", "h*0.46-1.75", 3.5, 3.5]},
+      "asset": "Split Log Floor",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"stone": "Slate", "white": "Thatch", "wood": "Wood Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "mill",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2", "h*0.46"],
+      "scale": 2.1,
+      "pad": 0.4,
+      "with": [
+        {"item": "Town/Cart Wheel", "at": [0, 0], "scale": 0.72},
+        {"item": "Dungeon/Straw Pile", "at": [0.32, 0.3], "scale": 0.4}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Grain Sack",
+        "Shops and Graveyard/Flour Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Shops and Graveyard/Grain Barrel"
+      ],
+      "side": "any",
+      "count": "fill",
+      "pad": 0.12,
+      "chance": "sacks/130",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Ladder",
+        "Shops and Graveyard/Balance Scale",
+        "Essentials/Crate",
+        "Farm and Harbor/Wheat Sheaf"
+      ],
+      "side": "any",
+      "count": "2+floor(area/30)",
+      "align": "random"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Grain Sack",
+        "Farm and Harbor/Wheat Sheaf",
+        "Storage and Kitchen/Bucket",
+        "Farm and Harbor/Cat",
+        "Workshop/Shovel"
+      ],
+      "count": "2+floor(area/22)",
+      "edge": 1.2,
+      "jitter": 40,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "Workshop/Sawdust",
+      "count": 3,
+      "flat": true,
+      "scale": 1.2,
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "orchard",
+  "name": {"es": "Huerto frutal", "en": "Orchard"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["manzanas", "arboles", "frutas", "apple", "trees", "fruit"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "apple",
+      "options": [
+        {"id": "apple", "name": {"es": "Manzanos", "en": "Apple"}},
+        {"id": "blossom", "name": {"es": "En flor", "en": "In blossom"}},
+        {"id": "olive", "name": {"es": "Olivos", "en": "Olive"}}
+      ]
+    },
+    {
+      "id": "fence",
+      "type": "choice",
+      "name": {"es": "Cerca", "en": "Fence"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De troncos", "en": "Split-rail"}},
+        {"id": "wattle", "name": {"es": "De mimbre", "en": "Wattle"}},
+        {"id": "picket", "name": {"es": "Blanca", "en": "White picket"}},
+        {"id": "none", "name": {"es": "Sin cerca", "en": "None"}}
+      ]
+    },
+    {
+      "id": "trees",
+      "type": "number",
+      "name": {"es": "Árboles (%)", "en": "Trees (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "apple": ["Variants/Oak Tree (Small)", "Trees/Young Tree"],
+        "blossom": ["Trees/Blossom Tree", "Variants/Blossom Tree (Small)"],
+        "olive": "Variants/Olive Tree"
+      }
+    },
+    "pick": {
+      "by": "variant",
+      "cases": {
+        "apple": ["Storage and Kitchen/Apple Basket", "Storage and Kitchen/Apple Barrel", "Town/Ladder"],
+        "blossom": ["Farm and Harbor/Beehive Box", "Farm and Harbor/Straw Skep", "Storage and Kitchen/Basket"],
+        "olive": ["Storage and Kitchen/Urn", "Storage and Kitchen/Basket", "Town/Ladder"]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "Lawn",
+  "wall": {
+    "by": "fence",
+    "cases": {"wood": "Split-Rail Fence", "wattle": "Wattle Fence", "picket": "White Picket Fence", "hedge": "Hedge"}
+  },
+  "wallInset": 0.1,
+  "openings": [{"when": "fence!='none'", "item": "Farm Gate", "side": "s", "clear": 1}],
+  "place": [
+    {
+      "id": "trees",
+      "where": "grid",
+      "item": "$tree",
+      "in": [0.3, 0.3, "w-0.6", "h-1.2"],
+      "cell": [2.4, 2.4],
+      "chance": "trees/100",
+      "layer": 900,
+      "jitter": 180,
+      "scale": [1, 1.2],
+      "pad": -0.4
+    },
+    {"where": "scatter", "item": "$pick", "count": "2+floor(area/25)", "jitter": 30},
+    {
+      "where": "wall",
+      "item": ["Town/Cart", "Town/Wheelbarrow", "Town/Fruit Stall"],
+      "side": "s",
+      "align": "random",
+      "gap": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Nature/Grass Tuft", "Nature/Clover", "Nature/White Flowers"],
+      "count": "floor(area/7)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

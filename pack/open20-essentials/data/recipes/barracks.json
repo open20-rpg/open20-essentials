@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "barracks",
+  "name": {"es": "Barraca", "en": "Barracks"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["soldados", "camas", "cuartel", "soldiers", "beds", "building"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas (%)", "en": "Beds (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"red": "Oak Planks", "blue": "Grey Flagstones", "green": "Dark Planks"}},
+  "wall": {"by": "variant", "cases": {"red": "Castle Ashlar Wall", "blue": "Grey Brick Wall", "green": "Log Wall"}},
+  "openings": [
+    {"item": "Banded Door", "side": "e"},
+    {"when": "windows", "item": "Barred Window", "side": "n", "every": 3.2, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"red": "Red Clay Tiles", "blue": "Slate", "green": "Wood Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bn",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "side": ["n", "s"],
+      "count": "fill",
+      "pad": 0.27,
+      "chance": "beds/100",
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bn",
+      "by": "front",
+      "each": true,
+      "scale": 0.75,
+      "gap": 0.04
+    },
+    {
+      "when": "h>=8",
+      "where": "grid",
+      "item": [
+        "Tavern and Treasure/Tavern Table (Cards)",
+        "Tavern and Treasure/Tavern Table (Dice)",
+        "Tavern and Treasure/Tavern Table (Meal)"
+      ],
+      "in": ["w*0.15", "h/2-0.8", "w*0.6", 1.6],
+      "rows": 1,
+      "cell": [3.4, 1.5],
+      "with": [{"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15}]
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": ["w", "e"],
+      "align": "center",
+      "count": "1+floor(h/9)",
+      "front": 0.4,
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Weapons and War/Spear Stand", "Decor and Castle/Coat Rack"],
+      "side": ["w", "e"],
+      "count": "1+floor(h/5)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Essentials/Crate"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": ["w"],
+      "align": "random",
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(area/30)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.84, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

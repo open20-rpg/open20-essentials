@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bookshop",
+  "name": {"es": "Librería", "en": "Bookshop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["libros", "lectura", "books", "shop", "reading", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "cozy",
+      "options": [
+        {"id": "cozy", "name": {"es": "Acogedora", "en": "Cozy"}},
+        {"id": "dark", "name": {"es": "Antigua", "en": "Antique"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "shelves",
+      "type": "number",
+      "name": {"es": "Estanterías (%)", "en": "Shelves (%)"},
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"cozy": "#8a4a2a", "dark": "#4f2f3f", "blue": "#2f5580"}},
+    "shelf": {
+      "by": "variant",
+      "cases": {
+        "cozy": "Essentials/Bookshelf",
+        "dark": ["Variants/Bookshelf (Dark)", "Tavern and Treasure/Tall Bookcase"],
+        "blue": "Variants/Bookshelf (Pale)"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"cozy": "Narrow Planks", "dark": "Mahogany Planks", "blue": "Pine Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"cozy": "Half-Timber, Ochre", "dark": "Dark Plank Wall", "blue": "Sky Plaster Wall"}
+  },
+  "openings": [
+    {"item": "Oak Panel Door", "side": "s", "at": "w*0.28"},
+    {"item": "Bay Window", "side": "s", "at": "w*0.7", "clear": 0},
+    {"item": "Two Pane Window", "side": "e", "at": "h*0.5", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"cozy": "Brown Clay Tiles", "dark": "Charcoal Slate", "blue": "Blue Painted Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.28", "h*0.36"],
+      "front": 0.7,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.03, "color": "$cloth"},
+        {"item": "Shops and Graveyard/Ledger", "at": [-0.35, 0], "scale": 0.6},
+        {"item": "Tavern and Treasure/Small Book Pile", "at": [0.2, 0]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.2],
+          "light": {"range": 3.4, "intensity": 0.84, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "$shelf",
+      "side": ["n", "w", "e"],
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "shelves/100",
+      "tall": true,
+      "front": 0.35
+    },
+    {
+      "id": "isles",
+      "where": "grid",
+      "item": "$shelf",
+      "in": ["w*0.5", "h*0.26", "w*0.42", "h*0.36"],
+      "cell": [2.2, 1.5],
+      "pad": 0.1,
+      "chance": "shelves/100"
+    },
+    {
+      "id": "disp",
+      "when": "h>=6",
+      "where": "at",
+      "item": "Shops and Graveyard/Display Table",
+      "at": ["w*0.7", "h*0.8"],
+      "scale": 0.95,
+      "with": [
+        {"item": "Tavern and Treasure/Large Open Book", "at": [0, 0], "scale": 0.65},
+        {"item": "Tavern and Treasure/Tall Book Pile", "at": [-0.5, 0], "scale": 0.7},
+        {"item": "Tavern and Treasure/Book Pile", "at": [0.5, 0.05], "scale": 0.7}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": ["Decor and Castle/Green Round Rug", "Decor and Castle/Small Round Rug"],
+      "flat": true,
+      "at": ["w*0.28", "h*0.72"],
+      "color": "$cloth"
+    },
+    {
+      "id": "arm",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["w*0.18", "h*0.72"],
+      "turn": -90,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Big Book Pile",
+        "Tavern and Treasure/Tall Book Pile",
+        "Tavern and Treasure/Book Pile",
+        "Magic and Alchemy/Tome Stack"
+      ],
+      "count": "2+floor(area/16)",
+      "edge": 1.2,
+      "jitter": 30,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Globe", "Essentials/Potted Plant"],
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Black Cat", "Tavern and Treasure/Scattered Books"],
+      "count": 1,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

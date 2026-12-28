@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "golem-workshop",
+  "name": {"es": "Taller de gólems", "en": "Golem workshop"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["artifice", "automata", "forja", "artificer", "construct", "automaton", "workshop"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "steel",
+      "options": [
+        {"id": "steel", "name": {"es": "De acero", "en": "Steel"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "arcane", "name": {"es": "Arcano", "en": "Arcane"}}
+      ]
+    },
+    {
+      "id": "golems",
+      "type": "number",
+      "name": {"es": "Armaduras", "en": "Constructs"},
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "vars": {
+    "cloth": "#3f5a78",
+    "glow": {"by": "variant", "cases": {"steel": "#ffb45c", "stone": "#8dd8ff", "arcane": "#c08bff"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"steel": "Long Ashlar", "stone": "Rough Stone", "arcane": "Slate Flagstones"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"steel": "Iron Plate Wall", "stone": "Large Grey Blocks", "arcane": "Purple Runic Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"steel": "Iron Double Door", "stone": "Dwarven Double Door", "arcane": "Ebony Double Door"}
+      },
+      "side": "s",
+      "clear": 1.5
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-1.7", "h*0.5-1.7", 3.4, 3.4]},
+      "asset": {
+        "by": "variant",
+        "cases": {"steel": "Slate Slabs", "stone": "Slate Slabs", "arcane": "Basalt Ashlar"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "when": "variant!='steel'",
+      "where": "at",
+      "item": "Magic and Alchemy/Teleport Circle",
+      "flat": true,
+      "at": ["w/2", "h*0.5"],
+      "scale": 1.8,
+      "color": "$glow"
+    },
+    {
+      "id": "core",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "steel": "Decor and Castle/Armor Display",
+          "stone": "Stone and Fountains/Statue",
+          "arcane": "Decor and Castle/Armor Display"
+        }
+      },
+      "at": ["w/2", "h*0.5"],
+      "scale": 2,
+      "pad": 0.35,
+      "light": {"range": 4.6, "intensity": 0.57, "color": "$glow"},
+      "color": "#7f8a94"
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Forge",
+      "side": "w",
+      "align": "center",
+      "scale": 1.15,
+      "front": 1,
+      "light": {"range": 5.5, "intensity": 1.01, "color": "#ff8a3a", "at": [0, 0.3]}
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["n", "e"],
+      "count": "2+floor(w/9)",
+      "align": "spread",
+      "front": 0.7,
+      "with": [
+        {
+          "item": ["SRD Tools/Tinker's Tools", "SRD Tools/Mason's Tools", "SRD Tools/Smith's Tools"],
+          "at": [-0.45, 0],
+          "scale": 0.6
+        },
+        {
+          "item": ["Weapons and War/Helmet", "Workshop/Ingots", "Magic and Alchemy/Orb on Pedestal"],
+          "at": [0.4, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gol",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Armor Display"],
+      "side": ["n", "s", "e"],
+      "count": "golems",
+      "align": "random",
+      "scale": 1.15,
+      "front": 0.3,
+      "color": "#7f8a94"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Tool Rack",
+        "Workshop/Ingots",
+        "Workshop/Tool Chest",
+        "Essentials/Crate",
+        "Workshop/Quench Trough",
+        "Workshop/Coal Pile"
+      ],
+      "side": "any",
+      "count": "3+floor(area/24)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "when": "w>=10",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.78", "h*0.56"],
+      "turn": 90,
+      "pad": 0.15,
+      "with": [
+        {"item": "Essentials/Chair", "side": "back", "gap": -0.05},
+        {"item": "Magic and Alchemy/Open Scroll", "at": [0, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.6, -0.2],
+          "light": {"range": 2.8, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Workshop/Ingots",
+        "Shops and Graveyard/Statue Hand",
+        "Cave and Ruins/Statue Head",
+        "Workshop/Tongs",
+        "Workshop/Hammer",
+        "Cave and Ruins/Scorch Mark"
+      ],
+      "count": "2+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.2]}
+    }
+  ]
+}

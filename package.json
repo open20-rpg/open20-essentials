@@ -7,10 +7,12 @@
   "type": "module",
   "scripts": {
     "draw": "python3 scripts/build.py",
-    "pack": "node scripts/pack.mjs"
+    "pack": "node scripts/pack.mjs",
+    "check": "node scripts/check-recipes.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4"
+    "@commitlint/config-conventional": "^21.2.4",
+    "ajv": "^8.21.0"
   }
 }

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "florist",
+  "name": {"es": "Florería", "en": "Flower shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["flores", "plantas", "ramos", "flowers", "plants", "shop", "building"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "rose",
+      "options": [
+        {"id": "rose", "name": {"es": "Rosada", "en": "Rose"}},
+        {"id": "sage", "name": {"es": "Verde", "en": "Sage"}},
+        {"id": "white", "name": {"es": "Blanca", "en": "White"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "flowers",
+      "type": "number",
+      "name": {"es": "Flores (%)", "en": "Flowers (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    }
+  ],
+  "vars": {
+    "cloth": "#b04a62",
+    "pot": [
+      "Pots and Vases/Red Flower Pot",
+      "Pots and Vases/Purple Flower Pot",
+      "Pots and Vases/Yellow Flower Pot",
+      "Pots and Vases/Flower Vase",
+      "Pots and Vases/Fern Pot",
+      "Decor and Castle/Pink Flower Arrangement",
+      "Decor and Castle/Red Rose Arrangement",
+      "Decor and Castle/White Flower Arrangement",
+      "Decor and Castle/Yellow Flower Arrangement",
+      "Decor and Castle/Purple Flower Arrangement"
+    ]
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"rose": "Cream Flagstones", "sage": "Terracotta Tiles", "white": "Pale Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"rose": "Half-Timber, Rose", "sage": "Half-Timber, Sage", "white": "White Plaster Wall"}
+  },
+  "openings": [
+    {"item": "Green Painted Door", "side": "s"},
+    {"item": "Blue Flower Box Window", "side": "s", "at": "w*0.18", "clear": 0},
+    {"item": "Flower Box Window", "side": "s", "at": "w*0.82", "clear": 0},
+    {"item": "Flower Box Window", "side": "e", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"rose": "Terracotta Pantiles", "sage": "Green Painted Shingles", "white": "Fresh Thatch"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w*0.5", "h*0.3"],
+      "front": 0.6,
+      "with": [
+        {"item": "Essentials/Stool", "side": "back"},
+        {"item": "Shops and Graveyard/Flower Wreath", "at": [-0.5, 0], "color": "$cloth"},
+        {"item": "Decor and Castle/Red Rose Arrangement", "at": [0.1, 0], "scale": 0.8},
+        {"item": "Shops and Graveyard/Cash Box", "at": [0.65, 0], "scale": 0.5}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Pots and Vases/Planter Box", "Decor and Castle/Wall Shelf", "Pots and Vases/Planter Box"],
+      "side": "n",
+      "count": "floor(w/2.2)",
+      "align": "spread",
+      "front": 0.2
+    },
+    {
+      "id": "isles",
+      "where": "grid",
+      "item": ["Shops and Graveyard/Display Table", "Town/Flower Cart"],
+      "in": [0.9, "h*0.5", "w-1.8", "h*0.32"],
+      "cell": [2.2, 1.4],
+      "aisle": 1.4,
+      "with": [{"item": "$pot", "top": 0.05, "count": 4, "scale": 0.75}],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "$pot",
+      "side": "any",
+      "count": "floor((w+h)*flowers/48)",
+      "align": "random",
+      "scale": [0.9, 1.15],
+      "gap": 0.02
+    },
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Potted Tree", "Decor and Castle/Potted Palm", "Decor and Castle/Spiral Topiary"],
+      "corner": "any",
+      "count": 4,
+      "scale": 1
+    },
+    {"where": "at", "item": "Decor and Castle/Trellis", "at": ["w*0.12", "h*0.3"], "turn": 90},
+    {
+      "where": "scatter",
+      "item": ["Storage and Kitchen/Bucket", "Storage and Kitchen/Basket"],
+      "count": "1+floor(area/30)",
+      "jitter": 60,
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Variants/Pink Flowers"],
+      "count": "floor(area/9)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

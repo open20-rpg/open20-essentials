@@ -1,0 +1,124 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "snow-camp",
+  "name": {"es": "Campamento nevado", "en": "Snow camp"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["nieve", "invierno", "carpas", "winter", "tents", "expedition"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "tents",
+      "type": "number",
+      "name": {"es": "Carpas", "en": "Tents"},
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "trees",
+      "type": "number",
+      "name": {"es": "Pinos", "en": "Pines"},
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
+    {"id": "sled", "type": "toggle", "name": {"es": "Trineo", "en": "Sled"}, "default": true}
+  ],
+  "vars": {"cloth": "#3f5a78"},
+  "paths": [
+    {
+      "asset": "Snowy Path",
+      "points": [[0, "h*0.5"], ["w*0.35", "h*0.5"], ["w*0.65", "h*0.5"], ["w", "h*0.5"]],
+      "width": "h*1.02",
+      "layer": -400,
+      "transitionIn": "fade",
+      "transitionOut": "fade"
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "at": ["w/2", "h/2"],
+      "scale": 1.2,
+      "pad": 0.45,
+      "light": {"range": 4.5, "intensity": 0.11, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "ring",
+      "item": ["Camp and Travel/Sleeping Fur", "Camp and Travel/Log Seat"],
+      "count": 4,
+      "radius": 1.7,
+      "from": 45,
+      "face": "in",
+      "jitter": 10,
+      "scale": 0.9
+    },
+    {
+      "id": "tents",
+      "where": "ring",
+      "item": ["Camp and Travel/Round Tent", "Camp and Travel/Ridge Tent", "Camp and Travel/Tarp Shelter"],
+      "count": "tents",
+      "radius": "min(w,h)*0.35",
+      "from": 20,
+      "face": "in",
+      "scale": 1.5,
+      "jitter": 10,
+      "pad": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "when": "sled",
+      "where": "scatter",
+      "item": "SRD Mounts and Vehicles/Sled",
+      "count": 1,
+      "edge": 2,
+      "jitter": 60,
+      "pad": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Camp and Travel/Backpack"
+      ],
+      "count": "3+floor(area/26)",
+      "jitter": 60,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "id": "tr",
+      "where": "scatter",
+      "item": ["Variants/Snowy Pine", "Variants/Snowy Tree", "Variants/Dead Tree 2"],
+      "count": "trees",
+      "edge": 0.3,
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.1],
+      "pad": -0.55
+    },
+    {
+      "where": "scatter",
+      "item": ["Variants/Snowy Bush", "Variants/Rock (Pale)", "Variants/Boulder (Small)", "Variants/Rock Cluster"],
+      "count": "4+floor(area/16)",
+      "edge": 2,
+      "turn": [0, 360]
+    },
+    {"where": "scatter", "item": "Farm and Harbor/Hound", "count": "1+floor(area/80)", "turn": [0, 360]},
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Twigs"],
+      "count": "floor(area/18)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

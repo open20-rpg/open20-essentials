@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "portal-chamber",
+  "name": {"es": "Cámara del portal", "en": "Portal chamber"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["teletransporte", "circulo", "runas", "teleport", "runes", "gate", "arcane"],
+  "size": {"default": [12, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "purple", "name": {"es": "Violeta", "en": "Purple"}}
+      ]
+    },
+    {
+      "id": "active",
+      "type": "toggle",
+      "name": {"es": "Portal activo", "en": "Portal active"},
+      "default": true
+    },
+    {
+      "id": "pillars",
+      "type": "number",
+      "name": {"es": "Pilares", "en": "Pillars"},
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "vars": {
+    "glow": {"by": "variant", "cases": {"blue": "#6fd0ff", "green": "#7dffa8", "purple": "#c78bff"}},
+    "cry": {
+      "by": "variant",
+      "cases": {
+        "blue": "Cave and Ruins/Blue Crystal Formation",
+        "green": "Cave and Ruins/Green Crystal Formation",
+        "purple": "Cave and Ruins/Purple Crystal Formation"
+      }
+    },
+    "cloth": {"by": "variant", "cases": {"blue": "#27538f", "green": "#1f6b4c", "purple": "#5b2f86"}}
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.28"},
+  "floor": {
+    "by": "variant",
+    "cases": {"blue": "Blue-Grey Flagstones", "green": "Green Slate Flagstones", "purple": "Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"blue": "Blue Runic Wall", "green": "Green Runic Wall", "purple": "Purple Runic Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"blue": "Elven Double Door", "green": "Elven Double Door", "purple": "Ebony Double Door"}
+      },
+      "side": "s",
+      "clear": 1.5
+    }
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.34", "h/2-min(w,h)*0.34", "min(w,h)*0.68", "min(w,h)*0.68"]
+      },
+      "asset": "Granite Slabs",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.22", "h/2-min(w,h)*0.22", "min(w,h)*0.44", "min(w,h)*0.44"]
+      },
+      "asset": "Slate Slabs",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "circle",
+      "where": "at",
+      "item": "Magic and Alchemy/Teleport Circle",
+      "flat": true,
+      "at": ["w/2", "h/2"],
+      "scale": "min(w,h)*0.24",
+      "color": "$glow"
+    },
+    {
+      "id": "portal",
+      "when": "active",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {"green": "Shops and Graveyard/Green Portal Ring"},
+        "else": "Shops and Graveyard/Portal Ring"
+      },
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)*0.13,0.9,2.4)",
+      "light": {"range": "clamp(min(w,h)*0.62,4,12)", "intensity": 0.92, "color": "$glow"}
+    },
+    {
+      "id": "pil",
+      "where": "ring",
+      "item": "Stone and Fountains/Round Pillar",
+      "count": "pillars",
+      "radius": "min(w,h)*0.285",
+      "face": "none",
+      "scale": 1.15,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": "$cry",
+      "corner": "any",
+      "count": 4,
+      "scale": 1.8,
+      "gap": 0.1,
+      "light": {"range": 3.4, "intensity": 0.7, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Study Desk",
+        "Tavern and Treasure/Scroll Rack",
+        "Tavern and Treasure/Tall Bookcase",
+        "Magic and Alchemy/Orb on Pedestal"
+      ],
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "front": 0.4,
+      "with": []
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "blue": "Magic and Alchemy/Blue Fire Brazier",
+          "green": "Cave and Ruins/Green Fire Brazier",
+          "purple": "Cave and Ruins/Purple Fire Brazier"
+        }
+      },
+      "side": "any",
+      "count": "4+floor(area/50)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.75, "color": "$glow"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Magic and Alchemy/Open Scroll",
+        "Magic and Alchemy/Tome Stack",
+        "Magic and Alchemy/Candle Cluster",
+        "Magic and Alchemy/Blue Crystals"
+      ],
+      "count": "2+floor(area/36)",
+      "edge": 1.2,
+      "jitter": 180,
+      "scale": 0.85
+    }
+  ]
+}

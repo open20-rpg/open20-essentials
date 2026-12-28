@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "animal-pen",
+  "name": {"es": "Corral", "en": "Animal pen"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["animales", "granja", "vacas", "ovejas", "cows", "sheep", "pigs", "farm"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "animals",
+      "type": "choice",
+      "name": {"es": "Animales", "en": "Animals"},
+      "default": "mixed",
+      "options": [
+        {"id": "mixed", "name": {"es": "Mixtos", "en": "Mixed"}},
+        {"id": "cows", "name": {"es": "Vacas", "en": "Cows"}},
+        {"id": "sheep", "name": {"es": "Ovejas", "en": "Sheep"}},
+        {"id": "pigs", "name": {"es": "Cerdos", "en": "Pigs"}},
+        {"id": "hens", "name": {"es": "Gallinas", "en": "Hens"}},
+        {"id": "horses", "name": {"es": "Caballos", "en": "Horses"}}
+      ]
+    },
+    {
+      "id": "count",
+      "type": "number",
+      "name": {"es": "Cantidad", "en": "How many"},
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "id": "fence",
+      "type": "choice",
+      "name": {"es": "Cerca", "en": "Fence"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De troncos", "en": "Split-rail"}},
+        {"id": "wattle", "name": {"es": "De mimbre", "en": "Wattle"}},
+        {"id": "picket", "name": {"es": "Blanca", "en": "White picket"}},
+        {"id": "none", "name": {"es": "Sin cerca", "en": "None"}}
+      ]
+    }
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "beast": {
+      "by": "animals",
+      "cases": {
+        "mixed": [
+          "Farm and Harbor/Cow",
+          "Farm and Harbor/Sheep",
+          "Farm and Harbor/Pig",
+          "Farm and Harbor/Goat",
+          "Farm and Harbor/Chicken",
+          "Farm and Harbor/Goose"
+        ],
+        "cows": ["Farm and Harbor/Cow", "Farm and Harbor/Brown Cow", "Farm and Harbor/Calf"],
+        "sheep": [
+          "Farm and Harbor/Sheep",
+          "Farm and Harbor/Black Sheep",
+          "Farm and Harbor/Lamb",
+          "Farm and Harbor/Brown Sheep"
+        ],
+        "pigs": ["Farm and Harbor/Pig", "Farm and Harbor/Black Pig", "Farm and Harbor/Piglet"],
+        "hens": [
+          "Farm and Harbor/Chicken",
+          "Farm and Harbor/Brown Hen",
+          "Farm and Harbor/Rooster",
+          "Farm and Harbor/Chicks"
+        ],
+        "horses": [
+          "Farm and Harbor/Horse",
+          "Farm and Harbor/Black Horse",
+          "Farm and Harbor/White Horse",
+          "Farm and Harbor/Pony"
+        ]
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "animals",
+    "cases": {"pigs": "Mud Floor", "hens": "Straw Floor", "horses": "Packed Earth"},
+    "else": "Lawn"
+  },
+  "wall": {
+    "by": "fence",
+    "cases": {"wood": "Split-Rail Fence", "wattle": "Wattle Fence", "picket": "White Picket Fence", "hedge": "Hedge"}
+  },
+  "wallInset": 0.15,
+  "openings": [{"when": "fence!='none'", "item": "Farm Gate", "side": "s", "clear": 1}],
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.18, "rect": ["w*0.2", "h*0.25", "w*0.6", "h*0.55"]},
+      "asset": "Dirt Floor"
+    }
+  ],
+  "place": [
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Trough", "Farm and Harbor/Feed Trough"],
+      "side": "n",
+      "align": "center",
+      "front": 0.6,
+      "count": "1+floor(w/10)"
+    },
+    {
+      "where": "corner",
+      "item": ["Town/Hay Pile", "Storage and Kitchen/Water Barrel"],
+      "corner": ["ne", "nw"],
+      "count": 2
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Round Hay Bale",
+        "Town/Square Hay Bale",
+        "Storage and Kitchen/Bucket",
+        "Farm and Harbor/Milk Churn"
+      ],
+      "side": ["w", "e"],
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "jitter": 15
+    },
+    {"id": "beasts", "where": "scatter", "item": "$beast", "count": "count", "turn": [0, 360], "pad": 0.05},
+    {
+      "where": "scatter",
+      "item": ["Nature/Puddle", "Dungeon/Straw Pile"],
+      "count": "1+floor(area/40)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Pebbles", "Nature/Clover"],
+      "count": "floor(area/10)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

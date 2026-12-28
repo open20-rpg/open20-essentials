@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "warehouse",
+  "name": {"es": "Depósito", "en": "Warehouse"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["almacen", "puerto", "cajas", "storage", "crates", "building"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Ocupación (%)", "en": "Fullness (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"wood": "Grey Weathered Planks", "brick": "Brick Floor", "stone": "Grey Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"wood": "Weathered Plank Wall", "brick": "Red Brick Wall", "stone": "Grey Stone Wall"}
+  },
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "clear": 1.8},
+    {"item": "Barn Door", "side": "n", "clear": 1.2, "at": "w*0.75", "when": "w>=8"},
+    {"item": "Barred Window", "side": "w", "every": 3.5, "clear": 0},
+    {"item": "Barred Window", "side": "e", "every": 3.5, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"wood": "Weathered Shingles", "brick": "Red Clay Tiles", "stone": "Grey Slate"}
+    },
+    "overhang": 0.45
+  },
+  "place": [
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": "w",
+      "align": "end",
+      "front": 0.7,
+      "with": [
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.02},
+        {"item": "Shops and Graveyard/Ledger", "at": [-0.3, 0]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.6, -0.2],
+          "light": {"range": 3.6, "intensity": 0.84, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "stacks",
+      "where": "grid",
+      "item": [
+        "Storage and Kitchen/Crate Stack",
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Crate Stack",
+        "Farm and Harbor/Dock Crates",
+        "Workshop/Lumber Stack"
+      ],
+      "in": [1.25, 1.3, "w-2.5", "h-3"],
+      "cell": [1.75, 1.7],
+      "aisle": 2,
+      "chance": "stock/115",
+      "jitter": 4,
+      "pack": false
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Shops and Graveyard/Grain Barrel",
+        "Storage and Kitchen/Straw Crate",
+        "Storage and Kitchen/Small Crate"
+      ],
+      "side": ["w", "e", "n"],
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "stock/160",
+      "jitter": 6
+    },
+    {
+      "where": "scatter",
+      "item": ["Town/Wheelbarrow", "Town/Rope Coil", "Town/Ladder"],
+      "count": "1+floor(area/70)",
+      "jitter": 40
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 4, "intensity": 0.84, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Rat", "Cave and Ruins/Small Wood Debris"],
+      "count": "1+floor(area/50)",
+      "turn": [0, 360]
+    }
+  ]
+}

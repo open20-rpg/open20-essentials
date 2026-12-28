@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "barn",
+  "name": {"es": "Granero", "en": "Barn"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["heno", "cosecha", "hay", "building"],
+  "size": {"default": [11, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Rojo", "en": "Red"}},
+        {"id": "grey", "name": {"es": "Gris", "en": "Weathered"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "hay",
+      "type": "number",
+      "name": {"es": "Heno (%)", "en": "Hay (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75
+    },
+    {"id": "animals", "type": "toggle", "name": {"es": "Animales", "en": "Animals"}, "default": true}
+  ],
+  "vars": {
+    "wall": {
+      "by": "variant",
+      "cases": {"red": "Red Painted Planks", "grey": "Weathered Plank Wall", "stone": "Fieldstone Wall"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"red": "Pine Planks", "grey": "Grey Weathered Planks", "stone": "Packed Earth"}
+  },
+  "wall": "$wall",
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "clear": 1.5},
+    {"item": "Barn Door", "side": "n", "clear": 1},
+    {"item": "Shuttered Window", "side": "w", "every": 4, "clear": 0},
+    {"item": "Shuttered Window", "side": "e", "every": 4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "blob", "rect": ["w*0.08", "h*0.05", "w*0.84", "h*0.6"], "roughness": 0.15},
+      "asset": "Hay Floor"
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"red": "Red Painted Shingles", "grey": "Weathered Shingles", "stone": "Thatch"}
+    },
+    "overhang": 0.5
+  },
+  "place": [
+    {
+      "id": "west",
+      "where": "grid",
+      "item": ["Town/Square Hay Bale", "Town/Square Hay Bale", "Town/Round Hay Bale"],
+      "in": [0.25, 0.3, "w*0.26", "h*0.55"],
+      "cell": [1.05, 0.75],
+      "margin": 0,
+      "pack": true,
+      "chance": "hay/100",
+      "jitter": 4
+    },
+    {
+      "id": "east",
+      "where": "grid",
+      "item": ["Town/Square Hay Bale", "Town/Hay Pile"],
+      "in": ["w*0.74-0.2", 0.3, "w*0.26", "h*0.4"],
+      "cell": [1.05, 0.75],
+      "margin": 0,
+      "pack": true,
+      "chance": "hay/100",
+      "jitter": 4
+    },
+    {"where": "wall", "item": "Town/Wheelbarrow", "side": ["e", "w"], "align": "end", "front": 0.3},
+    {"where": "wall", "item": "Farm and Harbor/Plough", "side": ["w", "e"], "align": "random", "front": 0.2},
+    {"when": "area>=80", "where": "wall", "item": "Town/Cart", "side": "e", "align": 0.7, "turn": 90},
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Sack Pile",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Farm and Harbor/Pumpkin",
+        "Farm and Harbor/Big Pumpkin",
+        "Farm and Harbor/Wheat Sheaf"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {"where": "wall", "item": "Town/Ladder", "side": ["w", "e"], "align": "random", "turn": 90},
+    {"where": "wall", "item": "Workshop/Tool Rack", "side": "s", "align": "random", "scale": 0.9},
+    {
+      "when": "animals",
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Chicken",
+        "Farm and Harbor/Brown Hen",
+        "Farm and Harbor/Rooster",
+        "Farm and Harbor/Black Cat",
+        "Farm and Harbor/Goat",
+        "Farm and Harbor/Sheep"
+      ],
+      "count": "2+floor(area/35)",
+      "turn": [0, 360],
+      "pad": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Straw Pile", "Farm and Harbor/Wheat Sheaf"],
+      "count": "floor(area/16)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.8,
+      "light": {"range": 3.4, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}
