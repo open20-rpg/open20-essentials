@@ -8,7 +8,7 @@
   "scripts": {
     "draw": "python3 scripts/build.py",
     "pack": "node scripts/pack.mjs",
-    "check": "node scripts/check-recipes.mjs"
+    "check": "node scripts/check-recipes.mjs && node scripts/check-translations.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
