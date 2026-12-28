@@ -546,6 +546,8 @@ def rocks(seed, color, h=68, jag=0.25, moss=False):
 # -- the walls ------------------------------------------------------------------------------------
 
 STONE = {
+    # First by name: what the wall pickers start on
+    "Abbey Stone Wall": blocks(2036, rgb("#a59c8e"), rows=2, lo=52, hi=104, h=66, corner=5, wob=0.7, cracks=0.2),
     "Small Grey Blocks": blocks(2001, rgb("#a39d93"), rows=3, lo=34, hi=56),
     "Large Grey Blocks": blocks(2002, rgb("#9c968c"), rows=1, lo=90, hi=140, h=60),
     "Granite Wall": blocks(2003, rgb("#a8a29a"), rows=2, lo=50, hi=90, cracks=0.1),
