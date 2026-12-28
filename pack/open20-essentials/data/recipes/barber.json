@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "barber",
+  "name": {"es": "Barbería", "en": "Barber shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["peluqueria", "afeitado", "corte", "barber", "shave", "haircut", "building"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "classic",
+      "options": [
+        {"id": "classic", "name": {"es": "Clásica", "en": "Classic"}},
+        {"id": "village", "name": {"es": "De pueblo", "en": "Village"}},
+        {"id": "noble", "name": {"es": "Elegante", "en": "Elegant"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "chairs",
+      "type": "number",
+      "name": {"es": "Sillones", "en": "Chairs"},
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"classic": "#a3303a", "village": "#4a6f4a", "noble": "#3a4f86"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"classic": "Limestone Slabs", "village": "Oak Planks", "noble": "Herringbone Walnut 45"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"classic": "White Brick Wall", "village": "Timber Frame Wall", "noble": "Sky Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"classic": "Red Painted Door", "village": "Pine Plank Door", "noble": "Walnut Panel Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Wide Window", "side": "s", "at": "w*0.18", "when": "w>=6", "clear": 0},
+    {"item": "Wide Window", "side": "s", "at": "w*0.82", "when": "w>=6", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"classic": "Red Flat Tiles", "village": "Thatch", "noble": "Blue Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "chairs",
+      "where": "wall",
+      "item": "Decor and Castle/Vanity Table",
+      "side": ["n", "e", "w"],
+      "count": "chairs",
+      "align": "spread",
+      "scale": 1.15,
+      "pad": 0.12,
+      "front": 0.45,
+      "with": [
+        {"item": "Furniture/Armchair", "side": "front", "gap": 0.18, "scale": 0.95, "color": "$cloth"},
+        {
+          "item": ["SRD Adventuring Gear/Perfume", "SRD Adventuring Gear/Vial"],
+          "at": [-0.3, 0.02],
+          "scale": 0.55,
+          "turn": [-60, 60]
+        },
+        {"item": "Storage and Kitchen/Bucket", "at": [0.86, 0.72], "scale": 0.6}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["e", "w", "s"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "sink",
+      "where": "wall",
+      "item": "Storage and Kitchen/Sink",
+      "side": ["w", "e"],
+      "align": "center",
+      "front": 0.5,
+      "with": [{"item": "SRD Adventuring Gear/Vial", "at": [-0.45, -0.25], "scale": 0.6}]
+    },
+    {
+      "id": "wait",
+      "where": "wall",
+      "item": ["Temple/Temple Bench", "Decor and Castle/Garden Bench"],
+      "side": "s",
+      "count": "1+floor(w/9)",
+      "align": "start",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Cabinet",
+      "side": ["e", "w"],
+      "align": "center",
+      "front": 0.3,
+      "with": [
+        {"item": "SRD Adventuring Gear/Healer's Kit", "at": [-0.2, 0], "scale": 0.55},
+        {"item": "SRD Adventuring Gear/Mirror", "at": [0.35, 0], "scale": 0.55, "turn": 90}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Fabric Stack",
+      "side": ["e", "w"],
+      "align": "start",
+      "scale": 0.75,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=7 && h>=5.5",
+      "where": "at",
+      "item": "Furniture/Small Round Table",
+      "at": ["w/2", "h*0.64"],
+      "scale": 0.95,
+      "with": [
+        {"item": "Tavern and Treasure/Letters", "at": [-0.15, 0.05], "scale": 0.5},
+        {"item": "Pots and Vases/Flower Vase", "at": [0.2, -0.1], "scale": 0.5},
+        {"item": "Essentials/Stool", "ring": true, "count": 3, "gap": 0.05, "jitter": 20}
+      ]
+    },
+    {
+      "when": "area>62",
+      "where": "grid",
+      "item": "Furniture/Armchair",
+      "margin": 1.4,
+      "cell": ["max(2.8,w/10.5)", "max(2.6,h/10.5)"],
+      "pad": 0.35,
+      "color": "$cloth",
+      "with": [
+        {"item": "Decor and Castle/Vanity Table", "side": "front", "gap": 0.15, "scale": 1.1},
+        {"item": "Storage and Kitchen/Bucket", "at": [0.75, 0.5], "scale": 0.6}
+      ]
+    },
+    {"where": "corner", "item": "Decor and Castle/Coat Rack", "corner": ["se", "sw"], "count": 1},
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": "1+floor(area/50)",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Furniture/Folding Screen",
+        "Furniture/Side Table",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "1+floor(area/30)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.9
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "planetarium",
+  "name": {"es": "Planetario", "en": "Planetarium"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["planetas", "astros", "orbitas", "sol", "planets", "orrery", "stars", "astronomy"],
+  "size": {"default": [12, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "night",
+      "options": [
+        {"id": "night", "name": {"es": "Medianoche", "en": "Midnight"}},
+        {"id": "brass", "name": {"es": "De bronce", "en": "Brass"}},
+        {"id": "violet", "name": {"es": "Crepúsculo", "en": "Twilight"}}
+      ]
+    },
+    {
+      "id": "planets",
+      "type": "number",
+      "name": {"es": "Planetas", "en": "Planets"},
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"night": "#2f4f8a", "brass": "#7a4a24", "violet": "#5a3f8a"}},
+    "glow": {"by": "variant", "cases": {"night": "#a9c8ff", "brass": "#ffd08a", "violet": "#d0a8ff"}}
+  },
+  "shape": {"type": "ellipse"},
+  "floor": {"by": "variant", "cases": {"night": "Slate Slabs", "brass": "Walnut Planks", "violet": "Ebony Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"night": "Blue Stone Wall", "brass": "Bronze Plate Wall", "violet": "Black Marble Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"night": "Blue Double Door", "brass": "Bronze Double Door", "violet": "Ebony Double Door"}
+      },
+      "side": "s"
+    }
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.375", "h/2-min(w,h)*0.375", "min(w,h)*0.75", "min(w,h)*0.75"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"night": "#223ba9", "brass": "#5c4746", "violet": "#342898"}}
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.29", "h/2-min(w,h)*0.29", "min(w,h)*0.58", "min(w,h)*0.58"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"night": "#2a4ada", "brass": "#705954", "violet": "#4234c1"}}
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.205", "h/2-min(w,h)*0.205", "min(w,h)*0.41", "min(w,h)*0.41"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"night": "#345cff", "brass": "#856b65", "violet": "#5241ef"}}
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.12", "h/2-min(w,h)*0.12", "min(w,h)*0.24", "min(w,h)*0.24"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"night": "#4274ff", "brass": "#9f867b", "violet": "#6654ff"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"night": "Blue Slate", "brass": "Copper Scale", "violet": "Purple Slate"}},
+    "type": "hip",
+    "overhang": 0.3
+  },
+  "place": [
+    {
+      "id": "planet0",
+      "when": "planets>=1 && min(w,h)>=4",
+      "where": "ring",
+      "item": "Tavern and Treasure/Ornate Urn",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.375",
+      "from": 70,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*1.15*1.6"
+    },
+    {
+      "id": "planet1",
+      "when": "planets>=2 && min(w,h)>=4",
+      "where": "ring",
+      "item": "Tavern and Treasure/Globe",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.29",
+      "from": 205,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*0.85*1.6"
+    },
+    {
+      "id": "planet2",
+      "when": "planets>=3 && min(w,h)>=5",
+      "where": "ring",
+      "item": "Cave and Ruins/Blue Orb Lamp",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.205",
+      "from": 320,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*0.8*1.6",
+      "light": {"range": 1.8, "intensity": 0.4, "color": "#8fc4ff"}
+    },
+    {
+      "id": "planet3",
+      "when": "planets>=4 && min(w,h)>=6",
+      "where": "ring",
+      "item": "Magic and Alchemy/Crystal Ball",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.375",
+      "from": 300,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*1.15*1.6"
+    },
+    {
+      "id": "planet4",
+      "when": "planets>=5 && min(w,h)>=8",
+      "where": "ring",
+      "item": "Cave and Ruins/Amber Orb Lamp",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.12",
+      "from": 120,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*0.55*1.6"
+    },
+    {
+      "id": "planet5",
+      "when": "planets>=6 && min(w,h)>=7",
+      "where": "ring",
+      "item": "Pots and Vases/Lidded Jar",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.29",
+      "from": 40,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*1.05*1.6"
+    },
+    {
+      "id": "planet6",
+      "when": "planets>=7 && min(w,h)>=8",
+      "where": "ring",
+      "item": "SRD Adventuring Gear/Arcane Focus (Orb)",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.375",
+      "from": 150,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*1.2*1.6"
+    },
+    {
+      "id": "planet7",
+      "when": "planets>=8 && min(w,h)>=8",
+      "where": "ring",
+      "item": "Pots and Vases/Red Vase",
+      "at": ["w/2", "h/2"],
+      "count": 1,
+      "radius": "min(w,h)*0.205",
+      "from": 170,
+      "face": "none",
+      "pad": -0.1,
+      "scale": "clamp(min(w,h)/12,0.55,1.7)*0.7*1.6"
+    },
+    {
+      "id": "desk",
+      "when": "min(w,h)>=4",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": "n",
+      "align": "center",
+      "front": 0.2,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.12},
+        {"item": "Magic and Alchemy/Astrolabe", "at": [-0.4, 0], "scale": 0.6},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.2],
+          "light": {"range": 2.6, "intensity": 0.62, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "seats",
+      "when": "min(w,h)>=8",
+      "where": "ring",
+      "item": "Stone and Fountains/Stone Bench",
+      "at": ["w/2", "h/2"],
+      "count": "floor(min(w,h)*0.85)",
+      "radius": "min(w,h)*0.44",
+      "from": "180/floor(min(w,h)*0.85)",
+      "face": "in",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "side": "any",
+      "count": "4+floor(area/110)",
+      "align": "random",
+      "light": {"range": 3, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "id": "sun",
+      "where": "at",
+      "item": "Temple/Sun Altar",
+      "at": ["w/2", "h/2"],
+      "scale": "min(w,h)*0.115",
+      "pad": "min(w,h)*0.36",
+      "light": {"range": "min(w,h)*0.4", "intensity": 0.88, "color": "#ffc66a"}
+    },
+    {
+      "when": "area>200",
+      "where": "grid",
+      "item": "Stone and Fountains/Stone Bench",
+      "margin": 1.1,
+      "cell": ["max(2.4,w/10.5)", "max(2.1,h/10.5)"],
+      "pad": 0.45
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Scroll Rack",
+        "Tavern and Treasure/Telescope",
+        "Magic and Alchemy/Astrolabe",
+        "Decor and Castle/Globe",
+        "Decor and Castle/Large Hourglass",
+        "Tavern and Treasure/Tall Bookcase"
+      ],
+      "side": "any",
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "scale": 0.88
+    }
+  ]
+}

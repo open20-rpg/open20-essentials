@@ -1,0 +1,1163 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "giant-nest",
+  "name": {"es": "Nido gigante", "en": "Giant nest"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["roc", "huevos", "aguila", "grifo", "eggs", "eagle", "griffin", "bird"],
+  "size": {"default": [13, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "roc",
+      "options": [
+        {"id": "roc", "name": {"es": "De roc", "en": "Roc"}},
+        {"id": "griffin", "name": {"es": "De grifo", "en": "Griffin"}},
+        {"id": "dragon", "name": {"es": "De dragón", "en": "Dragon"}}
+      ]
+    },
+    {
+      "id": "eggs",
+      "type": "number",
+      "name": {"es": "Huevos", "en": "Eggs"},
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "prey",
+      "type": "number",
+      "name": {"es": "Restos de presas (%)", "en": "Prey remains (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    }
+  ],
+  "let": {"cx": "w/2", "cy": "h/2", "r": "min(w,h)*0.29", "e": "min(w,h)*0.29"},
+  "vars": {
+    "cloth": "#8a6a42",
+    "egg": {
+      "by": "variant",
+      "cases": {
+        "roc": "Shops and Graveyard/Blue Dragon Egg",
+        "griffin": "Shops and Graveyard/Green Dragon Egg",
+        "dragon": "Shops and Graveyard/Dragon Egg"
+      }
+    },
+    "feather": {
+      "by": "variant",
+      "cases": {
+        "roc": "Shops and Graveyard/Giant Feather",
+        "griffin": ["SRD Wondrous Items/Feather Token", "Shops and Graveyard/Red Feather"],
+        "dragon": ["Shops and Graveyard/Red Feather", "Magic and Alchemy/Bones"]
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(w*0.5)*0.952", "h/2+(h*0.5)*0.000"],
+          ["w/2+(w*0.5)*0.935", "h/2+(h*0.5)*0.123"],
+          ["w/2+(w*0.5)*0.908", "h/2+(h*0.5)*0.243"],
+          ["w/2+(w*0.5)*0.856", "h/2+(h*0.5)*0.355"],
+          ["w/2+(w*0.5)*0.774", "h/2+(h*0.5)*0.447"],
+          ["w/2+(w*0.5)*0.679", "h/2+(h*0.5)*0.521"],
+          ["w/2+(w*0.5)*0.595", "h/2+(h*0.5)*0.595"],
+          ["w/2+(w*0.5)*0.526", "h/2+(h*0.5)*0.686"],
+          ["w/2+(w*0.5)*0.455", "h/2+(h*0.5)*0.788"],
+          ["w/2+(w*0.5)*0.364", "h/2+(h*0.5)*0.878"],
+          ["w/2+(w*0.5)*0.253", "h/2+(h*0.5)*0.942"],
+          ["w/2+(w*0.5)*0.130", "h/2+(h*0.5)*0.985"],
+          ["w/2+(w*0.5)*0.000", "h/2+(h*0.5)*1.016"],
+          ["w/2+(w*0.5)*-0.135", "h/2+(h*0.5)*1.027"],
+          ["w/2+(w*0.5)*-0.268", "h/2+(h*0.5)*1.002"],
+          ["w/2+(w*0.5)*-0.388", "h/2+(h*0.5)*0.938"],
+          ["w/2+(w*0.5)*-0.494", "h/2+(h*0.5)*0.855"],
+          ["w/2+(w*0.5)*-0.595", "h/2+(h*0.5)*0.775"],
+          ["w/2+(w*0.5)*-0.697", "h/2+(h*0.5)*0.697"],
+          ["w/2+(w*0.5)*-0.786", "h/2+(h*0.5)*0.603"],
+          ["w/2+(w*0.5)*-0.843", "h/2+(h*0.5)*0.487"],
+          ["w/2+(w*0.5)*-0.864", "h/2+(h*0.5)*0.358"],
+          ["w/2+(w*0.5)*-0.869", "h/2+(h*0.5)*0.233"],
+          ["w/2+(w*0.5)*-0.875", "h/2+(h*0.5)*0.115"],
+          ["w/2+(w*0.5)*-0.879", "h/2+(h*0.5)*0.000"],
+          ["w/2+(w*0.5)*-0.867", "h/2+(h*0.5)*-0.114"],
+          ["w/2+(w*0.5)*-0.841", "h/2+(h*0.5)*-0.225"],
+          ["w/2+(w*0.5)*-0.815", "h/2+(h*0.5)*-0.338"],
+          ["w/2+(w*0.5)*-0.796", "h/2+(h*0.5)*-0.460"],
+          ["w/2+(w*0.5)*-0.768", "h/2+(h*0.5)*-0.589"],
+          ["w/2+(w*0.5)*-0.706", "h/2+(h*0.5)*-0.706"],
+          ["w/2+(w*0.5)*-0.606", "h/2+(h*0.5)*-0.790"],
+          ["w/2+(w*0.5)*-0.487", "h/2+(h*0.5)*-0.843"],
+          ["w/2+(w*0.5)*-0.366", "h/2+(h*0.5)*-0.883"],
+          ["w/2+(w*0.5)*-0.247", "h/2+(h*0.5)*-0.922"],
+          ["w/2+(w*0.5)*-0.125", "h/2+(h*0.5)*-0.949"],
+          ["w/2+(w*0.5)*-0.000", "h/2+(h*0.5)*-0.953"],
+          ["w/2+(w*0.5)*0.123", "h/2+(h*0.5)*-0.938"],
+          ["w/2+(w*0.5)*0.246", "h/2+(h*0.5)*-0.920"],
+          ["w/2+(w*0.5)*0.373", "h/2+(h*0.5)*-0.902"],
+          ["w/2+(w*0.5)*0.499", "h/2+(h*0.5)*-0.865"],
+          ["w/2+(w*0.5)*0.608", "h/2+(h*0.5)*-0.792"],
+          ["w/2+(w*0.5)*0.689", "h/2+(h*0.5)*-0.689"],
+          ["w/2+(w*0.5)*0.752", "h/2+(h*0.5)*-0.577"],
+          ["w/2+(w*0.5)*0.818", "h/2+(h*0.5)*-0.472"],
+          ["w/2+(w*0.5)*0.885", "h/2+(h*0.5)*-0.367"],
+          ["w/2+(w*0.5)*0.937", "h/2+(h*0.5)*-0.251"],
+          ["w/2+(w*0.5)*0.958", "h/2+(h*0.5)*-0.126"]
+        ]
+      },
+      "asset": "Rough Stone",
+      "color": "#d8d0c4",
+      "layer": -400,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(w*0.5)*0.862", "h/2+(h*0.5)*0.000"],
+          ["w/2+(w*0.5)*0.847", "h/2+(h*0.5)*0.111"],
+          ["w/2+(w*0.5)*0.822", "h/2+(h*0.5)*0.220"],
+          ["w/2+(w*0.5)*0.775", "h/2+(h*0.5)*0.321"],
+          ["w/2+(w*0.5)*0.701", "h/2+(h*0.5)*0.405"],
+          ["w/2+(w*0.5)*0.615", "h/2+(h*0.5)*0.472"],
+          ["w/2+(w*0.5)*0.539", "h/2+(h*0.5)*0.539"],
+          ["w/2+(w*0.5)*0.476", "h/2+(h*0.5)*0.621"],
+          ["w/2+(w*0.5)*0.412", "h/2+(h*0.5)*0.713"],
+          ["w/2+(w*0.5)*0.329", "h/2+(h*0.5)*0.795"],
+          ["w/2+(w*0.5)*0.229", "h/2+(h*0.5)*0.853"],
+          ["w/2+(w*0.5)*0.117", "h/2+(h*0.5)*0.892"],
+          ["w/2+(w*0.5)*0.000", "h/2+(h*0.5)*0.920"],
+          ["w/2+(w*0.5)*-0.122", "h/2+(h*0.5)*0.930"],
+          ["w/2+(w*0.5)*-0.243", "h/2+(h*0.5)*0.907"],
+          ["w/2+(w*0.5)*-0.352", "h/2+(h*0.5)*0.849"],
+          ["w/2+(w*0.5)*-0.447", "h/2+(h*0.5)*0.774"],
+          ["w/2+(w*0.5)*-0.539", "h/2+(h*0.5)*0.702"],
+          ["w/2+(w*0.5)*-0.631", "h/2+(h*0.5)*0.631"],
+          ["w/2+(w*0.5)*-0.712", "h/2+(h*0.5)*0.546"],
+          ["w/2+(w*0.5)*-0.763", "h/2+(h*0.5)*0.440"],
+          ["w/2+(w*0.5)*-0.782", "h/2+(h*0.5)*0.324"],
+          ["w/2+(w*0.5)*-0.787", "h/2+(h*0.5)*0.211"],
+          ["w/2+(w*0.5)*-0.792", "h/2+(h*0.5)*0.104"],
+          ["w/2+(w*0.5)*-0.796", "h/2+(h*0.5)*0.000"],
+          ["w/2+(w*0.5)*-0.785", "h/2+(h*0.5)*-0.103"],
+          ["w/2+(w*0.5)*-0.761", "h/2+(h*0.5)*-0.204"],
+          ["w/2+(w*0.5)*-0.738", "h/2+(h*0.5)*-0.306"],
+          ["w/2+(w*0.5)*-0.721", "h/2+(h*0.5)*-0.416"],
+          ["w/2+(w*0.5)*-0.695", "h/2+(h*0.5)*-0.534"],
+          ["w/2+(w*0.5)*-0.639", "h/2+(h*0.5)*-0.639"],
+          ["w/2+(w*0.5)*-0.549", "h/2+(h*0.5)*-0.715"],
+          ["w/2+(w*0.5)*-0.440", "h/2+(h*0.5)*-0.763"],
+          ["w/2+(w*0.5)*-0.331", "h/2+(h*0.5)*-0.799"],
+          ["w/2+(w*0.5)*-0.224", "h/2+(h*0.5)*-0.834"],
+          ["w/2+(w*0.5)*-0.113", "h/2+(h*0.5)*-0.860"],
+          ["w/2+(w*0.5)*-0.000", "h/2+(h*0.5)*-0.863"],
+          ["w/2+(w*0.5)*0.112", "h/2+(h*0.5)*-0.849"],
+          ["w/2+(w*0.5)*0.223", "h/2+(h*0.5)*-0.833"],
+          ["w/2+(w*0.5)*0.338", "h/2+(h*0.5)*-0.816"],
+          ["w/2+(w*0.5)*0.452", "h/2+(h*0.5)*-0.783"],
+          ["w/2+(w*0.5)*0.550", "h/2+(h*0.5)*-0.717"],
+          ["w/2+(w*0.5)*0.623", "h/2+(h*0.5)*-0.623"],
+          ["w/2+(w*0.5)*0.681", "h/2+(h*0.5)*-0.523"],
+          ["w/2+(w*0.5)*0.740", "h/2+(h*0.5)*-0.427"],
+          ["w/2+(w*0.5)*0.801", "h/2+(h*0.5)*-0.332"],
+          ["w/2+(w*0.5)*0.849", "h/2+(h*0.5)*-0.227"],
+          ["w/2+(w*0.5)*0.867", "h/2+(h*0.5)*-0.114"]
+        ]
+      },
+      "asset": "Large Flagstones",
+      "color": "#d0c4b0",
+      "layer": -399,
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["cx-(r*1.2)", "cy-(r*1.2)", "2*(r*1.2)", "2*(r*1.2)"]},
+      "asset": "Dark Earth",
+      "color": "#b09880",
+      "layer": -390
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["cx-(r*0.92)", "cy-(r*0.92)", "2*(r*0.92)", "2*(r*0.92)"]},
+      "asset": "Hay Floor",
+      "color": "#b89a80",
+      "layer": -389
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["cx-(r*0.72)", "cy-(r*0.72)", "2*(r*0.72)", "2*(r*0.72)"]},
+      "asset": "Hay Floor",
+      "color": "#e0cdb8",
+      "layer": -388
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Soft Shadow",
+      "points": [
+        ["cx+r*0.930", "cy+r*0.000"],
+        ["cx+r*0.898", "cy+r*0.241"],
+        ["cx+r*0.805", "cy+r*0.465"],
+        ["cx+r*0.658", "cy+r*0.658"],
+        ["cx+r*0.465", "cy+r*0.805"],
+        ["cx+r*0.241", "cy+r*0.898"],
+        ["cx+r*0.000", "cy+r*0.930"],
+        ["cx+r*-0.241", "cy+r*0.898"],
+        ["cx+r*-0.465", "cy+r*0.805"],
+        ["cx+r*-0.658", "cy+r*0.658"],
+        ["cx+r*-0.805", "cy+r*0.465"],
+        ["cx+r*-0.898", "cy+r*0.241"],
+        ["cx+r*-0.930", "cy+r*0.000"],
+        ["cx+r*-0.898", "cy+r*-0.241"],
+        ["cx+r*-0.805", "cy+r*-0.465"],
+        ["cx+r*-0.658", "cy+r*-0.658"],
+        ["cx+r*-0.465", "cy+r*-0.805"],
+        ["cx+r*-0.241", "cy+r*-0.898"],
+        ["cx+r*-0.000", "cy+r*-0.930"],
+        ["cx+r*0.241", "cy+r*-0.898"],
+        ["cx+r*0.465", "cy+r*-0.805"],
+        ["cx+r*0.658", "cy+r*-0.658"],
+        ["cx+r*0.805", "cy+r*-0.465"],
+        ["cx+r*0.898", "cy+r*-0.241"]
+      ],
+      "width": "r*0.42",
+      "layer": -387,
+      "closed": true
+    }
+  ],
+  "place": [
+    {
+      "id": "tw1_0",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.240*0.992", "cy+r*1.240*0.130"],
+      "turn": 83.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_1",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.261*0.853", "cy+r*1.261*0.522"],
+      "turn": 135.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_2",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.202*0.567", "cy+r*1.202*0.824"],
+      "turn": 131.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_3",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.288*0.183", "cy+r*1.288*0.983"],
+      "turn": 183.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_4",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.191*-0.233", "cy+r*1.191*0.973"],
+      "turn": 179.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_5",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.280*-0.608", "cy+r*1.280*0.794"],
+      "turn": 231.44845133670069,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_6",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.217*-0.878", "cy+r*1.217*0.478"],
+      "turn": 227.44845133670069,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_7",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.243*-0.997", "cy+r*1.243*0.079"],
+      "turn": 279.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_8",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.259*-0.943", "cy+r*1.259*-0.333"],
+      "turn": 275.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_9",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.203*-0.726", "cy+r*1.203*-0.688"],
+      "turn": 327.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_10",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.287*-0.384", "cy+r*1.287*-0.924"],
+      "turn": 323.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_11",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.191*0.025", "cy+r*1.191*-1.000"],
+      "turn": 375.44845133670066,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_12",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.281*0.430", "cy+r*1.281*-0.903"],
+      "turn": 371.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_13",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.214*0.760", "cy+r*1.214*-0.650"],
+      "turn": 423.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw1_14",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["cx+r*1.245*0.959", "cy+r*1.245*-0.285"],
+      "turn": 419.4484513367007,
+      "scale": "r*0.085",
+      "solid": false,
+      "layer": 90,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_0",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.120*0.966", "cy+r*1.120*0.257"],
+      "turn": 90.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_1",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.139*0.794", "cy+r*1.139*0.607"],
+      "turn": 141.3969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_2",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.085*0.502", "cy+r*1.085*0.865"],
+      "turn": 135.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_3",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.163*0.132", "cy+r*1.163*0.991"],
+      "turn": 186.3969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_4",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.076*-0.257", "cy+r*1.076*0.966"],
+      "turn": 180.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_5",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.156*-0.607", "cy+r*1.156*0.794"],
+      "turn": 231.39690267340143,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_6",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.099*-0.865", "cy+r*1.099*0.502"],
+      "turn": 225.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_7",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.122*-0.991", "cy+r*1.122*0.132"],
+      "turn": 276.3969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_8",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.137*-0.966", "cy+r*1.137*-0.257"],
+      "turn": 270.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_9",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.087*-0.794", "cy+r*1.087*-0.607"],
+      "turn": 321.3969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_10",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.163*-0.502", "cy+r*1.163*-0.865"],
+      "turn": 315.8969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_11",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.076*-0.132", "cy+r*1.076*-0.991"],
+      "turn": 366.39690267340137,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_12",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.157*0.257", "cy+r*1.157*-0.966"],
+      "turn": 360.89690267340137,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_13",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.097*0.607", "cy+r*1.097*-0.794"],
+      "turn": 411.3969026734014,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_14",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.125*0.865", "cy+r*1.125*-0.502"],
+      "turn": 405.89690267340137,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw2_15",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch", "Shading and Foliage/Giant Branch 2"],
+      "at": ["cx+r*1.135*0.991", "cy+r*1.135*-0.132"],
+      "turn": 456.39690267340137,
+      "scale": "r*0.095",
+      "solid": false,
+      "layer": 95,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_0",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.980*0.925", "cy+r*0.980*0.380"],
+      "turn": 98.34535401010211,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_1",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.997*0.690", "cy+r*0.997*0.724"],
+      "turn": 150.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_2",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.950*0.336", "cy+r*0.950*0.942"],
+      "turn": 146.34535401010208,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_3",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*1.018*-0.076", "cy+r*1.018*0.997"],
+      "turn": 198.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_4",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.942*-0.475", "cy+r*0.942*0.880"],
+      "turn": 194.34535401010208,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_5",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*1.012*-0.792", "cy+r*1.012*0.611"],
+      "turn": 246.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_6",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.961*-0.972", "cy+r*0.961*0.236"],
+      "turn": 242.34535401010214,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_7",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.982*-0.984", "cy+r*0.982*-0.180"],
+      "turn": 294.34535401010214,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_8",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.995*-0.826", "cy+r*0.995*-0.564"],
+      "turn": 290.34535401010214,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_9",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.951*-0.525", "cy+r*0.951*-0.851"],
+      "turn": 342.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_10",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*1.017*-0.133", "cy+r*1.017*-0.991"],
+      "turn": 338.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_11",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.941*0.281", "cy+r*0.941*-0.960"],
+      "turn": 390.345354010102,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_12",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*1.013*0.647", "cy+r*1.013*-0.762"],
+      "turn": 386.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_13",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.960*0.901", "cy+r*0.960*-0.433"],
+      "turn": 438.34535401010214,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw3_14",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Branch 2", "Shading and Foliage/Giant Branch"],
+      "at": ["cx+r*0.984*1.000", "cy+r*0.984*-0.029"],
+      "turn": 434.3453540101021,
+      "scale": "r*0.082",
+      "solid": false,
+      "layer": 96,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_0",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.040*0.868", "cy+r*1.040*0.497"],
+      "turn": 105.79380534680281,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_1",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.058*0.566", "cy+r*1.058*0.824"],
+      "turn": 159.50809106108852,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_2",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.008*0.153", "cy+r*1.008*0.988"],
+      "turn": 157.22237677537424,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_3",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.080*-0.291", "cy+r*1.080*0.957"],
+      "turn": 210.93666248965997,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_4",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*0.999*-0.678", "cy+r*0.999*0.735"],
+      "turn": 208.65094820394566,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_5",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.073*-0.930", "cy+r*1.073*0.369"],
+      "turn": 262.3652339182314,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_6",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.020*-0.997", "cy+r*1.020*-0.071"],
+      "turn": 260.0795196325171,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_7",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.042*-0.868", "cy+r*1.042*-0.497"],
+      "turn": 313.7938053468028,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_8",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.056*-0.566", "cy+r*1.056*-0.824"],
+      "turn": 311.5080910610885,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_9",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.009*-0.153", "cy+r*1.009*-0.988"],
+      "turn": 365.2223767753742,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_10",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.080*0.291", "cy+r*1.080*-0.957"],
+      "turn": 362.9366624896599,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_11",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*0.999*0.678", "cy+r*0.999*-0.735"],
+      "turn": 416.65094820394563,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_12",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.075*0.930", "cy+r*1.075*-0.369"],
+      "turn": 414.36523391823135,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "id": "tw4_13",
+      "where": "at",
+      "item": ["Nature/Fallen Branch", "Variants/Fallen Branch 2"],
+      "at": ["cx+r*1.019*0.997", "cy+r*1.019*0.071"],
+      "turn": 468.0795196325172,
+      "scale": "r*0.3",
+      "solid": false,
+      "layer": 97,
+      "flip": "random"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["cx", "cy"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "r*1.25"
+    },
+    {
+      "id": "egg0",
+      "when": "eggs>0",
+      "where": "at",
+      "item": "$egg",
+      "at": ["cx+r*-0.06", "cy+r*-0.24"],
+      "turn": 12,
+      "scale": "clamp(r*0.68,0.6,3.6)",
+      "solid": false,
+      "layer": 120,
+      "color": "$cloth"
+    },
+    {
+      "id": "egg1",
+      "when": "eggs>1",
+      "where": "at",
+      "item": "$egg",
+      "at": ["cx+r*-0.26", "cy+r*0.16"],
+      "turn": -35,
+      "scale": "clamp(r*0.68,0.6,3.6)",
+      "solid": false,
+      "layer": 120,
+      "color": "$cloth"
+    },
+    {
+      "id": "egg2",
+      "when": "eggs>2",
+      "where": "at",
+      "item": "$egg",
+      "at": ["cx+r*0.24", "cy+r*0.14"],
+      "turn": 40,
+      "scale": "clamp(r*0.68,0.6,3.6)",
+      "solid": false,
+      "layer": 120,
+      "color": "$cloth"
+    },
+    {
+      "id": "egg3",
+      "when": "eggs>3",
+      "where": "at",
+      "item": "$egg",
+      "at": ["cx+r*0.02", "cy+r*0.44"],
+      "turn": 95,
+      "scale": "clamp(r*0.68,0.6,3.6)",
+      "solid": false,
+      "layer": 120,
+      "color": "$cloth"
+    },
+    {
+      "id": "egg4",
+      "when": "eggs>4",
+      "where": "at",
+      "item": "$egg",
+      "at": ["cx+r*0.36", "cy+r*-0.24"],
+      "turn": 70,
+      "scale": "clamp(r*0.68,0.6,3.6)",
+      "solid": false,
+      "layer": 120,
+      "color": "$cloth"
+    },
+    {
+      "where": "at",
+      "item": "$feather",
+      "at": ["cx+r*-0.5", "cy+r*-0.2"],
+      "turn": 60,
+      "scale": "clamp(r*0.38,0.5,2)",
+      "solid": false,
+      "layer": 119
+    },
+    {
+      "where": "at",
+      "item": "$feather",
+      "at": ["cx+r*0.5", "cy+r*0.1"],
+      "turn": 130,
+      "scale": "clamp(r*0.38,0.5,2)",
+      "solid": false,
+      "layer": 119
+    },
+    {
+      "where": "at",
+      "item": "$feather",
+      "at": ["cx+r*1.5", "cy+r*0.55"],
+      "turn": 20,
+      "scale": "clamp(r*0.38,0.5,2)",
+      "solid": false,
+      "layer": 119
+    },
+    {
+      "where": "at",
+      "item": "$feather",
+      "at": ["cx+r*-1.35", "cy+r*0.9"],
+      "turn": -40,
+      "scale": "clamp(r*0.38,0.5,2)",
+      "solid": false,
+      "layer": 119
+    },
+    {
+      "id": "crag0",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.899", "h*0.718"],
+      "turn": 118.64788975654116,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag1",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.600", "h*0.944"],
+      "turn": 167.34930234266113,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag2",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.232", "h*0.868"],
+      "turn": 216.05071492878113,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag3",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.053", "h*0.587"],
+      "turn": 259.02254956359286,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag4",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.140", "h*0.222"],
+      "turn": 307.7239621497128,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag5",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.449", "h*0.048"],
+      "turn": 353.56058576017864,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "crag6",
+      "where": "at",
+      "item": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 4",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 2"
+      ],
+      "at": ["w*0.822", "h*0.179"],
+      "turn": 405.12678732195275,
+      "scale": "clamp(min(w,h)*0.045,0.25,1.1)",
+      "color": "#8d857a",
+      "solid": false
+    },
+    {
+      "id": "prey",
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Giant Ribcage",
+        "Shops and Graveyard/Bone Pile",
+        "Dungeon/Skeleton",
+        "Cave and Ruins/Cave Bones",
+        "Dungeon/Skull Pile"
+      ],
+      "count": "floor((3+area/30)*prey/100)",
+      "edge": 2.6,
+      "jitter": 180,
+      "scale": [0.8, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Helmet",
+        "Weapons and War/Round Shield (Flat)",
+        "Storage and Kitchen/Coin Pouch",
+        "Weapons and War/Longsword",
+        "Tavern and Treasure/Small Gold Pile",
+        "Tavern and Treasure/Crown"
+      ],
+      "count": "2+floor(area/60)",
+      "edge": 2.4,
+      "jitter": 180,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Fallen Branch", "Nature/Twigs", "Variants/Twigs 2"],
+      "count": "4+floor(area/25)",
+      "edge": 2.8,
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Boulder",
+        "Variants/Jagged Rock",
+        "Variants/Rock Cluster",
+        "Variants/Dry Grass Tuft"
+      ],
+      "count": "4+floor(area/24)",
+      "edge": 1.8,
+      "turn": [0, 360],
+      "scale": [0.75, 1.1]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Cave and Ruins/Rubble Small"],
+      "count": "floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

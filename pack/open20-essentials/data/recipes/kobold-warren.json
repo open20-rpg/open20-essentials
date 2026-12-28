@@ -1,0 +1,409 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "kobold-warren",
+  "name": {"es": "Madriguera de kobolds", "en": "Kobold warren"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["kobolds", "tuneles", "trampas", "tunnels", "traps", "dragon", "cave"],
+  "size": {"default": [16, 14], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sandy",
+      "options": [
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}}
+      ]
+    },
+    {"id": "traps", "type": "toggle", "name": {"es": "Trampas", "en": "Traps"}, "default": true},
+    {
+      "id": "idol",
+      "type": "choice",
+      "name": {"es": "En el altar", "en": "On the altar"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Huevo rojo", "en": "Red egg"}},
+        {"id": "green", "name": {"es": "Huevo verde", "en": "Green egg"}},
+        {"id": "skull", "name": {"es": "Cráneo de dragón", "en": "Dragon skull"}}
+      ]
+    }
+  ],
+  "let": {"k": "clamp(min(w,h)*0.085,0.6,2.1)"},
+  "vars": {"cloth": "#8a4a2a"},
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["w*0.500", "h*0.318"],
+      ["w*0.518", "h*0.277"],
+      ["w*0.541", "h*0.243"],
+      ["w*0.567", "h*0.220"],
+      ["w*0.591", "h*0.221"],
+      ["w*0.697", "h*0.023"],
+      ["w*0.751", "h*0.008"],
+      ["w*0.799", "h*0.012"],
+      ["w*0.819", "h*0.061"],
+      ["w*0.882", "h*0.053"],
+      ["w*0.913", "h*0.087"],
+      ["w*0.932", "h*0.131"],
+      ["w*0.906", "h*0.205"],
+      ["w*0.923", "h*0.241"],
+      ["w*0.767", "h*0.364"],
+      ["w*0.751", "h*0.396"],
+      ["w*0.719", "h*0.429"],
+      ["w*0.722", "h*0.447"],
+      ["w*0.705", "h*0.467"],
+      ["w*0.703", "h*0.484"],
+      ["w*0.690", "h*0.500"],
+      ["w*0.719", "h*0.517"],
+      ["w*0.737", "h*0.538"],
+      ["w*0.749", "h*0.560"],
+      ["w*0.914", "h*0.634"],
+      ["w*0.973", "h*0.696"],
+      ["w*0.988", "h*0.749"],
+      ["w*0.988", "h*0.799"],
+      ["w*0.942", "h*0.821"],
+      ["w*0.956", "h*0.890"],
+      ["w*0.924", "h*0.924"],
+      ["w*0.887", "h*0.953"],
+      ["w*0.819", "h*0.939"],
+      ["w*0.793", "h*0.977"],
+      ["w*0.740", "h*0.970"],
+      ["w*0.682", "h*0.940"],
+      ["w*0.582", "h*0.751"],
+      ["w*0.613", "h*0.971"],
+      ["w*0.584", "h*0.995"],
+      ["w*0.329", "h*0.995"],
+      ["w*0.319", "h*0.936"],
+      ["w*0.335", "h*0.824"],
+      ["w*0.260", "h*0.892"],
+      ["w*0.192", "h*0.924"],
+      ["w*0.162", "h*0.896"],
+      ["w*0.090", "h*0.910"],
+      ["w*0.053", "h*0.882"],
+      ["w*0.024", "h*0.846"],
+      ["w*0.043", "h*0.780"],
+      ["w*0.008", "h*0.751"],
+      ["w*0.023", "h*0.697"],
+      ["w*0.066", "h*0.641"],
+      ["w*0.196", "h*0.573"],
+      ["w*0.255", "h*0.539"],
+      ["w*0.289", "h*0.517"],
+      ["w*0.288", "h*0.500"],
+      ["w*0.307", "h*0.485"],
+      ["w*0.299", "h*0.468"],
+      ["w*0.290", "h*0.450"],
+      ["w*0.215", "h*0.407"],
+      ["w*0.084", "h*0.328"],
+      ["w*0.026", "h*0.258"],
+      ["w*0.019", "h*0.205"],
+      ["w*0.028", "h*0.157"],
+      ["w*0.081", "h*0.142"],
+      ["w*0.079", "h*0.079"],
+      ["w*0.118", "h*0.053"],
+      ["w*0.161", "h*0.034"],
+      ["w*0.232", "h*0.062"],
+      ["w*0.266", "h*0.040"],
+      ["w*0.322", "h*0.071"],
+      ["w*0.409", "h*0.218"],
+      ["w*0.444", "h*0.265"],
+      ["w*0.467", "h*0.295"],
+      ["w*0.484", "h*0.301"]
+    ]
+  },
+  "floor": {"by": "variant", "cases": {"sandy": "Packed Earth", "grey": "Rough Stone", "mossy": "Root-Laced Earth"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"sandy": "Sandy Cave Wall", "grey": "Cave Rock Wall", "mossy": "Mossy Cave Wall"}
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-k*1.5", "h/2-k*1.5", "3*k", "3*k"]},
+      "asset": "Cobblestone",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "idol",
+      "where": "at",
+      "item": {
+        "by": "idol",
+        "cases": {
+          "red": "Shops and Graveyard/Dragon Egg",
+          "green": "Shops and Graveyard/Green Dragon Egg",
+          "skull": "Shops and Graveyard/Dragon Skull"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": {"by": "idol", "cases": {"skull": "k*0.95"}, "else": "k*1.5"},
+      "pad": "k*0.5",
+      "light": {"range": "3+k", "intensity": 0.66, "color": "#ff9c4a"},
+      "color": "$cloth"
+    },
+    {
+      "where": "ring",
+      "item": [
+        "Cave and Ruins/Candles",
+        "Tavern and Treasure/Small Gold Pile",
+        "Magic and Alchemy/Skull Candle",
+        "Tavern and Treasure/Scattered Coins"
+      ],
+      "at": ["w/2", "h/2"],
+      "count": 6,
+      "radius": "k*1.15",
+      "face": "none",
+      "scale": "clamp(k*0.6,0.45,1)",
+      "solid": false,
+      "shadow": false
+    },
+    {
+      "id": "fire",
+      "where": "scatter",
+      "item": "Camp and Travel/Cooking Fire",
+      "in": ["w*0.689", "h*0.079", "w*0.182", "h*0.182"],
+      "count": 1,
+      "scale": "clamp(k*0.95,0.7,1.4)",
+      "pad": 0.2,
+      "light": {"range": "3.2+k", "intensity": 0.75, "color": "#ff8f3f"}
+    },
+    {
+      "id": "bedsnw",
+      "where": "scatter",
+      "item": [
+        "Camp and Travel/Sleeping Fur",
+        "Dungeon/Straw Pile",
+        "Dungeon/Straw Pile",
+        "Camp and Travel/Blanket Roll"
+      ],
+      "in": ["w*0.029", "h*0.029", "w*0.342", "h*0.342"],
+      "count": "5+floor(area/30)",
+      "turn": [0, 360],
+      "scale": "clamp(k*0.72,0.45,0.95)",
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Straw Pile", "Camp and Travel/Sleeping Fur"],
+      "in": ["w*0.008", "h*0.608", "w*0.304", "h*0.304"],
+      "count": "1+floor(area/80)",
+      "turn": [0, 360],
+      "scale": "clamp(k*0.62,0.45,0.95)"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Stew Pot",
+        "Camp and Travel/Log Seat",
+        "Essentials/Stool",
+        "Shops and Graveyard/Ham Leg",
+        "Cave and Ruins/Broken Table"
+      ],
+      "in": ["w*0.623", "h*0.013", "w*0.314", "h*0.314"],
+      "count": "4+floor(area/50)",
+      "jitter": 60,
+      "scale": "clamp(k*0.72,0.5,1)"
+    },
+    {
+      "id": "loot",
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Tavern and Treasure/Treasure Sack",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Tavern and Treasure/Small Gold Pile"
+      ],
+      "in": ["w*0.610", "h*0.580", "w*0.380", "h*0.380"],
+      "count": "5+floor(area/35)",
+      "jitter": 30,
+      "scale": "clamp(k*0.72,0.5,1)"
+    },
+    {
+      "id": "dig",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Mining Tools",
+        "Cave and Ruins/Copper Ore Pile",
+        "Cave and Ruins/Minecart with Ore",
+        "Workshop/Pickaxe",
+        "Essentials/Crate"
+      ],
+      "in": ["w*0.008", "h*0.608", "w*0.304", "h*0.304"],
+      "count": "4+floor(area/45)",
+      "jitter": 60,
+      "scale": "clamp(k*0.78,0.5,1.05)"
+    },
+    {
+      "id": "tp0",
+      "when": "traps",
+      "where": "at",
+      "item": "Dungeon/Spike Trap",
+      "at": ["w*0.335", "h*0.345"],
+      "turn": 0,
+      "scale": "clamp(k*0.72,0.5,1.3)",
+      "solid": true,
+      "shadow": false
+    },
+    {
+      "id": "tp1",
+      "when": "traps",
+      "where": "at",
+      "item": "Dungeon/Pit Trap",
+      "at": ["w*0.665", "h*0.350"],
+      "turn": 0,
+      "scale": "clamp(k*0.72,0.5,1.3)",
+      "solid": true,
+      "shadow": false
+    },
+    {
+      "id": "tp2",
+      "when": "traps",
+      "where": "at",
+      "item": "Dungeon/Bear Trap",
+      "at": ["w*0.665", "h*0.650"],
+      "turn": 0,
+      "scale": "clamp(k*0.72,0.5,1.3)",
+      "solid": true,
+      "shadow": false
+    },
+    {
+      "id": "tp3",
+      "when": "traps",
+      "where": "at",
+      "item": "Dungeon/Pressure Plate",
+      "at": ["w*0.340", "h*0.660"],
+      "turn": 0,
+      "scale": "clamp(k*0.72,0.5,1.3)",
+      "solid": true,
+      "shadow": false
+    },
+    {
+      "id": "tp4",
+      "when": "traps",
+      "where": "at",
+      "item": "Dungeon/Bear Trap",
+      "at": ["w*0.500", "h*0.790"],
+      "turn": 0,
+      "scale": "clamp(k*0.72,0.5,1.3)",
+      "solid": true,
+      "shadow": false
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Standing Torch",
+      "in": ["w*0.056", "h*0.056", "w*0.288", "h*0.288"],
+      "count": "1+floor(area/250)",
+      "scale": "clamp(k*0.75,0.6,1.1)",
+      "light": {"range": 3.4, "intensity": 0.62, "color": "#ff9c4a"}
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Standing Torch",
+      "in": ["w*0.032", "h*0.632", "w*0.256", "h*0.256"],
+      "count": "1+floor(area/250)",
+      "scale": "clamp(k*0.75,0.6,1.1)",
+      "light": {"range": 3.4, "intensity": 0.62, "color": "#ff9c4a"}
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Standing Torch",
+      "in": ["w*0.640", "h*0.610", "w*0.320", "h*0.320"],
+      "count": "1+floor(area/250)",
+      "scale": "clamp(k*0.75,0.6,1.1)",
+      "light": {"range": 3.4, "intensity": 0.62, "color": "#ff9c4a"}
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Standing Torch",
+      "in": ["w*0.332", "h*0.802", "w*0.256", "h*0.256"],
+      "count": "1+floor(area/250)",
+      "scale": "clamp(k*0.75,0.6,1.1)",
+      "light": {"range": 3.4, "intensity": 0.62, "color": "#ff9c4a"}
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": [
+        "Dungeon/Straw Pile",
+        "Essentials/Crate",
+        "Camp and Travel/Log Seat",
+        "Camp and Travel/Sleeping Fur",
+        "Stone and Fountains/Boulder",
+        "Cave and Ruins/Mining Tools"
+      ],
+      "in": ["w*1.04", 0, "w*1.3", "h"],
+      "count": "floor(area/14)",
+      "jitter": 60,
+      "pad": 0.25
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": "Camp and Travel/Cooking Fire",
+      "in": ["w*1.2", 0, "w*0.8", "h"],
+      "count": 2,
+      "pad": 0.7,
+      "light": {"range": 4, "intensity": 0.7, "color": "#ff8f3f"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Spear Stand",
+        "Shops and Graveyard/Totem Top",
+        "Shops and Graveyard/Egg Nest",
+        "Dungeon/Hanging Cage",
+        "Dungeon/Broken Barrel",
+        "Dungeon/Skull Pile"
+      ],
+      "side": "any",
+      "count": "3+floor((w+h)/7)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Small Stalagmites",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Root Tangle"
+      ],
+      "side": "any",
+      "count": "3+floor(area/20)",
+      "align": "random",
+      "scale": [0.7, 1],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Cave Bones",
+        "Magic and Alchemy/Bones",
+        "Weapons and War/Spear",
+        "Weapons and War/Dagger",
+        "Tavern and Treasure/Scattered Coins",
+        "Farm and Harbor/Rat"
+      ],
+      "count": "4+floor(area/22)",
+      "jitter": 180,
+      "scale": 0.75
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Cave and Ruins/Rubble Small", "Variants/Pebble Patch"],
+      "count": "2+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

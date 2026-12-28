@@ -1,0 +1,612 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "treehouse",
+  "name": {"es": "Casa del árbol", "en": "Treehouse"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["bosque", "plataforma", "elfos", "forest", "platform", "tree", "ranger"],
+  "size": {"default": [11, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "ranger",
+      "options": [
+        {"id": "ranger", "name": {"es": "De exploradores", "en": "Ranger's"}},
+        {"id": "elven", "name": {"es": "Élfica", "en": "Elven"}},
+        {"id": "autumn", "name": {"es": "De otoño", "en": "Autumn"}}
+      ]
+    },
+    {"id": "foliage", "type": "toggle", "name": {"es": "Copa del árbol", "en": "Foliage"}, "default": true},
+    {
+      "id": "bridge",
+      "type": "toggle",
+      "name": {"es": "Puente colgante", "en": "Rope bridge"},
+      "default": true
+    }
+  ],
+  "let": {"m": "min(w,h)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"ranger": "#4f6b3a", "elven": "#3f6f78", "autumn": "#9a4a2a"}},
+    "leaf": {
+      "by": "variant",
+      "cases": {
+        "ranger": ["Variants/Oak Tree (Large)", "Variants/Forest Tree (Large)", "Trees/Oak Tree"],
+        "elven": ["Variants/Teal Tree", "Variants/Forest Tree (Large)"],
+        "autumn": ["Variants/Orange Autumn Tree", "Variants/Golden Autumn Tree", "Trees/Crimson Tree"]
+      }
+    }
+  },
+  "shape": {
+    "type": "poly",
+    "rect": [0, 0, "w", "h"],
+    "points": [
+      ["w*0.13", "h*0.27"],
+      ["w*0.3", "h*0.13"],
+      ["w*0.54", "h*0.1"],
+      ["w*0.76", "h*0.14"],
+      ["w*0.89", "h*0.32"],
+      ["w*0.88", "h*0.62"],
+      ["w*0.8", "h*0.83"],
+      ["w*0.58", "h*0.9"],
+      ["w*0.34", "h*0.86"],
+      ["w*0.14", "h*0.72"]
+    ]
+  },
+  "floor": {"by": "variant", "cases": {"ranger": "Oak Planks", "elven": "Pale Planks", "autumn": "Worn Oak Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"ranger": "Wood Rail Fence", "elven": "Wattle Fence", "autumn": "Split-Rail Fence"}
+  },
+  "wallInset": 0.12,
+  "openings": [{"when": "bridge", "item": "Wooden Picket Gate", "side": "w", "clear": 1}],
+  "paths": [
+    {
+      "when": "bridge",
+      "asset": "Rope Bridge",
+      "points": [[0, "h*0.52"], ["w*0.08", "h*0.5"], ["w*0.15", "h*0.5"]],
+      "width": 1.1,
+      "layer": -190,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "trunk",
+      "where": "at",
+      "item": "Shading and Foliage/Giant Trunk",
+      "at": ["w*0.52", "h*0.48"],
+      "scale": "clamp(m*0.036,0.13,0.62)",
+      "layer": 350,
+      "pad": 0.12,
+      "with": [
+        {
+          "item": "Shading and Foliage/Giant Branch",
+          "at": ["m*0.045*5.2*0.940", "m*0.045*5.2*0.342"],
+          "turn": 200,
+          "scale": "clamp(m*0.05,0.2,0.85)",
+          "layer": -300,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Giant Branch",
+          "at": ["m*0.045*5.2*-0.087", "m*0.045*5.2*0.996"],
+          "turn": 275,
+          "scale": "clamp(m*0.05,0.2,0.85)",
+          "layer": -300,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Giant Branch",
+          "at": ["m*0.045*5.2*-0.966", "m*0.045*5.2*0.259"],
+          "turn": 345,
+          "scale": "clamp(m*0.05,0.2,0.85)",
+          "layer": -300,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Giant Branch",
+          "at": ["m*0.045*5.2*-0.574", "m*0.045*5.2*-0.819"],
+          "turn": 415,
+          "scale": "clamp(m*0.05,0.2,0.85)",
+          "layer": -300,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Giant Branch",
+          "at": ["m*0.045*5.2*0.574", "m*0.045*5.2*-0.819"],
+          "turn": 485,
+          "scale": "clamp(m*0.05,0.2,0.85)",
+          "layer": -300,
+          "loose": true
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.442", "h*-0.238"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.349", "h*-0.320"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.253", "h*-0.402"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.116", "h*-0.425"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.023", "h*-0.435"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.151", "h*-0.418"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.257", "h*-0.365"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.341", "h*-0.279"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.431", "h*-0.186"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.414", "h*-0.011"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.418", "h*0.162"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.346", "h*0.265"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.313", "h*0.391"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.186", "h*0.421"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.067", "h*0.472"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.068", "h*0.451"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.193", "h*0.407"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.306", "h*0.338"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.417", "h*0.264"],
+          "scale": ["clamp(m*0.07,0.2,1.1)", "clamp(m*0.095,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": -260,
+          "loose": true,
+          "chance": 1
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.478", "h*-0.258"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.356", "h*-0.326"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.271", "h*-0.430"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.116", "h*-0.425"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.024", "h*-0.460"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.151", "h*-0.419"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.276", "h*-0.391"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.377", "h*-0.309"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.433", "h*-0.187"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.428", "h*-0.012"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.449", "h*0.175"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.396", "h*0.303"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.330", "h*0.413"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.212", "h*0.480"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*0.072", "h*0.506"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.073", "h*0.487"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.211", "h*0.445"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.348", "h*0.386"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        },
+        {
+          "item": "$leaf",
+          "when": "foliage",
+          "at": ["w*-0.463", "h*0.293"],
+          "scale": ["clamp(m*0.05,0.2,1.1)", "clamp(m*0.068,0.28,1.4)"],
+          "turn": [0, 360],
+          "layer": 860,
+          "loose": true,
+          "chance": 0.62
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "when": "w>=6",
+      "where": "at",
+      "item": "Cave and Ruins/Rope Ladder Hole",
+      "at": ["w*0.7", "h*0.78"],
+      "scale": 1.15,
+      "pad": 0.2,
+      "shadow": false
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {"ranger": "Furniture/Bedroll", "elven": "Variants/Bed (Pale)", "autumn": "Furniture/Bedroll"}
+      },
+      "side": "n",
+      "count": "1+floor(w/7)",
+      "align": "spread",
+      "pad": 0.08,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "id": "gear",
+      "where": "wall",
+      "item": [
+        "Essentials/Chest",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Weapons and War/Bow",
+        "Shops and Graveyard/Arrow Barrel"
+      ],
+      "side": ["e", "n", "w"],
+      "count": "2+floor(area/26)",
+      "align": "random",
+      "pad": 0.04,
+      "scale": 0.9
+    },
+    {
+      "id": "t",
+      "when": "w>=7",
+      "where": "scatter",
+      "item": "Furniture/Small Round Table",
+      "count": "1+floor(area/120)",
+      "pad": 0.12,
+      "with": [
+        {"item": "Essentials/Stool", "ring": true, "count": 3, "gap": 0.02, "jitter": 15},
+        {
+          "item": ["Camp and Travel/Map on the Ground", "Storage and Kitchen/Fruit Bowl"],
+          "at": [0, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Pots and Vases/Fern Pot",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Herb Pot",
+        "Town/Rope Coil",
+        "Tavern and Treasure/Telescope",
+        "Camp and Travel/Blanket Roll"
+      ],
+      "side": "any",
+      "count": "3+floor(area/22)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Lantern",
+      "side": "any",
+      "count": "3+floor(area/40)",
+      "align": "random",
+      "solid": false,
+      "scale": 0.8,
+      "gap": 0.05,
+      "light": {"range": 3.6, "intensity": 0.75, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Decor and Castle/Large Floor Cushion",
+        "Weapons and War/Quiver",
+        "Camp and Travel/Backpack",
+        "Farm and Harbor/Owl",
+        "Tavern and Treasure/Blue Book"
+      ],
+      "count": "2+floor(area/25)",
+      "jitter": 60,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Nature/Twigs", "Nature/Dry Leaves"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

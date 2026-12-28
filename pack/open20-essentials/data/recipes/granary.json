@@ -1,0 +1,297 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "granary",
+  "name": {"es": "Granero de grano", "en": "Granary"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["silo", "trigo", "cosecha", "grain", "wheat", "storage", "sacks", "building"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "De madera", "en": "Timber"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "mud", "name": {"es": "De adobe", "en": "Adobe"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "sacks",
+      "type": "number",
+      "name": {"es": "Bolsas (%)", "en": "Sacks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    },
+    {"id": "rats", "type": "toggle", "name": {"es": "Ratas", "en": "Rats"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor(w/2.4),1,12)", "d": "clamp(h*0.36,1.1,5)"},
+  "vars": {
+    "cloth": "#8a6a42",
+    "plank": {
+      "by": "variant",
+      "cases": {"timber": "Light Plank Wall", "stone": "Light Plank Wall", "mud": "Board and Batten"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"timber": "Grey Weathered Planks", "stone": "Worn Oak Planks", "mud": "Packed Earth"}
+  },
+  "wall": {"by": "variant", "cases": {"timber": "Dark Plank Wall", "stone": "Fieldstone Wall", "mud": "Adobe Wall"}},
+  "zones": [{"id": "aisle", "rect": [0, "d+0.1", "w", "h-d-0.1"]}],
+  "partitions": [
+    {"id": "front", "points": [[0, "d"], ["w", "d"]], "wall": "$plank"},
+    {"id": "b1", "when": "n>=2", "points": [["1*w/n", 0], ["1*w/n", "d"]], "wall": "$plank"},
+    {"id": "b2", "when": "n>=3", "points": [["2*w/n", 0], ["2*w/n", "d"]], "wall": "$plank"},
+    {"id": "b3", "when": "n>=4", "points": [["3*w/n", 0], ["3*w/n", "d"]], "wall": "$plank"},
+    {"id": "b4", "when": "n>=5", "points": [["4*w/n", 0], ["4*w/n", "d"]], "wall": "$plank"},
+    {"id": "b5", "when": "n>=6", "points": [["5*w/n", 0], ["5*w/n", "d"]], "wall": "$plank"},
+    {"id": "b6", "when": "n>=7", "points": [["6*w/n", 0], ["6*w/n", "d"]], "wall": "$plank"},
+    {"id": "b7", "when": "n>=8", "points": [["7*w/n", 0], ["7*w/n", "d"]], "wall": "$plank"},
+    {"id": "b8", "when": "n>=9", "points": [["8*w/n", 0], ["8*w/n", "d"]], "wall": "$plank"},
+    {"id": "b9", "when": "n>=10", "points": [["9*w/n", 0], ["9*w/n", "d"]], "wall": "$plank"},
+    {"id": "b10", "when": "n>=11", "points": [["10*w/n", 0], ["10*w/n", "d"]], "wall": "$plank"},
+    {"id": "b11", "when": "n>=12", "points": [["11*w/n", 0], ["11*w/n", "d"]], "wall": "$plank"}
+  ],
+  "openings": [
+    {
+      "item": {"by": "variant", "cases": {"timber": "Barn Door", "stone": "Double Door", "mud": "Timber Arch"}},
+      "side": "s",
+      "clear": 1.4
+    }
+  ],
+  "ground": [
+    {"area": {"type": "rect", "rect": ["w", 0, "w*2", "d"]}, "asset": "Straw Floor", "color": "#d8a848"},
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["0*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#e0b860"
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["1*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#c89a50"
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["2*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#e8d490"
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["3*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#b08040"
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["4*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#d8a848"
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["5*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#c8b070"
+    },
+    {
+      "when": "n>=7",
+      "area": {"type": "rect", "rect": ["6*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#e4c070"
+    },
+    {
+      "when": "n>=8",
+      "area": {"type": "rect", "rect": ["7*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#a87a48"
+    },
+    {
+      "when": "n>=9",
+      "area": {"type": "rect", "rect": ["8*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#d8b058"
+    },
+    {
+      "when": "n>=10",
+      "area": {"type": "rect", "rect": ["9*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#ccaa60"
+    },
+    {
+      "when": "n>=11",
+      "area": {"type": "rect", "rect": ["10*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#e0b860"
+    },
+    {
+      "when": "n>=12",
+      "area": {"type": "rect", "rect": ["11*w/n", 0, "w/n", "d"]},
+      "asset": "Straw Floor",
+      "color": "#c89a50"
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Grey Plank Roof", "stone": "Mossy Slate", "mud": "Fresh Thatch"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "heaps",
+      "where": "grid",
+      "item": "Town/Hay Pile",
+      "in": [0, 0, "w", "d"],
+      "cell": ["w/n", "d"],
+      "flat": true,
+      "scale": ["clamp(d*0.5,0.7,1.8)", "clamp(d*0.62,0.8,2.1)"],
+      "turn": [0, 360]
+    },
+    {
+      "id": "heaps2",
+      "where": "grid",
+      "item": "Town/Hay Pile",
+      "in": ["w", 0, "w*1.6", "d"],
+      "cell": [2.6, "d"],
+      "flat": true,
+      "scale": ["clamp(d*0.5,0.7,1.8)", "clamp(d*0.62,0.8,2.1)"],
+      "turn": [0, 360]
+    },
+    {
+      "id": "shovels",
+      "where": "grid",
+      "item": "Workshop/Shovel",
+      "in": [0, 0, "w", "d"],
+      "cell": ["w/n", "d"],
+      "chance": 0.45,
+      "solid": false,
+      "turn": [20, 160]
+    },
+    {
+      "id": "tools",
+      "where": "grid",
+      "item": ["Storage and Kitchen/Bucket", "Storage and Kitchen/Basket", "Farm and Harbor/Wheat Sheaf"],
+      "in": [0, "d*0.5", "w", "d*0.5"],
+      "cell": ["w/n", "d*0.5"],
+      "chance": 0.3,
+      "solid": false,
+      "scale": 0.75
+    },
+    {
+      "id": "piles",
+      "where": "wall",
+      "item": "Storage and Kitchen/Sack Pile",
+      "in": "aisle",
+      "side": ["w", "e"],
+      "count": "fill",
+      "chance": "sacks/100",
+      "pad": 0.03
+    },
+    {
+      "id": "mid",
+      "where": "scatter",
+      "item": "Storage and Kitchen/Sack Pile",
+      "in": "aisle",
+      "count": "floor(w*(h-d)*sacks/1900)",
+      "pad": 0.18,
+      "jitter": 8
+    },
+    {
+      "id": "count",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "in": "aisle",
+      "side": "s",
+      "align": "start",
+      "front": 0.5,
+      "scale": 0.9,
+      "with": [
+        {"item": "Shops and Graveyard/Balance Scale", "at": [-0.35, 0], "scale": 0.55},
+        {"item": "Shops and Graveyard/Ledger", "at": [0.35, 0], "scale": 0.5},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "at": [0.72, -0.2]
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Grain Barrel",
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Grain Sack",
+        "Essentials/Barrel"
+      ],
+      "in": "aisle",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(w*sacks/260)",
+      "align": "random",
+      "pad": 0.03,
+      "scale": 0.95
+    },
+    {
+      "id": "barrow",
+      "where": "scatter",
+      "item": ["Town/Wheelbarrow", "Town/Cart"],
+      "in": "aisle",
+      "count": "1+floor(area/160)",
+      "jitter": 25,
+      "pad": 0.12
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Grain Sack",
+        "Shops and Graveyard/Grain Barrel",
+        "Town/Ladder",
+        "Farm and Harbor/Wheat Sheaf"
+      ],
+      "in": "aisle",
+      "count": "1+floor(area/40)",
+      "jitter": 30,
+      "pad": 0.05,
+      "scale": 0.9
+    },
+    {
+      "when": "rats",
+      "where": "scatter",
+      "item": ["Farm and Harbor/Cat", "Farm and Harbor/Rat", "Farm and Harbor/Rat"],
+      "in": "aisle",
+      "count": "2+floor(area/60)",
+      "turn": [0, 360],
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "in": "aisle",
+      "count": "2+floor(area/30)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.4, 0.7]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": "aisle"
+    }
+  ]
+}

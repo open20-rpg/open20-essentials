@@ -1,0 +1,190 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "sculptor-workshop",
+  "name": {"es": "Taller de escultor", "en": "Sculptor's workshop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["estatuas", "marmol", "escultura", "statues", "marble", "stone", "building"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "marble",
+      "options": [
+        {"id": "marble", "name": {"es": "De mármol", "en": "Marble"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "timber", "name": {"es": "De madera", "en": "Timber"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "statues",
+      "type": "number",
+      "name": {"es": "Estatuas", "en": "Statues"},
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "vars": {"cloth": "#6b5a4a"},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"marble": "Pale Planks", "stone": "Granite Ashlar", "timber": "Packed Earth"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"marble": "White Stone Wall", "stone": "Three-Course Stone Wall", "timber": "Board and Batten"}
+  },
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "at": "w*0.5", "clear": 1.4},
+    {"item": "Wide Window", "side": "n", "every": 3, "clear": 0},
+    {"item": "Wide Window", "side": "e", "when": "h>=6", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "blob", "rect": ["w*0.2", "h*0.18", "w*0.6", "h*0.6"], "roughness": 0.14},
+      "asset": "Ash Floor",
+      "color": {"by": "variant", "cases": {"marble": "#f4efe6", "stone": "#d8d4cc", "timber": "#e4ddd0"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"marble": "Light Slate", "stone": "Slate", "timber": "Cedar Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "work",
+      "where": "at",
+      "item": "Stone and Fountains/Throne Dais",
+      "at": ["w/2", "h*0.46"],
+      "scale": "clamp(min(w,h)/7,0.6,1.5)",
+      "pad": 0.25,
+      "with": [
+        {
+          "item": ["Temple/Goddess Statue", "Shops and Graveyard/Angel Statue"],
+          "at": [0, -0.08],
+          "scale": "clamp(min(w,h)/7,0.6,1.5)*1.25"
+        },
+        {"item": "Cave and Ruins/Rubble Small", "at": [1.05, 0.55], "scale": 0.9, "loose": true},
+        {"item": "Cave and Ruins/Rubble Small", "at": [-1.05, 0.3], "turn": 90, "scale": 0.8, "loose": true}
+      ]
+    },
+    {
+      "where": "near",
+      "item": "Town/Ladder",
+      "to": "work",
+      "by": ["right", "left"],
+      "gap": 0.02,
+      "align": "center"
+    },
+    {
+      "when": "w>=8",
+      "where": "near",
+      "item": "Workshop/Workbench",
+      "to": "work",
+      "by": "left",
+      "gap": 0.9,
+      "align": "center",
+      "with": [
+        {"item": "SRD Tools/Mason's Tools", "at": [-0.4, 0], "scale": 0.75},
+        {"item": "Shops and Graveyard/Statue Hand", "at": [0.45, 0], "scale": 0.75}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["w", "e", "s"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "statues",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Temple/Goddess Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "statues",
+      "align": "spread",
+      "front": 0.15,
+      "pad": 0.12
+    },
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["w", "e", "s"],
+      "align": "end",
+      "front": 0.5,
+      "with": [
+        {"item": "SRD Tools/Mason's Tools", "at": [-0.4, 0], "scale": 0.75},
+        {"item": "Cave and Ruins/Statue Head", "at": [0.5, 0], "scale": 0.7}
+      ]
+    },
+    {
+      "id": "blocks",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Square Pillar",
+        "Stone and Fountains/Obelisk",
+        "Stone and Fountains/Square Pillar"
+      ],
+      "side": ["s", "e", "w"],
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "jitter": 8,
+      "scale": [0.95, 1.25],
+      "pad": 0.05
+    },
+    {
+      "when": "area>85",
+      "where": "grid",
+      "item": ["Stone and Fountains/Statue", "Temple/Goddess Statue", "Stone and Fountains/Square Pillar"],
+      "margin": 1.1,
+      "cell": ["max(2.8,w/10.5)", "max(2.6,h/10.5)"],
+      "pad": 0.4,
+      "jitter": 6,
+      "scale": 1.1
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Statue Head",
+        "Shops and Graveyard/Statue Hand",
+        "Stone and Fountains/Broken Pillar"
+      ],
+      "count": "1+floor(area/40)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Rubble Small",
+      "count": "2+floor(area/18)",
+      "turn": [0, 360],
+      "shadow": false,
+      "scale": [0.6, 0.9]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Lumber Stack",
+        "Storage and Kitchen/Bucket",
+        "Workshop/Tool Chest",
+        "Town/Wheelbarrow",
+        "Town/Rope Coil"
+      ],
+      "side": "any",
+      "count": "1+floor(area/35)",
+      "align": "random",
+      "scale": 0.9
+    }
+  ]
+}

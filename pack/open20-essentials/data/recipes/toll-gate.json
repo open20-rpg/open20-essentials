@@ -1,0 +1,628 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "toll-gate",
+  "name": {"es": "Puesto de peaje", "en": "Toll gate"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["camino", "guardia", "barrera", "road", "guards", "barrier", "border"],
+  "size": {"default": [15, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "summer",
+      "options": [
+        {"id": "summer", "name": {"es": "Verano", "en": "Summer"}},
+        {"id": "autumn", "name": {"es": "Otoño", "en": "Autumn"}},
+        {"id": "snow", "name": {"es": "Nieve", "en": "Snow"}}
+      ]
+    },
+    {
+      "id": "closed",
+      "type": "toggle",
+      "name": {"es": "Barrera baja", "en": "Barrier down"},
+      "default": true
+    },
+    {"id": "booth", "type": "toggle", "name": {"es": "Caseta", "en": "Booth"}, "default": true},
+    {"id": "traffic", "type": "toggle", "name": {"es": "Viajeros", "en": "Travelers"}, "default": true}
+  ],
+  "let": {"rw": "clamp(h*0.13,0.7,1.7)", "y": "h*0.56", "x": "w*0.52"},
+  "vars": {
+    "cloth": "#2f4f86",
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "summer": [
+          "Trees/Oak Tree",
+          "Trees/Forest Tree",
+          "Essentials/Tree",
+          "Trees/Wide Oak",
+          "Variants/Oak Tree (Large)"
+        ],
+        "autumn": [
+          "Trees/Autumn Tree",
+          "Variants/Orange Autumn Tree",
+          "Variants/Golden Autumn Tree",
+          "Trees/Crimson Tree"
+        ],
+        "snow": ["Variants/Snowy Pine", "Variants/Snowy Tree"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "summer": ["Essentials/Bush", "Nature/Fern", "Variants/Fern 2", "Variants/Bush (Large)", "Nature/Tall Grass"],
+        "autumn": ["Variants/Autumn Bush", "Variants/Crimson Bush", "Nature/Dry Leaves"],
+        "snow": ["Variants/Snowy Bush", "Variants/Rock (Pale)", "Variants/Dark Twigs"]
+      }
+    },
+    "road": {"by": "variant", "cases": {"summer": "Dirt Road", "autumn": "Dirt Road", "snow": "Snowy Cart Track"}}
+  },
+  "ground": [
+    {
+      "area": {
+        "type": "rect",
+        "rect": ["x-(clamp(w*0.13,1,3))", "y+0.0-(rw*1.12)", "2*(clamp(w*0.13,1,3))", "2*(rw*1.12)"]
+      },
+      "asset": "Cobblestone",
+      "outline": true,
+      "layer": -385
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*0.000", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*0.320", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*0.640", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*0.960", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*1.280", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*1.600", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x-0.17", "y-rw*1.12+rw*1.920", 0.34, "max(0.31,rw*0.320)"]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*0.000", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*0.320", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*0.640", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*0.960", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*1.280", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*1.600", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Sand Floor",
+      "color": "#e8584a",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    },
+    {
+      "area": {"type": "rect", "rect": ["x+0.1+rw*1.920", "y+rw*1.12+0.05", "max(0.31,rw*0.320)", 0.34]},
+      "asset": "Limestone Slabs",
+      "color": "#ffffff",
+      "when": "!closed",
+      "outline": true,
+      "shadow": true,
+      "layer": -300
+    }
+  ],
+  "paths": [
+    {
+      "asset": "$road",
+      "points": [[0, "y+h*0.05"], ["w*0.25", "y"], ["x", "y"], ["w*0.78", "y"], ["w", "y-h*0.06"]],
+      "width": "rw*2.2",
+      "layer": -390,
+      "transitionIn": "fade",
+      "transitionOut": "fade"
+    }
+  ],
+  "roof": [
+    {
+      "when": "booth && h>=6",
+      "style": {
+        "by": "variant",
+        "cases": {"summer": "Wood Shingles", "autumn": "Red Clay Tiles", "snow": "Snowy Shingles"}
+      },
+      "rect": ["x+0.5", "y-rw*1.12-clamp(h*0.24,1.5,3.4)-0.75", "clamp(w*0.2,1.8,4)", "clamp(h*0.24,1.5,3.4)"],
+      "overhang": 0.1
+    }
+  ],
+  "place": [
+    {
+      "id": "p1",
+      "where": "at",
+      "item": "Stone and Fountains/Square Pillar",
+      "at": ["x", "y-rw*1.12-0.3"],
+      "scale": 0.85
+    },
+    {
+      "id": "p2",
+      "where": "at",
+      "item": "Stone and Fountains/Square Pillar",
+      "at": ["x", "y+rw*1.12+0.3"],
+      "scale": 0.85
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.06", "y+h*0.04"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.18", "y+h*0.015"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.3", "y+h*0"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.42", "y+h*0"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.52", "y+h*0"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.62", "y+h*0"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.74", "y+h*0"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.86", "y+h*-0.02"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.95", "y+h*-0.04"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "rw*1.15"
+    },
+    {
+      "id": "pn0",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-1.55"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn1",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-3.45"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn2",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-5.35"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn3",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-7.249999999999999"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn4",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-9.15"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn5",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-11.05"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn6",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-12.95"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "pn7",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y-rw*1.12-14.85"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps0",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+1.55"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps1",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+3.45"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps2",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+5.35"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps3",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+7.249999999999999"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps4",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+9.15"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps5",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+11.05"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps6",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+12.95"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "id": "ps7",
+      "where": "at",
+      "item": "Weapons and War/Palisade",
+      "at": ["x", "y+rw*1.12+14.85"],
+      "turn": 90,
+      "scale": 1
+    },
+    {
+      "when": "booth",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["x+0.5+clamp(w*0.1,0.9,2)", "y-rw*1.12-0.75-clamp(h*0.12,0.75,1.7)"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(h*0.12,0.9,1.8)"
+    },
+    {"where": "at", "item": "Essentials/Bench", "at": ["x-1.5", "y-rw*1.12-0.35"], "scale": 0.8},
+    {
+      "id": "wag",
+      "when": "traffic && w>=9",
+      "where": "at",
+      "item": "Town/Covered Wagon",
+      "at": ["w*0.2", "y+h*0.01"],
+      "turn": 2,
+      "scale": "clamp(rw*0.85,0.7,1.25)"
+    },
+    {
+      "when": "traffic && w>=11",
+      "where": "at",
+      "item": "Town/Cart",
+      "at": ["w*0.8", "y-h*0.015"],
+      "turn": 182,
+      "scale": "clamp(rw*0.8,0.7,1.2)"
+    },
+    {
+      "id": "toll",
+      "when": "h>=6",
+      "where": "at",
+      "item": "Tavern and Treasure/Iron-bound Chest",
+      "at": ["x+1.1", "y+rw*1.12+0.5"],
+      "turn": 180,
+      "scale": 0.85
+    },
+    {
+      "id": "sign",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Town/Signpost",
+      "at": ["x-1.3", "y+rw*1.12+0.7"],
+      "scale": 1.15
+    },
+    {
+      "where": "at",
+      "item": "Town/Street Lamp",
+      "at": ["x-0.75", "y-(rw*1.12+0.4)"],
+      "light": {"range": 4, "intensity": 0.66, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "when": "h>=8",
+      "where": "scatter",
+      "item": ["Weapons and War/Military Tent", "Camp and Travel/Ridge Tent"],
+      "in": ["x+0.6", "y+rw*1.2+0.5", "w-x-1", "h-y-rw*1.2-0.8"],
+      "count": "1+floor(area/260)",
+      "scale": 1.35,
+      "jitter": 15,
+      "pad": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Weapon Rack",
+        "Weapons and War/Spear Stand",
+        "Essentials/Barrel",
+        "Camp and Travel/Firewood Bundle"
+      ],
+      "in": ["x+0.4", "y+rw*1.2", "w*0.36", "h*0.36"],
+      "count": "2+floor(area/90)",
+      "jitter": 20,
+      "scale": 0.9
+    },
+    {
+      "when": "h>=9",
+      "where": "scatter",
+      "item": "Essentials/Campfire",
+      "in": ["x+0.8", "y+rw*1.2+0.6", "w*0.3", "h*0.28"],
+      "count": 1,
+      "pad": 0.3,
+      "scale": 0.85,
+      "light": {"range": 4, "intensity": 0.62, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Town/Hitching Post",
+        "Storage and Kitchen/Crate Stack",
+        "Storage and Kitchen/Sack Pile"
+      ],
+      "in": ["w*0.18", 0, "w*0.32", "y-rw*1.3"],
+      "count": "2+floor(area/70)",
+      "jitter": 20,
+      "scale": 0.9
+    },
+    {
+      "id": "t0",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "2+floor(area/75)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.25,
+      "in": [0, 0, "w*0.34", "h*0.3"]
+    },
+    {
+      "id": "t1",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "2+floor(area/75)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.25,
+      "in": ["w*0.76", 0, "w*0.24", "h*0.3"]
+    },
+    {
+      "id": "t2",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "2+floor(area/75)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.25,
+      "in": [0, "h*0.78", "w*0.42", "h*0.22"]
+    },
+    {
+      "id": "t3",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "2+floor(area/75)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.25,
+      "in": ["w*0.8", "h*0.74", "w*0.2", "h*0.26"]
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "in": [0, 0, "w*0.5", "h*0.38"],
+      "count": "3+floor(area/50)",
+      "turn": [0, 360],
+      "scale": [0.75, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "in": ["w*0.72", 0, "w*0.28", "h*0.38"],
+      "count": "3+floor(area/50)",
+      "turn": [0, 360],
+      "scale": [0.75, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "in": [0, "h*0.72", "w*0.5", "h*0.28"],
+      "count": "3+floor(area/50)",
+      "turn": [0, 360],
+      "scale": [0.75, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "in": ["w*0.56", "h*0.74", "w*0.44", "h*0.26"],
+      "count": "3+floor(area/50)",
+      "turn": [0, 360],
+      "scale": [0.75, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Grass Tuft", "Nature/Clover"],
+      "count": "floor(area/10)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

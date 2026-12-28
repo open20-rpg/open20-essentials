@@ -1,0 +1,387 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "toy-shop",
+  "name": {"es": "Juguetería", "en": "Toy shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["juguetes", "niños", "muñecos", "toys", "children", "games", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "sky",
+      "options": [
+        {"id": "sky", "name": {"es": "Celeste", "en": "Sky"}},
+        {"id": "cherry", "name": {"es": "Cereza", "en": "Cherry"}},
+        {"id": "forest", "name": {"es": "Artesana", "en": "Handcrafted"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "toys",
+      "type": "number",
+      "name": {"es": "Juguetes (%)", "en": "Toys (%)"},
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "train",
+      "type": "toggle",
+      "name": {"es": "Pista de juguete", "en": "Toy track"},
+      "default": true
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"sky": "#3f7fb0", "cherry": "#b23a48", "forest": "#4f8a4a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"sky": "Maple Planks", "cherry": "Pale Planks", "forest": "Pine Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"sky": "Half-Timber, Sky", "cherry": "Rose Plaster Wall", "forest": "Half-Timber, Sage"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"sky": "Blue Painted Door", "cherry": "Red Painted Door", "forest": "Green Painted Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Bay Window", "side": "s", "at": "w*0.17", "when": "w>=7", "clear": 0},
+    {"item": "Bay Window", "side": "s", "at": "w*0.83", "when": "w>=7", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "train && min(w,h)>=5.5",
+      "area": {"type": "ellipse", "rect": ["w/2-1.7", "h*0.6-1.7", 3.4, 3.4]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"sky": "#3c6ef9", "cherry": "#9b3b69", "forest": "#428488"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"sky": "Blue Painted Shingles", "cherry": "Red Painted Shingles", "forest": "Green Painted Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "track",
+      "when": "train && min(w,h)>=5.5",
+      "where": "at",
+      "item": "Furniture/Small Round Table",
+      "at": ["w/2", "h*0.6"],
+      "scale": 1.05,
+      "pad": 0.3,
+      "with": [
+        {"item": "Cave and Ruins/Rail Curve", "at": [0.52, 0.52], "turn": 0, "scale": 0.56, "shadow": false},
+        {
+          "item": "Cave and Ruins/Rail Curve",
+          "at": [-0.52, 0.52],
+          "turn": 90,
+          "scale": 0.56,
+          "shadow": false
+        },
+        {
+          "item": "Cave and Ruins/Rail Curve",
+          "at": [-0.52, -0.52],
+          "turn": 180,
+          "scale": 0.56,
+          "shadow": false
+        },
+        {
+          "item": "Cave and Ruins/Rail Curve",
+          "at": [0.52, -0.52],
+          "turn": 270,
+          "scale": 0.56,
+          "shadow": false
+        },
+        {"item": "SRD Wondrous Items/Instant Fortress (Deployed)", "at": [0, 0], "scale": 0.13},
+        {"item": "Cave and Ruins/Minecart with Ore", "at": [0, -0.95], "turn": 90, "scale": 0.5},
+        {"item": "Cave and Ruins/Minecart", "at": [-0.47, -0.82], "turn": 62, "scale": 0.5},
+        {"item": "Cave and Ruins/Minecart with Gold", "at": [0.47, -0.82], "turn": 118, "scale": 0.5}
+      ]
+    },
+    {
+      "id": "counter",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "side": "n",
+      "align": "center",
+      "front": 0.7,
+      "color": "$cloth",
+      "with": [
+        {"item": "Shops and Graveyard/Cash Box", "at": [-0.65, 0], "scale": 0.5},
+        {"item": "Tavern and Treasure/Chess Board", "at": [0.0, 0], "scale": 0.55},
+        {"item": "SRD Tools/Woodcarver's Tools", "at": [0.62, 0], "scale": 0.5, "color": "$cloth"},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "shelf",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "side": "w",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.3,
+      "chance": "toys/100",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.62, 0],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.05, -0.1],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "Town/Covered Wagon",
+            "SRD Mounts and Vehicles/Carriage",
+            "SRD Mounts and Vehicles/Sled",
+            "Farm and Harbor/Small Boat",
+            "Farm and Harbor/Rowboat"
+          ],
+          "at": [0.5, 0.05],
+          "scale": 0.26,
+          "turn": [-30, 30],
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "shelf-e",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "side": "e",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.3,
+      "chance": "toys/100",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.62, 0],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.05, -0.1],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "Town/Covered Wagon",
+            "SRD Mounts and Vehicles/Carriage",
+            "SRD Mounts and Vehicles/Sled",
+            "Farm and Harbor/Small Boat",
+            "Farm and Harbor/Rowboat"
+          ],
+          "at": [0.5, 0.05],
+          "scale": 0.26,
+          "turn": [-30, 30],
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Bench", "Decor and Castle/Wall Shelf"],
+      "side": "n",
+      "count": "floor(w/3)",
+      "align": "random",
+      "with": [
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.6, 0],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0.0, 0],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0.6, 0],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "when": "area>75",
+      "where": "grid",
+      "item": "Variants/Round Table (Pale)",
+      "margin": 1.1,
+      "cell": ["max(2.7,w/10.5)", "max(2.5,h/10.5)"],
+      "pad": 0.35,
+      "chance": "toys/100",
+      "with": [
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [-0.32, -0.15],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "SRD Wondrous Items/Figurine - Bronze Griffon",
+            "SRD Wondrous Items/Figurine - Marble Elephant",
+            "SRD Wondrous Items/Figurine - Serpentine Owl",
+            "SRD Wondrous Items/Figurine - Ivory Goats",
+            "Tavern and Treasure/Hand Drum",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0.32, -0.12],
+          "scale": 0.62,
+          "turn": [-15, 15],
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "Town/Covered Wagon",
+            "SRD Mounts and Vehicles/Carriage",
+            "SRD Mounts and Vehicles/Sled",
+            "Farm and Harbor/Small Boat",
+            "Farm and Harbor/Rowboat"
+          ],
+          "at": [0, 0.32],
+          "scale": 0.26,
+          "turn": [-30, 30],
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": [
+        "Decor and Castle/Pillow Pile",
+        "Tavern and Treasure/Hand Drum",
+        "Decor and Castle/Large Floor Cushion"
+      ],
+      "corner": ["sw", "se"],
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Variants/Chest (Painted Blue)",
+        "Variants/Chest (Painted Green)",
+        "Decor and Castle/Pillow Pile",
+        "Weapons and War/War Drum",
+        "Storage and Kitchen/Straw Crate"
+      ],
+      "side": "any",
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Hand Drum",
+        "SRD Wondrous Items/Folding Boat (Boat)",
+        "SRD Mounts and Vehicles/Sled",
+        "Tavern and Treasure/Dice Set"
+      ],
+      "count": "1+floor(area*toys/2500)",
+      "scale": 0.4,
+      "edge": 1.4,
+      "jitter": 180,
+      "color": "$cloth"
+    }
+  ]
+}

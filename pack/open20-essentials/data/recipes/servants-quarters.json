@@ -1,0 +1,360 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "servants-quarters",
+  "name": {"es": "Cuartos del servicio", "en": "Servants' quarters"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["criados", "camas", "mansion", "staff", "maids", "beds", "dormitory"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "plain",
+      "options": [
+        {"id": "plain", "name": {"es": "Sencillos", "en": "Plain"}},
+        {"id": "stone", "name": {"es": "De castillo", "en": "Castle"}},
+        {"id": "attic", "name": {"es": "De buhardilla", "en": "Garret"}}
+      ]
+    },
+    {
+      "id": "alcoves",
+      "type": "toggle",
+      "name": {"es": "Tabiques entre camas", "en": "Bed alcoves"},
+      "default": true
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor(w/2.1),1,14)", "d": "2.7"},
+  "vars": {"cloth": {"by": "variant", "cases": {"plain": "#4a6480", "stone": "#5f5a52", "attic": "#7a5a3a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"plain": "Oak Planks", "stone": "Long Ashlar", "attic": "Worn Oak Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"plain": "White Plaster Wall", "stone": "Grey Stone Wall", "attic": "Weathered Plank Wall"}
+  },
+  "zones": [
+    {"id": "beds", "when": "h>=6", "rect": [0, 0, "w", "d"]},
+    {"id": "hall", "when": "h>=6", "rect": [0, "d+0.3", "w", "h-d-0.3"]}
+  ],
+  "partitions": [
+    {
+      "id": "a1",
+      "when": "alcoves && h>=6 && n>=2",
+      "points": [["1*w/n", 0], ["1*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a2",
+      "when": "alcoves && h>=6 && n>=3",
+      "points": [["2*w/n", 0], ["2*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a3",
+      "when": "alcoves && h>=6 && n>=4",
+      "points": [["3*w/n", 0], ["3*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a4",
+      "when": "alcoves && h>=6 && n>=5",
+      "points": [["4*w/n", 0], ["4*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a5",
+      "when": "alcoves && h>=6 && n>=6",
+      "points": [["5*w/n", 0], ["5*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a6",
+      "when": "alcoves && h>=6 && n>=7",
+      "points": [["6*w/n", 0], ["6*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a7",
+      "when": "alcoves && h>=6 && n>=8",
+      "points": [["7*w/n", 0], ["7*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a8",
+      "when": "alcoves && h>=6 && n>=9",
+      "points": [["8*w/n", 0], ["8*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a9",
+      "when": "alcoves && h>=6 && n>=10",
+      "points": [["9*w/n", 0], ["9*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a10",
+      "when": "alcoves && h>=6 && n>=11",
+      "points": [["10*w/n", 0], ["10*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a11",
+      "when": "alcoves && h>=6 && n>=12",
+      "points": [["11*w/n", 0], ["11*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a12",
+      "when": "alcoves && h>=6 && n>=13",
+      "points": [["12*w/n", 0], ["12*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    },
+    {
+      "id": "a13",
+      "when": "alcoves && h>=6 && n>=14",
+      "points": [["13*w/n", 0], ["13*w/n", "d-0.4"]],
+      "wall": {
+        "by": "variant",
+        "cases": {"plain": "Light Plank Wall", "stone": "Light Plank Wall", "attic": "Weathered Plank Wall"}
+      }
+    }
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"plain": "Pine Plank Door", "stone": "Studded Door", "attic": "Weathered Plank Door"}
+      },
+      "side": "s",
+      "at": "w*0.72"
+    },
+    {"when": "windows", "item": "Two Pane Window", "side": "s", "clear": 0, "every": 4},
+    {"when": "windows", "item": "Two Pane Window", "side": "w", "clear": 0, "at": "h*0.72"}
+  ],
+  "place": [
+    {
+      "id": "bed",
+      "when": "h>=6",
+      "where": "grid",
+      "item": ["Variants/Bed (Pale)", "Essentials/Bed"],
+      "in": [0, 0.05, "w", 2.3],
+      "cell": ["w/n", 2.3],
+      "turn": 0,
+      "scale": 0.92,
+      "color": "$cloth"
+    },
+    {
+      "id": "bedsmall",
+      "when": "h<6",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "side": "n",
+      "count": "max(1,floor(w/2))",
+      "align": "spread",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": ["Furniture/Side Table", "Storage and Kitchen/Small Crate"],
+      "to": "bed",
+      "each": true,
+      "count": 1,
+      "by": ["right", "left"],
+      "scale": 0.62,
+      "gap": 0.03,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0, 0],
+          "chance": 0.7,
+          "light": {"range": 2.2, "intensity": 0.66, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "when": "w>=7 && h>=6",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w*0.42", "d+(h-d)*0.5"],
+      "scale": 1.05,
+      "pad": 0.12,
+      "with": [
+        {"item": "Essentials/Bench", "side": ["front", "back"], "count": 1, "gap": 0.03, "scale": 0.95},
+        {"item": "Storage and Kitchen/Soup Bowl", "at": [-0.65, 0.05], "scale": 0.6},
+        {"item": "Storage and Kitchen/Bread and Cheese", "at": [0, 0], "scale": 0.55},
+        {"item": "Storage and Kitchen/Soup Bowl", "at": [0.55, -0.1], "scale": 0.6},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "at": [0.85, 0.2]
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "uniforms",
+      "where": "wall",
+      "item": "Shops and Graveyard/Clothes Rack",
+      "in": ["hall", "room"],
+      "side": "e",
+      "align": "center",
+      "front": 0.35,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "id": "iron",
+      "where": "wall",
+      "item": "Furniture/Clothed Table",
+      "in": ["hall", "room"],
+      "side": "w",
+      "align": "center",
+      "front": 0.45,
+      "scale": 0.9,
+      "color": "#d8cdb8",
+      "with": [
+        {
+          "item": "SRD Armor and Apparel/Traveler's Clothes",
+          "at": [-0.3, 0],
+          "scale": 0.5,
+          "color": "$cloth"
+        },
+        {"item": "Shops and Graveyard/Kettle", "at": [0.5, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "when": "w>=9",
+      "where": "wall",
+      "item": "Town/Laundry Line",
+      "in": ["hall", "room"],
+      "side": "s",
+      "align": "start",
+      "gap": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Washing Tub",
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Bucket",
+        "Essentials/Chest",
+        "Decor and Castle/Foot Chest",
+        "Shops and Graveyard/Shoe Rack"
+      ],
+      "in": ["hall", "room"],
+      "side": ["s", "e", "w"],
+      "count": "3+floor(w/4)",
+      "align": "random",
+      "scale": 0.85,
+      "pad": 0.03
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Wall Shelf", "Furniture/Cabinet"],
+      "in": ["hall", "room"],
+      "side": ["s", "e"],
+      "count": "1+floor(w/10)",
+      "align": "random",
+      "with": [
+        {"item": "SRD Adventuring Gear/Bell", "at": [-0.3, 0], "scale": 0.6},
+        {"item": "Shops and Graveyard/Plate Stack", "at": [0.25, 0], "scale": 0.55}
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "SRD Wondrous Items/Broom of Flying",
+        "Storage and Kitchen/Bucket",
+        "Essentials/Stool",
+        "Storage and Kitchen/Basket"
+      ],
+      "in": ["hall", "room"],
+      "count": "2+floor(w/6)",
+      "jitter": 70,
+      "scale": 0.8
+    },
+    {
+      "id": "extra",
+      "when": "area>=110",
+      "where": "wall",
+      "item": "Variants/Bed (Pale)",
+      "side": ["n", "e"],
+      "count": "floor(area/22)",
+      "align": "spread",
+      "scale": 0.92,
+      "pad": 0.3,
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "id": "more",
+      "when": "area>=110",
+      "where": "scatter",
+      "item": "Variants/Long Table (Pale)",
+      "count": "floor(area/55)",
+      "pad": 0.45,
+      "with": [
+        {"item": "Essentials/Bench", "side": ["front", "back"], "count": 1, "gap": 0.03, "scale": 0.95},
+        {
+          "item": ["Storage and Kitchen/Soup Bowl", "Storage and Kitchen/Mug", "Storage and Kitchen/Plate of Food"],
+          "top": 0.1,
+          "count": 3,
+          "scale": 0.5
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": ["hall", "room"]
+    }
+  ]
+}

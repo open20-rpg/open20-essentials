@@ -1,0 +1,195 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "printing-house",
+  "name": {"es": "Imprenta", "en": "Printing house"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["prensa", "libros", "periodico", "press", "printer", "books", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "town",
+      "options": [
+        {"id": "town", "name": {"es": "De ciudad", "en": "Town"}},
+        {"id": "guild", "name": {"es": "De gremio", "en": "Guild"}},
+        {"id": "secret", "name": {"es": "Clandestina", "en": "Underground"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "presses",
+      "type": "number",
+      "name": {"es": "Prensas", "en": "Presses"},
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"town": "#3f4f6b", "guild": "#6b2f34", "secret": "#3a3a42"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"town": "Wide Oak Boards", "guild": "Limestone Slabs", "secret": "Dungeon Stone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"town": "Orange Brick Wall", "guild": "Castle Ashlar Wall", "secret": "Dark Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"town": "Oak Double Door", "guild": "Panelled Double Door", "secret": "Iron Rivet Door"}
+      },
+      "side": "s",
+      "at": "w*0.5"
+    },
+    {"item": "Wide Window", "side": "n", "every": 3.2, "when": "variant!='secret'", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"town": "Red Flat Tiles", "guild": "Green Copper", "secret": "Charcoal Slate"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "small",
+      "when": "w<4.5 || h<4.5",
+      "where": "at",
+      "item": "Variants/Square Table (Dark)",
+      "at": ["w/2", "h*0.4"],
+      "pad": 0,
+      "with": [
+        {"item": "Essentials/Bench", "at": [-0.55, 0], "turn": 90, "scale": 1.05},
+        {"item": "Essentials/Bench", "at": [0.55, 0], "turn": 90, "scale": 1.05},
+        {"item": "SRD Adventuring Gear/Paper", "at": [0, 0.78], "scale": 0.95},
+        {"item": "Dungeon/Pressure Plate", "at": [0, -0.05], "scale": 1.35},
+        {"item": "Cave and Ruins/Mine Support", "at": [0, -0.05], "scale": 1.12},
+        {"item": "Farm and Harbor/Bollard", "at": [0, -0.05], "scale": 0.8},
+        {"item": "SRD Adventuring Gear/Crowbar", "at": [0.42, 0.22], "scale": 0.8, "turn": 28}
+      ]
+    },
+    {
+      "id": "press",
+      "when": "w>=4.5 && h>=4.5",
+      "where": "grid",
+      "item": "Variants/Square Table (Dark)",
+      "in": ["w*0.08", "h<4.5 ? 0.15 : max(0.25,h*0.18-0.4)", "w*0.84", "max(2.65,h*0.42)"],
+      "cell": ["w<5 ? 1.9 : 3.3", "h<4.5 ? 2 : 2.6"],
+      "count": "presses",
+      "pad": 0.12,
+      "with": [
+        {"item": "Essentials/Bench", "at": [-0.55, 0], "turn": 90, "scale": 1.05},
+        {"item": "Essentials/Bench", "at": [0.55, 0], "turn": 90, "scale": 1.05},
+        {"item": "SRD Adventuring Gear/Paper", "at": [0, 0.78], "scale": 0.95},
+        {"item": "Dungeon/Pressure Plate", "at": [0, -0.05], "scale": 1.35},
+        {"item": "Cave and Ruins/Mine Support", "at": [0, -0.05], "scale": 1.12},
+        {"item": "Farm and Harbor/Bollard", "at": [0, -0.05], "scale": 0.8},
+        {"item": "SRD Adventuring Gear/Crowbar", "at": [0.42, 0.22], "scale": 0.8, "turn": 28},
+        {"item": "Essentials/Stool", "when": "w>=5", "at": [1.1, 0.75], "loose": true}
+      ]
+    },
+    {
+      "id": "type",
+      "when": "w>=5",
+      "where": "wall",
+      "item": "Tavern and Treasure/Scroll Rack",
+      "side": ["w"],
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "front": 0.5,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.08}]
+    },
+    {
+      "id": "bind",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "side": "e",
+      "count": "1+floor(h/6)",
+      "align": "center",
+      "front": 0.5,
+      "color": "$cloth",
+      "with": [
+        {"item": "Tavern and Treasure/Big Book Pile", "at": [-0.6, 0], "scale": 0.55},
+        {"item": "Tavern and Treasure/Large Open Book", "at": [0.05, 0], "scale": 0.55},
+        {"item": "Tavern and Treasure/Book Pile", "at": [0.65, 0], "scale": 0.6},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.03}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["e", "w", "s"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "lines",
+      "when": "h>=6",
+      "where": "grid",
+      "item": "SRD Adventuring Gear/Pole",
+      "in": [1.9, "h*0.6", "w-3.8", "h*0.4-1.1"],
+      "cell": [2.45, 0.95],
+      "pack": true,
+      "layer": 320,
+      "scale": 1.15,
+      "with": [
+        {"item": "SRD Adventuring Gear/Paper", "at": [-0.85, 0.12], "scale": 0.7, "layer": 310},
+        {"item": "SRD Adventuring Gear/Paper", "at": [-0.3, 0.12], "scale": 0.7, "layer": 310},
+        {"item": "SRD Adventuring Gear/Paper", "at": [0.25, 0.12], "scale": 0.7, "layer": 310},
+        {"item": "SRD Adventuring Gear/Paper", "at": [0.8, 0.12], "scale": 0.7, "layer": 310}
+      ]
+    },
+    {
+      "when": "area>100",
+      "where": "grid",
+      "item": "Variants/Long Table (Pale)",
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.3,h/10.5)"],
+      "pad": 0.35,
+      "color": "$cloth",
+      "with": [
+        {"item": "SRD Adventuring Gear/Paper", "at": [-0.6, 0], "scale": 0.8},
+        {"item": "Tavern and Treasure/Large Open Book", "at": [0.05, 0], "scale": 0.55},
+        {"item": "Tavern and Treasure/Book Pile", "at": [0.65, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Tall Book Pile",
+        "Tavern and Treasure/Big Book Pile",
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Tavern and Treasure/Books with Bookends"
+      ],
+      "side": "any",
+      "count": "3+floor(area/20)",
+      "align": "random",
+      "scale": 0.88
+    },
+    {
+      "where": "scatter",
+      "item": "SRD Adventuring Gear/Paper",
+      "count": "1+floor(area/28)",
+      "turn": [0, 360],
+      "scale": 0.6
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Pots and Vases/Stacked Pots"],
+      "corner": ["sw", "se"],
+      "count": 1,
+      "scale": 0.9
+    }
+  ]
+}

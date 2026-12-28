@@ -1,0 +1,267 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "duel-chamber",
+  "name": {"es": "Sala de duelos", "en": "Duelling chamber"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["magos", "duelo", "combate", "wizards", "duel", "spells", "arena"],
+  "size": {"default": [14, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "academy",
+      "options": [
+        {"id": "academy", "name": {"es": "Academia", "en": "Academy"}},
+        {"id": "arcane", "name": {"es": "Arcana", "en": "Arcane"}},
+        {"id": "noble", "name": {"es": "Señorial", "en": "Stately"}}
+      ]
+    },
+    {
+      "id": "benches",
+      "type": "number",
+      "name": {"es": "Bancos (%)", "en": "Benches (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "scars",
+      "type": "toggle",
+      "name": {"es": "Marcas de hechizos", "en": "Spell scars"},
+      "default": true
+    }
+  ],
+  "let": {"s": "clamp(min(h*0.15,w*0.13),0.4,1.8)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"academy": "#7a2f34", "arcane": "#4a3f8f", "noble": "#2f5f4a"}},
+    "glow": {"by": "variant", "cases": {"academy": "#8fc8ff", "arcane": "#b48bff", "noble": "#ffd08a"}},
+    "crystal": {
+      "by": "variant",
+      "cases": {
+        "academy": "Cave and Ruins/Blue Light Crystal",
+        "arcane": "Cave and Ruins/Purple Crystal Formation",
+        "noble": "Cave and Ruins/Amber Crystal Formation"
+      }
+    }
+  },
+  "shape": {"type": "chamfer", "corner": "clamp(min(w,h)*0.2,0.5,2.6)"},
+  "floor": {
+    "by": "variant",
+    "cases": {"academy": "Oak Planks", "arcane": "Slate Slabs", "noble": "Herringbone Walnut 45"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"academy": "Castle Ashlar Wall", "arcane": "Purple Runic Wall", "noble": "Green Marble Wall"}
+  },
+  "zones": [
+    {"id": "north", "rect": [0, 0, "w", "h/2-s-0.3"]},
+    {"id": "south", "rect": [0, "h/2+s+0.3", "w", "h/2-s-0.3"]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"academy": "Studded Double Door", "arcane": "Purple Magic Doorway", "noble": "Temple Double Door"}
+      },
+      "side": "s"
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.08", "h/2-s", "w*0.84", "2*s"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"academy": "Granite Slabs", "arcane": "Basalt Ashlar", "noble": "Green Slate Flagstones"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "west",
+      "where": "at",
+      "item": "Magic and Alchemy/Teleport Circle",
+      "at": ["w*0.08+s+0.05", "h/2"],
+      "scale": "s*0.95",
+      "shadow": false,
+      "light": {"range": "1.2+s*1.3", "intensity": 0.53, "color": "$glow"}
+    },
+    {
+      "id": "east",
+      "where": "at",
+      "item": "Magic and Alchemy/Teleport Circle",
+      "at": ["w*0.92-s-0.05", "h/2"],
+      "scale": "s*0.95",
+      "shadow": false,
+      "light": {"range": "1.2+s*1.3", "intensity": 0.53, "color": "$glow"}
+    },
+    {
+      "id": "scars",
+      "when": "scars && w>=5",
+      "where": "scatter",
+      "item": "Cave and Ruins/Scorch Mark",
+      "in": ["w*0.25", "h/2-s", "w*0.5", "2*s"],
+      "count": "3+floor(w/4)",
+      "flat": true,
+      "scale": [0.5, 0.95],
+      "turn": [0, 360]
+    },
+    {
+      "id": "ward0",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "$crystal",
+      "at": ["w*0.3", "h/2-(s+0.45)"],
+      "scale": 0.75,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "id": "ward1",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "$crystal",
+      "at": ["w*0.3", "h/2+(s+0.45)"],
+      "scale": 0.75,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "id": "ward2",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "$crystal",
+      "at": ["w*0.7", "h/2-(s+0.45)"],
+      "scale": 0.75,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "id": "ward3",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "$crystal",
+      "at": ["w*0.7", "h/2+(s+0.45)"],
+      "scale": 0.75,
+      "light": {"range": 2.2, "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "id": "judge",
+      "when": "h>=7",
+      "where": "at",
+      "item": "Furniture/Throne",
+      "at": ["w/2", "h/2-s-1.35"],
+      "scale": 0.95,
+      "pad": 0.1,
+      "color": "$cloth",
+      "with": [
+        {"item": "Decor and Castle/Large Hourglass", "side": "right", "gap": 0.12},
+        {"item": "Tavern and Treasure/Dark Lectern", "side": "left", "gap": 0.12, "scale": 0.85}
+      ]
+    },
+    {
+      "id": "bn",
+      "where": "wall",
+      "item": "Furniture/Pew",
+      "side": ["n"],
+      "count": "fill",
+      "gap": 0.05,
+      "color": "$cloth",
+      "chance": "benches/100"
+    },
+    {
+      "id": "bs",
+      "where": "wall",
+      "item": "Furniture/Pew",
+      "side": ["s"],
+      "count": "fill",
+      "gap": 0.05,
+      "color": "$cloth",
+      "chance": "benches/100"
+    },
+    {
+      "id": "bn2",
+      "when": "h>=11",
+      "where": "grid",
+      "item": "Temple/Temple Bench",
+      "in": [1.6, 0.95, "w-3.2", "h*0.35-2.4"],
+      "cell": [2.4, 1.2],
+      "chance": "benches/100"
+    },
+    {
+      "id": "bs2",
+      "when": "h>=11",
+      "where": "grid",
+      "item": "Temple/Temple Bench",
+      "in": [1.6, "h*0.65+1.3", "w-3.2", "h*0.35-2.6"],
+      "cell": [2.4, 1.2],
+      "turn": 180,
+      "chance": "benches/100"
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": "Temple/Temple Bench",
+      "margin": 1.1,
+      "cell": ["max(2.6,w/10.5)", "max(1.8,h/10.5)"],
+      "pad": 0.4,
+      "in": "north",
+      "chance": "benches/100"
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": "Temple/Temple Bench",
+      "margin": 1.1,
+      "cell": ["max(2.6,w/10.5)", "max(1.8,h/10.5)"],
+      "pad": 0.4,
+      "in": "south",
+      "chance": "benches/100"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": "w",
+      "count": "1+floor(h/8)",
+      "align": "center",
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": "e",
+      "count": "1+floor(h/8)",
+      "align": "center",
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": ["nw", "ne", "sw", "se"],
+      "light": {"range": "min(3.4,min(w,h)*0.55)", "intensity": 0.66, "color": "#ffb45c"}
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Tavern and Treasure/Scroll Rack", "Essentials/Bookshelf"],
+      "side": ["e", "w"],
+      "count": 2,
+      "align": "start",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Weapon Display",
+        "Decor and Castle/Wall Tapestry",
+        "Weapons and War/Armor Stand",
+        "Decor and Castle/Potted Palm"
+      ],
+      "side": "any",
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.9
+    }
+  ]
+}

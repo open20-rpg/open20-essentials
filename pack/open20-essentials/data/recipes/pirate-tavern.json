@@ -1,0 +1,250 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "pirate-tavern",
+  "name": {"es": "Taberna pirata", "en": "Pirate tavern"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["piratas", "puerto", "ron", "pirates", "rum", "harbor", "smugglers", "building"],
+  "size": {"default": [15, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "hull",
+      "options": [
+        {"id": "hull", "name": {"es": "En un casco varado", "en": "Beached hull"}},
+        {"id": "tropic", "name": {"es": "Tropical", "en": "Tropical"}},
+        {"id": "den", "name": {"es": "De contrabandistas", "en": "Smugglers'"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "treasure", "type": "toggle", "name": {"es": "Botín", "en": "Loot"}, "default": true},
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"hull": "#8a2f2a", "tropic": "#2f7a70", "den": "#4a4a5a"}},
+    "plank": {"by": "variant", "cases": {"hull": "Ship Deck", "tropic": "Pale Ship Deck", "den": "Worn Dark Planks"}}
+  },
+  "shape": {
+    "type": "poly",
+    "points": [
+      [0, "h*0.1"],
+      ["w*0.09", 0],
+      ["w*0.68", 0],
+      ["w*0.86", "h*0.16"],
+      ["w", "h*0.5"],
+      ["w*0.86", "h*0.84"],
+      ["w*0.68", "h"],
+      ["w*0.09", "h"],
+      [0, "h*0.9"]
+    ]
+  },
+  "floor": "$plank",
+  "wall": {
+    "by": "variant",
+    "cases": {"hull": "Dark Plank Wall", "tropic": "Bamboo Wall", "den": "Weathered Plank Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"hull": "Dark Saloon Doors", "tropic": "Wooden Bead Curtain", "den": "Banded Door"}
+      },
+      "side": "s",
+      "at": "w*0.4",
+      "clear": 1.3
+    },
+    {"item": "Round Window", "side": "n", "every": 3.4, "clear": 0},
+    {"item": "Round Window", "side": "s", "at": "w*0.17", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"hull": "Dark Plank Roof", "tropic": "Palm Thatch", "den": "Weathered Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bar",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Farm and Harbor/Rowboat",
+      "at": ["w*0.115+0.55", "h*0.5"],
+      "scale": "clamp(h*0.14,0.9,1.9)",
+      "pad": 0.05,
+      "with": [
+        {"item": "Tavern and Treasure/Tankards", "at": [0, -0.5], "scale": 0.75, "layer": 120},
+        {"item": "Storage and Kitchen/Bottle", "at": [0.05, 0.1], "layer": 120},
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [0, 0.65], "scale": 0.75, "layer": 120},
+        {
+          "item": "Tavern and Treasure/Bar Stool",
+          "side": "right",
+          "count": "max(2,floor(h/3.2))",
+          "gap": 0.02
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "barsmall",
+      "when": "w<8 || h<6",
+      "where": "wall",
+      "item": "Furniture/Bar Counter",
+      "side": "w",
+      "align": "center",
+      "scale": 0.8,
+      "with": [{"item": "Tavern and Treasure/Tankards", "at": [0, 0]}]
+    },
+    {
+      "id": "rum",
+      "where": "wall",
+      "item": ["Storage and Kitchen/Keg", "Essentials/Barrel", "Storage and Kitchen/Wine Rack"],
+      "side": "w",
+      "count": "fill",
+      "pad": 0.03,
+      "scale": 0.92
+    },
+    {
+      "id": "loot",
+      "when": "treasure && w>=7",
+      "where": "at",
+      "item": "Tavern and Treasure/Treasure Chest",
+      "at": ["w*0.87", "h*0.5"],
+      "turn": 90,
+      "scale": 1.2,
+      "pad": 0.08,
+      "light": {"range": 2.8, "intensity": 0.53, "color": "#ffb45c"},
+      "with": [
+        {"item": "Tavern and Treasure/Scattered Coins", "at": [-0.2, 0.95], "scale": 0.9},
+        {"item": "Tavern and Treasure/Small Gold Pile", "at": [0.85, 0.35], "scale": 0.9}
+      ]
+    },
+    {
+      "id": "anchor",
+      "when": "w>=10 && h>=8",
+      "where": "at",
+      "item": "Farm and Harbor/Anchor",
+      "at": ["w*0.76", "h*0.24"],
+      "scale": 1.35,
+      "turn": 25,
+      "pad": 0.05
+    },
+    {
+      "id": "tables",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Round Table (Ale)",
+      "in": ["w*0.24", "h*0.08", "w*0.6", "h*0.84"],
+      "count": "floor(area*tables/1700)",
+      "pad": 0.14,
+      "scale": 0.95,
+      "with": [
+        {"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0.02, "jitter": 10},
+        {
+          "item": [
+            "Camp and Travel/Map on the Ground",
+            "Weapons and War/Dagger",
+            "Tavern and Treasure/Scattered Coins",
+            "SRD Tools/Playing Cards"
+          ],
+          "at": [0, 0],
+          "scale": 0.5
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.25, 0.25],
+          "chance": 0.5,
+          "light": {"range": 2.4, "intensity": 0.66, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "casks",
+      "where": "scatter",
+      "item": "Essentials/Barrel",
+      "in": ["w*0.22", "h*0.05", "w*0.62", "h*0.9"],
+      "count": "1+floor(area/50)",
+      "pad": 0.3,
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Tankards",
+            "SRD Tools/Three-Dragon Ante Set",
+            "Tavern and Treasure/Dice Set"
+          ],
+          "at": [0, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Net Pile",
+        "Farm and Harbor/Fishing Net",
+        "Town/Rope Coil",
+        "Farm and Harbor/Life Ring",
+        "Storage and Kitchen/Crate Stack",
+        "Farm and Harbor/Lobster Trap",
+        "Farm and Harbor/Oars",
+        "Farm and Harbor/Dock Crates"
+      ],
+      "side": ["n", "s", "e"],
+      "count": "4+floor(area/26)",
+      "align": "random",
+      "pad": 0.04,
+      "scale": 0.92,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Variants/Chest (Dark)", "Essentials/Barrel", "Storage and Kitchen/Keg"],
+      "side": ["s", "n"],
+      "count": "2+floor(area/50)",
+      "align": "random"
+    },
+    {
+      "id": "more",
+      "when": "area>=190",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Round Table (Ale)",
+      "count": "floor(area/45)",
+      "pad": 0.25,
+      "with": [{"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0.02, "jitter": 10}]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bottle",
+        "Tavern and Treasure/Spilled Ale",
+        "SRD Weapons/Scimitar",
+        "Tavern and Treasure/Scattered Coins",
+        "Farm and Harbor/Crab"
+      ],
+      "count": "3+floor(area/30)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "4+floor(area/30)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

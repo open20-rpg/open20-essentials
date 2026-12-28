@@ -1,0 +1,283 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bathhouse",
+  "name": {"es": "Casa de baños", "en": "Bathhouse"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["termas", "agua", "piscina", "baths", "spa", "pool", "water", "building"],
+  "size": {"default": [15, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "marble",
+      "options": [
+        {"id": "marble", "name": {"es": "De mármol", "en": "Marble"}},
+        {"id": "terracotta", "name": {"es": "Romana", "en": "Roman"}},
+        {"id": "cedar", "name": {"es": "De madera", "en": "Cedar"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "columns", "type": "toggle", "name": {"es": "Columnas", "en": "Columns"}, "default": true},
+    {
+      "id": "tubs",
+      "type": "toggle",
+      "name": {"es": "Bañeras individuales", "en": "Private tubs"},
+      "default": true
+    }
+  ],
+  "let": {"px": "w*0.27", "py": "h*0.3", "pw": "w*0.46", "ph": "h*0.42", "k": "min(w,h)*0.07"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"marble": "#5a86b0", "terracotta": "#a8553a", "cedar": "#4f7a5a"}},
+    "rim": {
+      "by": "variant",
+      "cases": {"marble": "Granite Slabs", "terracotta": "Sandstone Blocks", "cedar": "Large Flagstones"}
+    }
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.14"},
+  "floor": {
+    "by": "variant",
+    "cases": {"marble": "Limestone Ashlar", "terracotta": "Terracotta Tiles", "cedar": "Teak Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"marble": "Marble Wall", "terracotta": "Sandstone Ashlar Wall", "cedar": "Board and Batten"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"marble": "Temple Double Door", "terracotta": "Pointed Stone Arch", "cedar": "Sliding Wood Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"item": "Glass Window", "side": "w", "every": 4, "clear": 0},
+    {"item": "Glass Window", "side": "e", "every": 4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "chamfer", "rect": ["px-0.45", "py-0.45", "pw+0.9", "ph+0.9"], "corner": "k+0.2"},
+      "asset": "$rim",
+      "outline": true
+    },
+    {
+      "area": {"type": "chamfer", "rect": ["px", "py", "pw", "ph"], "corner": "k"},
+      "asset": "Sand Floor",
+      "color": "#64aaff",
+      "outline": true
+    },
+    {
+      "when": "w>=9",
+      "area": {"type": "rect", "rect": ["px", "py+ph*0.3", "min(0.5,pw*0.1)", "ph*0.4"]},
+      "asset": "$rim",
+      "outline": true
+    },
+    {
+      "when": "w>=9",
+      "area": {"type": "rect", "rect": ["px+min(0.5,pw*0.1)", "py+ph*0.3", "min(0.45,pw*0.09)", "ph*0.4"]},
+      "asset": "Sand Floor",
+      "color": "#a4d4ff",
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"marble": "Grey Slate", "terracotta": "Red Clay Tiles", "cedar": "Cedar Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "colsn",
+      "when": "columns && w>=8 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["px-1.1", "py-1.45", "pw+2.2", 1],
+      "cell": ["max(2.2,(pw+2.2)/4)", 1],
+      "scale": 0.85
+    },
+    {
+      "id": "colss",
+      "when": "columns && w>=8 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["px-1.1", "py+ph+0.45", "pw+2.2", 1],
+      "cell": ["max(2.2,(pw+2.2)/4)", 1],
+      "scale": 0.85
+    },
+    {
+      "id": "jet",
+      "when": "w>=4",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "marble": "Stone and Fountains/Quatrefoil Fountain",
+          "terracotta": "Stone and Fountains/Tiered Fountain",
+          "cedar": "Stone and Fountains/Boulder"
+        }
+      },
+      "at": ["px+pw/2", "py+ph/2"],
+      "scale": "clamp(min(w,h)*0.085,0.6,1.7)",
+      "pad": "max(0,min(pw,ph)/2+0.55-1.1*clamp(min(w,h)*0.085,0.6,1.7)/2)"
+    },
+    {
+      "id": "guard-1",
+      "when": "w>=3",
+      "where": "at",
+      "item": "Variants/Lily Pads",
+      "at": ["px+(pw)/2+(-1)*max(0,(pw-min(pw,ph))/2)", "py+(ph)/2+(-1)*max(0,(ph-min(pw,ph))/2)"],
+      "scale": "clamp(min(w,h)*0.045,0.3,0.7)",
+      "pad": "max(0,min(pw,ph)/2+0.55-1.2*clamp(min(w,h)*0.045,0.3,0.7)/2)",
+      "shadow": false,
+      "turn": -80
+    },
+    {
+      "id": "guard1",
+      "when": "w>=3",
+      "where": "at",
+      "item": "Variants/Lily Pads",
+      "at": ["px+(pw)/2+(1)*max(0,(pw-min(pw,ph))/2)", "py+(ph)/2+(1)*max(0,(ph-min(pw,ph))/2)"],
+      "scale": "clamp(min(w,h)*0.045,0.3,0.7)",
+      "pad": "max(0,min(pw,ph)/2+0.55-1.2*clamp(min(w,h)*0.045,0.3,0.7)/2)",
+      "shadow": false,
+      "turn": 80
+    },
+    {
+      "id": "spout",
+      "where": "wall",
+      "item": "Stone and Fountains/Wall Fountain",
+      "side": "n",
+      "align": "center",
+      "scale": 1.15,
+      "front": 0.3
+    },
+    {
+      "id": "tubs",
+      "when": "tubs",
+      "where": "wall",
+      "item": "Furniture/Bathtub",
+      "side": ["e"],
+      "count": "max(1,floor(h/3))",
+      "align": "spread",
+      "front": 0.3,
+      "scale": 0.95,
+      "with": [
+        {"item": "Essentials/Stool", "at": [-0.95, 0.35], "scale": 0.85},
+        {
+          "item": "Furniture/Folding Screen",
+          "when": "h>=9",
+          "at": [1.05, 0.25],
+          "turn": 90,
+          "scale": 0.55,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "benches",
+      "where": "wall",
+      "item": "Stone and Fountains/Stone Bench",
+      "side": ["w", "n", "s"],
+      "count": "2+floor((w+h)/6)",
+      "align": "random",
+      "front": 0.25,
+      "pad": 0.08,
+      "with": [
+        {"item": "SRD Adventuring Gear/Blanket", "at": [-0.4, 0], "scale": 0.5, "color": "$cloth"},
+        {
+          "item": "SRD Armor and Apparel/Fine Clothes",
+          "at": [0.38, 0],
+          "scale": 0.4,
+          "chance": 0.5,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Vanity Table", "Furniture/Cabinet", "Shops and Graveyard/Shoe Rack"],
+      "side": ["w", "n", "s"],
+      "count": "1+floor(area/80)",
+      "align": "random",
+      "front": 0.3,
+      "with": [
+        {
+          "item": ["SRD Adventuring Gear/Perfume", "SRD Adventuring Gear/Vial"],
+          "top": 0.08,
+          "count": 2,
+          "scale": 0.7
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Decor and Castle/Potted Palm",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.05,
+      "scale": "clamp(min(w,h)*0.11,0.6,1)"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Pots and Vases/Water Jug",
+        "Shops and Graveyard/Washing Tub",
+        "Pots and Vases/Blue Vase",
+        "Storage and Kitchen/Water Barrel",
+        "Pots and Vases/Fern Pot"
+      ],
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Stone and Fountains/Stone Brazier",
+      "side": ["w", "n", "s"],
+      "count": "2+floor(area/100)",
+      "align": "random",
+      "gap": 0.1,
+      "scale": 0.95,
+      "light": {"range": 4, "intensity": 0.44, "color": "#ffab5c"}
+    },
+    {
+      "id": "more",
+      "when": "tubs && area>=230",
+      "where": "scatter",
+      "item": "Furniture/Bathtub",
+      "count": "floor(area/60)",
+      "edge": 3,
+      "pad": 0.45
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "SRD Armor and Apparel/Slippers of Spider Climbing",
+        "SRD Adventuring Gear/Blanket",
+        "Storage and Kitchen/Bucket",
+        "Nature/Puddle"
+      ],
+      "count": "3+floor(area/28)",
+      "edge": "min(1.6,h*0.14)",
+      "jitter": 180,
+      "scale": 0.65,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.47, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

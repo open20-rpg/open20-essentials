@@ -1,0 +1,208 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "signal-tower",
+  "name": {"es": "Torre de señales", "en": "Signal tower"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["señales", "banderas", "mensajes", "beacon", "flags", "mirrors", "lookout"],
+  "size": {"default": [9, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Gris", "en": "Grey"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {
+      "id": "fire",
+      "type": "choice",
+      "name": {"es": "Color del fuego", "en": "Fire color"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "purple", "name": {"es": "Violeta", "en": "Purple"}},
+        {"id": "amber", "name": {"es": "Natural", "en": "Natural"}}
+      ]
+    },
+    {"id": "flags", "type": "toggle", "name": {"es": "Banderines", "en": "Signal flags"}, "default": true}
+  ],
+  "let": {"r": "min(w,h)/2", "k": "clamp(min(w,h)*0.115,0.55,2.6)"},
+  "vars": {
+    "cloth": "#8f2a2a",
+    "glow": {
+      "by": "fire",
+      "cases": {"blue": "#7ab8ff", "green": "#86f09a", "purple": "#c08aff", "amber": "#ffa04a"}
+    }
+  },
+  "shape": {"type": "ellipse"},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Granite Ashlar", "dark": "Basalt Ashlar", "sand": "Sandstone Blocks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"grey": "Grey Battlements", "dark": "Dark Battlements", "sand": "Sandstone Battlements"}
+  },
+  "wallInset": 0.15,
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-r*0.52", "h/2-r*0.52", "r*1.04", "r*1.04"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"grey": "Limestone Slabs", "dark": "Granite Slabs", "sand": "Cream Flagstones"}
+      },
+      "color": "#d8d4cc",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-r*0.36", "h/2-r*0.36", "r*0.72", "r*0.72"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"grey": "Limestone Slabs", "dark": "Granite Slabs", "sand": "Cream Flagstones"}
+      },
+      "outline": true,
+      "shadow": true,
+      "layer": -99
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": {
+        "by": "fire",
+        "cases": {
+          "blue": "Cave and Ruins/Blue Fire Brazier Iron",
+          "green": "Cave and Ruins/Green Fire Brazier",
+          "purple": "Cave and Ruins/Purple Fire Brazier",
+          "amber": "Cave and Ruins/Brazier"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": "k*1.55",
+      "pad": 0.02,
+      "light": {"range": "4+r*0.35", "intensity": 0.43, "color": "$glow", "outdoor": true}
+    },
+    {
+      "id": "mir0",
+      "where": "at",
+      "item": "Decor and Castle/Standing Mirror",
+      "at": ["w/2+0.000*r*0.5", "h/2-1.000*r*0.5"],
+      "turn": 0,
+      "scale": "clamp(k*1.25,0.8,2.6)",
+      "pad": 0.02
+    },
+    {
+      "id": "mir1",
+      "where": "at",
+      "item": "Decor and Castle/Standing Mirror",
+      "at": ["w/2+0.866*r*0.5", "h/2--0.500*r*0.5"],
+      "turn": 120,
+      "scale": "clamp(k*1.25,0.8,2.6)",
+      "pad": 0.02
+    },
+    {
+      "id": "mir2",
+      "where": "at",
+      "item": "Decor and Castle/Standing Mirror",
+      "at": ["w/2+-0.866*r*0.5", "h/2--0.500*r*0.5"],
+      "turn": 240,
+      "scale": "clamp(k*1.25,0.8,2.6)",
+      "pad": 0.02
+    },
+    {
+      "id": "fl",
+      "when": "flags && r>=2.4",
+      "where": "ring",
+      "item": "Town/Laundry Line",
+      "count": "r>=4 ? 5 : 3",
+      "from": 36,
+      "radius": "r*0.74",
+      "face": "in",
+      "scale": "clamp(r*0.24,0.55,1.8)",
+      "color": "#8f2a2a"
+    },
+    {
+      "id": "trap",
+      "where": "at",
+      "item": "Dungeon/Trapdoor",
+      "at": ["w/2-r*0.32", "h/2-r*0.68"],
+      "turn": -25,
+      "scale": "clamp(k,0.7,1.2)",
+      "shadow": false,
+      "pad": 0.1
+    },
+    {
+      "id": "book",
+      "where": "wall",
+      "item": ["Tavern and Treasure/Lectern with Book", "Tavern and Treasure/Map Table"],
+      "side": "e",
+      "align": "center",
+      "front": 0.35,
+      "gap": 0.12,
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": "Tavern and Treasure/Telescope",
+      "side": ["w", "e"],
+      "align": "end",
+      "gap": 0.15
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Camp and Travel/Firewood Bundle",
+        "Decor and Castle/Foot Chest",
+        "Workshop/Coal Pile"
+      ],
+      "side": "any",
+      "count": "3+floor(r*1.1)",
+      "align": "random",
+      "gap": 0.12,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "SRD Tools/Horn",
+        "Town/Rope Coil",
+        "Tavern and Treasure/Letters",
+        "Tavern and Treasure/Compass",
+        "Magic and Alchemy/Open Scroll"
+      ],
+      "edge": 1.3,
+      "count": "3+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "when": "area>=95",
+      "where": "scatter",
+      "item": ["Weapons and War/Ballista", "Storage and Kitchen/Crate Stack", "Weapons and War/Weapon Rack"],
+      "count": "floor(area/18)",
+      "pad": 0.55,
+      "jitter": 30
+    },
+    {
+      "when": "flags && area>=95",
+      "where": "scatter",
+      "item": "Town/Laundry Line",
+      "count": "floor(area/28)",
+      "pad": 0.6,
+      "turn": [0, 180],
+      "color": "#8f2a2a",
+      "scale": 1.2
+    }
+  ]
+}

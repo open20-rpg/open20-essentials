@@ -1,0 +1,1062 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "smugglers-cove",
+  "name": {"es": "Cala de contrabandistas", "en": "Smugglers' cove"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["botes", "agua", "contrabando", "boats", "sea cave", "pirates", "cargo"],
+  "size": {"default": [15, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "dark", "name": {"es": "Basalto", "en": "Basalt"}}
+      ]
+    },
+    {
+      "id": "cargo",
+      "type": "number",
+      "name": {"es": "Mercancía (%)", "en": "Cargo (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "id": "boats",
+      "type": "number",
+      "name": {"es": "Botes", "en": "Boats"},
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "camp", "type": "toggle", "name": {"es": "Campamento", "en": "Camp"}, "default": true}
+  ],
+  "vars": {"cloth": "#6b3a34"},
+  "shape": {"type": "blob", "roughness": 0.12},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Rough Stone", "sandy": "Sandstone Flagstones", "dark": "Slate Flagstones"}
+  },
+  "wall": {"by": "variant", "cases": {"grey": "Cave Rock Wall", "sandy": "Sandy Cave Wall", "dark": "Basalt Rocks"}},
+  "wallInset": 0.3,
+  "openings": [
+    {"item": "Broken Arch", "side": "w", "clear": 1.2, "at": "h*0.55"},
+    {"item": "Wide Stone Arch", "side": "e", "clear": 0.3, "scale": "clamp(h*0.13,1,2)", "shadow": false}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w+60", "-60"],
+          ["w+60", "h+60"],
+          ["w*0.471", "h+60"],
+          ["w*0.471", "h*1.000-1+2*1.000"],
+          ["w*0.481", "h*0.968-1+2*0.968"],
+          ["w*0.485", "h*0.935-1+2*0.935"],
+          ["w*0.480", "h*0.903-1+2*0.903"],
+          ["w*0.468", "h*0.871-1+2*0.871"],
+          ["w*0.450", "h*0.839-1+2*0.839"],
+          ["w*0.433", "h*0.806-1+2*0.806"],
+          ["w*0.420", "h*0.774-1+2*0.774"],
+          ["w*0.413", "h*0.742-1+2*0.742"],
+          ["w*0.410", "h*0.710-1+2*0.710"],
+          ["w*0.410", "h*0.677-1+2*0.677"],
+          ["w*0.407", "h*0.645-1+2*0.645"],
+          ["w*0.399", "h*0.613-1+2*0.613"],
+          ["w*0.387", "h*0.581-1+2*0.581"],
+          ["w*0.372", "h*0.548-1+2*0.548"],
+          ["w*0.361", "h*0.516-1+2*0.516"],
+          ["w*0.358", "h*0.484-1+2*0.484"],
+          ["w*0.364", "h*0.452-1+2*0.452"],
+          ["w*0.379", "h*0.419-1+2*0.419"],
+          ["w*0.398", "h*0.387-1+2*0.387"],
+          ["w*0.417", "h*0.355-1+2*0.355"],
+          ["w*0.430", "h*0.323-1+2*0.323"],
+          ["w*0.436", "h*0.290-1+2*0.290"],
+          ["w*0.437", "h*0.258-1+2*0.258"],
+          ["w*0.435", "h*0.226-1+2*0.226"],
+          ["w*0.435", "h*0.194-1+2*0.194"],
+          ["w*0.440", "h*0.161-1+2*0.161"],
+          ["w*0.450", "h*0.129-1+2*0.129"],
+          ["w*0.462", "h*0.097-1+2*0.097"],
+          ["w*0.472", "h*0.065-1+2*0.065"],
+          ["w*0.476", "h*0.032-1+2*0.032"],
+          ["w*0.473", "h*0.000-1+2*0.000"],
+          ["w*0.473", "-60"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": {"by": "variant", "cases": {"grey": "#d8cdb8", "sandy": "#f4e6c8", "dark": "#a8a098"}},
+      "layer": -110
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w+60", "-60"],
+          ["w+60", "h+60"],
+          ["w*0.556", "h+60"],
+          ["w*0.556", "h*1.000-1+2*1.000"],
+          ["w*0.566", "h*0.968-1+2*0.968"],
+          ["w*0.570", "h*0.935-1+2*0.935"],
+          ["w*0.565", "h*0.903-1+2*0.903"],
+          ["w*0.553", "h*0.871-1+2*0.871"],
+          ["w*0.535", "h*0.839-1+2*0.839"],
+          ["w*0.518", "h*0.806-1+2*0.806"],
+          ["w*0.505", "h*0.774-1+2*0.774"],
+          ["w*0.498", "h*0.742-1+2*0.742"],
+          ["w*0.495", "h*0.710-1+2*0.710"],
+          ["w*0.495", "h*0.677-1+2*0.677"],
+          ["w*0.492", "h*0.645-1+2*0.645"],
+          ["w*0.484", "h*0.613-1+2*0.613"],
+          ["w*0.472", "h*0.581-1+2*0.581"],
+          ["w*0.457", "h*0.548-1+2*0.548"],
+          ["w*0.446", "h*0.516-1+2*0.516"],
+          ["w*0.443", "h*0.484-1+2*0.484"],
+          ["w*0.449", "h*0.452-1+2*0.452"],
+          ["w*0.464", "h*0.419-1+2*0.419"],
+          ["w*0.483", "h*0.387-1+2*0.387"],
+          ["w*0.502", "h*0.355-1+2*0.355"],
+          ["w*0.515", "h*0.323-1+2*0.323"],
+          ["w*0.521", "h*0.290-1+2*0.290"],
+          ["w*0.522", "h*0.258-1+2*0.258"],
+          ["w*0.520", "h*0.226-1+2*0.226"],
+          ["w*0.520", "h*0.194-1+2*0.194"],
+          ["w*0.525", "h*0.161-1+2*0.161"],
+          ["w*0.535", "h*0.129-1+2*0.129"],
+          ["w*0.547", "h*0.097-1+2*0.097"],
+          ["w*0.557", "h*0.065-1+2*0.065"],
+          ["w*0.561", "h*0.032-1+2*0.032"],
+          ["w*0.558", "h*0.000-1+2*0.000"],
+          ["w*0.558", "-60"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": {"by": "variant", "cases": {"grey": "#a89878", "sandy": "#c8b080", "dark": "#807868"}},
+      "layer": -109
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w+60", "-60"],
+          ["w+60", "h+60"],
+          ["w*0.586", "h+60"],
+          ["w*0.586", "h*1.000-1+2*1.000"],
+          ["w*0.596", "h*0.968-1+2*0.968"],
+          ["w*0.600", "h*0.935-1+2*0.935"],
+          ["w*0.595", "h*0.903-1+2*0.903"],
+          ["w*0.583", "h*0.871-1+2*0.871"],
+          ["w*0.565", "h*0.839-1+2*0.839"],
+          ["w*0.548", "h*0.806-1+2*0.806"],
+          ["w*0.535", "h*0.774-1+2*0.774"],
+          ["w*0.528", "h*0.742-1+2*0.742"],
+          ["w*0.525", "h*0.710-1+2*0.710"],
+          ["w*0.525", "h*0.677-1+2*0.677"],
+          ["w*0.522", "h*0.645-1+2*0.645"],
+          ["w*0.514", "h*0.613-1+2*0.613"],
+          ["w*0.502", "h*0.581-1+2*0.581"],
+          ["w*0.487", "h*0.548-1+2*0.548"],
+          ["w*0.476", "h*0.516-1+2*0.516"],
+          ["w*0.473", "h*0.484-1+2*0.484"],
+          ["w*0.479", "h*0.452-1+2*0.452"],
+          ["w*0.494", "h*0.419-1+2*0.419"],
+          ["w*0.513", "h*0.387-1+2*0.387"],
+          ["w*0.532", "h*0.355-1+2*0.355"],
+          ["w*0.545", "h*0.323-1+2*0.323"],
+          ["w*0.551", "h*0.290-1+2*0.290"],
+          ["w*0.552", "h*0.258-1+2*0.258"],
+          ["w*0.550", "h*0.226-1+2*0.226"],
+          ["w*0.550", "h*0.194-1+2*0.194"],
+          ["w*0.555", "h*0.161-1+2*0.161"],
+          ["w*0.565", "h*0.129-1+2*0.129"],
+          ["w*0.577", "h*0.097-1+2*0.097"],
+          ["w*0.587", "h*0.065-1+2*0.065"],
+          ["w*0.591", "h*0.032-1+2*0.032"],
+          ["w*0.588", "h*0.000-1+2*0.000"],
+          ["w*0.588", "-60"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "#86c8ff",
+      "outline": true,
+      "layer": -108
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w+60", "-60"],
+          ["w+60", "h+60"],
+          ["w*0.656", "h+60"],
+          ["w*0.656", "h*1.000-1+2*1.000"],
+          ["w*0.666", "h*0.968-1+2*0.968"],
+          ["w*0.670", "h*0.935-1+2*0.935"],
+          ["w*0.665", "h*0.903-1+2*0.903"],
+          ["w*0.653", "h*0.871-1+2*0.871"],
+          ["w*0.635", "h*0.839-1+2*0.839"],
+          ["w*0.618", "h*0.806-1+2*0.806"],
+          ["w*0.605", "h*0.774-1+2*0.774"],
+          ["w*0.598", "h*0.742-1+2*0.742"],
+          ["w*0.595", "h*0.710-1+2*0.710"],
+          ["w*0.595", "h*0.677-1+2*0.677"],
+          ["w*0.592", "h*0.645-1+2*0.645"],
+          ["w*0.584", "h*0.613-1+2*0.613"],
+          ["w*0.572", "h*0.581-1+2*0.581"],
+          ["w*0.557", "h*0.548-1+2*0.548"],
+          ["w*0.546", "h*0.516-1+2*0.516"],
+          ["w*0.543", "h*0.484-1+2*0.484"],
+          ["w*0.549", "h*0.452-1+2*0.452"],
+          ["w*0.564", "h*0.419-1+2*0.419"],
+          ["w*0.583", "h*0.387-1+2*0.387"],
+          ["w*0.602", "h*0.355-1+2*0.355"],
+          ["w*0.615", "h*0.323-1+2*0.323"],
+          ["w*0.621", "h*0.290-1+2*0.290"],
+          ["w*0.622", "h*0.258-1+2*0.258"],
+          ["w*0.620", "h*0.226-1+2*0.226"],
+          ["w*0.620", "h*0.194-1+2*0.194"],
+          ["w*0.625", "h*0.161-1+2*0.161"],
+          ["w*0.635", "h*0.129-1+2*0.129"],
+          ["w*0.647", "h*0.097-1+2*0.097"],
+          ["w*0.657", "h*0.065-1+2*0.065"],
+          ["w*0.661", "h*0.032-1+2*0.032"],
+          ["w*0.658", "h*0.000-1+2*0.000"],
+          ["w*0.658", "-60"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "#64acff",
+      "layer": -107
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w+60", "-60"],
+          ["w+60", "h+60"],
+          ["w*0.771", "h+60"],
+          ["w*0.771", "h*1.000-1+2*1.000"],
+          ["w*0.781", "h*0.968-1+2*0.968"],
+          ["w*0.785", "h*0.935-1+2*0.935"],
+          ["w*0.780", "h*0.903-1+2*0.903"],
+          ["w*0.768", "h*0.871-1+2*0.871"],
+          ["w*0.750", "h*0.839-1+2*0.839"],
+          ["w*0.733", "h*0.806-1+2*0.806"],
+          ["w*0.720", "h*0.774-1+2*0.774"],
+          ["w*0.713", "h*0.742-1+2*0.742"],
+          ["w*0.710", "h*0.710-1+2*0.710"],
+          ["w*0.710", "h*0.677-1+2*0.677"],
+          ["w*0.707", "h*0.645-1+2*0.645"],
+          ["w*0.699", "h*0.613-1+2*0.613"],
+          ["w*0.687", "h*0.581-1+2*0.581"],
+          ["w*0.672", "h*0.548-1+2*0.548"],
+          ["w*0.661", "h*0.516-1+2*0.516"],
+          ["w*0.658", "h*0.484-1+2*0.484"],
+          ["w*0.664", "h*0.452-1+2*0.452"],
+          ["w*0.679", "h*0.419-1+2*0.419"],
+          ["w*0.698", "h*0.387-1+2*0.387"],
+          ["w*0.717", "h*0.355-1+2*0.355"],
+          ["w*0.730", "h*0.323-1+2*0.323"],
+          ["w*0.736", "h*0.290-1+2*0.290"],
+          ["w*0.737", "h*0.258-1+2*0.258"],
+          ["w*0.735", "h*0.226-1+2*0.226"],
+          ["w*0.735", "h*0.194-1+2*0.194"],
+          ["w*0.740", "h*0.161-1+2*0.161"],
+          ["w*0.750", "h*0.129-1+2*0.129"],
+          ["w*0.762", "h*0.097-1+2*0.097"],
+          ["w*0.772", "h*0.065-1+2*0.065"],
+          ["w*0.776", "h*0.032-1+2*0.032"],
+          ["w*0.773", "h*0.000-1+2*0.000"],
+          ["w*0.773", "-60"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "#5595ee",
+      "layer": -106
+    },
+    {
+      "area": {"type": "rect", "rect": ["w*0.42", "h*0.46", "w*0.34", "clamp(h*0.12,0.9,1.5)"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true,
+      "layer": -90
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Sea Foam",
+      "points": [
+        ["w*0.580", "h*0.130-1+2*0.130"],
+        ["w*0.565", "h*0.197-1+2*0.197"],
+        ["w*0.567", "h*0.265-1+2*0.265"],
+        ["w*0.557", "h*0.332-1+2*0.332"],
+        ["w*0.521", "h*0.399-1+2*0.399"],
+        ["w*0.490", "h*0.466-1+2*0.466"],
+        ["w*0.497", "h*0.534-1+2*0.534"],
+        ["w*0.525", "h*0.601-1+2*0.601"],
+        ["w*0.539", "h*0.668-1+2*0.668"],
+        ["w*0.542", "h*0.735-1+2*0.735"],
+        ["w*0.561", "h*0.803-1+2*0.803"],
+        ["w*0.597", "h*0.870-1+2*0.870"]
+      ],
+      "width": 0.75,
+      "layer": -104,
+      "transitionIn": "fade",
+      "transitionOut": "fade"
+    }
+  ],
+  "place": [
+    {
+      "id": "b1",
+      "when": "boats>=1",
+      "where": "at",
+      "item": "Farm and Harbor/Rowboat",
+      "at": ["w*0.68", "h*0.46-min(1.05,h*0.12)"],
+      "turn": 86,
+      "scale": "clamp(h*0.09,0.6,1.05)",
+      "color": "$cloth"
+    },
+    {
+      "id": "b2",
+      "when": "boats>=2",
+      "where": "at",
+      "item": "Farm and Harbor/Beached Boat",
+      "at": ["w*0.51", "h*0.76"],
+      "turn": 68,
+      "scale": "clamp(h*0.095,0.6,1.1)"
+    },
+    {
+      "id": "b3",
+      "when": "boats>=3",
+      "where": "at",
+      "item": "Farm and Harbor/Green Rowboat",
+      "at": ["w*0.7", "h*0.46+clamp(h*0.12,0.9,1.5)+min(1,h*0.1)"],
+      "turn": 94,
+      "scale": "clamp(h*0.09,0.6,1)"
+    },
+    {
+      "id": "b4",
+      "when": "boats>=4",
+      "where": "at",
+      "item": "Farm and Harbor/Canoe",
+      "at": ["w*0.52", "h*0.22"],
+      "turn": 110,
+      "scale": "clamp(h*0.09,0.6,1)"
+    },
+    {
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["w*0.6", "h*0.46+clamp(h*0.12,0.9,1.5)*0.02"],
+      "scale": 0.9
+    },
+    {
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["w*0.6", "h*0.46+clamp(h*0.12,0.9,1.5)*0.98"],
+      "scale": 0.9
+    },
+    {
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["w*0.745", "h*0.46+clamp(h*0.12,0.9,1.5)*0.02"],
+      "scale": 0.9
+    },
+    {
+      "where": "at",
+      "item": "Farm and Harbor/Mooring Post",
+      "at": ["w*0.745", "h*0.46+clamp(h*0.12,0.9,1.5)*0.98"],
+      "scale": 0.9
+    },
+    {
+      "where": "at",
+      "item": "Storage and Kitchen/Lantern",
+      "at": ["w*0.735", "h*0.46+clamp(h*0.12,0.9,1.5)*0.5"],
+      "scale": 0.85,
+      "light": {"range": 4, "intensity": 0.75, "color": "#ffb45c"}
+    },
+    {
+      "where": "at",
+      "item": ["Farm and Harbor/Coast Rocks in Water", "Farm and Harbor/Rocks in Water"],
+      "at": ["w*0.83", "h*0.24"],
+      "solid": false,
+      "scale": "clamp(h*0.1,0.7,1.5)"
+    },
+    {
+      "where": "at",
+      "item": "Farm and Harbor/Coast Rock in Water",
+      "at": ["w*0.8", "h*0.78"],
+      "solid": false,
+      "scale": "clamp(h*0.1,0.7,1.5)"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.62", "h*0.17"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.62", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.7", "h*0.3"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.7", "h*0.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.8", "h*0.3"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.8", "h*0.72"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.85", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.68", "h*0.86"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.72", "h*0.14"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(w,h)*0.17"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.8", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.2"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+0", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+3", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+6", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+9", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+12", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+15", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.98+18", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.6
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.5", "h*0.5+0.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(h*0.1,0.5,1)"
+    },
+    {
+      "id": "fire",
+      "when": "camp && w>=9",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "at": ["w*0.2", "h*0.42"],
+      "scale": 0.95,
+      "pad": 0.35,
+      "light": {"range": 5, "intensity": 0.79, "color": "#ff9c4a"}
+    },
+    {
+      "when": "camp && w>=9",
+      "where": "ring",
+      "item": ["Camp and Travel/Log Seat", "Essentials/Crate", "Essentials/Barrel"],
+      "at": ["w*0.2", "h*0.42"],
+      "count": 4,
+      "radius": 1.35,
+      "from": 20,
+      "face": "in",
+      "scale": 0.8,
+      "jitter": 14
+    },
+    {
+      "id": "cargo",
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Crate Stack",
+        "Storage and Kitchen/Keg",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Wine Rack",
+        "Essentials/Crate",
+        "Farm and Harbor/Dock Crates"
+      ],
+      "side": ["n", "s", "w"],
+      "count": "floor((4+area/14)*cargo/100)",
+      "align": "random",
+      "jitter": 8,
+      "scale": 0.95,
+      "pad": 0.02
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Storage and Kitchen/Keg",
+        "Tavern and Treasure/Treasure Sack",
+        "Storage and Kitchen/Crate Stack"
+      ],
+      "in": ["w*0.06", "h*0.1", "w*0.36", "h*0.8"],
+      "count": "floor((3+area/28)*cargo/100)",
+      "jitter": 25,
+      "scale": 0.92
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Net Pile",
+        "Farm and Harbor/Rope Pile",
+        "Farm and Harbor/Lobster Trap",
+        "Farm and Harbor/Fishing Net",
+        "Farm and Harbor/Anchor",
+        "Farm and Harbor/Oars"
+      ],
+      "in": ["w*0.3", "h*0.08", "w*0.2", "h*0.84"],
+      "count": "2+floor(area/45)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "w",
+      "count": "2+floor(area/90)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.75, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Coast Rock",
+        "Cave and Ruins/Rock Formation",
+        "Farm and Harbor/Coast Rocks",
+        "Cave and Ruins/Large Rock Formation"
+      ],
+      "side": ["n", "s", "w"],
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "scale": [0.8, 1.15],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Coin Pouch",
+        "Tavern and Treasure/Wine Bottles",
+        "Farm and Harbor/Crab",
+        "Farm and Harbor/Seaweed"
+      ],
+      "in": ["w*0.1", "h*0.12", "w*0.4", "h*0.76"],
+      "count": "2+floor(area/50)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

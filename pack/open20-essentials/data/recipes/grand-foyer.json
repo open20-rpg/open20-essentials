@@ -1,0 +1,407 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "grand-foyer",
+  "name": {"es": "Gran vestíbulo", "en": "Grand foyer"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["escalera", "entrada", "recibidor", "staircase", "entrance", "hall", "palace"],
+  "size": {"default": [14, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {
+    "cw": "clamp(w*0.13,0.7,2.8)",
+    "ty": "clamp(h*0.16,0.85,3)",
+    "sl": "clamp(h*0.24,1,4.5)",
+    "ww": "clamp(w*0.27,1.1,6)",
+    "cy": "(clamp(h*0.16,0.85,3)+clamp(h*0.24,1,4.5)+h)/2",
+    "rr": "clamp(min(w,h)*0.15,0.6,3.4)"
+  },
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}},
+    "step": {
+      "by": "variant",
+      "cases": {"red": "Limestone Slabs", "blue": "Limestone Slabs", "green": "Limestone Slabs"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"red": "Cream Flagstones", "blue": "Blue-Grey Flagstones", "green": "Grey Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {"item": "Reinforced Gate", "side": "s", "clear": 1.4},
+    {"item": "Wide Stained Glass", "side": "n", "when": "windows", "clear": "ty+sl"},
+    {
+      "item": "Stained Glass Window",
+      "side": "n",
+      "at": "w/2-(cw+ww*0.55)",
+      "when": "windows && w>=8",
+      "clear": "ty"
+    },
+    {
+      "item": "Stained Glass Window",
+      "side": "n",
+      "at": "w/2+(cw+ww*0.55)",
+      "when": "windows && w>=8",
+      "clear": "ty"
+    },
+    {"item": "Panelled Double Door", "side": "w", "at": "h*0.68", "when": "h>=7"},
+    {"item": "Panelled Double Door", "side": "e", "at": "h*0.68", "when": "h>=7"},
+    {"when": "windows && w>=8", "item": "Stained Glass Window", "side": "s", "clear": 0, "at": "w*0.18"},
+    {"when": "windows && w>=8", "item": "Stained Glass Window", "side": "s", "clear": 0, "at": "w*0.82"}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww", "0.1", "2*cw+2*ww", "ty-0.1"]},
+      "asset": "$step",
+      "outline": true,
+      "shadow": true,
+      "layer": -96
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.0000", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#ffffff",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.1111", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#f4f4f3",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.2222", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#e9e8e6",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.3333", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#deddda",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.4444", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#d4d2ce",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.5556", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#c9c6c1",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.6667", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#bebbb5",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.7778", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#b3afa8",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "ty+(sl)*0.8889", "2*cw", "(sl)*0.1111"]},
+      "asset": "$step",
+      "color": "#a8a49c",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.0000", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#a8a49c",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.1429", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#b6b3ac",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.2857", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#c5c2bd",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.4286", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#d4d2ce",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.5714", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#e2e1de",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.7143", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#f0f0ee",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw-ww+(ww)*0.8571", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#ffffff",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.0000", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#ffffff",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.1429", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#f0f0ee",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.2857", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#e2e1de",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.4286", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#d4d2ce",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.5714", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#c5c2bd",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.7143", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#b6b3ac",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+cw+(ww)*0.8571", "0.1", "(ww)*0.1429", "ty-0.1"]},
+      "asset": "$step",
+      "color": "#a8a49c",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw*0.55", "ty*0.35", "cw*1.1", "ty*0.65+sl"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "layer": -94
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw*0.55", "ty+sl", "cw*1.1", "h-ty-sl-0.12"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true,
+      "layer": -97
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-rr-0.2", "cy-rr-0.2", "2*rr+0.4", "2*rr+0.4"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true,
+      "layer": -93
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-rr", "cy-rr", "2*rr", "2*rr"]},
+      "asset": "$step",
+      "outline": true,
+      "layer": -92
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": "Stone and Fountains/Statue Fountain",
+      "at": ["w/2", "cy"],
+      "scale": "rr*0.85",
+      "pad": 0.15
+    },
+    {
+      "id": "st-",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w/2-(cw+0.65)", "ty+sl-0.15"],
+      "scale": 1.15
+    },
+    {
+      "id": "st+",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w/2+(cw+0.65)", "ty+sl-0.15"],
+      "scale": 1.15
+    },
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "at": ["w/2-(cw+0.35)", "ty+0.45"],
+      "scale": 0.85,
+      "light": {"range": 4, "intensity": 0.42, "color": "#ffb45c"}
+    },
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "at": ["w/2+(cw+0.35)", "ty+0.45"],
+      "scale": 0.85,
+      "light": {"range": 4, "intensity": 0.42, "color": "#ffb45c"}
+    },
+    {
+      "id": "pila",
+      "when": "pillars && w>=10 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["w*0.2-0.5", "ty+sl+0.3", 1, "h-ty-sl-0.8"],
+      "cell": [1, 2.6],
+      "scale": 1.15
+    },
+    {
+      "id": "pilb",
+      "when": "pillars && w>=10 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["w*0.8-0.5", "ty+sl+0.3", 1, "h-ty-sl-0.8"],
+      "cell": [1, 2.6],
+      "scale": 1.15
+    },
+    {
+      "id": "mue_w",
+      "where": "wall",
+      "item": [
+        "Furniture/Side Table",
+        "Furniture/Dresser",
+        "Furniture/Cabinet",
+        "Decor and Castle/Armor Display",
+        "Furniture/Sofa"
+      ],
+      "side": "w",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.2,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "id": "mue_e",
+      "where": "wall",
+      "item": [
+        "Furniture/Side Table",
+        "Furniture/Dresser",
+        "Furniture/Cabinet",
+        "Decor and Castle/Armor Display",
+        "Furniture/Sofa"
+      ],
+      "side": "e",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.2,
+      "with": [],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": ["w", "e"],
+      "count": "2+2*floor(h/6)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "when": "area>=170",
+      "where": "scatter",
+      "item": ["Temple/Goddess Statue", "Stone and Fountains/Statue", "Stone and Fountains/Round Fountain"],
+      "in": ["w*1.04", 0, "w*1.5", "h"],
+      "count": "floor(area/50)",
+      "scale": 1.4,
+      "pad": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Coat Rack",
+        "Decor and Castle/Umbrella Stand",
+        "Decor and Castle/Pink Flower Arrangement",
+        "Decor and Castle/Large Hourglass",
+        "Furniture/Sofa"
+      ],
+      "side": ["s", "w", "e"],
+      "count": "2+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": "Decor and Castle/Potted Palm",
+      "corner": ["se", "sw"],
+      "count": 4,
+      "gap": 0.05
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Double Sconce",
+      "side": ["w", "e"],
+      "count": "3+floor((w+h)/6)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.42, "color": "#ffb45c", "at": [0, 0.2]}
+    }
+  ]
+}

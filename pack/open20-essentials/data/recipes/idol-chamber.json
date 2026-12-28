@@ -1,0 +1,350 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "idol-chamber",
+  "name": {"es": "Cámara del ídolo", "en": "Idol chamber"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["idolo", "templo", "selva", "idol", "temple", "jungle", "trap"],
+  "size": {"default": [12, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "jungle",
+      "options": [
+        {"id": "jungle", "name": {"es": "De la selva", "en": "Jungle"}},
+        {"id": "desert", "name": {"es": "Del desierto", "en": "Desert"}},
+        {"id": "dark", "name": {"es": "Profana", "en": "Profane"}}
+      ]
+    },
+    {
+      "id": "idol",
+      "type": "choice",
+      "name": {"es": "Ídolo", "en": "Idol"},
+      "default": "goddess",
+      "options": [
+        {"id": "goddess", "name": {"es": "Figura sentada", "en": "Seated figure"}},
+        {"id": "serpent", "name": {"es": "Serpiente", "en": "Serpent"}},
+        {"id": "totem", "name": {"es": "Tótem", "en": "Totem"}},
+        {"id": "gem", "name": {"es": "Gema", "en": "Gem"}}
+      ]
+    },
+    {"id": "traps", "type": "toggle", "name": {"es": "Trampas", "en": "Traps"}, "default": true}
+  ],
+  "let": {"s": "clamp(min(w,h)*0.27,0.95,7)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"jungle": "#a5702f", "desert": "#a5522f", "dark": "#5a2f5f"}},
+    "fr": {
+      "by": "variant",
+      "cases": {"jungle": "Mossy Ashlar", "desert": "Sandstone Blocks", "dark": "Granite Ashlar"}
+    },
+    "glow": {"by": "variant", "cases": {"jungle": "#ffcf7a", "desert": "#ffcf7a", "dark": "#d08aff"}}
+  },
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["w*0.270", "h*0.000"],
+      ["w*0.730", "h*0.000"],
+      ["w*0.730", "h*0.130"],
+      ["w*0.870", "h*0.130"],
+      ["w*0.870", "h*0.270"],
+      ["w*1.000", "h*0.270"],
+      ["w*1.000", "h*0.730"],
+      ["w*0.870", "h*0.730"],
+      ["w*0.870", "h*0.870"],
+      ["w*0.730", "h*0.870"],
+      ["w*0.730", "h*1.000"],
+      ["w*0.270", "h*1.000"],
+      ["w*0.270", "h*0.870"],
+      ["w*0.130", "h*0.870"],
+      ["w*0.130", "h*0.730"],
+      ["w*0.000", "h*0.730"],
+      ["w*0.000", "h*0.270"],
+      ["w*0.130", "h*0.270"],
+      ["w*0.130", "h*0.130"],
+      ["w*0.270", "h*0.130"]
+    ]
+  },
+  "floor": {
+    "by": "variant",
+    "cases": {"jungle": "Mossy Flagstones", "desert": "Sandstone Flagstones", "dark": "Dungeon Stone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"jungle": "Ivy Stone Wall", "desert": "Sandstone Wall", "dark": "Obsidian Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"jungle": "Round Stone Arch", "desert": "Sandstone Arch", "dark": "Dark Stone Arch"}
+      },
+      "side": "s",
+      "clear": 1.1
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-s*1.12", "h/2-s*1.12", "s*2.24", "s*2.24"]},
+      "asset": {"by": "variant", "cases": {"jungle": "Sand Floor", "desert": "Dark Earth", "dark": "Sand Floor"}},
+      "color": {"by": "variant", "cases": {"jungle": "#6a8478", "desert": "#3a302a", "dark": "#5a3a78"}},
+      "outline": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-s*0.24", "h/2+s*0.7", "s*0.48", "s*0.55"]},
+      "asset": "$fr",
+      "outline": true,
+      "shadow": true,
+      "layer": -95
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-s*0.86", "h/2-s*0.86", "s*1.72", "s*1.72"]},
+      "asset": "$fr",
+      "color": "#c8c4bc",
+      "outline": true,
+      "shadow": true,
+      "layer": -99
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-s*0.66", "h/2-s*0.66", "s*1.32", "s*1.32"]},
+      "asset": "$fr",
+      "color": "#e2ded6",
+      "outline": true,
+      "shadow": true,
+      "layer": -98
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-s*0.46", "h/2-s*0.46", "s*0.92", "s*0.92"]},
+      "asset": "$fr",
+      "color": "#ffffff",
+      "outline": true,
+      "shadow": true,
+      "layer": -97
+    }
+  ],
+  "place": [
+    {
+      "id": "idol",
+      "where": "at",
+      "item": {
+        "by": "idol",
+        "cases": {
+          "goddess": "Temple/Goddess Statue",
+          "serpent": "Farm and Harbor/Snake",
+          "totem": "Shops and Graveyard/Totem Top",
+          "gem": "Magic and Alchemy/Orb on Pedestal"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": {"by": "idol", "cases": {"serpent": "s*0.8", "totem": "s*0.85", "gem": "s*0.72"}, "else": "s*0.72"},
+      "pad": "s*0.96",
+      "layer": 150,
+      "light": {"range": "2.5+s", "intensity": 0.62, "color": "$glow"},
+      "color": "$cloth"
+    },
+    {
+      "id": "of0",
+      "where": "at",
+      "item": [
+        "Tavern and Treasure/Small Gold Pile",
+        "Temple/Offering Bowl",
+        "Storage and Kitchen/Fruit Bowl",
+        "Tavern and Treasure/Chalice"
+      ],
+      "at": ["w/2-s*0.56", "h/2-s*0.56"],
+      "scale": "clamp(s*0.27,0.4,1.1)",
+      "solid": false,
+      "jitter": 30
+    },
+    {
+      "id": "of1",
+      "where": "at",
+      "item": [
+        "Tavern and Treasure/Small Gold Pile",
+        "Temple/Offering Bowl",
+        "Storage and Kitchen/Fruit Bowl",
+        "Tavern and Treasure/Chalice"
+      ],
+      "at": ["w/2+s*0.56", "h/2-s*0.56"],
+      "scale": "clamp(s*0.27,0.4,1.1)",
+      "solid": false,
+      "jitter": 30
+    },
+    {
+      "id": "of2",
+      "where": "at",
+      "item": [
+        "Tavern and Treasure/Small Gold Pile",
+        "Temple/Offering Bowl",
+        "Storage and Kitchen/Fruit Bowl",
+        "Tavern and Treasure/Chalice"
+      ],
+      "at": ["w/2-s*0.56", "h/2+s*0.56"],
+      "scale": "clamp(s*0.27,0.4,1.1)",
+      "solid": false,
+      "jitter": 30
+    },
+    {
+      "id": "of3",
+      "where": "at",
+      "item": [
+        "Tavern and Treasure/Small Gold Pile",
+        "Temple/Offering Bowl",
+        "Storage and Kitchen/Fruit Bowl",
+        "Tavern and Treasure/Chalice"
+      ],
+      "at": ["w/2+s*0.56", "h/2+s*0.56"],
+      "scale": "clamp(s*0.27,0.4,1.1)",
+      "solid": false,
+      "jitter": 30
+    },
+    {
+      "id": "bz0",
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Brazier",
+      "at": ["w/2-s*1.2", "h/2-s*1.2"],
+      "scale": "clamp(s*0.32,0.6,1.3)",
+      "light": {"range": "3+s*0.5", "intensity": 0.66, "color": "#ff9c4a"}
+    },
+    {
+      "id": "bz1",
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Brazier",
+      "at": ["w/2+s*1.2", "h/2-s*1.2"],
+      "scale": "clamp(s*0.32,0.6,1.3)",
+      "light": {"range": "3+s*0.5", "intensity": 0.66, "color": "#ff9c4a"}
+    },
+    {
+      "id": "bz2",
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Brazier",
+      "at": ["w/2-s*1.2", "h/2+s*1.2"],
+      "scale": "clamp(s*0.32,0.6,1.3)",
+      "light": {"range": "3+s*0.5", "intensity": 0.66, "color": "#ff9c4a"}
+    },
+    {
+      "id": "bz3",
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Brazier",
+      "at": ["w/2+s*1.2", "h/2+s*1.2"],
+      "scale": "clamp(s*0.32,0.6,1.3)",
+      "light": {"range": "3+s*0.5", "intensity": 0.66, "color": "#ff9c4a"}
+    },
+    {
+      "id": "h0",
+      "when": "min(w,h)>=9",
+      "where": "at",
+      "item": "Cave and Ruins/Statue Head",
+      "at": ["w*0.08", "h/2"],
+      "turn": -90,
+      "scale": "clamp(s*0.42,1,2.2)"
+    },
+    {
+      "id": "h1",
+      "when": "min(w,h)>=9",
+      "where": "at",
+      "item": "Cave and Ruins/Statue Head",
+      "at": ["w*0.92", "h/2"],
+      "turn": 90,
+      "scale": "clamp(s*0.42,1,2.2)"
+    },
+    {
+      "id": "h2",
+      "when": "min(w,h)>=9",
+      "where": "at",
+      "item": "Cave and Ruins/Statue Head",
+      "at": ["w/2", "h*0.07"],
+      "turn": 0,
+      "scale": "clamp(s*0.42,1,2.2)"
+    },
+    {
+      "id": "tr1",
+      "when": "traps",
+      "where": "scatter",
+      "item": ["Dungeon/Spike Trap", "Dungeon/Pressure Plate", "Dungeon/Spike Trap"],
+      "count": "2+floor(area/36)",
+      "edge": 2,
+      "pad": 0.08,
+      "shadow": false
+    },
+    {
+      "when": "traps",
+      "where": "wall",
+      "item": "Dungeon/Arrow Trap",
+      "side": ["w", "e"],
+      "count": "2+floor(h/8)",
+      "align": "random"
+    },
+    {
+      "id": "of",
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Urn",
+        "Tavern and Treasure/Ornate Urn",
+        "Dungeon/Skull Pile",
+        "Temple/Offering Table",
+        "Storage and Kitchen/Urn",
+        "Tavern and Treasure/Ornate Chest"
+      ],
+      "side": "any",
+      "count": "4+floor((w+h)/4)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": ["w", "e", "n"],
+      "count": "2+floor((w+h)/8)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Obelisk",
+        "Cave and Ruins/Statue Head",
+        "Stone and Fountains/Broken Pillar",
+        "Dungeon/Skeleton"
+      ],
+      "count": "floor(area/34)",
+      "pad": 0.45,
+      "scale": 1.2
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Scatter", "Tavern and Treasure/Scattered Coins"],
+      "count": "1+floor(area/50)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "when": "variant=='jungle'",
+      "where": "scatter",
+      "item": [
+        "Shading and Foliage/Creeping Ivy",
+        "Shading and Foliage/Creeping Ivy 3",
+        "Variants/Vines 2",
+        "Nature/Fern"
+      ],
+      "count": "3+floor(area/16)",
+      "edge": 0.6,
+      "turn": [0, 360],
+      "scale": [0.45, 0.75]
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Rubble Small", "Nature/Pebbles", "Cave and Ruins/Cracked Tiles"],
+      "count": "1+floor(area/35)",
+      "turn": [0, 360],
+      "shadow": false,
+      "scale": 0.7
+    }
+  ]
+}

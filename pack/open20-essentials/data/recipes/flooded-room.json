@@ -1,0 +1,422 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "flooded-room",
+  "name": {"es": "Sala inundada", "en": "Flooded room"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["agua", "inundacion", "tentaculo", "water", "flood", "sunken"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "mossy", "name": {"es": "Húmeda", "en": "Damp"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "water",
+      "type": "choice",
+      "name": {"es": "Agua", "en": "Water"},
+      "default": "clear",
+      "options": [
+        {"id": "clear", "name": {"es": "Limpia", "en": "Clear"}},
+        {"id": "murky", "name": {"es": "Turbia", "en": "Murky"}}
+      ]
+    },
+    {
+      "id": "beast",
+      "type": "toggle",
+      "name": {"es": "Algo en el agua", "en": "Something in the water"},
+      "default": true
+    }
+  ],
+  "vars": {
+    "cloth": "#6b3a2f",
+    "w1": {"by": "water", "cases": {"clear": "#6fb0cc", "murky": "#8f9a5c"}},
+    "w2": {"by": "water", "cases": {"clear": "#5592b4", "murky": "#74804a"}},
+    "w3": {"by": "water", "cases": {"clear": "#437a9c", "murky": "#5c683c"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Dungeon Stone", "mossy": "Mossy Flagstones", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Grey Stone Wall", "mossy": "Mossy Stone Wall", "dark": "Dark Stone Wall"}
+  },
+  "openings": [
+    {"item": "Iron Rivet Door", "side": "s", "at": "w*0.2", "clear": 1.1},
+    {"item": "Small Portcullis", "side": "n", "at": "w*0.7", "clear": 0},
+    {"item": "Banded Door", "side": "e", "at": "h*0.82", "when": "w>=6", "clear": 1.1}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.520", "h*0.023"],
+          ["w*0.585", "h*0.040"],
+          ["w*0.647", "h*0.055"],
+          ["w*0.706", "h*0.075"],
+          ["w*0.758", "h*0.105"],
+          ["w*0.804", "h*0.140"],
+          ["w*0.852", "h*0.173"],
+          ["w*0.904", "h*0.207"],
+          ["w*0.943", "h*0.251"],
+          ["w*0.957", "h*0.305"],
+          ["w*0.952", "h*0.359"],
+          ["w*0.948", "h*0.410"],
+          ["w*0.948", "h*0.461"],
+          ["w*0.939", "h*0.511"],
+          ["w*0.914", "h*0.558"],
+          ["w*0.882", "h*0.601"],
+          ["w*0.851", "h*0.646"],
+          ["w*0.816", "h*0.691"],
+          ["w*0.767", "h*0.726"],
+          ["w*0.706", "h*0.746"],
+          ["w*0.645", "h*0.759"],
+          ["w*0.584", "h*0.778"],
+          ["w*0.520", "h*0.800"],
+          ["w*0.450", "h*0.808"],
+          ["w*0.382", "h*0.796"],
+          ["w*0.319", "h*0.772"],
+          ["w*0.260", "h*0.743"],
+          ["w*0.208", "h*0.706"],
+          ["w*0.174", "h*0.656"],
+          ["w*0.160", "h*0.600"],
+          ["w*0.149", "h*0.549"],
+          ["w*0.128", "h*0.505"],
+          ["w*0.103", "h*0.459"],
+          ["w*0.093", "h*0.410"],
+          ["w*0.100", "h*0.360"],
+          ["w*0.113", "h*0.312"],
+          ["w*0.125", "h*0.261"],
+          ["w*0.143", "h*0.211"],
+          ["w*0.178", "h*0.166"],
+          ["w*0.224", "h*0.129"],
+          ["w*0.272", "h*0.093"],
+          ["w*0.321", "h*0.052"],
+          ["w*0.381", "h*0.020"],
+          ["w*0.450", "h*0.011"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "$w1",
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.530", "h*0.085"],
+          ["w*0.588", "h*0.087"],
+          ["w*0.641", "h*0.104"],
+          ["w*0.688", "h*0.129"],
+          ["w*0.735", "h*0.150"],
+          ["w*0.780", "h*0.174"],
+          ["w*0.809", "h*0.210"],
+          ["w*0.817", "h*0.256"],
+          ["w*0.816", "h*0.298"],
+          ["w*0.827", "h*0.332"],
+          ["w*0.850", "h*0.364"],
+          ["w*0.868", "h*0.400"],
+          ["w*0.873", "h*0.439"],
+          ["w*0.875", "h*0.479"],
+          ["w*0.879", "h*0.525"],
+          ["w*0.871", "h*0.572"],
+          ["w*0.838", "h*0.609"],
+          ["w*0.787", "h*0.632"],
+          ["w*0.736", "h*0.651"],
+          ["w*0.690", "h*0.675"],
+          ["w*0.642", "h*0.699"],
+          ["w*0.587", "h*0.708"],
+          ["w*0.530", "h*0.701"],
+          ["w*0.477", "h*0.690"],
+          ["w*0.425", "h*0.681"],
+          ["w*0.375", "h*0.665"],
+          ["w*0.336", "h*0.637"],
+          ["w*0.306", "h*0.603"],
+          ["w*0.272", "h*0.575"],
+          ["w*0.228", "h*0.552"],
+          ["w*0.186", "h*0.523"],
+          ["w*0.166", "h*0.484"],
+          ["w*0.168", "h*0.441"],
+          ["w*0.174", "h*0.400"],
+          ["w*0.178", "h*0.360"],
+          ["w*0.191", "h*0.322"],
+          ["w*0.218", "h*0.288"],
+          ["w*0.247", "h*0.257"],
+          ["w*0.266", "h*0.221"],
+          ["w*0.283", "h*0.176"],
+          ["w*0.314", "h*0.136"],
+          ["w*0.363", "h*0.113"],
+          ["w*0.419", "h*0.103"],
+          ["w*0.474", "h*0.094"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "$w2",
+      "layer": -99
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.550", "h*0.220"],
+          ["w*0.581", "h*0.229"],
+          ["w*0.607", "h*0.243"],
+          ["w*0.634", "h*0.252"],
+          ["w*0.668", "h*0.252"],
+          ["w*0.705", "h*0.256"],
+          ["w*0.731", "h*0.272"],
+          ["w*0.742", "h*0.298"],
+          ["w*0.751", "h*0.321"],
+          ["w*0.769", "h*0.342"],
+          ["w*0.789", "h*0.364"],
+          ["w*0.795", "h*0.390"],
+          ["w*0.790", "h*0.416"],
+          ["w*0.785", "h*0.442"],
+          ["w*0.784", "h*0.470"],
+          ["w*0.771", "h*0.497"],
+          ["w*0.741", "h*0.514"],
+          ["w*0.704", "h*0.523"],
+          ["w*0.675", "h*0.536"],
+          ["w*0.652", "h*0.558"],
+          ["w*0.624", "h*0.579"],
+          ["w*0.588", "h*0.588"],
+          ["w*0.550", "h*0.586"],
+          ["w*0.513", "h*0.581"],
+          ["w*0.478", "h*0.575"],
+          ["w*0.448", "h*0.558"],
+          ["w*0.430", "h*0.530"],
+          ["w*0.421", "h*0.502"],
+          ["w*0.405", "h*0.484"],
+          ["w*0.377", "h*0.473"],
+          ["w*0.351", "h*0.458"],
+          ["w*0.339", "h*0.436"],
+          ["w*0.334", "h*0.413"],
+          ["w*0.323", "h*0.390"],
+          ["w*0.309", "h*0.364"],
+          ["w*0.306", "h*0.336"],
+          ["w*0.319", "h*0.311"],
+          ["w*0.334", "h*0.286"],
+          ["w*0.343", "h*0.256"],
+          ["w*0.358", "h*0.224"],
+          ["w*0.391", "h*0.204"],
+          ["w*0.436", "h*0.203"],
+          ["w*0.480", "h*0.211"],
+          ["w*0.517", "h*0.216"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "$w3",
+      "layer": -98
+    }
+  ],
+  "paths": [{"asset": "Sea Foam", "points": [["w*0.7", "0.15"], ["w*0.7", "h*0.16"]], "width": 1, "layer": -97}],
+  "place": [
+    {
+      "id": "pil0",
+      "when": "w>=6 && h>=5",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.270", "h*0.250"],
+      "scale": 1.05,
+      "pad": 0.1
+    },
+    {
+      "id": "pil1",
+      "when": "w>=6 && h>=5",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.270", "h*0.580"],
+      "scale": 1.05,
+      "pad": 0.1
+    },
+    {
+      "id": "pil2",
+      "when": "w>=6 && h>=5",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.780", "h*0.250"],
+      "scale": 1.05,
+      "pad": 0.1
+    },
+    {
+      "id": "pil3",
+      "when": "w>=6 && h>=5",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.780", "h*0.580"],
+      "scale": 1.05,
+      "pad": 0.1
+    },
+    {
+      "id": "beast",
+      "when": "beast",
+      "where": "at",
+      "item": "Shops and Graveyard/Tentacle",
+      "at": ["w*0.530", "h*0.430"],
+      "turn": 20,
+      "scale": "clamp(min(w,h)*0.12,0.7,2.2)",
+      "pad": 0.1
+    },
+    {
+      "when": "beast && min(w,h)>=6",
+      "where": "at",
+      "item": "Shops and Graveyard/Tentacle",
+      "at": ["w*0.53+clamp(w*0.1,0.6,2.5)", "h*0.43+clamp(h*0.13,0.6,2.2)"],
+      "turn": 150,
+      "scale": "clamp(min(w,h)*0.085,0.5,1.6)"
+    },
+    {
+      "id": "float",
+      "where": "scatter",
+      "item": ["Cave and Ruins/Wood Debris", "Cave and Ruins/Small Wood Debris", "Dungeon/Broken Barrel"],
+      "in": ["w*0.2", "h*0.15", "w*0.62", "h*0.5"],
+      "count": "4+floor(w*h/18)",
+      "turn": [0, 360],
+      "scale": [0.8, 1],
+      "pad": 0.05
+    },
+    {
+      "where": "scatter",
+      "item": "Variants/Lily Pads",
+      "in": ["w*0.2", "h*0.15", "w*0.62", "h*0.5"],
+      "count": "3+floor(w*h/24)",
+      "turn": [0, 360],
+      "scale": [0.7, 1],
+      "shadow": false
+    },
+    {
+      "id": "hondo0",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w*0.2", "h*0.41"],
+      "scale": 0.2,
+      "flat": true,
+      "solid": true,
+      "pad": "h*0.38",
+      "layer": -97
+    },
+    {
+      "id": "hondo1",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w*0.42", "h*0.41"],
+      "scale": 0.2,
+      "flat": true,
+      "solid": true,
+      "pad": "h*0.38",
+      "layer": -97
+    },
+    {
+      "id": "hondo2",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w*0.64", "h*0.41"],
+      "scale": 0.2,
+      "flat": true,
+      "solid": true,
+      "pad": "h*0.38",
+      "layer": -97
+    },
+    {
+      "id": "hondo3",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w*0.84", "h*0.41"],
+      "scale": 0.2,
+      "flat": true,
+      "solid": true,
+      "pad": "h*0.38",
+      "layer": -97
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Dungeon/Skull Pile",
+        "Cave and Ruins/Rubble Medium",
+        "Dungeon/Broken Barrel",
+        "Stone and Fountains/Statue",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Cave and Ruins/Rubble Large"
+      ],
+      "side": "s",
+      "count": "1+floor(w/4)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "area>=170",
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Chest",
+        "Cave and Ruins/Rubble Large",
+        "Cave and Ruins/Broken Table",
+        "Essentials/Barrel"
+      ],
+      "in": ["w*1.04", 0, "w*1.5", "h"],
+      "count": "floor(area/22)",
+      "jitter": 180,
+      "pad": 0.3
+    },
+    {
+      "when": "area>=170",
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Chest",
+        "Cave and Ruins/Rubble Large",
+        "Cave and Ruins/Broken Table",
+        "Essentials/Barrel"
+      ],
+      "in": [0.3, "h*0.86", "w-0.6", "h*0.12"],
+      "count": "floor(w/5)",
+      "jitter": 180,
+      "pad": 0.3
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Rubble Small", "Cave and Ruins/Rubble Medium", "Shops and Graveyard/Bone Scatter"],
+      "in": [0.1, "h*0.85", "2*w", "h*0.15-0.1"],
+      "count": "2+floor(w/4)",
+      "jitter": 180,
+      "shadow": false,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Vines", "Cave and Ruins/Hanging Roots"],
+      "in": [0.1, "h*0.88", "w-0.2", "h*0.12-0.1"],
+      "count": "1+floor(w/8)",
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor((w+h)/8)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

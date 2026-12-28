@@ -1,0 +1,223 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "post-office",
+  "name": {"es": "Correo", "en": "Post office"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["cartas", "mensajero", "paquetes", "mail", "letters", "messenger", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "royal",
+      "options": [
+        {"id": "royal", "name": {"es": "Real", "en": "Royal"}},
+        {"id": "town", "name": {"es": "De pueblo", "en": "Town"}},
+        {"id": "road", "name": {"es": "De posta", "en": "Coaching"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "mail",
+      "type": "number",
+      "name": {"es": "Correspondencia (%)", "en": "Mail (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "let": {"k": "h*0.52"},
+  "vars": {"cloth": {"by": "variant", "cases": {"royal": "#8a2f3a", "town": "#3f5f86", "road": "#5a6f3a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"royal": "Limestone Ashlar", "town": "Oak Planks", "road": "Grey Flagstones"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"royal": "Red Brick Wall", "town": "Timber Frame Wall", "road": "Fieldstone Wall"}
+  },
+  "zones": [
+    {
+      "id": "sort",
+      "rect": [0, 0, "w", "k"],
+      "floor": {"by": "variant", "cases": {"royal": "Oak Planks", "town": "Worn Oak Planks", "road": "Pine Planks"}}
+    },
+    {"id": "hall", "rect": [0, "k", "w", "h-k"]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"royal": "Red Double Door", "town": "Oak Double Door", "road": "Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Barn Door Open", "side": "w", "at": "h*0.25", "when": "w>=8 && h>=7"},
+    {"item": "Four Pane Window", "side": "s", "at": "w*0.18", "when": "w>=6", "clear": 0},
+    {"item": "Four Pane Window", "side": "s", "at": "w*0.82", "when": "w>=6", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"royal": "Slate", "town": "Red Clay Tiles", "road": "Wood Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Furniture/Bar Counter",
+      "in": [0.15, "k-0.42", "w-1.3", 0.84],
+      "cell": ["max(2.9,(w-1.5)/max(1,floor((w-1.5)/2.95)))", 0.8],
+      "pack": true,
+      "with": [
+        {"item": "Tavern and Treasure/Letters", "at": [-0.85, 0], "scale": 0.55, "turn": [-20, 20]},
+        {"item": "Shops and Graveyard/Balance Scale", "at": [0, 0], "scale": 0.55},
+        {"item": "Shops and Graveyard/Ledger", "at": [0.85, 0], "scale": 0.55},
+        {"item": "Essentials/Stool", "at": [-0.7, -0.75]},
+        {"item": "Essentials/Stool", "at": [0.7, -0.75]}
+      ]
+    },
+    {
+      "id": "pigeon",
+      "where": "wall",
+      "item": "Tavern and Treasure/Scroll Rack",
+      "in": "sort",
+      "side": "n",
+      "count": "fill",
+      "gap": 0.02,
+      "front": 0.3
+    },
+    {
+      "id": "sorting",
+      "where": "grid",
+      "item": "Furniture/Square Table",
+      "in": [2.4, 1.25, "w-3.6", "max(1,k-2.6)"],
+      "cell": [2.6, 1.4],
+      "chance": "mail/100",
+      "scale": 0.95,
+      "with": [
+        {"item": "Tavern and Treasure/Letters", "at": [-0.28, -0.2], "scale": 0.65, "turn": [0, 360]},
+        {"item": "Tavern and Treasure/Letters", "at": [0.25, 0.18], "scale": 0.65, "turn": [0, 360]},
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.32, -0.3], "scale": 0.4, "turn": [-30, 30]}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Crate Stack",
+      "in": "sort",
+      "side": ["e"],
+      "align": "start",
+      "scale": 0.85,
+      "chance": "mail/80"
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Sack Pile",
+      "in": "sort",
+      "side": ["w", "e"],
+      "align": "end",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Sack",
+        "Essentials/Crate",
+        "Storage and Kitchen/Small Crate",
+        "Camp and Travel/Satchel",
+        "Camp and Travel/Saddlebags",
+        "Decor and Castle/Bird Cage"
+      ],
+      "in": "sort",
+      "side": ["e", "w", "s"],
+      "count": "2+floor(w/3)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "id": "writing",
+      "when": "w>=7 && h-k>=3.2",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.27", "k+(h-k)*0.56"],
+      "pad": 0.1,
+      "with": [{"item": "Essentials/Stool", "side": ["front"], "count": 2, "gap": 0.02}]
+    },
+    {
+      "when": "w>=7 && h-k>=3.2",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.73", "k+(h-k)*0.56"],
+      "pad": 0.1,
+      "with": [{"item": "Essentials/Stool", "side": ["front"], "count": 2, "gap": 0.02}]
+    },
+    {
+      "when": "w>=9",
+      "where": "wall",
+      "item": "Tavern and Treasure/Map Table",
+      "in": "hall",
+      "side": "w",
+      "align": "center",
+      "front": 0.4,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Temple Bench",
+      "in": "hall",
+      "side": ["e", "s"],
+      "count": "1+floor(w/9)",
+      "align": "center",
+      "front": 0.3
+    },
+    {
+      "when": "area>105",
+      "where": "grid",
+      "item": "Tavern and Treasure/Study Desk",
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.4,h/10.5)"],
+      "pad": 0.35,
+      "in": "hall",
+      "with": [{"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0.02}]
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Fern Pot"],
+      "in": "hall",
+      "corner": ["sw", "se"],
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Straw Crate",
+        "Essentials/Crate",
+        "Decor and Castle/Coat Rack",
+        "Farm and Harbor/Pigeon"
+      ],
+      "in": "hall",
+      "side": "any",
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "Tavern and Treasure/Letters",
+      "in": "sort",
+      "count": "1+floor(area*mail/3500)",
+      "turn": [0, 360],
+      "scale": 0.55
+    }
+  ]
+}

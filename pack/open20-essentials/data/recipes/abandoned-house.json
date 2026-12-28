@@ -1,0 +1,325 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "abandoned-house",
+  "name": {"es": "Casa abandonada", "en": "Abandoned house"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["ruina", "embrujada", "polvo", "ruined", "haunted", "derelict", "building"],
+  "size": {"default": [11, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "dusty",
+      "options": [
+        {"id": "dusty", "name": {"es": "Polvorienta", "en": "Dusty"}},
+        {"id": "overgrown", "name": {"es": "Invadida por plantas", "en": "Overgrown"}},
+        {"id": "burnt", "name": {"es": "Quemada", "en": "Burnt"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "walls",
+      "type": "toggle",
+      "name": {"es": "Paredes interiores", "en": "Inner walls"},
+      "default": true
+    },
+    {
+      "id": "debris",
+      "type": "number",
+      "name": {"es": "Escombros (%)", "en": "Debris (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "let": {"x": "w*0.58", "y": "h*0.52"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"dusty": "#7a746a", "overgrown": "#6a7052", "burnt": "#4f463f"}},
+    "bw": {
+      "by": "variant",
+      "cases": {"dusty": "Weathered Plank Wall", "overgrown": "Ruined Stone Wall", "burnt": "Ruined Dark Wall"}
+    }
+  },
+  "shape": {
+    "type": "poly",
+    "points": [[0, 0], ["w", 0], ["w", "h*0.62"], ["w*0.93", "h*0.62"], ["w*0.93", "h"], [0, "h"]]
+  },
+  "floor": {
+    "by": "variant",
+    "cases": {"dusty": "Grey Weathered Planks", "overgrown": "Mossy Flagstones", "burnt": "Worn Dark Planks"}
+  },
+  "wall": "$bw",
+  "zones": [
+    {"id": "bedroom", "when": "w>=7 && h>=6", "rect": ["x", 0, "w-x", "y"]},
+    {"id": "parlor", "when": "w>=7 && h>=6", "rect": [0, 0, "x", "h"]}
+  ],
+  "partitions": [
+    {"id": "mid", "when": "walls && w>=7 && h>=6", "points": [["x", 0], ["x", "y"]]},
+    {"id": "side", "when": "walls && w>=7 && h>=6", "points": [["w", "y"], ["x+1.6", "y"]]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"dusty": "Broken Door", "overgrown": "Broken Door", "burnt": "Broken Arch"}
+      },
+      "side": "s",
+      "at": "w*0.3",
+      "clear": 1.1
+    },
+    {"item": "Broken Window", "side": "n", "every": 3.6, "clear": 0},
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"dusty": "Barricaded Door", "overgrown": "Broken Window", "burnt": "Broken Window"}
+      },
+      "side": "w",
+      "clear": 0
+    },
+    {"item": "Broken Window", "side": "e", "at": "h*0.3", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "variant=='overgrown'",
+      "area": {"type": "blob", "roughness": 0.2, "rect": ["w*0.05", "h*0.45", "w*0.5", "h*0.5"]},
+      "asset": "Root-Laced Earth"
+    },
+    {
+      "when": "variant=='burnt'",
+      "area": {"type": "blob", "roughness": 0.2, "rect": ["w*0.1", "h*0.35", "w*0.5", "h*0.5"]},
+      "asset": "Dark Earth"
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"dusty": "Damaged Shingles", "overgrown": "Damaged Thatch", "burnt": "Damaged Planks"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "hole",
+      "when": "w>=6 && h>=6",
+      "where": "at",
+      "item": "Dungeon/Pit Trap",
+      "at": ["w*0.3", "h*0.46"],
+      "scale": "clamp(min(w,h)*0.2,1,2.6)",
+      "shadow": false,
+      "pad": 0.15,
+      "turn": 12
+    },
+    {
+      "id": "beam1",
+      "where": "wall",
+      "item": "Cave and Ruins/Fallen Beam",
+      "in": ["parlor", "room"],
+      "side": "n",
+      "align": 0.3,
+      "gap": "h*0.12",
+      "turn": 24,
+      "scale": "clamp(w*0.16,0.8,2.6)",
+      "solid": false,
+      "layer": 300
+    },
+    {
+      "id": "beams",
+      "where": "scatter",
+      "item": "Cave and Ruins/Crossed Beams",
+      "in": ["parlor", "room"],
+      "count": "1+floor(area/60)",
+      "jitter": 60,
+      "scale": [1.1, 1.5],
+      "pad": 0.05
+    },
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": ["Essentials/Bed", "Furniture/Double Bed"],
+      "in": ["bedroom", "room"],
+      "side": ["n", "e", "w"],
+      "align": "center",
+      "turn": 5,
+      "with": [
+        {
+          "item": "Cave and Ruins/Torn Cloth",
+          "at": [0.15, 0.45],
+          "scale": 0.7,
+          "turn": 30,
+          "color": "$cloth"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Wardrobe", "Furniture/Dresser"],
+      "in": ["bedroom", "room"],
+      "side": "e",
+      "align": "end",
+      "jitter": 6,
+      "front": 0.2
+    },
+    {
+      "id": "hearth",
+      "where": "wall",
+      "item": "Cave and Ruins/Ash Pile",
+      "in": ["parlor", "room"],
+      "side": "w",
+      "align": "start",
+      "gap": 0.15,
+      "scale": 1.25,
+      "with": [
+        {"item": "Stone and Fountains/Stone Pile", "at": [-0.62, -0.1], "scale": 0.6},
+        {"item": "Stone and Fountains/Stone Pile", "at": [0.62, -0.1], "scale": 0.6}
+      ]
+    },
+    {
+      "id": "table",
+      "where": "scatter",
+      "item": "Cave and Ruins/Broken Table",
+      "in": ["parlor", "room"],
+      "count": "1+floor(area/110)",
+      "jitter": 40,
+      "pad": 0.1,
+      "with": [{"item": "Cave and Ruins/Broken Pottery", "at": [0.3, 0.1], "scale": 0.55}]
+    },
+    {
+      "id": "chairs",
+      "where": "scatter",
+      "item": "Cave and Ruins/Broken Chair",
+      "in": ["parlor", "room"],
+      "count": "2+floor(area/40)",
+      "jitter": 180
+    },
+    {
+      "id": "cov",
+      "where": "wall",
+      "item": ["Furniture/Clothed Table", "Furniture/Sofa", "Essentials/Bookshelf", "Furniture/Cabinet"],
+      "side": "any",
+      "count": "1+floor(area/38)",
+      "align": "random",
+      "jitter": 5,
+      "front": 0.2,
+      "color": "#a8a294",
+      "with": [{"item": "Dungeon/Cobweb", "at": [-0.45, -0.05], "scale": 0.55, "shadow": false}]
+    },
+    {
+      "id": "junk",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Rubble Medium",
+        "Cave and Ruins/Wood Debris",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Small Wood Debris",
+        "Cave and Ruins/Timber Props"
+      ],
+      "edge": 2,
+      "count": "floor(area*debris/900)",
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "id": "fall",
+      "when": "debris>0",
+      "where": "corner",
+      "item": ["Cave and Ruins/Rubble Large", "Cave and Ruins/Overgrown Rubble"],
+      "corner": ["se", "ne"],
+      "count": 1,
+      "scale": 1.15
+    },
+    {
+      "when": "variant=='overgrown'",
+      "where": "scatter",
+      "item": [
+        "Nature/Vines",
+        "Shading and Foliage/Creeping Ivy",
+        "Shading and Foliage/Creeping Ivy 3",
+        "Nature/Fern",
+        "Nature/Tall Grass"
+      ],
+      "count": "3+floor(area/9)",
+      "edge": 0.8,
+      "jitter": 40,
+      "scale": [0.6, 0.95]
+    },
+    {
+      "when": "variant=='burnt'",
+      "where": "scatter",
+      "item": ["Cave and Ruins/Scorch Mark", "Cave and Ruins/Burnt Floor"],
+      "count": "2+floor(area/16)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.9, 1.6]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Broken Pottery",
+        "Cave and Ruins/Torn Cloth",
+        "Nature/Dry Leaves",
+        "Shops and Graveyard/Bone Scatter",
+        "Tavern and Treasure/Scattered Books",
+        "Storage and Kitchen/Bottle"
+      ],
+      "in": ["parlor", "room"],
+      "count": "3+floor(area/14)",
+      "turn": [0, 360],
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "id": "more",
+      "when": "area>=150",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Broken Table",
+        "Furniture/Sofa",
+        "Cave and Ruins/Crossed Beams",
+        "Furniture/Clothed Table",
+        "Cave and Ruins/Broken Chair"
+      ],
+      "count": "floor(area/45)",
+      "jitter": 60,
+      "pad": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Broken Pottery", "Nature/Dry Leaves", "Tavern and Treasure/Scattered Books"],
+      "in": "bedroom",
+      "count": 2,
+      "turn": [0, 360],
+      "scale": 0.7
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Rat", "Farm and Harbor/Crow", "Farm and Harbor/Black Cat"],
+      "in": ["parlor", "room"],
+      "count": "1+floor(area/70)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Shading and Foliage/Ground Cracks", "Shading and Foliage/Ground Cracks 3"],
+      "count": "1+floor(area/40)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.7
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 4,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

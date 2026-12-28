@@ -1,0 +1,996 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "monster-cages",
+  "name": {"es": "Jaulas de monstruos", "en": "Monster cages"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["bestias", "jaula", "fieras", "beasts", "cages", "menagerie"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "mossy", "name": {"es": "Húmeda", "en": "Damp"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "full",
+      "type": "number",
+      "name": {"es": "Jaulas ocupadas (%)", "en": "Cages in use (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {
+      "id": "escaped",
+      "type": "toggle",
+      "name": {"es": "Una se escapó", "en": "One escaped"},
+      "default": true
+    }
+  ],
+  "let": {
+    "cs": "clamp(min(w/3.4,h/2.6),1.9,3)",
+    "nc": "clamp(floor((w-0.8)/(cs+1.1)),1,5)",
+    "nr": "clamp(floor((h-1.4)/(cs+1.2)),1,3)",
+    "px": "w/nc",
+    "py": "(h-0.8)/nr",
+    "mx": "px/2",
+    "my": "py/2+0.1",
+    "q": "cs/2"
+  },
+  "vars": {"cloth": "#6b3a2f"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Dungeon Stone", "mossy": "Mossy Flagstones", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Grey Stone Wall", "mossy": "Mossy Stone Wall", "dark": "Dark Stone Wall"}
+  },
+  "partitions": [
+    {
+      "id": "k00",
+      "when": "nc>=1 && nr>=1",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+0*px-q", "my+0*py+q"],
+        ["mx+0*px+q", "my+0*py+q"],
+        ["mx+0*px+q", "my+0*py-q"],
+        ["mx+0*px-q", "my+0*py-q"],
+        ["mx+0*px-q", "my+0*py+q"]
+      ]
+    },
+    {
+      "id": "k10",
+      "when": "nc>=2 && nr>=1",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+1*px-q", "my+0*py+q"],
+        ["mx+1*px+q", "my+0*py+q"],
+        ["mx+1*px+q", "my+0*py-q"],
+        ["mx+1*px-q", "my+0*py-q"],
+        ["mx+1*px-q", "my+0*py+q"]
+      ]
+    },
+    {
+      "id": "k20",
+      "when": "nc>=3 && nr>=1",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+2*px-q", "my+0*py+q"],
+        ["mx+2*px+q", "my+0*py+q"],
+        ["mx+2*px+q", "my+0*py-q"],
+        ["mx+2*px-q", "my+0*py-q"],
+        ["mx+2*px-q", "my+0*py+q"]
+      ]
+    },
+    {
+      "id": "k30",
+      "when": "nc>=4 && nr>=1",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+3*px-q", "my+0*py+q"],
+        ["mx+3*px+q", "my+0*py+q"],
+        ["mx+3*px+q", "my+0*py-q"],
+        ["mx+3*px-q", "my+0*py-q"],
+        ["mx+3*px-q", "my+0*py+q"]
+      ]
+    },
+    {
+      "id": "k40",
+      "when": "nc>=5 && nr>=1",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+4*px-q", "my+0*py+q"],
+        ["mx+4*px+q", "my+0*py+q"],
+        ["mx+4*px+q", "my+0*py-q"],
+        ["mx+4*px-q", "my+0*py-q"],
+        ["mx+4*px-q", "my+0*py+q"]
+      ]
+    },
+    {
+      "id": "k01",
+      "when": "nc>=1 && nr>=2",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+0*px-q", "my+1*py+q"],
+        ["mx+0*px+q", "my+1*py+q"],
+        ["mx+0*px+q", "my+1*py-q"],
+        ["mx+0*px-q", "my+1*py-q"],
+        ["mx+0*px-q", "my+1*py+q"]
+      ]
+    },
+    {
+      "id": "k11",
+      "when": "nc>=2 && nr>=2",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+1*px-q", "my+1*py+q"],
+        ["mx+1*px+q", "my+1*py+q"],
+        ["mx+1*px+q", "my+1*py-q"],
+        ["mx+1*px-q", "my+1*py-q"],
+        ["mx+1*px-q", "my+1*py+q"]
+      ]
+    },
+    {
+      "id": "k21",
+      "when": "nc>=3 && nr>=2",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+2*px-q", "my+1*py+q"],
+        ["mx+2*px+q", "my+1*py+q"],
+        ["mx+2*px+q", "my+1*py-q"],
+        ["mx+2*px-q", "my+1*py-q"],
+        ["mx+2*px-q", "my+1*py+q"]
+      ]
+    },
+    {
+      "id": "k31",
+      "when": "nc>=4 && nr>=2",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+3*px-q", "my+1*py+q"],
+        ["mx+3*px+q", "my+1*py+q"],
+        ["mx+3*px+q", "my+1*py-q"],
+        ["mx+3*px-q", "my+1*py-q"],
+        ["mx+3*px-q", "my+1*py+q"]
+      ]
+    },
+    {
+      "id": "k41",
+      "when": "nc>=5 && nr>=2",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+4*px-q", "my+1*py+q"],
+        ["mx+4*px+q", "my+1*py+q"],
+        ["mx+4*px+q", "my+1*py-q"],
+        ["mx+4*px-q", "my+1*py-q"],
+        ["mx+4*px-q", "my+1*py+q"]
+      ]
+    },
+    {
+      "id": "k02",
+      "when": "nc>=1 && nr>=3",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+0*px-q", "my+2*py+q"],
+        ["mx+0*px+q", "my+2*py+q"],
+        ["mx+0*px+q", "my+2*py-q"],
+        ["mx+0*px-q", "my+2*py-q"],
+        ["mx+0*px-q", "my+2*py+q"]
+      ]
+    },
+    {
+      "id": "k12",
+      "when": "nc>=2 && nr>=3",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+1*px-q", "my+2*py+q"],
+        ["mx+1*px+q", "my+2*py+q"],
+        ["mx+1*px+q", "my+2*py-q"],
+        ["mx+1*px-q", "my+2*py-q"],
+        ["mx+1*px-q", "my+2*py+q"]
+      ]
+    },
+    {
+      "id": "k22",
+      "when": "nc>=3 && nr>=3",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+2*px-q", "my+2*py+q"],
+        ["mx+2*px+q", "my+2*py+q"],
+        ["mx+2*px+q", "my+2*py-q"],
+        ["mx+2*px-q", "my+2*py-q"],
+        ["mx+2*px-q", "my+2*py+q"]
+      ]
+    },
+    {
+      "id": "k32",
+      "when": "nc>=4 && nr>=3",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+3*px-q", "my+2*py+q"],
+        ["mx+3*px+q", "my+2*py+q"],
+        ["mx+3*px+q", "my+2*py-q"],
+        ["mx+3*px-q", "my+2*py-q"],
+        ["mx+3*px-q", "my+2*py+q"]
+      ]
+    },
+    {
+      "id": "k42",
+      "when": "nc>=5 && nr>=3",
+      "wall": "Heavy Iron Bars",
+      "points": [
+        ["mx+4*px-q", "my+2*py+q"],
+        ["mx+4*px+q", "my+2*py+q"],
+        ["mx+4*px+q", "my+2*py-q"],
+        ["mx+4*px-q", "my+2*py-q"],
+        ["mx+4*px-q", "my+2*py+q"]
+      ]
+    }
+  ],
+  "openings": [
+    {"item": "Iron Double Door", "side": "s", "clear": 0.8},
+    {"item": "Portcullis", "side": "n", "clear": 0.3, "when": "w>=9"},
+    {"on": "k00", "when": "nc>=1 && nr>=1", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k10", "when": "nc>=2 && nr>=1 && !escaped", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k20", "when": "nc>=3 && nr>=1", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k30", "when": "nc>=4 && nr>=1", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k40", "when": "nc>=5 && nr>=1", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k01", "when": "nc>=1 && nr>=2", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k11", "when": "nc>=2 && nr>=2", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k21", "when": "nc>=3 && nr>=2", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k31", "when": "nc>=4 && nr>=2", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k41", "when": "nc>=5 && nr>=2", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k02", "when": "nc>=1 && nr>=3", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k12", "when": "nc>=2 && nr>=3", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k22", "when": "nc>=3 && nr>=3", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k32", "when": "nc>=4 && nr>=3", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {"on": "k42", "when": "nc>=5 && nr>=3", "item": "Cell Door", "at": "cs/2", "clear": 0.35},
+    {
+      "on": "k10",
+      "when": "nc>=2 && nr>=1 && escaped",
+      "item": "Iron Door Open",
+      "at": "cs/2",
+      "clear": 0.35
+    }
+  ],
+  "ground": [
+    {
+      "when": "nc>=1 && nr>=1",
+      "area": {"type": "rect", "rect": ["mx+0*px-q", "my+0*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=2 && nr>=1",
+      "area": {"type": "rect", "rect": ["mx+1*px-q", "my+0*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=3 && nr>=1",
+      "area": {"type": "rect", "rect": ["mx+2*px-q", "my+0*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=4 && nr>=1",
+      "area": {"type": "rect", "rect": ["mx+3*px-q", "my+0*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=5 && nr>=1",
+      "area": {"type": "rect", "rect": ["mx+4*px-q", "my+0*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=1 && nr>=2",
+      "area": {"type": "rect", "rect": ["mx+0*px-q", "my+1*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=2 && nr>=2",
+      "area": {"type": "rect", "rect": ["mx+1*px-q", "my+1*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=3 && nr>=2",
+      "area": {"type": "rect", "rect": ["mx+2*px-q", "my+1*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=4 && nr>=2",
+      "area": {"type": "rect", "rect": ["mx+3*px-q", "my+1*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=5 && nr>=2",
+      "area": {"type": "rect", "rect": ["mx+4*px-q", "my+1*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=1 && nr>=3",
+      "area": {"type": "rect", "rect": ["mx+0*px-q", "my+2*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=2 && nr>=3",
+      "area": {"type": "rect", "rect": ["mx+1*px-q", "my+2*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=3 && nr>=3",
+      "area": {"type": "rect", "rect": ["mx+2*px-q", "my+2*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=4 && nr>=3",
+      "area": {"type": "rect", "rect": ["mx+3*px-q", "my+2*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    },
+    {
+      "when": "nc>=5 && nr>=3",
+      "area": {"type": "rect", "rect": ["mx+4*px-q", "my+2*py-q", "cs", "cs"]},
+      "asset": "Straw Floor",
+      "color": "#e4dccc",
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "bed00",
+      "when": "nc>=1 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+0*px", "my+0*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed10",
+      "when": "nc>=2 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+1*px", "my+0*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed20",
+      "when": "nc>=3 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+2*px", "my+0*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed30",
+      "when": "nc>=4 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+3*px", "my+0*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed40",
+      "when": "nc>=5 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+4*px", "my+0*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed01",
+      "when": "nc>=1 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+0*px", "my+1*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed11",
+      "when": "nc>=2 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+1*px", "my+1*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed21",
+      "when": "nc>=3 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+2*px", "my+1*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed31",
+      "when": "nc>=4 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+3*px", "my+1*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed41",
+      "when": "nc>=5 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+4*px", "my+1*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed02",
+      "when": "nc>=1 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+0*px", "my+2*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed12",
+      "when": "nc>=2 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+1*px", "my+2*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed22",
+      "when": "nc>=3 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+2*px", "my+2*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed32",
+      "when": "nc>=4 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+3*px", "my+2*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "bed42",
+      "when": "nc>=5 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "at": ["mx+4*px", "my+2*py"],
+      "flat": true,
+      "solid": true,
+      "pad": "q*0.6",
+      "scale": "cs*0.42"
+    },
+    {
+      "id": "slime000",
+      "when": "nc>=1 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Slime Puddle",
+      "chance": "full/100",
+      "at": ["mx+0*px+0*cs*0.62", "my+0*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true,
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#9dff8a"}
+    },
+    {
+      "id": "slime001",
+      "when": "nc>=1 && nr>=1",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+0*px+0.35*cs*0.62", "my+0*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "empty100",
+      "when": "nc>=2 && nr>=1",
+      "where": "at",
+      "item": "Cave and Ruins/Torn Cloth",
+      "chance": "full/100",
+      "at": ["mx+1*px+0.3*cs*0.62", "my+0*py+0.2*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 20,
+      "solid": false,
+      "shadow": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "empty101",
+      "when": "nc>=2 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Floor Chains",
+      "chance": 1,
+      "at": ["mx+1*px+-0.25*cs*0.62", "my+0*py+-0.2*cs*0.62"],
+      "scale": "0.9*cs/2.6",
+      "turn": 60,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast200",
+      "when": "nc>=3 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "chance": "full/100",
+      "at": ["mx+2*px+-0.2*cs*0.62", "my+0*py+0.15*cs*0.62"],
+      "scale": "1.1*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast201",
+      "when": "nc>=3 && nr>=1",
+      "where": "at",
+      "item": "Shops and Graveyard/Ham Leg",
+      "chance": 1,
+      "at": ["mx+2*px+0.45*cs*0.62", "my+0*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 20,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast202",
+      "when": "nc>=3 && nr>=1",
+      "where": "at",
+      "item": "Cave and Ruins/Cave Bones",
+      "chance": 1,
+      "at": ["mx+2*px+0.3*cs*0.62", "my+0*py+0.4*cs*0.62"],
+      "scale": "0.8*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "ribs300",
+      "when": "nc>=4 && nr>=1",
+      "where": "at",
+      "item": "Shops and Graveyard/Giant Ribcage",
+      "chance": "full/100",
+      "at": ["mx+3*px+0*cs*0.62", "my+0*py+0*cs*0.62"],
+      "scale": "0.62*cs/2.6",
+      "turn": 20,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "ribs301",
+      "when": "nc>=4 && nr>=1",
+      "where": "at",
+      "item": "Shops and Graveyard/Skull and Bones",
+      "chance": 1,
+      "at": ["mx+3*px+0.35*cs*0.62", "my+0*py+0.5*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast400",
+      "when": "nc>=5 && nr>=1",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "chance": "full/100",
+      "at": ["mx+4*px+-0.2*cs*0.62", "my+0*py+0.15*cs*0.62"],
+      "scale": "1.1*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast401",
+      "when": "nc>=5 && nr>=1",
+      "where": "at",
+      "item": "Shops and Graveyard/Ham Leg",
+      "chance": 1,
+      "at": ["mx+4*px+0.45*cs*0.62", "my+0*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 20,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "beast402",
+      "when": "nc>=5 && nr>=1",
+      "where": "at",
+      "item": "Cave and Ruins/Cave Bones",
+      "chance": 1,
+      "at": ["mx+4*px+0.3*cs*0.62", "my+0*py+0.4*cs*0.62"],
+      "scale": "0.8*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake010",
+      "when": "nc>=1 && nr>=2",
+      "where": "at",
+      "item": "Farm and Harbor/Snake",
+      "chance": "full/100",
+      "at": ["mx+0*px+0*cs*0.62", "my+1*py+0.05*cs*0.62"],
+      "scale": "1.3*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake011",
+      "when": "nc>=1 && nr>=2",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+0*px+-0.5*cs*0.62", "my+1*py+-0.45*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 90,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "web110",
+      "when": "nc>=2 && nr>=2",
+      "where": "at",
+      "item": "Cave and Ruins/Large Spider Web",
+      "chance": "full/100",
+      "at": ["mx+1*px+0*cs*0.62", "my+1*py+0*cs*0.62"],
+      "scale": "0.95*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": false
+    },
+    {
+      "id": "web111",
+      "when": "nc>=2 && nr>=2",
+      "where": "at",
+      "item": "Shops and Graveyard/Spider Egg Sacs",
+      "chance": 1,
+      "at": ["mx+1*px+0.35*cs*0.62", "my+1*py+0.3*cs*0.62"],
+      "scale": "0.95*cs/2.6",
+      "turn": 30,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "egg210",
+      "when": "nc>=3 && nr>=2",
+      "where": "at",
+      "item": "Cave and Ruins/Egg Clutch",
+      "chance": "full/100",
+      "at": ["mx+2*px+0*cs*0.62", "my+1*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "egg211",
+      "when": "nc>=3 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "chance": 1,
+      "at": ["mx+2*px+0.4*cs*0.62", "my+1*py+0.35*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "egg310",
+      "when": "nc>=4 && nr>=2",
+      "where": "at",
+      "item": "Cave and Ruins/Egg Clutch",
+      "chance": "full/100",
+      "at": ["mx+3*px+0*cs*0.62", "my+1*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "egg311",
+      "when": "nc>=4 && nr>=2",
+      "where": "at",
+      "item": "Dungeon/Straw Pile",
+      "chance": 1,
+      "at": ["mx+3*px+0.4*cs*0.62", "my+1*py+0.35*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "web410",
+      "when": "nc>=5 && nr>=2",
+      "where": "at",
+      "item": "Cave and Ruins/Large Spider Web",
+      "chance": "full/100",
+      "at": ["mx+4*px+0*cs*0.62", "my+1*py+0*cs*0.62"],
+      "scale": "0.95*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": false
+    },
+    {
+      "id": "web411",
+      "when": "nc>=5 && nr>=2",
+      "where": "at",
+      "item": "Shops and Graveyard/Spider Egg Sacs",
+      "chance": 1,
+      "at": ["mx+4*px+0.35*cs*0.62", "my+1*py+0.3*cs*0.62"],
+      "scale": "0.95*cs/2.6",
+      "turn": 30,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "slime020",
+      "when": "nc>=1 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Slime Puddle",
+      "chance": "full/100",
+      "at": ["mx+0*px+0*cs*0.62", "my+2*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true,
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#9dff8a"}
+    },
+    {
+      "id": "slime021",
+      "when": "nc>=1 && nr>=3",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+0*px+0.35*cs*0.62", "my+2*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake120",
+      "when": "nc>=2 && nr>=3",
+      "where": "at",
+      "item": "Farm and Harbor/Snake",
+      "chance": "full/100",
+      "at": ["mx+1*px+0*cs*0.62", "my+2*py+0.05*cs*0.62"],
+      "scale": "1.3*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake121",
+      "when": "nc>=2 && nr>=3",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+1*px+-0.5*cs*0.62", "my+2*py+-0.45*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 90,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "slime220",
+      "when": "nc>=3 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Slime Puddle",
+      "chance": "full/100",
+      "at": ["mx+2*px+0*cs*0.62", "my+2*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true,
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#9dff8a"}
+    },
+    {
+      "id": "slime221",
+      "when": "nc>=3 && nr>=3",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+2*px+0.35*cs*0.62", "my+2*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake320",
+      "when": "nc>=4 && nr>=3",
+      "where": "at",
+      "item": "Farm and Harbor/Snake",
+      "chance": "full/100",
+      "at": ["mx+3*px+0*cs*0.62", "my+2*py+0.05*cs*0.62"],
+      "scale": "1.3*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "snake321",
+      "when": "nc>=4 && nr>=3",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+3*px+-0.5*cs*0.62", "my+2*py+-0.45*cs*0.62"],
+      "scale": "0.6*cs/2.6",
+      "turn": 90,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "id": "slime420",
+      "when": "nc>=5 && nr>=3",
+      "where": "at",
+      "item": "Dungeon/Slime Puddle",
+      "chance": "full/100",
+      "at": ["mx+4*px+0*cs*0.62", "my+2*py+0*cs*0.62"],
+      "scale": "1.25*cs/2.6",
+      "turn": 0,
+      "solid": false,
+      "shadow": true,
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#9dff8a"}
+    },
+    {
+      "id": "slime421",
+      "when": "nc>=5 && nr>=3",
+      "where": "at",
+      "item": "Magic and Alchemy/Bones",
+      "chance": 1,
+      "at": ["mx+4*px+0.35*cs*0.62", "my+2*py+-0.4*cs*0.62"],
+      "scale": "0.7*cs/2.6",
+      "turn": 40,
+      "solid": false,
+      "shadow": true
+    },
+    {
+      "when": "escaped && nc>=2",
+      "where": "at",
+      "item": "Cave and Ruins/Blood Splatter",
+      "at": ["mx+1*px", "my+q+0.45"],
+      "flat": true,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": ["e", "w"],
+      "align": "random",
+      "front": 0.1,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Shops and Graveyard/Butcher Block",
+        "Essentials/Crate",
+        "Farm and Harbor/Fish Barrel",
+        "Storage and Kitchen/Water Barrel",
+        "Weapons and War/Spear Stand"
+      ],
+      "side": "any",
+      "count": "3+floor((w+h)/5)",
+      "align": "random",
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": ["Dungeon/Manacles", "Dungeon/Wall Shackles"],
+      "side": ["w", "e"],
+      "count": 2,
+      "align": "random",
+      "solid": false
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": ["Dungeon/Hanging Cage", "Storage and Kitchen/Crate Stack", "Dungeon/Hanging Cage"],
+      "count": "floor(area/40)",
+      "pad": 0.5,
+      "scale": 1.4
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "SRD Weapons/Whip",
+        "Shops and Graveyard/Ham Leg",
+        "Dungeon/Floor Chains",
+        "Storage and Kitchen/Bucket",
+        "Shops and Graveyard/Bone Scatter"
+      ],
+      "count": "3+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "3+floor((w+h)/7)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

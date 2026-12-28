@@ -1,0 +1,293 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "auction-house",
+  "name": {"es": "Casa de subastas", "en": "Auction house"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["subasta", "lotes", "puja", "auction", "bidding", "antiques", "building"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grand",
+      "options": [
+        {"id": "grand", "name": {"es": "Señorial", "en": "Grand"}},
+        {"id": "port", "name": {"es": "Portuaria", "en": "Harbor"}},
+        {"id": "night", "name": {"es": "Clandestina", "en": "Underground"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Asientos (%)", "en": "Seats (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "let": {"st": "clamp(h*0.3,1.9,3.4)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"grand": "#7a2632", "port": "#2f5a7a", "night": "#4a2f6b"}}},
+  "shape": {"type": "chamfer", "corner": "clamp(min(w,h)*0.16,0.5,2.2)"},
+  "floor": {"by": "variant", "cases": {"grand": "Herringbone Oak 45", "port": "Ship Deck", "night": "Dungeon Stone"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"grand": "Yellow Stone Wall", "port": "Board and Batten", "night": "Black Brick Wall"}
+  },
+  "zones": [
+    {"id": "left", "rect": [0, "st+0.3", "w/2-0.95", "h-(st+0.3)"]},
+    {"id": "right", "rect": ["w/2+0.95", "st+0.3", "w/2-0.95", "h-(st+0.3)"]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"grand": "Walnut Double Door", "port": "Blue Double Door", "night": "Studded Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Stone Frame Window", "side": "w", "when": "variant!='night' && h>=7", "clear": 0},
+    {"item": "Stone Frame Window", "side": "e", "when": "variant!='night' && h>=7", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.2", 0.12, "w*0.6", "st"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"grand": "Walnut Planks", "port": "Worn Dark Planks", "night": "Mahogany Planks"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "when": "h>=6",
+      "area": {"type": "rect", "rect": ["w/2-0.75", "st+0.12", 1.5, "h-st-0.3"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"grand": "#9b3b69", "port": "#3c6ef9", "night": "#6c4fe2"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"grand": "Slate", "port": "Weathered Shingles", "night": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "lot",
+      "where": "at",
+      "item": "Stone and Fountains/Square Pillar",
+      "at": ["w/2", "st*0.62"],
+      "scale": 1.15,
+      "pad": 0.2,
+      "light": {"range": 3.4, "intensity": 0.61, "color": "#ffd9a0"},
+      "with": [
+        {
+          "item": {
+            "by": "variant",
+            "cases": {
+              "grand": "Tavern and Treasure/Crown on Cushion",
+              "port": "Tavern and Treasure/Ornate Urn",
+              "night": "SRD Wondrous Items/Mirror of Life Trapping"
+            }
+          },
+          "at": [0, 0],
+          "scale": 0.85,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "lectern",
+      "when": "w>=6",
+      "where": "at",
+      "item": "Tavern and Treasure/Lectern with Book",
+      "at": ["w*0.3", "st*0.5"],
+      "turn": -25,
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "side": "back",
+          "gap": 0.05,
+          "scale": 0.85,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w*0.7", "st*0.5"],
+      "scale": 0.9,
+      "with": [{"item": "Essentials/Chair", "side": "back", "gap": -0.1}]
+    },
+    {
+      "id": "seats",
+      "where": "grid",
+      "item": "Essentials/Chair",
+      "in": ["w*0.13", "st+0.75", "w*0.74", "h-st-2"],
+      "cell": [0.95, 1.15],
+      "aisle": 1.7,
+      "chance": "seats/100",
+      "turn": 180,
+      "scale": 1.05,
+      "pack": true
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["w", "e", "s"],
+      "count": "3+floor(area/50)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.73, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "lots",
+      "where": "wall",
+      "item": [
+        "Variants/Long Table (Dark)",
+        "Tavern and Treasure/Ornate Chest",
+        "Magic and Alchemy/Orb on Pedestal",
+        "Variants/Long Table (Dark)",
+        "Temple/Goddess Statue"
+      ],
+      "side": "w",
+      "count": "1+floor(h/3)",
+      "align": "start",
+      "front": 0.25,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Silver Chalice",
+            "Tavern and Treasure/Jewelry Box",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.55,
+          "chance": 0.0
+        }
+      ]
+    },
+    {
+      "id": "lots-e",
+      "where": "wall",
+      "item": [
+        "Variants/Long Table (Dark)",
+        "Tavern and Treasure/Ornate Chest",
+        "Magic and Alchemy/Orb on Pedestal",
+        "Variants/Long Table (Dark)",
+        "Temple/Goddess Statue"
+      ],
+      "side": "e",
+      "count": "1+floor(h/3)",
+      "align": "start",
+      "front": 0.25,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Silver Chalice",
+            "Tavern and Treasure/Jewelry Box",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.55,
+          "chance": 0.0
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": ["nw", "ne"],
+      "light": {"range": 3.4, "intensity": 0.69, "color": "#ffb45c"}
+    },
+    {
+      "when": "area>120",
+      "where": "grid",
+      "item": [
+        "Stone and Fountains/Square Pillar",
+        "Variants/Long Table (Dark)",
+        "Stone and Fountains/Square Pillar"
+      ],
+      "margin": 1.1,
+      "cell": ["max(2.7,w/10.5)", "max(2.4,h/10.5)"],
+      "pad": 0.55,
+      "in": "left",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Silver Chalice",
+            "Decor and Castle/Music Box",
+            "Pots and Vases/Blue Vase",
+            "Tavern and Treasure/Crown"
+          ],
+          "at": [0, 0],
+          "scale": 0.7
+        }
+      ]
+    },
+    {
+      "when": "area>120",
+      "where": "grid",
+      "item": [
+        "Stone and Fountains/Square Pillar",
+        "Variants/Long Table (Dark)",
+        "Stone and Fountains/Square Pillar"
+      ],
+      "margin": 1.1,
+      "cell": ["max(2.7,w/10.5)", "max(2.4,h/10.5)"],
+      "pad": 0.55,
+      "in": "right",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Silver Chalice",
+            "Decor and Castle/Music Box",
+            "Pots and Vases/Blue Vase",
+            "Tavern and Treasure/Crown"
+          ],
+          "at": [0, 0],
+          "scale": 0.7
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Weapons and War/Armor Stand"],
+      "corner": ["sw", "se"],
+      "color": "$cloth",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Rug Pile",
+        "Essentials/Crate",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Storage and Kitchen/Straw Crate",
+        "Pots and Vases/Red Vase",
+        "Pots and Vases/Blue Vase",
+        "Decor and Castle/Globe"
+      ],
+      "side": ["n", "s", "e", "w"],
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.9
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dyer",
+  "name": {"es": "Tintorería", "en": "Dyer"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["tintes", "telas", "colores", "dye", "fabric", "colours", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "adobe", "name": {"es": "Adobe", "en": "Adobe"}},
+        {"id": "timber", "name": {"es": "De madera", "en": "Timber"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "vats",
+      "type": "number",
+      "name": {"es": "Tinas (%)", "en": "Vats (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "vars": {"cloth": "#2f5fa8"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Grey Flagstones", "adobe": "Sandstone Blocks", "timber": "Wide Oak Boards"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "River Rock Wall", "adobe": "Red Adobe Wall", "timber": "Board and Batten"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"stone": "Barn Door Open", "adobe": "Blue Curtain Doorway", "timber": "Barn Door Open"}
+      },
+      "side": "s"
+    },
+    {"item": "Two Pane Window", "side": "e", "when": "h>=6", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"stone": "Mossy Slate", "adobe": "Terracotta Pantiles", "timber": "Weathered Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "vat0",
+      "where": "grid",
+      "item": "Storage and Kitchen/Water Barrel",
+      "in": ["w*0.1+0*(w*0.8/5)", "h*0.18", "w*0.8/5", "h*0.42"],
+      "cell": ["min(1.5,w*0.8/5)", 1.35],
+      "scale": "clamp(w/8,0.75,1.25)",
+      "chance": "vats/100",
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": "clamp(w/8,0.75,1.25)*1.12",
+          "color": "#b8322e",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "vat1",
+      "where": "grid",
+      "item": "Storage and Kitchen/Water Barrel",
+      "in": ["w*0.1+1*(w*0.8/5)", "h*0.18", "w*0.8/5", "h*0.42"],
+      "cell": ["min(1.5,w*0.8/5)", 1.35],
+      "scale": "clamp(w/8,0.75,1.25)",
+      "chance": "vats/100",
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": "clamp(w/8,0.75,1.25)*1.12",
+          "color": "#2f5fa8",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "vat2",
+      "where": "grid",
+      "item": "Storage and Kitchen/Water Barrel",
+      "in": ["w*0.1+2*(w*0.8/5)", "h*0.18", "w*0.8/5", "h*0.42"],
+      "cell": ["min(1.5,w*0.8/5)", 1.35],
+      "scale": "clamp(w/8,0.75,1.25)",
+      "chance": "vats/100",
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": "clamp(w/8,0.75,1.25)*1.12",
+          "color": "#d9a21f",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "vat3",
+      "where": "grid",
+      "item": "Storage and Kitchen/Water Barrel",
+      "in": ["w*0.1+3*(w*0.8/5)", "h*0.18", "w*0.8/5", "h*0.42"],
+      "cell": ["min(1.5,w*0.8/5)", 1.35],
+      "scale": "clamp(w/8,0.75,1.25)",
+      "chance": "vats/100",
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": "clamp(w/8,0.75,1.25)*1.12",
+          "color": "#3f8a45",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "vat4",
+      "where": "grid",
+      "item": "Storage and Kitchen/Water Barrel",
+      "in": ["w*0.1+4*(w*0.8/5)", "h*0.18", "w*0.8/5", "h*0.42"],
+      "cell": ["min(1.5,w*0.8/5)", 1.35],
+      "scale": "clamp(w/8,0.75,1.25)",
+      "chance": "vats/100",
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": "clamp(w/8,0.75,1.25)*1.12",
+          "color": "#7a3f96",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "when": "h<4",
+      "where": "wall",
+      "item": "Storage and Kitchen/Water Barrel",
+      "side": "w",
+      "align": "start",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": 0.95,
+          "color": "#b8322e",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "when": "h<4",
+      "where": "wall",
+      "item": "Storage and Kitchen/Water Barrel",
+      "side": "n",
+      "align": "center",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": 0.95,
+          "color": "#2f5fa8",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "when": "h<4",
+      "where": "wall",
+      "item": "Storage and Kitchen/Water Barrel",
+      "side": "e",
+      "align": "start",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Cave and Ruins/Paper Lantern",
+          "at": [0, 0],
+          "scale": 0.95,
+          "color": "#d9a21f",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "lines",
+      "when": "h>=5",
+      "where": "grid",
+      "item": "SRD Adventuring Gear/Pole",
+      "in": [1.6, "h*0.62", "w-3.2", "h*0.38-0.95"],
+      "cell": ["2.7", 1.15],
+      "pack": true,
+      "scale": 1.2,
+      "layer": 320,
+      "with": [
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [-0.8, 0.02],
+          "scale": 0.72,
+          "color": "#b8322e",
+          "layer": 300
+        },
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [0, 0.02],
+          "scale": 0.72,
+          "color": "#2f5fa8",
+          "layer": 300
+        },
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [0.8, 0.02],
+          "scale": 0.72,
+          "color": "#d9a21f",
+          "layer": 300
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "when": "w>=6",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": "n",
+      "align": "center",
+      "front": 0.35,
+      "light": {"range": 4.8, "intensity": 0.88, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "id": "pigments",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Paprika Sack",
+        "Shops and Graveyard/Turmeric Sack",
+        "Shops and Graveyard/Herb Sack",
+        "Shops and Graveyard/Saffron Sack",
+        "Shops and Graveyard/Pepper Sack"
+      ],
+      "side": ["n", "w"],
+      "count": "4+floor(w/3)",
+      "align": "start",
+      "scale": 0.85,
+      "gap": 0.03
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Fabric Stack",
+      "side": "e",
+      "count": "2+floor(h/6)",
+      "align": "spread",
+      "gap": 0.03,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=6",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": "w",
+      "align": "center",
+      "front": 0.45,
+      "with": [
+        {"item": "Shops and Graveyard/Spice Jars", "at": [-0.35, 0], "scale": 0.65},
+        {"item": "Magic and Alchemy/Mortar and Pestle", "at": [0.45, 0], "scale": 0.9},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.03}
+      ]
+    },
+    {
+      "when": "area>90",
+      "where": "grid",
+      "item": "SRD Adventuring Gear/Pole",
+      "margin": 1.1,
+      "cell": ["max(2.9,w/10.5)", "max(1.6,h/10.5)"],
+      "pad": 0.5,
+      "scale": 1.2,
+      "layer": 320,
+      "with": [
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [-0.8, 0.02],
+          "scale": 0.72,
+          "color": "#3f8a45",
+          "layer": 300
+        },
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [0, 0.02],
+          "scale": 0.72,
+          "color": "#7a3f96",
+          "layer": 300
+        },
+        {
+          "item": "SRD Adventuring Gear/Blanket",
+          "at": [0.8, 0.02],
+          "scale": 0.72,
+          "color": "#c95f8a",
+          "layer": 300
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Washing Tub",
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Water Barrel",
+        "Shops and Graveyard/Fabric Stack",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "2+floor(area/24)",
+      "align": "random",
+      "scale": 0.88,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": "Nature/Puddle",
+      "count": "1+floor(area/110)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.45
+    }
+  ]
+}

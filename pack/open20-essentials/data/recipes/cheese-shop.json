@@ -1,0 +1,270 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "cheese-shop",
+  "name": {"es": "Quesería", "en": "Cheese shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["queso", "lacteos", "despensa", "cheese", "dairy", "shop", "building"],
+  "size": {"default": [8, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "village",
+      "options": [
+        {"id": "village", "name": {"es": "De pueblo", "en": "Village"}},
+        {"id": "alpine", "name": {"es": "De montaña", "en": "Mountain"}},
+        {"id": "cave", "name": {"es": "De cava", "en": "Cellar"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "cellar",
+      "type": "toggle",
+      "name": {"es": "Sala de maduración", "en": "Ripening room"},
+      "default": true
+    }
+  ],
+  "let": {"ch": "cellar && w>=6 && h>=7 ? round(h*0.36*2)/2 : 0"},
+  "vars": {"cloth": {"by": "variant", "cases": {"village": "#b5772c", "alpine": "#4f6f46", "cave": "#7a3b34"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"village": "Large Terracotta", "alpine": "Pine Planks", "cave": "Cream Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"village": "Ochre Plaster Wall", "alpine": "Log Wall", "cave": "Fieldstone Wall"}
+  },
+  "zones": [
+    {
+      "id": "age",
+      "when": "ch>0",
+      "rect": [0, 0, "w", "ch"],
+      "floor": {
+        "by": "variant",
+        "cases": {"village": "Grey Flagstones", "alpine": "Worn Dark Planks", "cave": "Dungeon Stone"}
+      }
+    },
+    {"id": "shop", "rect": [0, "ch", "w", "h-ch"]}
+  ],
+  "partitions": [{"id": "div", "when": "ch>0", "points": [[0, "ch"], ["w", "ch"]]}],
+  "openings": [
+    {"on": "div", "when": "ch>0", "item": "Oak Plank Door", "at": "w*0.82"},
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"village": "Yellow Painted Door", "alpine": "Rustic Door", "cave": "Oak Panel Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Flower Box Window", "side": "s", "at": "w*0.17", "when": "w>=6", "clear": 0},
+    {"item": "Flower Box Window", "side": "s", "at": "w*0.83", "when": "w>=6", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"village": "Orange Clay Tiles", "alpine": "Cedar Shingles", "cave": "Slate"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "rack",
+      "when": "ch>0",
+      "where": "wall",
+      "item": "Essentials/Bench",
+      "in": "age",
+      "side": "n",
+      "count": "fill",
+      "gap": 0.02,
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.62, 0], "scale": 0.75, "turn": [0, 360]},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0, 0], "scale": 0.75, "turn": [0, 360]},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.62, 0], "scale": 0.75, "turn": [0, 360]}
+      ]
+    },
+    {
+      "id": "rack2",
+      "when": "ch>2.4",
+      "where": "grid",
+      "item": "Essentials/Bench",
+      "in": [1.1, "1.25", "w-2.6", "ch-1.9"],
+      "cell": [2.1, 1.15],
+      "pack": true,
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.62, 0], "scale": 0.75, "turn": [0, 360]},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0, 0], "scale": 0.75, "turn": [0, 360]},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.62, 0], "scale": 0.75, "turn": [0, 360]}
+      ]
+    },
+    {
+      "when": "ch>0",
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["s", "e"],
+      "count": 1,
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": "age"
+    },
+    {
+      "when": "ch>0",
+      "where": "wall",
+      "item": "Tavern and Treasure/Cheese Wheel",
+      "in": "age",
+      "side": "w",
+      "count": 2,
+      "align": "end",
+      "scale": 0.9
+    },
+    {
+      "when": "ch>0",
+      "where": "wall",
+      "item": ["Farm and Harbor/Milk Churn", "Farm and Harbor/Butter Churn", "Farm and Harbor/Milk Churn"],
+      "in": "age",
+      "side": ["e", "s"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "gap": 0.05,
+      "scale": 1.1
+    },
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Variants/Long Table (Pale)",
+      "in": ["w*0.16", "ch+(h-ch)*0.3-0.1", "w*0.68", 0.9],
+      "cell": [2, 0.9],
+      "pack": true,
+      "color": "$cloth",
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.6, 0], "scale": 0.85, "turn": [0, 360]},
+        {"item": "Tavern and Treasure/Cheese Wheel", "at": [0, 0], "scale": 0.8, "turn": [-30, 30]},
+        {
+          "item": [
+            "Shops and Graveyard/Balance Scale",
+            "Storage and Kitchen/Bread and Cheese",
+            "Shops and Graveyard/Cash Box"
+          ],
+          "at": [0.62, 0],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "where": "near",
+      "item": "Essentials/Stool",
+      "to": "counter",
+      "by": "back",
+      "gap": 0.12,
+      "align": "center"
+    },
+    {
+      "id": "shelf",
+      "where": "wall",
+      "item": "Essentials/Bench",
+      "in": "shop",
+      "side": ["w", "e", "s", "n"],
+      "count": "2+floor((w+h)/5)",
+      "align": "spread",
+      "gap": 0.02,
+      "with": [
+        {
+          "item": ["Shops and Graveyard/Cheese Wheel", "Tavern and Treasure/Cheese Wheel"],
+          "at": [-0.6, 0],
+          "scale": 0.72,
+          "turn": [0, 360]
+        },
+        {
+          "item": ["Shops and Graveyard/Cheese Wheel", "Tavern and Treasure/Cheese Wheel"],
+          "at": [0.02, 0],
+          "scale": 0.72,
+          "turn": [0, 360]
+        },
+        {
+          "item": ["Pots and Vases/Lidded Jar", "Shops and Graveyard/Cheese Wheel"],
+          "at": [0.62, 0],
+          "scale": 0.72
+        }
+      ]
+    },
+    {
+      "id": "taste",
+      "when": "w>=6 && h-ch>=4",
+      "where": "grid",
+      "item": "Furniture/Small Round Table",
+      "in": ["w*0.1", "ch+(h-ch)*0.55", "w*0.8", "(h-ch)*0.45-0.6"],
+      "cell": [1.9, 1.9],
+      "scale": 1,
+      "aisle": 1.3,
+      "with": [
+        {"item": "Storage and Kitchen/Bread and Cheese", "at": [0, 0], "scale": 0.55},
+        {"item": "Essentials/Stool", "ring": true, "count": 2, "gap": 0}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": "shop"
+    },
+    {
+      "when": "area>75",
+      "where": "grid",
+      "item": "Essentials/Bench",
+      "margin": 1.2,
+      "cell": ["max(2.9,w/10.5)", "max(2,h/10.5)"],
+      "pad": 0.35,
+      "in": "shop",
+      "with": [
+        {
+          "item": ["Shops and Graveyard/Cheese Wheel", "Tavern and Treasure/Cheese Wheel"],
+          "at": [-0.62, 0],
+          "scale": 0.75,
+          "turn": [0, 360]
+        },
+        {
+          "item": ["Shops and Graveyard/Cheese Wheel", "Tavern and Treasure/Cheese Wheel"],
+          "at": [0, 0],
+          "scale": 0.75,
+          "turn": [0, 360]
+        },
+        {
+          "item": ["Shops and Graveyard/Cheese Wheel", "Tavern and Treasure/Cheese Wheel"],
+          "at": [0.62, 0],
+          "scale": 0.75,
+          "turn": [0, 360]
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Farm and Harbor/Milk Churn", "Storage and Kitchen/Basket"],
+      "in": "shop",
+      "corner": ["sw", "se"],
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Milk Churn",
+        "Farm and Harbor/Egg Basket",
+        "Storage and Kitchen/Straw Crate",
+        "Pots and Vases/Lidded Jar",
+        "Essentials/Barrel"
+      ],
+      "in": "shop",
+      "side": "any",
+      "count": "1+floor(area/22)",
+      "align": "random",
+      "scale": 0.95
+    }
+  ]
+}

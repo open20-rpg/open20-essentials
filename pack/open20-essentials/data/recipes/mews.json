@@ -1,0 +1,193 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "mews",
+  "name": {"es": "Halconera", "en": "Mews"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["aves", "cetreria", "halcones", "buhos", "falconry", "birds", "owls", "building"],
+  "size": {"default": [9, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "birds",
+      "type": "number",
+      "name": {"es": "Aves (%)", "en": "Birds (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "vars": {"cloth": "#7a3a2a"},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.27"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Grey Flagstones", "timber": "Worn Oak Planks", "sand": "Sandstone Blocks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Castle Ashlar Wall", "timber": "Timber Frame Wall", "sand": "Sandstone Ashlar Wall"}
+  },
+  "openings": [
+    {"item": "Oak Plank Door", "side": "s"},
+    {"item": "Arrow Slit", "side": "n", "every": 1.7, "clear": 0},
+    {"item": "Arrow Slit", "side": "w", "every": 1.7, "clear": 0},
+    {"item": "Arrow Slit", "side": "e", "every": 1.7, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.31", "h*0.48-min(w,h)*0.31", "min(w,h)*0.62", "min(w,h)*0.62"]
+      },
+      "asset": "Sand Floor",
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "type": "hip",
+    "overhang": 0.4,
+    "style": {"by": "variant", "cases": {"stone": "Slate", "timber": "Wood Shingles", "sand": "Red Clay Tiles"}}
+  },
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": "Trees/Tree Stump",
+      "at": ["w/2", "h*0.48"],
+      "scale": "clamp(min(w,h)*0.17,0.9,2.2)",
+      "pad": 0.2,
+      "with": [{"item": "Farm and Harbor/Owl", "at": [0, -0.05], "scale": 1.35, "when": "birds>0"}]
+    },
+    {
+      "id": "perch",
+      "where": "ring",
+      "item": "Town/Hitching Post",
+      "at": ["w/2", "h*0.48"],
+      "count": "clamp(floor(min(w,h)*0.9),4,16)",
+      "radius": "min(w,h)*0.31",
+      "face": "out",
+      "with": [
+        {
+          "item": ["Farm and Harbor/Owl", "Farm and Harbor/Crow", "Farm and Harbor/Owl", "Farm and Harbor/Pigeon"],
+          "at": [-0.28, 0],
+          "scale": 0.85,
+          "jitter": 14,
+          "chance": "birds/100"
+        },
+        {
+          "item": ["Farm and Harbor/Crow", "Farm and Harbor/Owl", "Farm and Harbor/Owl"],
+          "at": [0.28, 0],
+          "scale": 0.85,
+          "jitter": 14,
+          "chance": "(birds/100)*0.75"
+        }
+      ],
+      "scale": 1
+    },
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["w", "e"],
+      "align": "center",
+      "front": 0.4,
+      "scale": 0.85,
+      "with": [
+        {"item": "Shops and Graveyard/Ham Leg", "at": [-0.5, 0.02], "scale": 0.55},
+        {"item": "SRD Tools/Leatherworker's Tools", "at": [0.4, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "id": "nest",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Egg Nest",
+        "Storage and Kitchen/Straw Crate",
+        "Shops and Graveyard/Speckled Egg Nest"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "3+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.85,
+      "gap": 0.05
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Bird Cage",
+        "Decor and Castle/Coat Rack",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "4+floor((w+h)/4)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "when": "area>=110",
+      "where": "scatter",
+      "item": "Town/Hitching Post",
+      "count": "floor(area/24)",
+      "turn": [0, 180],
+      "pad": 0.2,
+      "with": [
+        {
+          "item": ["Farm and Harbor/Owl", "Farm and Harbor/Crow", "Farm and Harbor/Owl", "Farm and Harbor/Pigeon"],
+          "at": [-0.28, 0],
+          "scale": 0.85,
+          "jitter": 14,
+          "chance": "birds/100"
+        },
+        {
+          "item": ["Farm and Harbor/Crow", "Farm and Harbor/Owl", "Farm and Harbor/Owl"],
+          "at": [0.28, 0],
+          "scale": 0.85,
+          "jitter": 14,
+          "chance": "(birds/100)*0.75"
+        }
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": ["Shops and Graveyard/Giant Feather", "Shops and Graveyard/Red Feather"],
+      "count": "2+floor(area/16)",
+      "scale": [0.22, 0.34],
+      "turn": [0, 360],
+      "shadow": false
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "count": "1+floor(area/30)",
+      "flat": true,
+      "scale": [0.4, 0.7],
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor((w+h)/8)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

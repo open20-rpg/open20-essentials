@@ -1,0 +1,322 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "ancient-forge",
+  "name": {"es": "Forja antigua", "en": "Ancient forge"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["enanos", "lava", "yunque", "dwarven", "anvil", "fire", "smithy"],
+  "size": {"default": [13, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "basalt",
+      "options": [
+        {"id": "basalt", "name": {"es": "Basalto", "en": "Basalt"}},
+        {"id": "granite", "name": {"es": "Granito", "en": "Granite"}},
+        {"id": "bronze", "name": {"es": "Bronce", "en": "Bronze"}}
+      ]
+    },
+    {
+      "id": "state",
+      "type": "choice",
+      "name": {"es": "Estado", "en": "State"},
+      "default": "lit",
+      "options": [
+        {"id": "lit", "name": {"es": "Encendida", "en": "Lit"}},
+        {"id": "cold", "name": {"es": "Apagada", "en": "Cold"}}
+      ]
+    },
+    {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true}
+  ],
+  "let": {
+    "cy": "h*0.54",
+    "k": "clamp(min(w,h)*0.105,0.6,2.8)",
+    "lw": "clamp(min(w,h)*0.045,0.22,0.9)",
+    "rm": "clamp(min(w,h)*0.105,0.6,2.8)*2.05"
+  },
+  "vars": {
+    "cloth": "#7a3a22",
+    "lava": {"by": "state", "cases": {"lit": "#ff6a1c", "cold": "#6a5c56"}},
+    "fr": {
+      "by": "variant",
+      "cases": {"basalt": "Granite Ashlar", "granite": "Slate Slabs", "bronze": "Sandstone Blocks"}
+    }
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.2"},
+  "floor": {
+    "by": "variant",
+    "cases": {"basalt": "Basalt Ashlar", "granite": "Granite Slabs", "bronze": "Red Sandstone Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"basalt": "Basalt Wall", "granite": "Large Grey Blocks", "bronze": "Bronze Plate Wall"}
+  },
+  "openings": [
+    {"item": "Dwarven Double Door", "side": "s", "clear": 1.4},
+    {"item": "Small Portcullis", "side": "w", "at": "cy-min(w,h)*0.2", "clear": 1.5},
+    {"item": "Small Portcullis", "side": "e", "at": "cy-min(w,h)*0.2", "clear": 1.5}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-lw-0.18", "h*0.13", "2*lw+0.36", "cy-h*0.13"]},
+      "asset": "$fr",
+      "outline": true,
+      "layer": -103
+    },
+    {
+      "area": {"type": "rect", "rect": ["0.02", "cy-lw-0.18", "w-0.04", "2*lw+0.36"]},
+      "asset": "$fr",
+      "outline": true,
+      "layer": -103
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-lw", "h*0.13", "2*lw", "cy-h*0.13"]},
+      "asset": "Sand Floor",
+      "color": "$lava",
+      "outline": true,
+      "layer": -102
+    },
+    {
+      "area": {"type": "rect", "rect": ["0.02", "cy-lw", "w-0.04", "2*lw"]},
+      "asset": "Sand Floor",
+      "color": "$lava",
+      "outline": true,
+      "layer": -101
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-rm-lw", "cy-rm-lw", "2*rm+2*lw", "2*rm+2*lw"]},
+      "asset": "Sand Floor",
+      "color": "$lava",
+      "outline": true,
+      "layer": -100
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-rm", "cy-rm", "2*rm", "2*rm"]},
+      "asset": "$fr",
+      "outline": true,
+      "shadow": true,
+      "layer": -99
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-rm*0.72", "cy-rm*0.72", "1.44*rm", "1.44*rm"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"basalt": "Slate Slabs", "granite": "Granite Ashlar", "bronze": "Terracotta Tiles"}
+      },
+      "outline": true,
+      "layer": -98
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-0.75", "cy+rm-0.25", 1.5, "lw+0.6"]},
+      "asset": "Iron Plates",
+      "outline": true,
+      "shadow": true,
+      "layer": -90
+    },
+    {
+      "area": {"type": "rect", "rect": ["w*0.13-0.5", "cy-lw-0.35", 1, "2*lw+0.7"]},
+      "asset": "Iron Plates",
+      "outline": true,
+      "shadow": true,
+      "layer": -90,
+      "when": "w>=8"
+    },
+    {
+      "area": {"type": "rect", "rect": ["w*0.87-0.5", "cy-lw-0.35", 1, "2*lw+0.7"]},
+      "asset": "Iron Plates",
+      "outline": true,
+      "shadow": true,
+      "layer": -90,
+      "when": "w>=8"
+    }
+  ],
+  "place": [
+    {
+      "id": "anvil",
+      "where": "at",
+      "item": "Essentials/Anvil",
+      "at": ["w/2", "cy"],
+      "scale": "k*1.5",
+      "pad": "rm*0.45",
+      "light": {"range": "rm+1.5", "intensity": 0.48, "color": "#ffa060"}
+    },
+    {
+      "where": "at",
+      "item": "SRD Weapons/Maul",
+      "at": ["w/2+rm*0.35", "cy+rm*0.5"],
+      "turn": -15,
+      "scale": "k*0.62",
+      "solid": false
+    },
+    {
+      "id": "forge",
+      "where": "at",
+      "item": "Workshop/Forge",
+      "at": ["w/2", "max(0.12+k*0.95,h*0.11)"],
+      "scale": "k*1.55",
+      "pad": 0.1,
+      "light": {"range": "3+k*1.5", "intensity": 0.75, "color": "#ff8a3a", "at": [0, 0.2]}
+    },
+    {
+      "id": "fu-",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Workshop/Bellows",
+      "at": ["w/2-k*1.85", "max(0.5,h*0.09)"],
+      "turn": 20,
+      "scale": "k*0.95"
+    },
+    {
+      "id": "fu+",
+      "when": "w>=7",
+      "where": "at",
+      "item": "Workshop/Bellows",
+      "at": ["w/2+k*1.85", "max(0.5,h*0.09)"],
+      "turn": 160,
+      "scale": "k*0.95"
+    },
+    {
+      "when": "state=='lit'",
+      "where": "at",
+      "item": "Cave and Ruins/Scorch Mark",
+      "at": ["w*0.1", "cy"],
+      "scale": 0.4,
+      "flat": true,
+      "layer": -104,
+      "solid": false,
+      "light": {"range": "2.6+lw*2", "intensity": 0.53, "color": "#ff6a2a"}
+    },
+    {
+      "when": "state=='lit'",
+      "where": "at",
+      "item": "Cave and Ruins/Scorch Mark",
+      "at": ["w*0.9", "cy"],
+      "scale": 0.4,
+      "flat": true,
+      "layer": -104,
+      "solid": false,
+      "light": {"range": "2.6+lw*2", "intensity": 0.53, "color": "#ff6a2a"}
+    },
+    {
+      "id": "st0",
+      "when": "pillars && w>=9 && h>=8",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w*0.2", "h*0.27"],
+      "scale": 1.45
+    },
+    {
+      "id": "st1",
+      "when": "pillars && w>=9 && h>=8",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w*0.8", "h*0.27"],
+      "scale": 1.45
+    },
+    {
+      "id": "st2",
+      "when": "pillars && w>=9 && h>=8",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w*0.2", "h*0.8"],
+      "scale": 1.45
+    },
+    {
+      "id": "st3",
+      "when": "pillars && w>=9 && h>=8",
+      "where": "at",
+      "item": "Stone and Fountains/Statue",
+      "at": ["w*0.8", "h*0.8"],
+      "scale": 1.45
+    },
+    {
+      "id": "rk",
+      "where": "wall",
+      "item": [
+        "Workshop/Quench Trough",
+        "Weapons and War/Weapon Rack",
+        "Weapons and War/Weapon Rack",
+        "Decor and Castle/Armor Display",
+        "Workshop/Tool Rack",
+        "Shops and Graveyard/Blacksmith Counter"
+      ],
+      "side": ["s", "w", "e", "n"],
+      "count": "3+floor((w+h)/5)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Ingots",
+        "Tavern and Treasure/Gold Bars",
+        "Workshop/Coal Pile",
+        "Cave and Ruins/Iron Ore Pile",
+        "Cave and Ruins/Gold Ore Pile",
+        "Workshop/Tool Chest",
+        "Cave and Ruins/Copper Ore Pile"
+      ],
+      "side": "any",
+      "count": "4+floor((w+h)/4)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "in": ["w*0.06", "h*0.86", "w*0.32", "h*0.1"],
+      "count": "1+floor(area/250)",
+      "pad": 0.55
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "in": ["w*0.62", "h*0.86", "w*0.32", "h*0.1"],
+      "count": "1+floor(area/250)",
+      "pad": 0.55
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "in": ["w*1.05", 0, "w*1.5", "h"],
+      "count": "floor(area/28)",
+      "pad": 0.55
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Workshop/Hammer",
+        "Workshop/Tongs",
+        "Weapons and War/Warhammer",
+        "Workshop/Ingots",
+        "Weapons and War/Longsword"
+      ],
+      "count": "2+floor(area/28)",
+      "edge": 2,
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Scorch Mark",
+      "count": "2+floor(area/50)",
+      "flat": true,
+      "layer": -105,
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor((w+h)/9)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

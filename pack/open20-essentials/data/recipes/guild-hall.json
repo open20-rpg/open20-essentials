@@ -1,0 +1,314 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "guild-hall",
+  "name": {"es": "Gremio de aventureros", "en": "Adventurers' guild"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["gremio", "misiones", "aventureros", "guild", "quests", "adventurers", "building"],
+  "size": {"default": [15, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "noble", "name": {"es": "Señorial", "en": "Stately"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "trophies", "type": "toggle", "name": {"es": "Trofeos", "en": "Trophies"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"timber": "#7a2f2f", "stone": "#2f4f7a", "noble": "#3f6a44"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"timber": "Oak Planks", "stone": "Grey Flagstones", "noble": "Herringbone Walnut 45"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"timber": "Timber Frame Wall", "stone": "Castle Ashlar Wall", "noble": "Brown Brick Wall"}
+  },
+  "zones": [
+    {"id": "left", "rect": [0, "0", "w/2-1.25", "h-(0)"]},
+    {"id": "right", "rect": ["w/2+1.25", "0", "w/2-1.25", "h-(0)"]},
+    {"id": "north", "rect": [0, 0, "w", "h*0.45"]},
+    {"id": "south", "rect": [0, "h*0.45", "w", "h*0.55"]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"timber": "Oak Double Door", "stone": "Studded Double Door", "noble": "Walnut Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Four Pane Window", "side": "s", "at": "w*0.17", "when": "w>=8", "clear": 0},
+    {"item": "Four Pane Window", "side": "s", "at": "w*0.83", "when": "w>=8", "clear": 0},
+    {"item": "Oak Panel Door", "side": "e", "at": "h*0.2", "when": "w>=9 && h>=8"}
+  ],
+  "ground": [
+    {
+      "when": "w>=8 && h>=7",
+      "area": {"type": "rect", "rect": ["w/2-1.1", "h*0.32", 2.2, "h*0.68-0.15"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"timber": "#9b3b69", "stone": "#3c6ef9", "noble": "#428488"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Wood Shingles", "stone": "Slate", "noble": "Green Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "when": "w<4.6 || h<4.6",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w/2", "h*0.42"],
+      "with": [
+        {"item": "Essentials/Stool", "side": "back", "gap": 0.03},
+        {"item": "Storage and Kitchen/Coin Pouch", "at": [0.2, 0.1], "scale": 0.6}
+      ]
+    },
+    {
+      "when": "w<4.6 || h<4.6",
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Tavern and Treasure/Trophy Shelf"],
+      "side": "n",
+      "align": "start"
+    },
+    {
+      "id": "desk",
+      "where": "grid",
+      "item": "Furniture/Bar Counter",
+      "in": ["w*0.5-max(1.6,w*0.2)", "max(1.5,h*0.22)-0.42", "max(3.2,w*0.4)", 0.84],
+      "cell": [3, 0.8],
+      "pack": true,
+      "with": [
+        {"item": "Shops and Graveyard/Ledger", "at": [-0.8, 0], "scale": 0.6},
+        {"item": "Tavern and Treasure/Letters", "at": [-0.1, 0], "scale": 0.55},
+        {"item": "Storage and Kitchen/Coin Pouch", "at": [0.5, 0], "scale": 0.75},
+        {"item": "Tavern and Treasure/Quill and Inkwell", "at": [1.05, 0], "scale": 0.7},
+        {"item": "Essentials/Stool", "side": "back", "count": 2, "gap": 0.08}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Wall Shelf", "Tavern and Treasure/Scroll Rack"],
+      "in": "north",
+      "side": "n",
+      "align": "center",
+      "count": "1+floor(w/9)",
+      "front": 0.15
+    },
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": ["w"],
+      "align": "center",
+      "front": 1,
+      "light": {"range": 5.5, "intensity": 0.88, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "when": "w>=9",
+      "where": "near",
+      "item": "Furniture/Bearskin Rug",
+      "to": "fire",
+      "by": "front",
+      "gap": 0.15,
+      "flat": true
+    },
+    {
+      "id": "sofa",
+      "when": "w>=9",
+      "where": "near",
+      "item": "Furniture/Sofa",
+      "to": "fire",
+      "by": "front",
+      "gap": 1.95,
+      "face": "in",
+      "color": "$cloth"
+    },
+    {
+      "id": "board",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "in": ["north", "south"],
+      "side": "e",
+      "align": "center",
+      "front": 0.7,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": ["SRD Adventuring Gear/Parchment", "SRD Adventuring Gear/Paper"],
+          "at": [-0.72, -0.12],
+          "scale": 0.55,
+          "turn": [-18, 18]
+        },
+        {
+          "item": ["SRD Adventuring Gear/Parchment", "SRD Adventuring Gear/Paper"],
+          "at": [-0.35, 0.12],
+          "scale": 0.55,
+          "turn": [-18, 18]
+        },
+        {
+          "item": ["SRD Adventuring Gear/Parchment", "SRD Adventuring Gear/Paper"],
+          "at": [0, -0.12],
+          "scale": 0.55,
+          "turn": [-18, 18]
+        },
+        {
+          "item": ["SRD Adventuring Gear/Parchment", "SRD Adventuring Gear/Paper"],
+          "at": [0.35, 0.14],
+          "scale": 0.55,
+          "turn": [-18, 18]
+        },
+        {
+          "item": ["SRD Adventuring Gear/Parchment", "SRD Adventuring Gear/Paper"],
+          "at": [0.72, -0.08],
+          "scale": 0.55,
+          "turn": [-18, 18]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "in": "north",
+      "side": ["e", "n"],
+      "count": "1+floor(w/14)",
+      "align": "end",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "4+floor(area/60)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "trophies",
+      "when": "trophies",
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Trophy Shelf",
+        "Decor and Castle/Weapon Display",
+        "Shops and Graveyard/Dragon Skull",
+        "Weapons and War/Armor Stand"
+      ],
+      "in": "north",
+      "side": ["n", "w"],
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.92
+    },
+    {
+      "id": "map",
+      "when": "w>=9 && h>=8",
+      "where": "at",
+      "item": "Tavern and Treasure/Map Table",
+      "at": ["w*0.77", "h*0.68"],
+      "scale": 1.25,
+      "pad": 0.15,
+      "with": [
+        {"item": "Essentials/Chair", "side": ["left", "right"], "gap": -0.05},
+        {"item": "Essentials/Chair", "side": ["front", "back"], "count": 2, "gap": -0.08},
+        {"item": "Tavern and Treasure/Compass", "at": [0.7, 0.35], "scale": 0.7},
+        {"item": "Weapons and War/Dagger", "at": [-0.2, 0.1], "scale": 0.8, "turn": 40}
+      ]
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": [
+        "Tavern and Treasure/Round Table (Ale)",
+        "Tavern and Treasure/Round Table (Meal)",
+        "Tavern and Treasure/Round Table (Ale)"
+      ],
+      "in": "south",
+      "cell": [2.45, 2.4],
+      "aisle": 2.5,
+      "margin": 0.45,
+      "pad": 0.12,
+      "chance": "tables/100",
+      "with": [{"item": "Essentials/Stool", "ring": true, "count": 4, "gap": -0.02, "jitter": 12}]
+    },
+    {
+      "when": "area>170",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Tavern Table (Meal)", "Tavern and Treasure/Tavern Table (Cards)"],
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.5,h/10.5)"],
+      "pad": 0.35,
+      "in": "left",
+      "chance": "tables/100",
+      "with": [{"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15}]
+    },
+    {
+      "when": "area>170",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Tavern Table (Meal)", "Tavern and Treasure/Tavern Table (Cards)"],
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.5,h/10.5)"],
+      "pad": 0.35,
+      "in": "right",
+      "chance": "tables/100",
+      "with": [{"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15}]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Weapons and War/Spear Stand"],
+      "corner": ["sw", "se"],
+      "scale": 0.95
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg"],
+      "corner": ["nw", "ne"],
+      "count": 1,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Iron-bound Chest",
+        "Decor and Castle/Coat Rack",
+        "Essentials/Barrel",
+        "Camp and Travel/Backpack",
+        "Essentials/Bookshelf",
+        "Essentials/Crate"
+      ],
+      "side": "any",
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "side": ["n", "s", "e"],
+      "count": "2+floor(w/8)",
+      "align": "random",
+      "color": "$cloth"
+    }
+  ]
+}

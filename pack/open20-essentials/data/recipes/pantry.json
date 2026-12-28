@@ -1,0 +1,231 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "pantry",
+  "name": {"es": "Despensa", "en": "Pantry"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["comida", "almacen", "cocina", "food", "storage", "larder"],
+  "size": {"default": [7, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "noble", "name": {"es": "Encalada", "en": "Whitewashed"}}
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Provisiones (%)", "en": "Stock (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    },
+    {
+      "id": "cellar",
+      "type": "toggle",
+      "name": {"es": "Trampilla al sótano", "en": "Cellar trapdoor"},
+      "default": true
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"stone": "#8a4a3a", "wood": "#5a6d3a", "noble": "#3f6f8f"}},
+    "shelf": "Shops and Graveyard/Pantry Shelf"
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Grey Flagstones", "wood": "Worn Oak Planks", "noble": "Terracotta Tiles"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Fieldstone Wall", "wood": "Dark Plank Wall", "noble": "White Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"stone": "Oak Plank Door", "wood": "Pine Plank Door", "noble": "White Painted Door"}
+      },
+      "side": "s",
+      "at": "w*0.5"
+    }
+  ],
+  "place": [
+    {
+      "id": "table",
+      "when": "w>=5 && h>=5",
+      "where": "at",
+      "item": "Furniture/Square Table",
+      "at": ["w*0.54", "h*0.48"],
+      "scale": 1.05,
+      "pad": 0.25,
+      "with": [
+        {"item": "Tavern and Treasure/Cheese Wheel", "at": [-0.25, -0.2], "scale": 0.75},
+        {"item": "Shops and Graveyard/Ham Leg", "at": [0.22, 0.28], "scale": 0.6, "turn": -20},
+        {"item": "Tavern and Treasure/Bread Basket", "at": [0.27, -0.25], "scale": 0.6},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "at": [-0.35, 0.35]
+        }
+      ]
+    },
+    {
+      "when": "cellar && w>=6 && h>=5",
+      "where": "at",
+      "item": "Dungeon/Trapdoor",
+      "at": ["w*0.27", "h*0.68"],
+      "scale": 0.95,
+      "shadow": false
+    },
+    {
+      "id": "shelves",
+      "where": "wall",
+      "item": "$shelf",
+      "side": ["n"],
+      "count": "fill",
+      "pad": 0.03,
+      "front": 0.45,
+      "chance": "stock/100",
+      "with": [
+        {
+          "item": [
+            "Storage and Kitchen/Jar",
+            "Pots and Vases/Lidded Jar",
+            "Pots and Vases/Jug",
+            "Tavern and Treasure/Bread Basket",
+            "Tavern and Treasure/Cheese Wheel"
+          ],
+          "top": 0.08,
+          "count": 2,
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "shelves2",
+      "where": "wall",
+      "item": "$shelf",
+      "side": ["w"],
+      "count": "fill",
+      "pad": 0.03,
+      "front": 0.3,
+      "chance": "stock/110",
+      "with": [
+        {
+          "item": [
+            "Storage and Kitchen/Jar",
+            "Pots and Vases/Green Vase",
+            "Tavern and Treasure/Cheese Wheel",
+            "Storage and Kitchen/Fruit Bowl",
+            "Storage and Kitchen/Bottle"
+          ],
+          "top": 0.08,
+          "count": 2,
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "barrels",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Flour Barrel",
+        "Shops and Graveyard/Grain Barrel",
+        "Shops and Graveyard/Apple Barrel (Open)",
+        "Shops and Graveyard/Salt Fish Barrel",
+        "Storage and Kitchen/Water Barrel"
+      ],
+      "side": "e",
+      "count": "fill",
+      "pad": 0.05,
+      "chance": "stock/105",
+      "scale": 0.95
+    },
+    {
+      "where": "corner",
+      "item": "Storage and Kitchen/Sack Pile",
+      "corner": ["se", "sw"],
+      "count": 2,
+      "scale": 0.9
+    },
+    {
+      "id": "aisles",
+      "when": "area>=60",
+      "where": "scatter",
+      "item": "Shops and Graveyard/Pantry Shelf",
+      "count": "floor(area*stock/1200)",
+      "pad": 0.45,
+      "with": [
+        {"item": "Shops and Graveyard/Pantry Shelf", "side": "back", "gap": -0.02},
+        {
+          "item": [
+            "Storage and Kitchen/Jar",
+            "Pots and Vases/Lidded Jar",
+            "Pots and Vases/Jug",
+            "Tavern and Treasure/Cheese Wheel"
+          ],
+          "top": 0.1,
+          "count": 2,
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Produce Crates",
+        "Storage and Kitchen/Apple Basket",
+        "Farm and Harbor/Egg Basket",
+        "Storage and Kitchen/Grain Sack",
+        "Shops and Graveyard/Herb Sack",
+        "Shops and Graveyard/Paprika Sack",
+        "Storage and Kitchen/Straw Crate",
+        "Storage and Kitchen/Keg"
+      ],
+      "side": ["s", "w"],
+      "count": "2+floor(area/14)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Pumpkin",
+        "Farm and Harbor/Small Pumpkin",
+        "Farm and Harbor/Egg Basket",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Jug",
+        "Storage and Kitchen/Grain Sack"
+      ],
+      "edge": 1.3,
+      "count": "1+floor(area/22)",
+      "jitter": 40,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Rat", "Farm and Harbor/Cat"],
+      "count": 1,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/30)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

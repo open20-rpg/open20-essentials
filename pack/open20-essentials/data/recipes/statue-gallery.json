@@ -1,0 +1,256 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "statue-gallery",
+  "name": {"es": "Galería de estatuas", "en": "Statue gallery"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["estatuas", "medusa", "petrificados", "statues", "petrified", "hall"],
+  "size": {"default": [16, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "ruined", "name": {"es": "En ruinas", "en": "Ruined"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "mid",
+      "type": "choice",
+      "name": {"es": "En el centro", "en": "In the middle"},
+      "default": "colossus",
+      "options": [
+        {"id": "colossus", "name": {"es": "Coloso", "en": "Colossus"}},
+        {"id": "fountain", "name": {"es": "Fuente", "en": "Fountain"}},
+        {"id": "mirror", "name": {"es": "Espejo", "en": "Mirror"}}
+      ]
+    },
+    {
+      "id": "broken",
+      "type": "toggle",
+      "name": {"es": "Estatuas rotas", "en": "Broken statues"},
+      "default": true
+    }
+  ],
+  "let": {"k": "clamp(min(w*0.12,h*0.2),0.85,3.4)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"stone": "#5a2f3a", "ruined": "#4a5236", "dark": "#3a2f55"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Long Ashlar", "ruined": "Mossy Flagstones", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Castle Ashlar Wall", "ruined": "Mossy Stone Wall", "dark": "Black Marble Wall"}
+  },
+  "openings": [
+    {"item": "Studded Double Door", "side": "w", "clear": 1.2},
+    {"item": "Studded Double Door", "side": "e", "clear": 1.2}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["0.12", "h/2-clamp(h*0.09,0.4,1.2)", "w-0.24", "2*clamp(h*0.09,0.4,1.2)"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"stone": "#704177", "ruined": "#576f61", "dark": "#3f38a2"}},
+      "layer": -101
+    },
+    {
+      "area": {"type": "chamfer", "corner": "k*0.45", "rect": ["w/2-k*1.15", "h/2-k*1.15", "k*2.3", "k*2.3"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Limestone Slabs", "ruined": "Granite Slabs", "dark": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "chamfer", "corner": "k*0.36", "rect": ["w/2-k*0.9", "h/2-k*0.9", "k*1.8", "k*1.8"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Limestone Slabs", "ruined": "Granite Slabs", "dark": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true,
+      "layer": -99
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "mid",
+        "cases": {
+          "colossus": "Stone and Fountains/Statue",
+          "fountain": "Stone and Fountains/Statue Fountain",
+          "mirror": "Decor and Castle/Standing Mirror"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": {"by": "mid", "cases": {"fountain": "k*1.02", "mirror": "k*1.5"}, "else": "k*1.35"},
+      "pad": "k*0.62",
+      "light": {"range": "k+2.6", "intensity": 0.48, "color": "#ffe0b0"}
+    },
+    {
+      "id": "stn",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Temple/Goddess Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "side": "n",
+      "count": "max(1,floor(w/2.6))",
+      "align": "spread",
+      "scale": "clamp(h*0.16,0.85,1.7)",
+      "pad": 0.12,
+      "gap": 0.1,
+      "chance": "broken ? 0.82 : 1",
+      "with": []
+    },
+    {
+      "id": "sts",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Temple/Goddess Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "side": "s",
+      "count": "max(1,floor(w/2.6))",
+      "align": "spread",
+      "scale": "clamp(h*0.16,0.85,1.7)",
+      "pad": 0.12,
+      "gap": 0.1,
+      "chance": "broken ? 0.82 : 1",
+      "with": []
+    },
+    {
+      "id": "br",
+      "when": "broken",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Broken Pillar",
+        "Cave and Ruins/Rubble Large",
+        "Shops and Graveyard/Statue Hand"
+      ],
+      "side": ["n", "s"],
+      "count": "1+floor(w/6)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "when": "h>=7",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Temple/Goddess Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "side": ["w", "e"],
+      "count": "floor((h-3)/2)",
+      "align": "spread",
+      "scale": "clamp(h*0.16,0.85,1.7)",
+      "gap": 0.1
+    },
+    {
+      "id": "st2",
+      "when": "area>=190",
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Temple/Goddess Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "side": "any",
+      "count": "floor(area/16)",
+      "align": "random",
+      "scale": "clamp(h*0.13,0.85,1.6)",
+      "gap": 0.1
+    },
+    {
+      "id": "petr",
+      "when": "h>=6",
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Shops and Graveyard/Angel Statue",
+        "Temple/Goddess Statue",
+        "Stone and Fountains/Statue"
+      ],
+      "count": "floor(area/42)",
+      "pad": 0.35,
+      "turn": [0, 360],
+      "scale": 0.95
+    },
+    {
+      "when": "broken",
+      "where": "scatter",
+      "item": ["Cave and Ruins/Statue Head", "Shops and Graveyard/Statue Hand"],
+      "count": "1+floor(area/45)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "when": "broken",
+      "where": "scatter",
+      "item": ["Cave and Ruins/Rubble Small", "Stone and Fountains/Rubble", "Nature/Pebbles"],
+      "count": "2+floor(area/22)",
+      "turn": [0, 360],
+      "scale": [0.5, 0.8],
+      "shadow": false
+    },
+    {
+      "id": "bz",
+      "where": "corner",
+      "item": "Stone and Fountains/Stone Brazier",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.15,
+      "light": {"range": 4, "intensity": 0.7, "color": "#ff9c4a"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Shading and Foliage/Ground Cracks 3", "Shading and Foliage/Ground Cracks"],
+      "count": "1+floor(area/45)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.85
+    },
+    {
+      "when": "variant=='ruined'",
+      "where": "scatter",
+      "item": ["Shading and Foliage/Creeping Ivy", "Shading and Foliage/Creeping Ivy 3", "Nature/Vines"],
+      "count": "2+floor(area/28)",
+      "edge": 0.5,
+      "turn": [0, 360],
+      "scale": [0.5, 0.8]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["n", "s"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

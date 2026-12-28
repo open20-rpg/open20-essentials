@@ -1,0 +1,579 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "sparring-hall",
+  "name": {"es": "Sala de esgrima", "en": "Fencing hall"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["esgrima", "duelo", "espadas", "fencing", "duel", "swords", "building"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "strips",
+      "type": "number",
+      "name": {"es": "Pistas", "en": "Strips"},
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {
+    "n": "clamp(min(strips,floor((w-1.6)/2.3)),1,8)",
+    "sw": "clamp(w*0.11,1,1.7)",
+    "gapx": "(w-1)/clamp(min(strips,floor((w-1.6)/2.3)),1,8)",
+    "y0": "clamp(h*0.2,0.95,2)",
+    "sh": "h-clamp(h*0.2,0.95,2)-clamp(h*0.22,0.9,2.2)"
+  },
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"red": "Maple Planks", "blue": "Pale Planks", "green": "Oak Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {"item": "Studded Double Door", "side": "s"},
+    {"when": "windows", "item": "Lattice Window", "side": "n", "clear": 0, "every": 2.6}
+  ],
+  "ground": [
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(0+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(0+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(0+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=1",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(0+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(1+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(1+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(1+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=2",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(1+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(2+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(2+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(2+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=3",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(2+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(3+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(3+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(3+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=4",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(3+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(4+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(4+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(4+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=5",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(4+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(5+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(5+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(5+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=6",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(5+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=7",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(6+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=7",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(6+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=7",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(6+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=7",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(6+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=8",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(7+0.5)-sw/2", "y0", "sw", "sh"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    },
+    {
+      "when": "n>=8",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(7+0.5)-sw/2", "y0+sh/2-0.05", "sw", 0.1]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=8",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(7+0.5)-sw/2+0.12", "y0+sh*0.2-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    },
+    {
+      "when": "n>=8",
+      "area": {"type": "rect", "rect": ["0.5+gapx*(7+0.5)-sw/2+0.12", "y0+sh*0.8-0.03", "sw-0.24", 0.06]},
+      "asset": "Limestone Slabs",
+      "layer": -99
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"red": "Red Clay Tiles", "blue": "Blue Slate", "green": "Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "a0",
+      "when": "n>=1",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(0+0.5)-0.1", "y0+sh*0.3"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a1",
+      "when": "n>=2",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(1+0.5)-0.1", "y0+sh*0.36"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a2",
+      "when": "n>=3",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(2+0.5)-0.1", "y0+sh*0.3"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a3",
+      "when": "n>=4",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(3+0.5)-0.1", "y0+sh*0.36"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a4",
+      "when": "n>=5",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(4+0.5)-0.1", "y0+sh*0.3"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a5",
+      "when": "n>=6",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(5+0.5)-0.1", "y0+sh*0.36"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a6",
+      "when": "n>=7",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(6+0.5)-0.1", "y0+sh*0.3"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "a7",
+      "when": "n>=8",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(7+0.5)-0.1", "y0+sh*0.36"],
+      "turn": [60, 110],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c0",
+      "when": "n>=1",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(0+0.5)+0.1", "y0+sh*0.72"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c1",
+      "when": "n>=2",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(1+0.5)+0.1", "y0+sh*0.66"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c2",
+      "when": "n>=3",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(2+0.5)+0.1", "y0+sh*0.72"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c3",
+      "when": "n>=4",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(3+0.5)+0.1", "y0+sh*0.66"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c4",
+      "when": "n>=5",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(4+0.5)+0.1", "y0+sh*0.72"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c5",
+      "when": "n>=6",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(5+0.5)+0.1", "y0+sh*0.66"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c6",
+      "when": "n>=7",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(6+0.5)+0.1", "y0+sh*0.72"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "c7",
+      "when": "n>=8",
+      "where": "at",
+      "item": "SRD Weapons/Rapier",
+      "at": ["0.5+gapx*(7+0.5)+0.1", "y0+sh*0.66"],
+      "turn": [-120, -60],
+      "scale": 0.95,
+      "pad": "sw*0.4"
+    },
+    {
+      "id": "d0",
+      "when": "n>=1 && 0==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(0+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d1",
+      "when": "n>=2 && 1==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(1+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d2",
+      "when": "n>=3 && 0==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(2+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d3",
+      "when": "n>=4 && 1==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(3+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d4",
+      "when": "n>=5 && 0==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(4+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d5",
+      "when": "n>=6 && 1==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(5+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d6",
+      "when": "n>=7 && 0==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(6+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "d7",
+      "when": "n>=8 && 1==1",
+      "where": "at",
+      "item": "Weapons and War/Training Dummy",
+      "at": ["0.5+gapx*(7+0.5)", "y0+0.45"],
+      "scale": 1,
+      "pad": 0.1
+    },
+    {
+      "id": "rack",
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": ["n"],
+      "count": "1+floor(w/5)",
+      "align": "spread",
+      "front": 0.1,
+      "scale": 0.95
+    },
+    {
+      "id": "mir_w",
+      "where": "wall",
+      "item": "Decor and Castle/Standing Mirror",
+      "side": "w",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "scale": 1.1
+    },
+    {
+      "id": "mir_e",
+      "where": "wall",
+      "item": "Decor and Castle/Standing Mirror",
+      "side": "e",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "scale": 1.1
+    },
+    {
+      "id": "pub",
+      "where": "wall",
+      "item": "Essentials/Bench",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Weapon Display", "Decor and Castle/Wall Tapestry"],
+      "side": ["n", "w", "e"],
+      "count": "2+floor((w+h)/6)",
+      "align": "random",
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Armor Stand",
+        "Storage and Kitchen/Water Barrel",
+        "Decor and Castle/Coat Rack",
+        "Decor and Castle/Large Hourglass",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "3+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "area>=140",
+      "where": "scatter",
+      "item": "Weapons and War/Training Dummy",
+      "count": "floor(area/28)",
+      "pad": 0.6
+    },
+    {
+      "where": "scatter",
+      "item": ["SRD Weapons/Rapier", "SRD Armor and Apparel/Padded Armor"],
+      "count": "1+floor(area/50)",
+      "edge": 0.9,
+      "jitter": 180,
+      "scale": 0.8,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor((w+h)/7)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

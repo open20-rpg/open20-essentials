@@ -1,0 +1,284 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "hay-field",
+  "name": {"es": "Campo de heno", "en": "Hay field"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["heno", "fardos", "cosecha", "hay", "bales", "harvest", "meadow"],
+  "size": {"default": [17, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "bales",
+      "options": [
+        {"id": "bales", "name": {"es": "Fardos", "en": "Bales"}},
+        {"id": "square", "name": {"es": "Fardos apilados", "en": "Stacked bales"}},
+        {"id": "fresh", "name": {"es": "Recién cortado", "en": "Fresh cut"}}
+      ]
+    },
+    {
+      "id": "hay",
+      "type": "number",
+      "name": {"es": "Heno (%)", "en": "Hay (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "wagon", "type": "toggle", "name": {"es": "Carro", "en": "Wagon"}, "default": true}
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "unit": {
+      "by": "variant",
+      "cases": {"bales": "Town/Round Hay Bale", "square": "Town/Square Hay Bale", "fresh": "Town/Hay Pile"}
+    }
+  },
+  "ground": [
+    {"asset": "Hay Floor", "color": "#d8d29a", "layer": -402},
+    {
+      "when": "h>=1.4",
+      "area": {"type": "rect", "rect": [0.0, 0, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=3.4",
+      "area": {"type": "rect", "rect": [0.0, 2, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=5.4",
+      "area": {"type": "rect", "rect": [0.0, 4, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=7.4",
+      "area": {"type": "rect", "rect": [0.0, 6, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=9.4",
+      "area": {"type": "rect", "rect": [0.0, 8, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=11.4",
+      "area": {"type": "rect", "rect": [0.0, 10, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=13.4",
+      "area": {"type": "rect", "rect": [0.0, 12, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=15.4",
+      "area": {"type": "rect", "rect": [0.0, 14, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=17.4",
+      "area": {"type": "rect", "rect": [0.0, 16, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=19.4",
+      "area": {"type": "rect", "rect": [0.0, 18, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=21.4",
+      "area": {"type": "rect", "rect": [0.0, 20, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=23.4",
+      "area": {"type": "rect", "rect": [0.0, 22, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=25.4",
+      "area": {"type": "rect", "rect": [0.0, 24, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=27.4",
+      "area": {"type": "rect", "rect": [0.0, 26, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=29.4",
+      "area": {"type": "rect", "rect": [0.0, 28, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=31.4",
+      "area": {"type": "rect", "rect": [0.0, 30, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=33.4",
+      "area": {"type": "rect", "rect": [0.0, 32, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=35.4",
+      "area": {"type": "rect", "rect": [0.0, 34, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=37.4",
+      "area": {"type": "rect", "rect": [0.0, 36, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    },
+    {
+      "when": "h>=39.4",
+      "area": {"type": "rect", "rect": [0.0, 38, "w*2.5", 1]},
+      "asset": "Hay Floor",
+      "color": "#c0ba80",
+      "layer": -401
+    }
+  ],
+  "place": [
+    {
+      "id": "wagon",
+      "when": "wagon && w>=6",
+      "where": "at",
+      "item": "Town/Cart",
+      "at": ["w*0.44", "h*0.52"],
+      "scale": 1.7,
+      "turn": -8,
+      "pad": 0.3,
+      "with": [
+        {"item": "Town/Hay Pile", "at": [-0.3, 0], "scale": 1.1},
+        {"item": "Farm and Harbor/Ox", "at": [2.75, 0], "turn": 90, "scale": 1.05}
+      ]
+    },
+    {
+      "id": "rows",
+      "where": "grid",
+      "item": "$unit",
+      "cell": ["max(2,min(w,h)/7)", "max(2,min(w,h)/7)"],
+      "chance": "hay/130",
+      "jitter": 25,
+      "scale": {"by": "variant", "cases": {"square": 1.1, "fresh": [1.1, 1.5]}, "else": 1.35},
+      "pad": 0.1,
+      "with": [
+        {"item": "Town/Square Hay Bale", "when": "variant=='square'", "at": [0, 0.78], "scale": 1.1},
+        {
+          "item": "Town/Square Hay Bale",
+          "when": "variant=='square'",
+          "at": [0.05, 0.38],
+          "turn": 90,
+          "scale": 1.05,
+          "layer": 115
+        }
+      ]
+    },
+    {
+      "id": "forks",
+      "where": "scatter",
+      "item": "Farm and Harbor/Hay Fork",
+      "count": "2+floor(area/90)",
+      "turn": [0, 360],
+      "pad": 0.05
+    },
+    {
+      "id": "heaps",
+      "where": "scatter",
+      "item": "Town/Hay Pile",
+      "count": "1+floor(area/60)",
+      "scale": [0.8, 1.3],
+      "turn": [0, 360],
+      "pad": 0.05
+    },
+    {
+      "id": "edge",
+      "where": "wall",
+      "item": ["Nature/Tall Grass", "Variants/Tall Grass 2", "Nature/Yellow Flowers", "Variants/Bush (Small)"],
+      "side": "any",
+      "count": "floor((w+h)*0.9)",
+      "align": "random",
+      "pad": -0.1
+    },
+    {
+      "id": "tree",
+      "where": "corner",
+      "item": ["Trees/Oak Tree", "Trees/Wide Oak"],
+      "corner": ["nw", "se"],
+      "count": "1+floor(area/250)",
+      "layer": 900,
+      "turn": [0, 360],
+      "gap": -0.4,
+      "pad": -0.8
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Scarecrow",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Water Jug",
+        "Farm and Harbor/Crow"
+      ],
+      "count": "2+floor(area/80)",
+      "jitter": 60,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "count": "4+floor(area/16)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.5, 0.9]
+    },
+    {
+      "where": "scatter",
+      "item": ["Variants/Dry Grass Tuft", "Nature/Grass Tuft"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

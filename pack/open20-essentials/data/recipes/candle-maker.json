@@ -1,0 +1,188 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "candle-maker",
+  "name": {"es": "Velería", "en": "Candle maker"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["velas", "cera", "taller", "candles", "wax", "workshop", "building"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "wax",
+      "options": [
+        {"id": "wax", "name": {"es": "Cera de abeja", "en": "Beeswax"}},
+        {"id": "tallow", "name": {"es": "Sebo", "en": "Tallow"}},
+        {"id": "temple", "name": {"es": "De culto", "en": "Votive"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "racks",
+      "type": "number",
+      "name": {"es": "Bastidores (%)", "en": "Dipping racks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"wax": "#b5832c", "tallow": "#6b5a4a", "temple": "#6a3a7a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"wax": "Wide Oak Boards", "tallow": "Dungeon Stone", "temple": "Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"wax": "Half-Timber, Ochre", "tallow": "Brown Brick Wall", "temple": "Abbey Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"wax": "Oak Plank Door", "tallow": "Dark Wooden Door", "temple": "Walnut Panel Door"}
+      },
+      "side": "s",
+      "at": "w*0.7"
+    },
+    {"item": "Four Pane Window", "side": "s", "at": "w*0.25", "when": "w>=6", "clear": 0},
+    {"item": "Four Pane Window", "side": "e", "when": "h>=5", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"wax": "Thatch", "tallow": "Brown Clay Tiles", "temple": "Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": "n",
+      "align": "center",
+      "scale": 1.1,
+      "front": 1.2,
+      "light": {"range": 5, "intensity": 0.97, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "id": "vat",
+      "where": "near",
+      "item": "Shops and Graveyard/Flour Barrel",
+      "to": "fire",
+      "by": "front",
+      "gap": 0.35,
+      "align": "center",
+      "scale": 1.15,
+      "pad": 0.1,
+      "with": [{"item": "Shops and Graveyard/Dish Rack", "at": [0, 0], "scale": 0.8}]
+    },
+    {
+      "id": "racks",
+      "when": "w>=5",
+      "where": "grid",
+      "item": "Shops and Graveyard/Dish Rack",
+      "in": [1.3, "h*0.48", "w-2.4", "h*0.32"],
+      "cell": ["max(1.6,w/13)", "max(0.85,h/30)"],
+      "chance": "racks/100",
+      "scale": 1.1,
+      "pack": true
+    },
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": ["Workshop/Workbench", "Variants/Long Table (Pale)"],
+      "side": ["w"],
+      "align": "center",
+      "front": 0.6,
+      "with": [
+        {"item": "Tavern and Treasure/Melted Candles", "at": [-0.45, 0], "scale": 0.8},
+        {
+          "item": "Magic and Alchemy/Candle Cluster",
+          "at": [0.35, 0],
+          "light": {"range": 2.6, "intensity": 0.62, "color": "#ffb45c"}
+        },
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "votive",
+      "where": "wall",
+      "item": "Temple/Votive Candles",
+      "side": ["e", "n"],
+      "count": "1+floor(area/60)",
+      "align": "start",
+      "front": 0.3,
+      "light": {"range": 3, "intensity": 0.53, "color": "#ffb45c"}
+    },
+    {
+      "when": "area>62",
+      "where": "grid",
+      "item": "Shops and Graveyard/Dish Rack",
+      "margin": 1.1,
+      "cell": ["max(1.7,w/10.5)", "max(1.7,h/10.5)"],
+      "pad": 0.1,
+      "chance": "racks/100",
+      "scale": 1.1
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "wax": ["Farm and Harbor/Straw Skep", "Farm and Harbor/Beehive Box"],
+          "tallow": ["Shops and Graveyard/Flour Barrel", "Essentials/Barrel"],
+          "temple": ["Temple/Votive Candles", "Temple/Offering Bowl"]
+        }
+      },
+      "side": ["n", "e", "w"],
+      "count": "2+floor(area/30)",
+      "align": "random",
+      "front": 0.1
+    },
+    {
+      "when": "w>=6",
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "side": "s",
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {"item": "Cave and Ruins/Many Candles", "at": [-0.7, 0], "scale": 0.75},
+        {"item": "Cave and Ruins/Candles", "at": [-0.1, 0]},
+        {"item": "Shops and Graveyard/Cash Box", "at": [0.75, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Flour Barrel",
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Crate",
+        "Storage and Kitchen/Basket",
+        "SRD Adventuring Gear/String"
+      ],
+      "side": "any",
+      "count": "2+floor(area/16)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Floor Candelabra",
+      "corner": "any",
+      "count": "1+floor(area/70)",
+      "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Candles", "Tavern and Treasure/Melted Candles"],
+      "count": "1+floor(area/30)",
+      "scale": 0.7,
+      "edge": 0.6
+    }
+  ]
+}

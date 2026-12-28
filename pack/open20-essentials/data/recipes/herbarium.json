@@ -1,0 +1,379 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "herbarium",
+  "name": {"es": "Herbario", "en": "Herbarium"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["plantas", "botanica", "hierbas", "plants", "botany", "herbs", "specimens"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "academy",
+      "options": [
+        {"id": "academy", "name": {"es": "Académico", "en": "Academic"}},
+        {"id": "druid", "name": {"es": "Druídico", "en": "Druidic"}},
+        {"id": "attic", "name": {"es": "De montaña", "en": "Highland"}}
+      ]
+    },
+    {
+      "id": "plants",
+      "type": "number",
+      "name": {"es": "Plantas (%)", "en": "Plants (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"academy": "#4a7a4f", "druid": "#6a7a34", "attic": "#7a5a34"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"academy": "Cream Flagstones", "druid": "Packed Earth", "attic": "Pine Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"academy": "Sage Plaster Wall", "druid": "Living Roots", "attic": "Pale Log Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"academy": "Green Painted Door", "druid": "Round Door", "attic": "Pine Plank Door"}
+      },
+      "side": "s"
+    },
+    {"when": "windows", "item": "Wide Window", "side": "n", "clear": 0, "every": 3.2},
+    {"when": "windows", "item": "Four Pane Window", "side": "e", "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": "Variants/Long Table (Pale)",
+      "in": ["w*0.12", "h*0.27", "w*0.76", "h*0.5"],
+      "cell": [2.35, 1.85],
+      "pack": true,
+      "scale": 1.08,
+      "color": "$cloth",
+      "with": [
+        {"item": "SRD Adventuring Gear/Parchment", "at": [-0.66, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [-0.7000000000000001, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [-0.22, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [-0.26, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.22, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [0.18, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.66, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [0.62, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "Essentials/Stool", "side": "front", "when": "h>=5.5", "count": 1, "gap": 0.05}
+      ]
+    },
+    {
+      "id": "small",
+      "when": "w<5 && h<5",
+      "where": "at",
+      "item": "Furniture/Square Table",
+      "at": ["w/2", "h*0.5"],
+      "pad": 0,
+      "color": "$cloth",
+      "with": [
+        {"item": "SRD Adventuring Gear/Parchment", "at": [-0.2, -0.05], "scale": 0.8624999999999999},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [-0.24000000000000002, -0.05],
+          "scale": 0.375,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.24, 0.05], "scale": 0.8624999999999999},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [0.19999999999999998, 0.05],
+          "scale": 0.375,
+          "turn": [0, 360]
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "where": "wall",
+      "item": "Pots and Vases/Planter Box",
+      "side": "n",
+      "count": "floor(w/2.4)",
+      "align": "spread",
+      "chance": "plants/90"
+    },
+    {
+      "id": "desk",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": "w",
+      "align": "center",
+      "front": 0.5,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.1},
+        {"item": "Tavern and Treasure/Magnifying Glass", "at": [0.05, 0.12], "scale": 0.7},
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.62, 0], "scale": 0.6325},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [0.58, 0],
+          "scale": 0.275,
+          "turn": [0, 360]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["w", "e", "s"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "cab",
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Tall Bookcase",
+        "Tavern and Treasure/Specimen Jars",
+        "Magic and Alchemy/Ingredient Jars",
+        "Furniture/Cabinet"
+      ],
+      "side": "w",
+      "count": "1+floor(h/3.5)",
+      "align": "spread",
+      "front": 0.2
+    },
+    {
+      "id": "cab-e",
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Tall Bookcase",
+        "Tavern and Treasure/Specimen Jars",
+        "Magic and Alchemy/Ingredient Jars",
+        "Furniture/Cabinet"
+      ],
+      "side": "e",
+      "count": "1+floor(h/3.5)",
+      "align": "spread",
+      "front": 0.2
+    },
+    {
+      "when": "area>100",
+      "where": "grid",
+      "item": "Variants/Long Table (Pale)",
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.3,h/10.5)"],
+      "pad": 0.35,
+      "color": "$cloth",
+      "with": [
+        {"item": "SRD Adventuring Gear/Parchment", "at": [-0.6, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [-0.64, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [-0.04, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        },
+        {"item": "SRD Adventuring Gear/Parchment", "at": [0.6, 0], "scale": 0.713},
+        {
+          "item": [
+            "Nature/Fern",
+            "Nature/Clover",
+            "Nature/Blue Flowers",
+            "Nature/Red Flowers",
+            "Nature/Yellow Flowers",
+            "Nature/White Flowers",
+            "Nature/Twigs",
+            "Nature/Leaf",
+            "Variants/Pink Flowers",
+            "Variants/Dark Fern",
+            "Variants/Lavender"
+          ],
+          "at": [0.5599999999999999, 0],
+          "scale": 0.31,
+          "turn": [0, 360]
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Pots and Vases/Potted Tree", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": 3,
+      "scale": 0.8
+    },
+    {
+      "id": "pots",
+      "where": "wall",
+      "item": [
+        "Pots and Vases/Herb Pot",
+        "Pots and Vases/Succulent Pot",
+        "Pots and Vases/Fern Pot",
+        "Pots and Vases/Cactus Pot",
+        "Shops and Graveyard/Herb Sack",
+        "Pots and Vases/Red Flower Pot",
+        "Pots and Vases/Purple Flower Pot"
+      ],
+      "side": ["s", "e", "w", "n"],
+      "count": "floor((w+h)*plants/170)+2",
+      "align": "random",
+      "scale": 0.9,
+      "gap": 0.03
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Basket", "Magic and Alchemy/Mortar and Pestle", "Pots and Vases/Water Jug"],
+      "side": ["s", "w", "e"],
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Nature/Clover"],
+      "count": "floor(area/9)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

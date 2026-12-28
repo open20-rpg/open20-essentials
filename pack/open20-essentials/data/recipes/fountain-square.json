@@ -1,0 +1,419 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "fountain-square",
+  "name": {"es": "Plaza de la fuente", "en": "Fountain square"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["ciudad", "pueblo", "bancos", "town", "plaza", "benches", "city"],
+  "size": {"default": [15, 15], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "granite",
+      "options": [
+        {"id": "granite", "name": {"es": "De granito", "en": "Granite"}},
+        {"id": "sandstone", "name": {"es": "De arenisca", "en": "Sandstone"}},
+        {"id": "mossy", "name": {"es": "Antigua", "en": "Old"}}
+      ]
+    },
+    {
+      "id": "fountain",
+      "type": "choice",
+      "name": {"es": "Fuente", "en": "Fountain"},
+      "default": "statue",
+      "options": [
+        {"id": "statue", "name": {"es": "Con estatua", "en": "With statue"}},
+        {"id": "tiered", "name": {"es": "De copas", "en": "Tiered"}},
+        {"id": "dry", "name": {"es": "Seca", "en": "Dry"}}
+      ]
+    },
+    {
+      "id": "planters",
+      "type": "number",
+      "name": {"es": "Canteros y árboles (%)", "en": "Beds and trees (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "let": {"m": "min(w,h)", "f": "clamp(min(w,h)*0.115,0.7,2.8)"},
+  "vars": {
+    "cloth": "#7a3f3a",
+    "stone": {
+      "by": "variant",
+      "cases": {"granite": "Cobblestone", "sandstone": "Sandstone Cobbles", "mossy": "Mossy Flagstones"}
+    },
+    "band": {
+      "by": "variant",
+      "cases": {"granite": "Limestone Slabs", "sandstone": "Red Flagstones", "mossy": "Grey Flagstones"}
+    },
+    "inn": {
+      "by": "variant",
+      "cases": {"granite": "Grey Flagstones", "sandstone": "Sandstone Flagstones", "mossy": "Mossy Ashlar"}
+    },
+    "mid": {
+      "by": "fountain",
+      "cases": {
+        "statue": "Stone and Fountains/Statue Fountain",
+        "tiered": "Stone and Fountains/Tiered Fountain",
+        "dry": "Stone and Fountains/Dry Fountain"
+      }
+    },
+    "bed": [
+      "Decor and Castle/Red Flower Bed",
+      "Decor and Castle/Blue Flower Bed",
+      "Decor and Castle/Yellow Flower Bed",
+      "Decor and Castle/White Flower Bed"
+    ]
+  },
+  "ground": [
+    {"area": "room", "asset": "$stone", "layer": -400, "outline": true},
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*0.3827-m*0.018*0.9239", "h/2-m*0.2*0.9239-m*0.018*0.3827"],
+          ["w/2+m*0.485*0.3827-m*0.018*0.9239", "h/2-m*0.485*0.9239-m*0.018*0.3827"],
+          ["w/2+m*0.485*0.3827+m*0.018*0.9239", "h/2-m*0.485*0.9239+m*0.018*0.3827"],
+          ["w/2+m*0.2*0.3827+m*0.018*0.9239", "h/2-m*0.2*0.9239+m*0.018*0.3827"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*0.9239-m*0.018*0.3827", "h/2-m*0.2*0.3827-m*0.018*0.9239"],
+          ["w/2+m*0.485*0.9239-m*0.018*0.3827", "h/2-m*0.485*0.3827-m*0.018*0.9239"],
+          ["w/2+m*0.485*0.9239+m*0.018*0.3827", "h/2-m*0.485*0.3827+m*0.018*0.9239"],
+          ["w/2+m*0.2*0.9239+m*0.018*0.3827", "h/2-m*0.2*0.3827+m*0.018*0.9239"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*0.9239-m*0.018*-0.3827", "h/2-m*0.2*-0.3827-m*0.018*0.9239"],
+          ["w/2+m*0.485*0.9239-m*0.018*-0.3827", "h/2-m*0.485*-0.3827-m*0.018*0.9239"],
+          ["w/2+m*0.485*0.9239+m*0.018*-0.3827", "h/2-m*0.485*-0.3827+m*0.018*0.9239"],
+          ["w/2+m*0.2*0.9239+m*0.018*-0.3827", "h/2-m*0.2*-0.3827+m*0.018*0.9239"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*0.3827-m*0.018*-0.9239", "h/2-m*0.2*-0.9239-m*0.018*0.3827"],
+          ["w/2+m*0.485*0.3827-m*0.018*-0.9239", "h/2-m*0.485*-0.9239-m*0.018*0.3827"],
+          ["w/2+m*0.485*0.3827+m*0.018*-0.9239", "h/2-m*0.485*-0.9239+m*0.018*0.3827"],
+          ["w/2+m*0.2*0.3827+m*0.018*-0.9239", "h/2-m*0.2*-0.9239+m*0.018*0.3827"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*-0.3827-m*0.018*-0.9239", "h/2-m*0.2*-0.9239-m*0.018*-0.3827"],
+          ["w/2+m*0.485*-0.3827-m*0.018*-0.9239", "h/2-m*0.485*-0.9239-m*0.018*-0.3827"],
+          ["w/2+m*0.485*-0.3827+m*0.018*-0.9239", "h/2-m*0.485*-0.9239+m*0.018*-0.3827"],
+          ["w/2+m*0.2*-0.3827+m*0.018*-0.9239", "h/2-m*0.2*-0.9239+m*0.018*-0.3827"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*-0.9239-m*0.018*-0.3827", "h/2-m*0.2*-0.3827-m*0.018*-0.9239"],
+          ["w/2+m*0.485*-0.9239-m*0.018*-0.3827", "h/2-m*0.485*-0.3827-m*0.018*-0.9239"],
+          ["w/2+m*0.485*-0.9239+m*0.018*-0.3827", "h/2-m*0.485*-0.3827+m*0.018*-0.9239"],
+          ["w/2+m*0.2*-0.9239+m*0.018*-0.3827", "h/2-m*0.2*-0.3827+m*0.018*-0.9239"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*-0.9239-m*0.018*0.3827", "h/2-m*0.2*0.3827-m*0.018*-0.9239"],
+          ["w/2+m*0.485*-0.9239-m*0.018*0.3827", "h/2-m*0.485*0.3827-m*0.018*-0.9239"],
+          ["w/2+m*0.485*-0.9239+m*0.018*0.3827", "h/2-m*0.485*0.3827+m*0.018*-0.9239"],
+          ["w/2+m*0.2*-0.9239+m*0.018*0.3827", "h/2-m*0.2*0.3827+m*0.018*-0.9239"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+m*0.2*-0.3827-m*0.018*0.9239", "h/2-m*0.2*0.9239-m*0.018*-0.3827"],
+          ["w/2+m*0.485*-0.3827-m*0.018*0.9239", "h/2-m*0.485*0.9239-m*0.018*-0.3827"],
+          ["w/2+m*0.485*-0.3827+m*0.018*0.9239", "h/2-m*0.485*0.9239+m*0.018*-0.3827"],
+          ["w/2+m*0.2*-0.3827+m*0.018*0.9239", "h/2-m*0.2*0.9239+m*0.018*-0.3827"]
+        ]
+      },
+      "asset": "$band",
+      "layer": -396,
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(m*0.36)", "h/2-(m*0.36)", "2*(m*0.36)", "2*(m*0.36)"]},
+      "asset": "$band",
+      "layer": -395,
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(m*0.335)", "h/2-(m*0.335)", "2*(m*0.335)", "2*(m*0.335)"]},
+      "asset": "$inn",
+      "layer": -394,
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(m*0.215)", "h/2-(m*0.215)", "2*(m*0.215)", "2*(m*0.215)"]},
+      "asset": "$band",
+      "layer": -393,
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(m*0.195)", "h/2-(m*0.195)", "2*(m*0.195)", "2*(m*0.195)"]},
+      "asset": "$stone",
+      "layer": -392,
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "chamfer",
+        "corner": "0.586*(f*1.12)",
+        "rect": ["w/2-(f*1.12)", "h/2-(f*1.12)", "2*(f*1.12)", "2*(f*1.12)"]
+      },
+      "asset": "$band",
+      "layer": -380,
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {"id": "mid", "where": "at", "item": "$mid", "at": ["w/2", "h/2"], "scale": "f*1.3", "pad": 0.15},
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "f*1.2+0.35"
+    },
+    {
+      "id": "bn0",
+      "when": "m>=8",
+      "where": "at",
+      "item": "Decor and Castle/Garden Bench",
+      "at": ["w/2+m*0.197", "h/2-m*0.197"],
+      "turn": 45.0,
+      "scale": "clamp(m*0.06,0.75,1.4)"
+    },
+    {
+      "id": "bn1",
+      "when": "m>=8",
+      "where": "at",
+      "item": "Decor and Castle/Garden Bench",
+      "at": ["w/2+m*0.197", "h/2-m*-0.197"],
+      "turn": 135.0,
+      "scale": "clamp(m*0.06,0.75,1.4)"
+    },
+    {
+      "id": "bn2",
+      "when": "m>=8",
+      "where": "at",
+      "item": "Decor and Castle/Garden Bench",
+      "at": ["w/2+m*-0.197", "h/2-m*-0.197"],
+      "turn": 225.0,
+      "scale": "clamp(m*0.06,0.75,1.4)"
+    },
+    {
+      "id": "bn3",
+      "when": "m>=8",
+      "where": "at",
+      "item": "Decor and Castle/Garden Bench",
+      "at": ["w/2+m*-0.197", "h/2-m*0.197"],
+      "turn": 315.0,
+      "scale": "clamp(m*0.06,0.75,1.4)"
+    },
+    {
+      "id": "lp0",
+      "where": "at",
+      "item": "Town/Street Lamp",
+      "at": ["w/2+m*0.184", "h/2-m*0.366"],
+      "scale": "clamp(m*0.08,0.8,1.5)",
+      "light": {"range": "clamp(m*0.25,2.4,5)", "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "id": "lp1",
+      "where": "at",
+      "item": "Town/Street Lamp",
+      "at": ["w/2+m*0.184", "h/2-m*-0.366"],
+      "scale": "clamp(m*0.08,0.8,1.5)",
+      "light": {"range": "clamp(m*0.25,2.4,5)", "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "id": "lp2",
+      "where": "at",
+      "item": "Town/Street Lamp",
+      "at": ["w/2+m*-0.184", "h/2-m*-0.366"],
+      "scale": "clamp(m*0.08,0.8,1.5)",
+      "light": {"range": "clamp(m*0.25,2.4,5)", "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "id": "lp3",
+      "where": "at",
+      "item": "Town/Street Lamp",
+      "at": ["w/2+m*-0.184", "h/2-m*0.366"],
+      "scale": "clamp(m*0.08,0.8,1.5)",
+      "light": {"range": "clamp(m*0.25,2.4,5)", "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "id": "tr",
+      "when": "planters>=20",
+      "where": "corner",
+      "item": ["Variants/Oak Tree (Small)", "Trees/Young Tree", "Variants/Olive Tree"],
+      "corner": "any",
+      "count": 4,
+      "gap": 0.3,
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": "clamp(m*0.085,0.7,1.6)",
+      "pad": -0.3
+    },
+    {
+      "id": "bedn",
+      "when": "planters>=30 && m>=9",
+      "where": "wall",
+      "item": "$bed",
+      "side": "n",
+      "count": "2*max(1,floor(planters*m/1600))",
+      "align": "spread",
+      "gap": 0.35,
+      "shadow": false,
+      "scale": 1.05,
+      "with": []
+    },
+    {
+      "id": "bede",
+      "when": "planters>=30 && m>=9",
+      "where": "wall",
+      "item": "$bed",
+      "side": "e",
+      "count": "2*max(1,floor(planters*m/1600))",
+      "align": "spread",
+      "gap": 0.35,
+      "shadow": false,
+      "scale": 1.05,
+      "with": []
+    },
+    {
+      "id": "beds",
+      "when": "planters>=30 && m>=9",
+      "where": "wall",
+      "item": "$bed",
+      "side": "s",
+      "count": "2*max(1,floor(planters*m/1600))",
+      "align": "spread",
+      "gap": 0.35,
+      "shadow": false,
+      "scale": 1.05,
+      "with": []
+    },
+    {
+      "id": "bedw",
+      "when": "planters>=30 && m>=9",
+      "where": "wall",
+      "item": "$bed",
+      "side": "w",
+      "count": "2*max(1,floor(planters*m/1600))",
+      "align": "spread",
+      "gap": 0.35,
+      "shadow": false,
+      "scale": 1.05,
+      "with": []
+    },
+    {
+      "id": "pig",
+      "where": "scatter",
+      "item": "Farm and Harbor/Pigeon",
+      "count": "5+floor(area/30)",
+      "turn": [0, 360],
+      "scale": 0.95
+    },
+    {
+      "when": "area>=170",
+      "where": "scatter",
+      "item": ["Town/Flower Cart", "Town/Fruit Stall"],
+      "count": "1+floor(area/300)",
+      "jitter": 15,
+      "edge": 2.5,
+      "pad": 0.1
+    },
+    {
+      "when": "area>=320",
+      "where": "scatter",
+      "item": [
+        "Decor and Castle/Garden Bench",
+        "Decor and Castle/Round Flower Bed",
+        "Decor and Castle/Large Topiary",
+        "Town/Street Lamp"
+      ],
+      "count": "floor(area/45)",
+      "jitter": 0,
+      "pad": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Basket",
+        "Farm and Harbor/Dog",
+        "Essentials/Barrel",
+        "Pots and Vases/Planter Box"
+      ],
+      "count": "2+floor(area/75)",
+      "edge": 2.5,
+      "jitter": 60,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Leaf", "Nature/Pebbles", "Nature/Grass Tuft"],
+      "count": "floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

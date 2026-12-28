@@ -1,0 +1,216 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "distillery",
+  "name": {"es": "Destilería", "en": "Distillery"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["licor", "alambique", "whisky", "still", "spirits", "rum", "building"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "copper",
+      "options": [
+        {"id": "copper", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "moonshine", "name": {"es": "Clandestina", "en": "Moonshine"}},
+        {"id": "cellar", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "stills",
+      "type": "number",
+      "name": {"es": "Alambiques", "en": "Stills"},
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Barriles (%)", "en": "Barrels (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"copper": "Terracotta Tiles", "moonshine": "Packed Earth", "cellar": "Slate Slabs"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"copper": "Brown Brick Wall", "moonshine": "Weathered Plank Wall", "cellar": "Limestone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"copper": "Oak Double Door", "moonshine": "Barn Door", "cellar": "Studded Double Door"}
+      },
+      "side": "s",
+      "at": "w*0.68",
+      "clear": 1.4
+    },
+    {"item": "Barred Window", "side": "e", "every": 4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.05", "h*0.07", "w*0.56", "h*0.45"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"copper": "Large Flagstones", "moonshine": "Large Flagstones", "cellar": "Granite Slabs"}
+      },
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"copper": "Brown Flat Tiles", "moonshine": "Mossy Shingles", "cellar": "Welsh Slate"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "stills",
+      "where": "grid",
+      "item": "Magic and Alchemy/Alembic",
+      "in": ["w*0.05", "h*0.07", "w*0.56", "h*0.45"],
+      "cell": [
+        "max(1.5,w*0.56/clamp(stills,1,max(1,floor(w*0.56/3.1))))",
+        "max(1.4,h*0.45/ceil(stills/max(1,floor(w*0.56/3.1))))"
+      ],
+      "count": "stills",
+      "scale": "clamp(min(w*0.24,h*0.32),0.9,2.7)",
+      "pad": 0.05,
+      "light": {"range": 3.6, "intensity": 0.7, "color": "#ff9a50", "at": [-0.6, 0.2]}
+    },
+    {
+      "id": "aging",
+      "where": "wall",
+      "item": "Essentials/Barrel",
+      "side": "e",
+      "count": "fill",
+      "pad": 0.02,
+      "chance": "stock/100",
+      "front": 0.2
+    },
+    {
+      "id": "kegs",
+      "where": "wall",
+      "item": "Storage and Kitchen/Keg",
+      "side": "s",
+      "count": "fill",
+      "pad": 0.05,
+      "chance": "stock/125",
+      "scale": 0.95,
+      "front": 0.2
+    },
+    {
+      "id": "bottling",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["w", "n"],
+      "align": "end",
+      "front": 0.6,
+      "with": [
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [-0.5, 0], "scale": 0.85},
+        {"item": "Storage and Kitchen/Bottle", "at": [-0.05, 0.12], "scale": 0.8},
+        {"item": "Storage and Kitchen/Bottle", "at": [0.2, -0.1], "scale": 0.8},
+        {"item": "SRD Tools/Brewer's Supplies", "at": [0.62, 0], "scale": 0.45}
+      ]
+    },
+    {
+      "id": "mash",
+      "when": "h>=7 && w>=8",
+      "where": "grid",
+      "item": ["Shops and Graveyard/Grain Barrel", "Storage and Kitchen/Water Barrel"],
+      "in": ["w*0.09", "h*0.57", "w*0.52", "max(1.9,h*0.2)"],
+      "cell": [2.3, 1.8],
+      "scale": 1.75,
+      "pad": 0.04,
+      "with": [
+        {
+          "item": "Workshop/Shovel",
+          "at": [0.55, 0.35],
+          "scale": 0.9,
+          "turn": 40,
+          "chance": 0.5,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": "floorstock",
+      "where": "scatter",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Straw Crate", "Essentials/Crate"],
+      "in": ["w*0.62", "h*0.12", "w*0.26", "h*0.52"],
+      "count": "floor(area*stock/2200)",
+      "pad": 0.05,
+      "jitter": 6
+    },
+    {
+      "id": "fuel",
+      "where": "wall",
+      "item": ["Workshop/Coal Pile", "Camp and Travel/Firewood Bundle", "Storage and Kitchen/Water Barrel"],
+      "side": ["w", "n"],
+      "count": "2+floor(w/8)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "id": "more",
+      "when": "area>=130",
+      "where": "scatter",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Storage and Kitchen/Crate Stack"],
+      "count": "floor(area*stock/2000)",
+      "pad": 0.12
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Bucket",
+        "Furniture/Potion Shelf",
+        "Town/Ladder",
+        "Farm and Harbor/Milk Churn"
+      ],
+      "side": "any",
+      "count": "2+floor(area/26)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bottle",
+        "Storage and Kitchen/Bucket",
+        "Farm and Harbor/Rat",
+        "Tavern and Treasure/Spilled Ale"
+      ],
+      "count": "2+floor(area/30)",
+      "edge": 2.6,
+      "jitter": 180,
+      "scale": 0.75
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

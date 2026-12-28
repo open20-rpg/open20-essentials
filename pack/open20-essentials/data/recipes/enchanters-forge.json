@@ -1,0 +1,318 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "enchanters-forge",
+  "name": {"es": "Forja de encantamientos", "en": "Enchanter's forge"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["encantar", "armas magicas", "runas", "enchant", "magic weapons", "runes", "forge"],
+  "size": {"default": [11, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "frost",
+      "options": [
+        {"id": "frost", "name": {"es": "Azul arcano", "en": "Arcane blue"}},
+        {"id": "emerald", "name": {"es": "Esmeralda", "en": "Emerald"}},
+        {"id": "amethyst", "name": {"es": "Amatista", "en": "Amethyst"}}
+      ]
+    },
+    {
+      "id": "works",
+      "type": "number",
+      "name": {"es": "Armas encantadas (%)", "en": "Enchanted arms (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {
+      "id": "circle",
+      "type": "toggle",
+      "name": {"es": "Círculo rúnico", "en": "Rune circle"},
+      "default": true
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"frost": "#2f5f9a", "emerald": "#2f7a52", "amethyst": "#6a3f9a"}},
+    "glow": {"by": "variant", "cases": {"frost": "#6fc6ff", "emerald": "#7dffa0", "amethyst": "#c08bff"}},
+    "brazier": {
+      "by": "variant",
+      "cases": {
+        "frost": "Cave and Ruins/Blue Fire Brazier Iron",
+        "emerald": "Cave and Ruins/Green Fire Brazier",
+        "amethyst": "Cave and Ruins/Purple Fire Brazier"
+      }
+    },
+    "crystal": {
+      "by": "variant",
+      "cases": {
+        "frost": "Cave and Ruins/Blue Crystal Formation",
+        "emerald": "Cave and Ruins/Green Crystal Formation",
+        "amethyst": "Cave and Ruins/Purple Crystal Formation"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"frost": "Granite Ashlar", "emerald": "Dungeon Stone", "amethyst": "Granite Slabs"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"frost": "Blue Runic Wall", "emerald": "Green Runic Wall", "amethyst": "Purple Runic Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"frost": "Dwarven Double Door", "emerald": "Elven Double Door", "amethyst": "Ebony Double Door"}
+      },
+      "side": "s"
+    }
+  ],
+  "ground": [
+    {
+      "when": "circle && min(w,h)>=5.5",
+      "area": {"type": "ellipse", "rect": ["w/2-1.75", "h*0.6-1.75", 3.5, 3.5]},
+      "asset": "Basalt Ashlar",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "forge",
+      "where": "wall",
+      "item": "Workshop/Forge",
+      "side": "n",
+      "align": "center",
+      "scale": 1.35,
+      "front": 0.5,
+      "light": {"range": 5, "intensity": 0.88, "color": "#ff8a3c", "at": [0, 0.3]}
+    },
+    {
+      "id": "fires",
+      "where": "near",
+      "item": "$brazier",
+      "to": "forge",
+      "by": ["left", "right"],
+      "count": 2,
+      "gap": 0.35,
+      "align": "center",
+      "light": {"range": 3.4, "intensity": 0.7, "color": "$glow"}
+    },
+    {
+      "id": "focus",
+      "when": "circle && min(w,h)>=6.5",
+      "where": "ring",
+      "item": "$crystal",
+      "at": ["w/2", "h*0.6"],
+      "count": 4,
+      "radius": 1.85,
+      "from": 45,
+      "face": "none",
+      "scale": 0.68,
+      "light": {"range": 1.8, "intensity": 0.44, "color": "$glow"}
+    },
+    {
+      "id": "circle",
+      "when": "circle && min(w,h)>=5.5",
+      "where": "at",
+      "item": "Magic and Alchemy/Teleport Circle",
+      "at": ["w/2", "h*0.6"],
+      "scale": 1.65,
+      "shadow": false
+    },
+    {
+      "id": "anvil",
+      "when": "h>=4.5",
+      "where": "at",
+      "item": "Workshop/Anvil on Stump",
+      "at": ["w/2", "h*0.6"],
+      "scale": 1.25,
+      "pad": 0.3,
+      "light": {"range": 4, "intensity": 0.84, "color": "$glow"},
+      "with": [
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [0, 0],
+          "scale": 0.95,
+          "turn": [-12, 12]
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "where": "wall",
+      "item": "Variants/Long Table (Dark)",
+      "side": "w",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.45,
+      "color": "$cloth",
+      "chance": "works/100",
+      "with": [
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [-0.05, -0.17],
+          "scale": 0.9,
+          "turn": [-8, 4]
+        },
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [0, 0.17],
+          "scale": 0.9,
+          "turn": [172, 184]
+        }
+      ]
+    },
+    {
+      "id": "arms-e",
+      "where": "wall",
+      "item": "Variants/Long Table (Dark)",
+      "side": "e",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "front": 0.45,
+      "color": "$cloth",
+      "chance": "works/100",
+      "with": [
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [-0.05, -0.17],
+          "scale": 0.9,
+          "turn": [-8, 4]
+        },
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [0, 0.17],
+          "scale": 0.9,
+          "turn": [172, 184]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": "n",
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {"item": "SRD Tools/Jeweler's Tools", "at": [-0.45, 0], "scale": 0.62, "color": "$cloth"},
+        {"item": "Magic and Alchemy/Spellbook", "at": [0.25, 0], "scale": 0.7},
+        {"item": "Workshop/Crucible", "at": [0.72, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Scroll Rack", "Tavern and Treasure/Tall Bookcase"],
+      "side": "n",
+      "align": "end",
+      "front": 0.3
+    },
+    {
+      "where": "corner",
+      "item": "$crystal",
+      "corner": ["sw", "se"],
+      "scale": 1,
+      "light": {"range": 2.8, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": ["Workshop/Anvil on Stump", "Stone and Fountains/Rune Stone"],
+      "margin": 1.1,
+      "cell": ["max(3.2,w/10.5)", "max(3,h/10.5)"],
+      "pad": 0.5,
+      "chance": "works/100",
+      "with": [
+        {
+          "item": [
+            "SRD Weapons/Flame Tongue",
+            "SRD Weapons/Frost Brand",
+            "SRD Weapons/Dancing Sword",
+            "SRD Weapons/Sun Blade",
+            "SRD Weapons/Holy Avenger",
+            "SRD Weapons/Mace of Disruption",
+            "SRD Weapons/Dwarven Thrower",
+            "SRD Weapons/Defender"
+          ],
+          "at": [0, 0],
+          "scale": 0.85,
+          "turn": [-12, 12]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Ingots",
+        "Workshop/Quench Trough",
+        "Workshop/Coal Pile",
+        "Workshop/Tool Rack",
+        "Tavern and Treasure/Ornate Chest",
+        "Stone and Fountains/Rune Stone",
+        "Magic and Alchemy/Orb on Pedestal"
+      ],
+      "side": "any",
+      "count": "3+floor(area/26)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "Cave and Ruins/Scorch Mark",
+      "count": 2,
+      "flat": true,
+      "scale": 0.6,
+      "turn": [0, 360]
+    }
+  ]
+}

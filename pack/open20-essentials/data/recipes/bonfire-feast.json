@@ -1,0 +1,743 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bonfire-feast",
+  "name": {"es": "Fiesta de la fogata", "en": "Bonfire feast"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["celebracion", "banquete", "musica", "festival", "celebration", "music", "night"],
+  "size": {"default": [15, 15], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "summer",
+      "options": [
+        {"id": "summer", "name": {"es": "De verano", "en": "Midsummer"}},
+        {"id": "harvest", "name": {"es": "De la cosecha", "en": "Harvest"}},
+        {"id": "winter", "name": {"es": "De invierno", "en": "Midwinter"}}
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas", "en": "Tables"},
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "id": "trees",
+      "type": "toggle",
+      "name": {"es": "Árboles alrededor", "en": "Surrounding trees"},
+      "default": true
+    }
+  ],
+  "let": {"m": "min(w,h)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"summer": "#a5322f", "harvest": "#a8652a", "winter": "#2f5f86"}},
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "summer": [
+          "Trees/Oak Tree",
+          "Trees/Forest Tree",
+          "Essentials/Tree",
+          "Trees/Wide Oak",
+          "Variants/Oak Tree (Large)"
+        ],
+        "harvest": [
+          "Trees/Autumn Tree",
+          "Variants/Orange Autumn Tree",
+          "Variants/Golden Autumn Tree",
+          "Trees/Crimson Tree"
+        ],
+        "winter": ["Variants/Snowy Pine", "Variants/Snowy Tree"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "summer": ["Essentials/Bush", "Nature/Fern", "Variants/Fern 2", "Variants/Bush (Large)", "Nature/Tall Grass"],
+        "harvest": ["Variants/Autumn Bush", "Variants/Crimson Bush", "Nature/Dry Leaves"],
+        "winter": ["Variants/Snowy Bush", "Variants/Rock (Pale)", "Variants/Dark Twigs"]
+      }
+    },
+    "deco": {
+      "by": "variant",
+      "cases": {
+        "summer": [
+          "Decor and Castle/Round Yellow Flower Bed",
+          "Storage and Kitchen/Basket",
+          "Variants/Pink Flower Bush"
+        ],
+        "harvest": [
+          "Farm and Harbor/Big Pumpkin",
+          "Farm and Harbor/Pumpkin",
+          "Farm and Harbor/Wheat Sheaf",
+          "Town/Round Hay Bale"
+        ],
+        "winter": ["Camp and Travel/Firewood Bundle", "Trees/Small Pine", "Storage and Kitchen/Sack Pile"]
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(m*0.47)*1.004", "h/2+(m*0.47)*0.000"],
+          ["w/2+(m*0.47)*1.026", "h/2+(m*0.47)*0.135"],
+          ["w/2+(m*0.47)*1.012", "h/2+(m*0.47)*0.271"],
+          ["w/2+(m*0.47)*0.961", "h/2+(m*0.47)*0.398"],
+          ["w/2+(m*0.47)*0.891", "h/2+(m*0.47)*0.514"],
+          ["w/2+(m*0.47)*0.815", "h/2+(m*0.47)*0.625"],
+          ["w/2+(m*0.47)*0.731", "h/2+(m*0.47)*0.731"],
+          ["w/2+(m*0.47)*0.631", "h/2+(m*0.47)*0.823"],
+          ["w/2+(m*0.47)*0.515", "h/2+(m*0.47)*0.891"],
+          ["w/2+(m*0.47)*0.389", "h/2+(m*0.47)*0.940"],
+          ["w/2+(m*0.47)*0.262", "h/2+(m*0.47)*0.977"],
+          ["w/2+(m*0.47)*0.132", "h/2+(m*0.47)*1.001"],
+          ["w/2+(m*0.47)*0.000", "h/2+(m*0.47)*1.003"],
+          ["w/2+(m*0.47)*-0.128", "h/2+(m*0.47)*0.975"],
+          ["w/2+(m*0.47)*-0.248", "h/2+(m*0.47)*0.927"],
+          ["w/2+(m*0.47)*-0.363", "h/2+(m*0.47)*0.877"],
+          ["w/2+(m*0.47)*-0.481", "h/2+(m*0.47)*0.833"],
+          ["w/2+(m*0.47)*-0.599", "h/2+(m*0.47)*0.781"],
+          ["w/2+(m*0.47)*-0.708", "h/2+(m*0.47)*0.708"],
+          ["w/2+(m*0.47)*-0.797", "h/2+(m*0.47)*0.612"],
+          ["w/2+(m*0.47)*-0.869", "h/2+(m*0.47)*0.502"],
+          ["w/2+(m*0.47)*-0.929", "h/2+(m*0.47)*0.385"],
+          ["w/2+(m*0.47)*-0.972", "h/2+(m*0.47)*0.260"],
+          ["w/2+(m*0.47)*-0.990", "h/2+(m*0.47)*0.130"],
+          ["w/2+(m*0.47)*-0.979", "h/2+(m*0.47)*0.000"],
+          ["w/2+(m*0.47)*-0.955", "h/2+(m*0.47)*-0.126"],
+          ["w/2+(m*0.47)*-0.934", "h/2+(m*0.47)*-0.250"],
+          ["w/2+(m*0.47)*-0.913", "h/2+(m*0.47)*-0.378"],
+          ["w/2+(m*0.47)*-0.877", "h/2+(m*0.47)*-0.506"],
+          ["w/2+(m*0.47)*-0.813", "h/2+(m*0.47)*-0.624"],
+          ["w/2+(m*0.47)*-0.724", "h/2+(m*0.47)*-0.724"],
+          ["w/2+(m*0.47)*-0.623", "h/2+(m*0.47)*-0.812"],
+          ["w/2+(m*0.47)*-0.514", "h/2+(m*0.47)*-0.891"],
+          ["w/2+(m*0.47)*-0.396", "h/2+(m*0.47)*-0.956"],
+          ["w/2+(m*0.47)*-0.267", "h/2+(m*0.47)*-0.997"],
+          ["w/2+(m*0.47)*-0.133", "h/2+(m*0.47)*-1.012"],
+          ["w/2+(m*0.47)*-0.000", "h/2+(m*0.47)*-1.014"],
+          ["w/2+(m*0.47)*0.133", "h/2+(m*0.47)*-1.009"],
+          ["w/2+(m*0.47)*0.266", "h/2+(m*0.47)*-0.991"],
+          ["w/2+(m*0.47)*0.391", "h/2+(m*0.47)*-0.944"],
+          ["w/2+(m*0.47)*0.499", "h/2+(m*0.47)*-0.864"],
+          ["w/2+(m*0.47)*0.587", "h/2+(m*0.47)*-0.765"],
+          ["w/2+(m*0.47)*0.666", "h/2+(m*0.47)*-0.666"],
+          ["w/2+(m*0.47)*0.742", "h/2+(m*0.47)*-0.569"],
+          ["w/2+(m*0.47)*0.812", "h/2+(m*0.47)*-0.469"],
+          ["w/2+(m*0.47)*0.871", "h/2+(m*0.47)*-0.361"],
+          ["w/2+(m*0.47)*0.918", "h/2+(m*0.47)*-0.246"],
+          ["w/2+(m*0.47)*0.963", "h/2+(m*0.47)*-0.127"]
+        ]
+      },
+      "asset": "Packed Earth",
+      "color": {"by": "variant", "cases": {"summer": "#f0dcc8", "harvest": "#f0d8b8", "winter": "#e4e4ec"}},
+      "layer": -400
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(m*0.135)*1.020", "h/2+(m*0.135)*0.000"],
+          ["w/2+(m*0.135)*1.004", "h/2+(m*0.135)*0.132"],
+          ["w/2+(m*0.135)*0.967", "h/2+(m*0.135)*0.259"],
+          ["w/2+(m*0.135)*0.921", "h/2+(m*0.135)*0.382"],
+          ["w/2+(m*0.135)*0.865", "h/2+(m*0.135)*0.499"],
+          ["w/2+(m*0.135)*0.789", "h/2+(m*0.135)*0.605"],
+          ["w/2+(m*0.135)*0.694", "h/2+(m*0.135)*0.694"],
+          ["w/2+(m*0.135)*0.592", "h/2+(m*0.135)*0.771"],
+          ["w/2+(m*0.135)*0.488", "h/2+(m*0.135)*0.846"],
+          ["w/2+(m*0.135)*0.381", "h/2+(m*0.135)*0.920"],
+          ["w/2+(m*0.135)*0.262", "h/2+(m*0.135)*0.979"],
+          ["w/2+(m*0.135)*0.132", "h/2+(m*0.135)*1.005"],
+          ["w/2+(m*0.135)*0.000", "h/2+(m*0.135)*0.997"],
+          ["w/2+(m*0.135)*-0.128", "h/2+(m*0.135)*0.971"],
+          ["w/2+(m*0.135)*-0.251", "h/2+(m*0.135)*0.938"],
+          ["w/2+(m*0.135)*-0.371", "h/2+(m*0.135)*0.896"],
+          ["w/2+(m*0.135)*-0.484", "h/2+(m*0.135)*0.838"],
+          ["w/2+(m*0.135)*-0.587", "h/2+(m*0.135)*0.765"],
+          ["w/2+(m*0.135)*-0.687", "h/2+(m*0.135)*0.687"],
+          ["w/2+(m*0.135)*-0.790", "h/2+(m*0.135)*0.606"],
+          ["w/2+(m*0.135)*-0.891", "h/2+(m*0.135)*0.515"],
+          ["w/2+(m*0.135)*-0.972", "h/2+(m*0.135)*0.403"],
+          ["w/2+(m*0.135)*-1.019", "h/2+(m*0.135)*0.273"],
+          ["w/2+(m*0.135)*-1.035", "h/2+(m*0.135)*0.136"],
+          ["w/2+(m*0.135)*-1.035", "h/2+(m*0.135)*0.000"],
+          ["w/2+(m*0.135)*-1.025", "h/2+(m*0.135)*-0.135"],
+          ["w/2+(m*0.135)*-0.998", "h/2+(m*0.135)*-0.267"],
+          ["w/2+(m*0.135)*-0.946", "h/2+(m*0.135)*-0.392"],
+          ["w/2+(m*0.135)*-0.872", "h/2+(m*0.135)*-0.504"],
+          ["w/2+(m*0.135)*-0.790", "h/2+(m*0.135)*-0.606"],
+          ["w/2+(m*0.135)*-0.702", "h/2+(m*0.135)*-0.702"],
+          ["w/2+(m*0.135)*-0.603", "h/2+(m*0.135)*-0.785"],
+          ["w/2+(m*0.135)*-0.487", "h/2+(m*0.135)*-0.844"],
+          ["w/2+(m*0.135)*-0.363", "h/2+(m*0.135)*-0.876"],
+          ["w/2+(m*0.135)*-0.240", "h/2+(m*0.135)*-0.896"],
+          ["w/2+(m*0.135)*-0.121", "h/2+(m*0.135)*-0.920"],
+          ["w/2+(m*0.135)*-0.000", "h/2+(m*0.135)*-0.948"],
+          ["w/2+(m*0.135)*0.127", "h/2+(m*0.135)*-0.966"],
+          ["w/2+(m*0.135)*0.257", "h/2+(m*0.135)*-0.960"],
+          ["w/2+(m*0.135)*0.386", "h/2+(m*0.135)*-0.932"],
+          ["w/2+(m*0.135)*0.513", "h/2+(m*0.135)*-0.889"],
+          ["w/2+(m*0.135)*0.637", "h/2+(m*0.135)*-0.830"],
+          ["w/2+(m*0.135)*0.745", "h/2+(m*0.135)*-0.745"],
+          ["w/2+(m*0.135)*0.827", "h/2+(m*0.135)*-0.635"],
+          ["w/2+(m*0.135)*0.883", "h/2+(m*0.135)*-0.510"],
+          ["w/2+(m*0.135)*0.927", "h/2+(m*0.135)*-0.384"],
+          ["w/2+(m*0.135)*0.971", "h/2+(m*0.135)*-0.260"],
+          ["w/2+(m*0.135)*1.007", "h/2+(m*0.135)*-0.133"]
+        ]
+      },
+      "asset": "Ash Floor",
+      "color": "#a09890",
+      "layer": -396
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Soft Shadow",
+      "points": [
+        ["w/2+m*0.130", "h/2+m*0.000"],
+        ["w/2+m*0.124", "h/2+m*0.040"],
+        ["w/2+m*0.105", "h/2+m*0.076"],
+        ["w/2+m*0.076", "h/2+m*0.105"],
+        ["w/2+m*0.040", "h/2+m*0.124"],
+        ["w/2+m*0.000", "h/2+m*0.130"],
+        ["w/2+m*-0.040", "h/2+m*0.124"],
+        ["w/2+m*-0.076", "h/2+m*0.105"],
+        ["w/2+m*-0.105", "h/2+m*0.076"],
+        ["w/2+m*-0.124", "h/2+m*0.040"],
+        ["w/2+m*-0.130", "h/2+m*0.000"],
+        ["w/2+m*-0.124", "h/2+m*-0.040"],
+        ["w/2+m*-0.105", "h/2+m*-0.076"],
+        ["w/2+m*-0.076", "h/2+m*-0.105"],
+        ["w/2+m*-0.040", "h/2+m*-0.124"],
+        ["w/2+m*-0.000", "h/2+m*-0.130"],
+        ["w/2+m*0.040", "h/2+m*-0.124"],
+        ["w/2+m*0.076", "h/2+m*-0.105"],
+        ["w/2+m*0.105", "h/2+m*-0.076"],
+        ["w/2+m*0.124", "h/2+m*-0.040"]
+      ],
+      "width": "m*0.03",
+      "layer": -395,
+      "closed": true
+    }
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.128", "h/2+m*0.000"],
+      "scale": "clamp(m*0.042,0.35,1.2)",
+      "turn": 0,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.118", "h/2+m*0.049"],
+      "scale": "clamp(m*0.0428467200483592,0.35,1.2)",
+      "turn": 47,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.091", "h/2+m*0.091"],
+      "scale": "clamp(m*0.04032350701080645,0.35,1.2)",
+      "turn": 94,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.049", "h/2+m*0.118"],
+      "scale": "clamp(m*0.04447271091145054,0.35,1.2)",
+      "turn": 141,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.000", "h/2+m*0.128"],
+      "scale": "clamp(m*0.03878056249199739,0.35,1.2)",
+      "turn": 188,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.049", "h/2+m*0.118"],
+      "scale": "clamp(m*0.045901727040942704,0.35,1.2)",
+      "turn": 235,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.091", "h/2+m*0.091"],
+      "scale": "clamp(m*0.037494076519369944,0.35,1.2)",
+      "turn": 282,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.118", "h/2+m*0.049"],
+      "scale": "clamp(m*0.04701993383121634,0.35,1.2)",
+      "turn": 329,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.128", "h/2+m*0.000"],
+      "scale": "clamp(m*0.036566529827960256,0.35,1.2)",
+      "turn": 376,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.118", "h/2+m*-0.049"],
+      "scale": "clamp(m*0.04773825557042702,0.35,1.2)",
+      "turn": 423,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.091", "h/2+m*-0.091"],
+      "scale": "clamp(m*0.03607181025544283,0.35,1.2)",
+      "turn": 470,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.049", "h/2+m*-0.118"],
+      "scale": "clamp(m*0.047999471160643604,0.35,1.2)",
+      "turn": 517,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*-0.000", "h/2+m*-0.128"],
+      "scale": "clamp(m*0.03604932687934131,0.35,1.2)",
+      "turn": 564,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.049", "h/2+m*-0.118"],
+      "scale": "clamp(m*0.04778277231770453,0.35,1.2)",
+      "turn": 611,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.091", "h/2+m*-0.091"],
+      "scale": "clamp(m*0.0365008707125062,0.35,1.2)",
+      "turn": 658,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Variants/Boulder (Small)", "Variants/Round Stone", "Essentials/Rock"],
+      "at": ["w/2+m*0.118", "h/2+m*-0.049"],
+      "scale": "clamp(m*0.047105421147204715,0.35,1.2)",
+      "turn": 705,
+      "solid": false
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*0.051", "h/2+m*0.010"],
+      "turn": 11.459155902616466,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 101
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*0.032", "h/2+m*0.041"],
+      "turn": 51.459155902616466,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 102
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*-0.001", "h/2+m*0.052"],
+      "turn": 91.45915590261646,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 101
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*-0.034", "h/2+m*0.039"],
+      "turn": 131.45915590261646,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 102
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*-0.051", "h/2+m*0.008"],
+      "turn": 171.45915590261646,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 101
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*-0.044", "h/2+m*-0.027"],
+      "turn": 211.4591559026165,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 102
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*-0.017", "h/2+m*-0.049"],
+      "turn": 251.45915590261646,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 101
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*0.019", "h/2+m*-0.048"],
+      "turn": 291.4591559026165,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 102
+    },
+    {
+      "where": "at",
+      "item": ["Nature/Fallen Log", "Variants/Pale Log", "Variants/Dark Log"],
+      "at": ["w/2+m*0.046", "h/2+m*-0.025"],
+      "turn": 331.4591559026165,
+      "scale": "clamp(m*0.052,0.35,1.5)",
+      "solid": false,
+      "layer": 101
+    },
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "at": ["w/2", "h/2"],
+      "scale": "m*0.135",
+      "layer": 110,
+      "light": {"range": "m*0.3+3", "intensity": 0.7, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "m*0.15"
+    },
+    {
+      "id": "tb0",
+      "when": "tables>0 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.000", "h/2-m*0.345"],
+      "turn": 0.0,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb1",
+      "when": "tables>1 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.299", "h/2-m*0.173"],
+      "turn": 59.99999999999999,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb2",
+      "when": "tables>2 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*-0.299", "h/2-m*0.173"],
+      "turn": -59.99999999999999,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb3",
+      "when": "tables>3 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.299", "h/2-m*-0.172"],
+      "turn": 119.99999999999999,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb4",
+      "when": "tables>4 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*-0.299", "h/2-m*-0.172"],
+      "turn": -119.99999999999999,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb5",
+      "when": "tables>5 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.000", "h/2-m*-0.345"],
+      "turn": 180.0,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb6",
+      "when": "tables>6 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.172", "h/2-m*0.299"],
+      "turn": 29.999999999999996,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb7",
+      "when": "tables>7 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*-0.172", "h/2-m*0.299"],
+      "turn": -29.999999999999996,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb8",
+      "when": "tables>8 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*0.172", "h/2-m*-0.299"],
+      "turn": 150.0,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "tb9",
+      "when": "tables>9 && m>=7",
+      "where": "at",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "at": ["w/2+m*-0.172", "h/2-m*-0.299"],
+      "turn": -150.0,
+      "scale": "clamp(m*0.052,0.6,1.05)",
+      "with": [
+        {
+          "item": "Essentials/Bench",
+          "side": ["front", "back"],
+          "gap": 0.06,
+          "scale": "clamp(m*0.055,0.6,1.05)"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "seats",
+      "where": "ring",
+      "item": "Camp and Travel/Log Seat",
+      "at": ["w/2", "h/2"],
+      "count": "clamp(floor(m/2.2),3,10)",
+      "radius": "m*0.215",
+      "from": 30,
+      "face": "in",
+      "jitter": 8,
+      "scale": "clamp(m*0.055,0.6,1)"
+    },
+    {
+      "id": "stage",
+      "when": "m>=11",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Bard Stage",
+      "edge": 1.6,
+      "count": 1,
+      "scale": 1.25,
+      "pad": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "roast",
+      "where": "scatter",
+      "item": "Storage and Kitchen/Spit Roast",
+      "count": "1+floor(area/250)",
+      "edge": 2.4,
+      "scale": 1.1,
+      "pad": 0.15,
+      "light": {"range": 3, "intensity": 0.53, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Keg",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Keg",
+        "Shops and Graveyard/Grain Barrel",
+        "Essentials/Crate"
+      ],
+      "count": "4+floor(area/35)",
+      "edge": 2.6,
+      "jitter": 30
+    },
+    {"where": "scatter", "item": "$deco", "count": "3+floor(area/30)", "edge": 2.8, "jitter": 60},
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Hand Drum",
+        "Tavern and Treasure/Lute",
+        "SRD Tools/Drum",
+        "Tavern and Treasure/Ale Mug",
+        "Farm and Harbor/Dog",
+        "Tavern and Treasure/Drinking Horn",
+        "Tavern and Treasure/Spilled Ale",
+        "Storage and Kitchen/Mug"
+      ],
+      "in": ["w*0.12", "h*0.12", "w*0.76", "h*0.76"],
+      "count": "5+floor(area/30)",
+      "jitter": 180,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Paper Lantern", "Cave and Ruins/Standing Torch"],
+      "count": "4+floor(area/50)",
+      "edge": 2.4,
+      "light": {"range": 2.8, "intensity": 0.48, "color": "#ffc478", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "tr",
+      "when": "trees",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "floor((w+h)/2.8)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.3,
+      "edge": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "count": "4+floor((w+h)/4)",
+      "edge": 1,
+      "turn": [0, 360],
+      "scale": [0.8, 1.1]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Grass Tuft", "Nature/Clover"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dressing-room",
+  "name": {"es": "Vestidor", "en": "Dressing room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["ropa", "espejo", "armario", "clothes", "mirror", "wardrobe", "closet"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "rose",
+      "options": [
+        {"id": "rose", "name": {"es": "Rosa viejo", "en": "Dusty rose"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "ivory", "name": {"es": "Marfil", "en": "Ivory"}}
+      ]
+    },
+    {
+      "id": "clothes",
+      "type": "number",
+      "name": {"es": "Percheros (%)", "en": "Racks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "screen", "type": "toggle", "name": {"es": "Biombo", "en": "Folding screen"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"rose": "#a85a6a", "green": "#3f6b52", "ivory": "#a88a5a"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.12"},
+  "floor": {"by": "variant", "cases": {"rose": "Oak Planks", "green": "Walnut Planks", "ivory": "Maple Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"rose": "Rose Plaster Wall", "green": "Sage Plaster Wall", "ivory": "White Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"rose": "Curtain Doorway", "green": "Green Curtain Doorway", "ivory": "White Painted Door"}
+      },
+      "side": "s"
+    }
+  ],
+  "ground": [
+    {
+      "when": "w>=5 && h>=5",
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.24", "h*0.54-min(w,h)*0.24", "min(w,h)*0.48", "min(w,h)*0.48"]
+      },
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"rose": "#d18be2", "green": "#5c9cb5", "ivory": "#c7c0d2"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "stool",
+      "when": "w>=5 && h>=5",
+      "where": "at",
+      "item": "Furniture/Footstool",
+      "at": ["w/2", "h*0.54"],
+      "scale": 1.7,
+      "pad": "max(0.35,min(w,h)*0.24-0.5)",
+      "with": [
+        {
+          "item": "SRD Armor and Apparel/Robe",
+          "at": [0.05, 0.02],
+          "scale": 0.55,
+          "turn": 20,
+          "color": "$cloth"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "mirror",
+      "where": "wall",
+      "item": "Decor and Castle/Standing Mirror",
+      "side": "n",
+      "align": "center",
+      "scale": 1.55,
+      "front": 0.8,
+      "gap": 0.1
+    },
+    {
+      "id": "vanity",
+      "where": "wall",
+      "item": "Decor and Castle/Vanity Table",
+      "side": "w",
+      "align": "center",
+      "scale": 1.1,
+      "front": 0.75,
+      "with": [
+        {"item": "Furniture/Footstool", "side": "front", "gap": 0.02, "scale": 0.8, "color": "$cloth"},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.65, "color": "#ffb45c"},
+          "at": [-0.45, -0.15]
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.65, "color": "#ffb45c"},
+          "at": [0.45, -0.15]
+        }
+      ]
+    },
+    {
+      "id": "robes",
+      "where": "wall",
+      "item": "Furniture/Wardrobe",
+      "side": "n",
+      "count": "fill",
+      "pad": 0.04,
+      "chance": "clothes/100",
+      "front": 0.4
+    },
+    {
+      "id": "racks",
+      "where": "wall",
+      "item": "Shops and Graveyard/Clothes Rack",
+      "side": ["e"],
+      "count": "max(1,floor(h/2.4))",
+      "align": "spread",
+      "pad": 0.03,
+      "chance": "clothes/90",
+      "scale": 1.05,
+      "front": 0.35,
+      "color": "$cloth"
+    },
+    {
+      "when": "screen",
+      "where": "wall",
+      "item": "Furniture/Folding Screen",
+      "side": ["s", "w"],
+      "align": "end",
+      "gap": 0.25,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "shoes",
+      "where": "wall",
+      "item": "Shops and Graveyard/Shoe Rack",
+      "side": ["s", "w"],
+      "count": "1+floor(w/9)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Mannequin",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "scale": 1.1,
+      "pad": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Dresser", "Decor and Castle/Foot Chest"],
+      "side": ["s", "w", "e"],
+      "count": "1+floor(area/45)",
+      "align": "random",
+      "front": 0.3,
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Jewelry Box",
+            "SRD Armor and Apparel/Hat of Disguise",
+            "SRD Adventuring Gear/Perfume"
+          ],
+          "at": [0.1, 0],
+          "scale": 0.55,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "mid",
+      "when": "area>=62",
+      "where": "scatter",
+      "item": "Shops and Graveyard/Clothes Rack",
+      "count": "floor(area*clothes/1400)",
+      "scale": 1.05,
+      "pad": 0.45,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "SRD Armor and Apparel/Boots of Elvenkind",
+        "SRD Armor and Apparel/Hat of Disguise",
+        "SRD Armor and Apparel/Fine Clothes",
+        "SRD Armor and Apparel/Cloak of Protection"
+      ],
+      "count": "1+floor(area/20)",
+      "jitter": 60,
+      "scale": 0.62,
+      "edge": 1.6,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Pots and Vases/Red Vase", "Decor and Castle/Umbrella Stand"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.73, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}
