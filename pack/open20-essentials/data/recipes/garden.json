@@ -118,12 +118,161 @@
       "face": "in"
     },
     {
-      "id": "beds",
+      "id": "path0",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.05", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path1",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path2",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.17", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path3",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.17"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path4",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.29", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path5",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.29"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path6",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.71", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path7",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.71"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path8",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.83", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path9",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.83"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path10",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.95", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "path11",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.95"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.72
+    },
+    {
+      "id": "beds0",
       "where": "grid",
       "item": "$bed",
-      "in": [0.7, 0.7, "w-1.4", "h-1.4"],
+      "in": [0.7, 0.7, "w/2-1.6", "h/2-1.6"],
       "cell": [2.1, 1.75],
-      "aisle": 2,
+      "pack": false,
+      "flat": false,
+      "shadow": false
+    },
+    {
+      "id": "beds1",
+      "where": "grid",
+      "item": "$bed",
+      "in": ["w/2+0.9", 0.7, "w/2-1.6", "h/2-1.6"],
+      "cell": [2.1, 1.75],
+      "pack": false,
+      "flat": false,
+      "shadow": false
+    },
+    {
+      "id": "beds2",
+      "where": "grid",
+      "item": "$bed",
+      "in": [0.7, "h/2+0.9", "w/2-1.6", "h/2-1.6"],
+      "cell": [2.1, 1.75],
+      "pack": false,
+      "flat": false,
+      "shadow": false
+    },
+    {
+      "id": "beds3",
+      "where": "grid",
+      "item": "$bed",
+      "in": ["w/2+0.9", "h/2+0.9", "w/2-1.6", "h/2-1.6"],
+      "cell": [2.1, 1.75],
       "pack": false,
       "flat": false,
       "shadow": false
