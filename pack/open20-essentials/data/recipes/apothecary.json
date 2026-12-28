@@ -32,7 +32,7 @@
   "vars": {
     "floor": {
       "by": "variant",
-      "cases": {"green": "Green Painted Planks", "dark": "Ebony Planks", "bright": "Limestone Slabs"}
+      "cases": {"green": "Worn Oak Planks", "dark": "Ebony Planks", "bright": "Limestone Slabs"}
     },
     "wall": {
       "by": "variant",
