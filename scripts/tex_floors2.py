@@ -765,6 +765,8 @@ GREY_WOOD = ("#9c958a", "#8f887e", "#a8a196")
 TEAK = ("#a87a44", "#9c6f3c", "#b4864e")
 
 FLOORS2 = {
+    # First by name: what the floor pickers start on, with "Abbey Stone Wall"
+    "Abbey Oak Floor": lambda: wood_floor(2131, ("#a87b52", "#a1754d", "#ae8158", "#9b7049"), rows=6, lo=0.4, hi=0.8),
     # Grass as a floor, for gardens, courtyards and beds inside paved places
     # lo=1: opaque. A floor isn't blended by height like a terrain; its alpha would show what's below.
     "Lawn": lambda: terrain(1701, "#7aa152", ("#6f9a48", "#86ad5d"), strokes=[(800, "#4d7232", (5, 10), 1.6), (240, "#a9c77c", (4, 8), 1.4)], lo=1),

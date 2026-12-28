@@ -1531,6 +1531,7 @@
    "Young Tree": "Árbol joven"
   },
   "tilesets": {
+   "Abbey Oak Floor": "Abadía: piso de roble",
    "Amethyst Crystal Floor": "Piso de cristal de amatista",
    "Arcane Circles": "Círculos arcanos",
    "Argyle": "Rombos escoceses",
@@ -1816,6 +1817,7 @@
    "Zigzag Lines": "Líneas en zigzag"
   },
   "walls": {
+   "Abbey Stone Wall": "Abadía: muro de piedra",
    "Adobe Wall": "Muro de adobe",
    "Amber Crystal Wall": "Muro de cristal de ámbar",
    "Autumn Hedge": "Seto otoñal",
