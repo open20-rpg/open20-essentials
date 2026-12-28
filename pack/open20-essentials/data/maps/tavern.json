@@ -1,0 +1,341 @@
+{
+  "format": 1,
+  "id": "tavern",
+  "engine": "tavern",
+  "order": 6,
+  "name": {
+    "en": "Tavern",
+    "es": "Taberna"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "timber",
+          "name": {
+            "en": "Timber frame",
+            "es": "Entramado de madera"
+          }
+        },
+        {
+          "id": "stone",
+          "name": {
+            "en": "Stone",
+            "es": "Piedra"
+          }
+        },
+        {
+          "id": "log",
+          "name": {
+            "en": "Logs",
+            "es": "Troncos"
+          }
+        },
+        {
+          "id": "harbor",
+          "name": {
+            "en": "Harbor",
+            "es": "Portuaria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "name": {
+        "en": "Season",
+        "es": "Estación"
+      },
+      "values": [
+        {
+          "id": "summer",
+          "name": {
+            "en": "Summer",
+            "es": "Verano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn",
+            "es": "Otoño"
+          }
+        },
+        {
+          "id": "winter",
+          "name": {
+            "en": "Winter",
+            "es": "Invierno"
+          }
+        }
+      ]
+    },
+    {
+      "id": "setting",
+      "name": {
+        "en": "Setting",
+        "es": "Entorno"
+      },
+      "values": [
+        {
+          "id": "town",
+          "name": {
+            "en": "In town",
+            "es": "En la ciudad"
+          }
+        },
+        {
+          "id": "country",
+          "name": {
+            "en": "In the country",
+            "es": "En el campo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "name": {
+        "en": "Cellar",
+        "es": "Sótano"
+      },
+      "values": [
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        },
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "timber": {
+        "wall": "Timber Frame Wall",
+        "floor": "Oak Planks",
+        "variant": "timber",
+        "bedroom": "rustic",
+        "kitchen": "rustic",
+        "door": "Oak Double Door",
+        "single": "Oak Plank Door",
+        "window": "Lattice Window"
+      },
+      "stone": {
+        "wall": "Fieldstone Wall",
+        "floor": "Oak Planks",
+        "variant": "stone",
+        "bedroom": "cozy",
+        "kitchen": "stone",
+        "door": "Studded Double Door",
+        "single": "Studded Door",
+        "window": "Stone Frame Window"
+      },
+      "log": {
+        "wall": "Log Wall",
+        "floor": "Pine Planks",
+        "variant": "timber",
+        "bedroom": "cozy",
+        "kitchen": "rustic",
+        "door": "Pine Double Door",
+        "single": "Pine Plank Door",
+        "window": "Two Pane Window"
+      },
+      "harbor": {
+        "wall": "Weathered Plank Wall",
+        "floor": "Grey Weathered Planks",
+        "variant": "harbor",
+        "bedroom": "rustic",
+        "kitchen": "rustic",
+        "door": "Pine Double Door",
+        "single": "Weathered Plank Door",
+        "window": "Four Pane Window"
+      }
+    },
+    "rooms": [
+      {
+        "id": "tavern"
+      },
+      {
+        "id": "kitchen"
+      },
+      {
+        "id": "dungeon-storage"
+      },
+      {
+        "id": "bedroom"
+      },
+      {
+        "id": "gambling-den"
+      },
+      {
+        "id": "wine-cellar"
+      },
+      {
+        "id": "brewery"
+      },
+      {
+        "id": "stable"
+      },
+      {
+        "id": "cottage"
+      },
+      {
+        "id": "bakery"
+      },
+      {
+        "id": "general-store"
+      },
+      {
+        "id": "tailor"
+      }
+    ],
+    "props": [
+      "Essentials/Barrel",
+      "Essentials/Crate",
+      "Town/Hay Pile",
+      "Town/Wheelbarrow",
+      "Camp and Travel/Firewood Bundle",
+      "Storage and Kitchen/Sack Pile",
+      "Town/Hitching Post",
+      "Town/Signpost",
+      "Town/Street Lamp",
+      "Town/Covered Wagon",
+      "Town/Cart",
+      "Essentials/Well",
+      "Farm and Harbor/Horse",
+      "Dungeon/Trapdoor",
+      "Town/Ladder",
+      "Town/Laundry Line",
+      "Essentials/Bench"
+    ],
+    "sizes": {
+      "small": {
+        "hall": [12, 9],
+        "wing": 6,
+        "beds": 0,
+        "side": 0
+      },
+      "medium": {
+        "hall": [14, 10],
+        "wing": 7,
+        "beds": 3,
+        "side": 0
+      },
+      "large": {
+        "hall": [16, 11],
+        "wing": 8,
+        "beds": 4,
+        "side": 8
+      },
+      "huge": {
+        "hall": [20, 13],
+        "wing": 9,
+        "beds": 5,
+        "side": 9
+      }
+    },
+    "things": {
+      "yard": "Packed Earth",
+      "street": "Cobblestone",
+      "trapdoor": "Dungeon/Trapdoor",
+      "bench": "Essentials/Bench",
+      "sign": "Town/Signpost",
+      "hitchingPost": "Town/Hitching Post",
+      "well": "Essentials/Well",
+      "wagon": "Town/Covered Wagon",
+      "cart": "Town/Cart",
+      "lamp": "Town/Street Lamp",
+      "cellarGround": "Shadow Ground",
+      "cellarFloor": "Rough Stone",
+      "arch": "Stone Arch",
+      "cellarWall": "Fieldstone Wall",
+      "ladder": "Town/Ladder"
+    }
+  }
+}

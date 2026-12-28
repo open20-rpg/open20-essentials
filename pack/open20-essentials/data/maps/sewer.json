@@ -1,0 +1,507 @@
+{
+  "format": 1,
+  "id": "sewer",
+  "engine": "sewer",
+  "order": 3,
+  "name": {
+    "en": "Sewers",
+    "es": "Alcantarillas"
+  },
+  "uses": ["base"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "clean",
+          "name": {
+            "en": "Common",
+            "es": "Común"
+          }
+        },
+        {
+          "id": "toxic",
+          "name": {
+            "en": "Toxic",
+            "es": "Tóxica"
+          }
+        },
+        {
+          "id": "flooded",
+          "name": {
+            "en": "Flooded",
+            "es": "Inundada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "rooms",
+      "name": {
+        "en": "Rooms",
+        "es": "Salas"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunas"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchas"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": {
+        "en": "Furniture",
+        "es": "Mobiliario"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "full",
+          "name": {
+            "en": "Full",
+            "es": "Completo"
+          }
+        },
+        {
+          "id": "sparse",
+          "name": {
+            "en": "Sparse",
+            "es": "Poco"
+          },
+          "weight": 0
+        },
+        {
+          "id": "empty",
+          "name": {
+            "en": "Empty",
+            "es": "Vacío"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": {
+        "en": "Lighting",
+        "es": "Iluminación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "torchlit",
+          "name": {
+            "en": "Torchlight",
+            "es": "Antorchas"
+          }
+        },
+        {
+          "id": "bright",
+          "name": {
+            "en": "Fully lit",
+            "es": "Todo iluminado"
+          },
+          "weight": 0
+        },
+        {
+          "id": "dark",
+          "name": {
+            "en": "Darkness",
+            "es": "Oscuridad"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "clean": {
+        "wall": "Brown Brick Wall",
+        "walk": "Grey Brick Floor",
+        "roomFloor": "Rough Stone",
+        "water": {
+          "deep": "#2c5f66",
+          "shallow": "#6b9c97"
+        },
+        "rock": {
+          "far": "Dark Soil",
+          "mid": "Dirt",
+          "near": "Rubble Ground"
+        },
+        "rubble": ["Variants/Rock Cluster", "Cave and Ruins/Rock Formation", "Cave and Ruins/Rubble Medium"],
+        "channel": 2,
+        "light": "#ffb767",
+        "lamp": "Cave and Ruins/Wall Torch",
+        "litter": [
+          "Farm and Harbor/Rat",
+          "Dungeon/Broken Barrel",
+          "Cave and Ruins/Rubble Small",
+          "Magic and Alchemy/Bones",
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Debris Puddle",
+          "Essentials/Crate",
+          "Nature/Brown Mushrooms",
+          "Cave and Ruins/Wood Debris"
+        ],
+        "drift": ["Essentials/Barrel", "Cave and Ruins/Wood Debris"],
+        "rooms": [
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cellar"
+              }
+            ],
+            "weight": 1.5
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "cellar"
+              },
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "nature",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "green",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ],
+            "weight": 0.6
+          }
+        ]
+      },
+      "toxic": {
+        "wall": "Mossy Stone Wall",
+        "walk": "Grey Flagstones",
+        "roomFloor": "Rough Stone",
+        "water": {
+          "deep": "#7f7d12",
+          "shallow": "#cfd648"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Dark Soil",
+          "near": "Peat"
+        },
+        "rubble": ["Variants/Rock Cluster", "Cave and Ruins/Rock Formation", "Cave and Ruins/Rubble Medium"],
+        "channel": 2,
+        "light": "#e6d98a",
+        "lamp": "Cave and Ruins/Wall Torch",
+        "litter": [
+          "Farm and Harbor/Rat",
+          "Dungeon/Broken Barrel",
+          "Cave and Ruins/Rubble Small",
+          "Magic and Alchemy/Bones",
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Debris Puddle",
+          "Essentials/Crate",
+          "Nature/Brown Mushrooms",
+          "Cave and Ruins/Wood Debris",
+          "Dungeon/Slime Puddle",
+          "Dungeon/Slime Puddle",
+          "Cave and Ruins/Glowing Moss"
+        ],
+        "drift": ["Dungeon/Broken Barrel", "Cave and Ruins/Wood Debris"],
+        "rooms": [
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cellar"
+              }
+            ],
+            "weight": 1.5
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "cellar"
+              },
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "nature",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "green",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ],
+            "weight": 0.6
+          }
+        ]
+      },
+      "flooded": {
+        "wall": "Dark Stone Wall",
+        "walk": "Mossy Flagstones",
+        "roomFloor": "Rough Stone",
+        "water": {
+          "deep": "#28504d",
+          "shallow": "#5f8a76"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Granite Ground",
+          "near": "Wet Mud"
+        },
+        "rubble": ["Variants/Rock Cluster", "Cave and Ruins/Rock Formation", "Cave and Ruins/Rubble Medium"],
+        "channel": 4,
+        "light": "#ffc27d",
+        "lamp": "Cave and Ruins/Wall Torch",
+        "litter": [
+          "Farm and Harbor/Rat",
+          "Dungeon/Broken Barrel",
+          "Cave and Ruins/Rubble Small",
+          "Magic and Alchemy/Bones",
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Debris Puddle",
+          "Essentials/Crate",
+          "Nature/Brown Mushrooms",
+          "Cave and Ruins/Wood Debris",
+          "Nature/Puddle",
+          "Variants/Marsh Reeds"
+        ],
+        "drift": ["Essentials/Barrel", "Essentials/Crate", "Farm and Harbor/Small Boat", "Nature/Fallen Log"],
+        "rooms": [
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cellar"
+              }
+            ],
+            "weight": 1.5
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "cellar"
+              },
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "nature",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "green",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ],
+            "weight": 0.6
+          }
+        ]
+      }
+    },
+    "sizes": {
+      "small": {
+        "w": 28,
+        "h": 21,
+        "across": 1,
+        "down": 1
+      },
+      "medium": {
+        "w": 38,
+        "h": 28,
+        "across": 1,
+        "down": 1
+      },
+      "large": {
+        "w": 52,
+        "h": 38,
+        "across": 2,
+        "down": 2
+      },
+      "huge": {
+        "w": 70,
+        "h": 50,
+        "across": 2,
+        "down": 3
+      }
+    },
+    "things": {
+      "gate": "Single Iron Gate",
+      "planks": "Oak Planks",
+      "slabs": "Limestone Slabs",
+      "weatheredPlanks": "Grey Weathered Planks"
+    }
+  }
+}

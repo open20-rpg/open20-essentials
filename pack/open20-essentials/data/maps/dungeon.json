@@ -1,0 +1,2214 @@
+{
+  "format": 1,
+  "id": "dungeon",
+  "engine": "dungeon",
+  "order": 1,
+  "name": {
+    "en": "Dungeon",
+    "es": "Mazmorra"
+  },
+  "uses": ["base"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "classic",
+          "name": {
+            "en": "Classic",
+            "es": "Clásica"
+          }
+        },
+        {
+          "id": "tomb",
+          "name": {
+            "en": "Tomb",
+            "es": "Tumba"
+          }
+        },
+        {
+          "id": "ruins",
+          "name": {
+            "en": "Ruins",
+            "es": "Ruinas"
+          }
+        },
+        {
+          "id": "prison",
+          "name": {
+            "en": "Prison",
+            "es": "Prisión"
+          }
+        },
+        {
+          "id": "temple",
+          "name": {
+            "en": "Temple",
+            "es": "Templo"
+          }
+        },
+        {
+          "id": "dwarven",
+          "name": {
+            "en": "Dwarven",
+            "es": "Enana"
+          }
+        },
+        {
+          "id": "arcane",
+          "name": {
+            "en": "Arcane",
+            "es": "Arcana"
+          }
+        },
+        {
+          "id": "infernal",
+          "name": {
+            "en": "Infernal",
+            "es": "Infernal"
+          }
+        },
+        {
+          "id": "frozen",
+          "name": {
+            "en": "Frozen",
+            "es": "Helada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "name": {
+        "en": "Layout",
+        "es": "Distribución"
+      },
+      "values": [
+        {
+          "id": "scattered",
+          "name": {
+            "en": "Scattered",
+            "es": "Dispersa"
+          }
+        },
+        {
+          "id": "cross",
+          "name": {
+            "en": "Cross",
+            "es": "En cruz"
+          }
+        },
+        {
+          "id": "clustered",
+          "name": {
+            "en": "Clustered",
+            "es": "Agrupada"
+          }
+        },
+        {
+          "id": "linear",
+          "name": {
+            "en": "Linear",
+            "es": "Lineal"
+          }
+        },
+        {
+          "id": "branching",
+          "name": {
+            "en": "Branching",
+            "es": "Ramificada"
+          }
+        },
+        {
+          "id": "continuous",
+          "name": {
+            "en": "Joined rooms",
+            "es": "Salas pegadas"
+          }
+        },
+        {
+          "id": "deadEnds",
+          "name": {
+            "en": "With dead ends",
+            "es": "Con callejones sin salida"
+          }
+        },
+        {
+          "id": "ring",
+          "name": {
+            "en": "Ring",
+            "es": "En anillo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "en": "Stairs",
+        "es": "Escaleras"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          }
+        },
+        {
+          "id": "one",
+          "name": {
+            "en": "One",
+            "es": "Una"
+          },
+          "weight": 2
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Several",
+            "es": "Varias"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "name": {
+        "en": "Loops",
+        "es": "Caminos alternativos"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguno"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunos"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchos"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "name": {
+        "en": "Room shapes",
+        "es": "Forma de las salas"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "mixed",
+          "name": {
+            "en": "Mixed",
+            "es": "Variadas"
+          }
+        },
+        {
+          "id": "square",
+          "name": {
+            "en": "Rectangular",
+            "es": "Rectangulares"
+          },
+          "weight": 0
+        },
+        {
+          "id": "varied",
+          "name": {
+            "en": "Very varied",
+            "es": "Muy variadas"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": {
+        "en": "Furniture",
+        "es": "Mobiliario"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "full",
+          "name": {
+            "en": "Full",
+            "es": "Completo"
+          }
+        },
+        {
+          "id": "sparse",
+          "name": {
+            "en": "Sparse",
+            "es": "Poco"
+          },
+          "weight": 0
+        },
+        {
+          "id": "empty",
+          "name": {
+            "en": "Empty",
+            "es": "Vacío"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": {
+        "en": "Lighting",
+        "es": "Iluminación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "torchlit",
+          "name": {
+            "en": "Torchlight",
+            "es": "Antorchas"
+          }
+        },
+        {
+          "id": "bright",
+          "name": {
+            "en": "Fully lit",
+            "es": "Todo iluminado"
+          },
+          "weight": 0
+        },
+        {
+          "id": "dark",
+          "name": {
+            "en": "Darkness",
+            "es": "Oscuridad"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "sizes": {
+      "small": {
+        "rooms": [3, 4],
+        "w": 26,
+        "h": 20
+      },
+      "medium": {
+        "rooms": [4, 6],
+        "w": 36,
+        "h": 27
+      },
+      "large": {
+        "rooms": [8, 10],
+        "w": 52,
+        "h": 38
+      },
+      "huge": {
+        "rooms": [13, 16],
+        "w": 68,
+        "h": 50
+      }
+    },
+    "themes": {
+      "classic": {
+        "wall": "Grey Stone Wall",
+        "floor": "Dungeon Stone",
+        "fineFloor": "Grey Flagstones",
+        "hallFloor": "Rough Stone",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Banded Door", "Studded Door", "Dark Wooden Door"],
+          "double": ["Studded Double Door", "Oak Double Door"],
+          "arch": "Stone Arch",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Secret Door"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Granite Ground",
+          "near": "Rocky Ground"
+        },
+        "ambient": "#8f8c99",
+        "torch": {
+          "item": "Cave and Ruins/Wall Torch",
+          "color": "#ffb060"
+        },
+        "litter": [
+          "Cave and Ruins/Rubble Small",
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Cracked Tiles",
+          "Magic and Alchemy/Bones",
+          "Cave and Ruins/Broken Pottery",
+          "Shading and Foliage/Ground Cracks 2",
+          "Cave and Ruins/Debris Puddle",
+          "Essentials/Crate",
+          "Essentials/Barrel"
+        ],
+        "rubble": [
+          "Cave and Ruins/Large Rock Formation",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Variants/Rock Cluster"
+        ],
+        "finds": [
+          "Dungeon/Skeleton",
+          "Essentials/Chest",
+          "Tavern and Treasure/Iron-bound Chest",
+          "Dungeon/Pit Trap",
+          "Cave and Ruins/Large Collapsed Wall",
+          "Stone and Fountains/Statue"
+        ],
+        "entrance": [
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "red",
+                "roof": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "barracks",
+            "props": [
+              {
+                "variant": "red",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "red"
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "cellar"
+              },
+              {
+                "variant": "store"
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "castle-kitchen",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "green"
+              },
+              {
+                "variant": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "wine-cellar",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "vault"
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "war-room",
+            "props": [
+              {
+                "variant": "red",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "library",
+            "props": [
+              {
+                "variant": "dark",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "blood",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cellar"
+              }
+            ]
+          },
+          {
+            "id": "monster-cages",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "oubliette",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "collapsed-hall",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "cult-quarters",
+            "props": [
+              {
+                "variant": "crimson"
+              },
+              {
+                "variant": "violet"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "royal"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "throne-room",
+            "props": [
+              {
+                "variant": "red",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "violet"
+              },
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "arena",
+            "props": [
+              {
+                "variant": "beast"
+              }
+            ],
+            "weight": 0.6
+          },
+          {
+            "id": "summoning-room",
+            "props": [
+              {
+                "variant": "infernal"
+              },
+              {
+                "variant": "void"
+              }
+            ]
+          },
+          {
+            "id": "vampire-crypt",
+            "props": [
+              {
+                "variant": "crimson"
+              }
+            ]
+          }
+        ]
+      },
+      "tomb": {
+        "wall": "Dark Ashlar Wall",
+        "floor": "Granite Slabs",
+        "fineFloor": "Slate Slabs",
+        "hallFloor": "Granite Slabs",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Pivot Stone Door", "Bronze Rivet Door"],
+          "double": ["Bronze Double Door", "Temple Double Door"],
+          "arch": "Pointed Stone Arch",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Dark Secret Door"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Basalt Ground",
+          "near": "Cave Dirt"
+        },
+        "ambient": "#848598",
+        "torch": {
+          "item": "Stone and Fountains/Stone Brazier",
+          "color": "#ffbe78"
+        },
+        "litter": [
+          "Dungeon/Skull Pile",
+          "Magic and Alchemy/Bones",
+          "Pots and Vases/Broken Pot",
+          "Cave and Ruins/Cracked Tiles",
+          "Shops and Graveyard/Bone Scatter",
+          "Cave and Ruins/Melted Candles",
+          "Storage and Kitchen/Urn",
+          "Shops and Graveyard/Bone Scatter 2"
+        ],
+        "rubble": [
+          "Cave and Ruins/Large Rock Formation",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Variants/Rock Cluster"
+        ],
+        "finds": [
+          "Stone and Fountains/Sarcophagus",
+          "Shops and Graveyard/Open Coffin",
+          "Dungeon/Skeleton",
+          "Stone and Fountains/Statue",
+          "Dungeon/Spike Trap"
+        ],
+        "entrance": [
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "dark",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "noble"
+              }
+            ],
+            "weight": 2
+          },
+          {
+            "id": "ossuary",
+            "props": [
+              {
+                "variant": "old"
+              },
+              {
+                "variant": "sacred"
+              }
+            ],
+            "weight": 1.4
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "blood",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "dark",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "trap-corridor",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "catacombs",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ],
+            "weight": 1.4
+          },
+          {
+            "id": "mausoleum",
+            "props": [
+              {
+                "variant": "granite",
+                "roof": false,
+                "windows": false
+              },
+              {
+                "variant": "forgotten",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "embalming-room",
+            "props": [
+              {
+                "variant": "gloomy"
+              },
+              {
+                "variant": "mortuary"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "dark"
+              },
+              {
+                "variant": "ruined"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              },
+              {
+                "variant": "royal"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "green"
+              },
+              {
+                "variant": "violet"
+              }
+            ]
+          },
+          {
+            "id": "sun-temple",
+            "props": [
+              {
+                "variant": "moon",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "vampire-crypt",
+            "props": [
+              {
+                "variant": "ashen"
+              },
+              {
+                "variant": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "bone-throne",
+            "props": [
+              {
+                "variant": "green"
+              },
+              {
+                "variant": "purple"
+              }
+            ]
+          },
+          {
+            "id": "pharaoh-tomb",
+            "props": [
+              {
+                "variant": "sealed"
+              },
+              {
+                "variant": "cursed"
+              }
+            ],
+            "weight": 0.6
+          }
+        ]
+      },
+      "ruins": {
+        "wall": "Mossy Stone Wall",
+        "floor": "Mossy Flagstones",
+        "fineFloor": "Mossy Flagstones",
+        "hallFloor": "Broken Mossy Flagstones",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Weathered Plank Door", "Broken Door"],
+          "double": ["Wide Stone Arch"],
+          "arch": "Broken Arch",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Secret Door"
+        },
+        "rock": {
+          "far": "Forest Floor",
+          "mid": "Deep Green Grass",
+          "near": "Mossy Stones Ground"
+        },
+        "ambient": "#b9bdb4",
+        "torch": {
+          "item": "Cave and Ruins/Glowing Moss",
+          "color": "#bfe08a"
+        },
+        "litter": [
+          "Cave and Ruins/Overgrown Rubble",
+          "Nature/Fern",
+          "Nature/Grass Tuft",
+          "Cave and Ruins/Rubble Small",
+          "Nature/Brown Mushrooms",
+          "Nature/Dry Leaves",
+          "Cave and Ruins/Root Tangle",
+          "Variants/Clover 2",
+          "Stone and Fountains/Mossy Boulder"
+        ],
+        "rubble": [
+          "Essentials/Bush",
+          "Variants/Dark Bush",
+          "Stone and Fountains/Mossy Boulder",
+          "Nature/Fern",
+          "Variants/Oak Sapling"
+        ],
+        "trees": [
+          "Trees/Oak Tree",
+          "Trees/Forest Tree",
+          "Variants/Oak Tree (Large)",
+          "Trees/Wide Oak",
+          "Variants/Oak Tree (Small)",
+          "Variants/Forest Tree (Large)"
+        ],
+        "finds": [
+          "Cave and Ruins/Large Collapsed Wall",
+          "Stone and Fountains/Broken Pillar",
+          "Dungeon/Skeleton",
+          "Essentials/Chest",
+          "Stone and Fountains/Statue"
+        ],
+        "entrance": [
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "forest",
+                "decay": 1
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "forest"
+              }
+            ],
+            "weight": 1.6
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "moss"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "nature",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "ruin"
+              }
+            ]
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "collapsed-hall",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "oubliette",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "monster-cages",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "portal-chamber",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "nature",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "idol-chamber",
+            "props": [
+              {
+                "variant": "jungle"
+              }
+            ]
+          }
+        ]
+      },
+      "prison": {
+        "wall": "Large Grey Blocks",
+        "floor": "Large Flagstones",
+        "fineFloor": "Grey Flagstones",
+        "hallFloor": "Large Flagstones",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Iron Door", "Cell Door", "Iron Rivet Door"],
+          "double": ["Iron Double Door", "Portcullis"],
+          "arch": "Stone Arch",
+          "wideArch": "Raised Portcullis",
+          "secret": "Secret Door"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Granite Ground",
+          "near": "Gravel"
+        },
+        "ambient": "#8a8d99",
+        "torch": {
+          "item": "Cave and Ruins/Wall Torch",
+          "color": "#ffb060"
+        },
+        "litter": [
+          "Dungeon/Straw Pile",
+          "Dungeon/Ball and Chain",
+          "Dungeon/Prisoner Bucket",
+          "Dungeon/Blood Stain",
+          "Cave and Ruins/Rubble Small",
+          "Farm and Harbor/Rat",
+          "Dungeon/Floor Grate",
+          "Cave and Ruins/Cracked Tiles"
+        ],
+        "rubble": [
+          "Cave and Ruins/Large Rock Formation",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Variants/Rock Cluster"
+        ],
+        "finds": ["Dungeon/Skeleton", "Dungeon/Hanging Cage", "Dungeon/Prison Cot", "Dungeon/Pit Trap"],
+        "entrance": [
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "blue",
+                "roof": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "prison",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ],
+            "weight": 2.4
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "blue",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "barracks",
+            "props": [
+              {
+                "variant": "blue",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "store"
+              }
+            ]
+          },
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "castle-kitchen",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "oubliette",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "dark"
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "monster-cages",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "dark"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "arena",
+            "props": [
+              {
+                "variant": "blood"
+              }
+            ]
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          }
+        ]
+      },
+      "temple": {
+        "wall": "Sandstone Ashlar Wall",
+        "floor": "Sandstone Flagstones",
+        "fineFloor": "Sandstone Blocks",
+        "hallFloor": "Sandstone Flagstones",
+        "stairs": "Sandstone Blocks",
+        "doors": {
+          "single": ["Temple Gold Door", "Pivot Stone Door"],
+          "double": ["Temple Double Door", "Gilded Spear Gate"],
+          "arch": "Sandstone Arch",
+          "wideArch": "Wide Brick Arch",
+          "secret": "Sandstone Secret Door"
+        },
+        "rock": {
+          "far": "Desert Dunes",
+          "mid": "Sand",
+          "near": "Sandstone Ground"
+        },
+        "ambient": "#b3a593",
+        "torch": {
+          "item": "Stone and Fountains/Stone Brazier",
+          "color": "#ffc070"
+        },
+        "litter": [
+          "Pots and Vases/Broken Pot",
+          "Storage and Kitchen/Amphora",
+          "Storage and Kitchen/Urn",
+          "Variants/Sandstone Cluster",
+          "Cave and Ruins/Cracked Tiles",
+          "Shops and Graveyard/Bone Scatter",
+          "Temple/Offering Bowl"
+        ],
+        "rubble": ["Variants/Sandstone Boulder", "Variants/Sandstone Cluster", "Variants/Flat Sandstone"],
+        "finds": [
+          "Stone and Fountains/Sarcophagus",
+          "Temple/Goddess Statue",
+          "Dungeon/Spike Trap",
+          "Tavern and Treasure/Ornate Chest"
+        ],
+        "entrance": [
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "light",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "noble"
+              }
+            ]
+          },
+          {
+            "id": "scriptorium",
+            "props": [
+              {
+                "variant": "monastic",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "gold"
+              }
+            ],
+            "weight": 1.4
+          },
+          {
+            "id": "infirmary",
+            "props": [
+              {
+                "variant": "temple",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "light",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "ossuary",
+            "props": [
+              {
+                "variant": "sacred"
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "cellar"
+              }
+            ]
+          },
+          {
+            "id": "bathroom",
+            "props": [
+              {
+                "variant": "marble"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "reliquary-hall",
+            "props": [
+              {
+                "variant": "gold",
+                "roof": false,
+                "windows": false
+              },
+              {
+                "variant": "monastic",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "mausoleum",
+            "props": [
+              {
+                "variant": "marble",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "royal"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "sun-temple",
+            "props": [
+              {
+                "variant": "sun",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "idol-chamber",
+            "props": [
+              {
+                "variant": "desert"
+              }
+            ]
+          },
+          {
+            "id": "fire-temple",
+            "props": [
+              {
+                "variant": "sand",
+                "roof": false
+              }
+            ]
+          }
+        ]
+      },
+      "dwarven": {
+        "wall": "Basalt Wall",
+        "floor": "Basalt Ashlar",
+        "fineFloor": "Granite Ashlar",
+        "hallFloor": "Basalt Ashlar",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Dwarven Stone Door", "Bronze Rivet Door"],
+          "double": ["Dwarven Double Door", "Bronze Double Door"],
+          "arch": "Dark Stone Arch",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Dark Secret Door"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Basalt Ground",
+          "near": "Slate Shards"
+        },
+        "ambient": "#aaa4a8",
+        "torch": {
+          "item": "Cave and Ruins/Square Brazier",
+          "color": "#ffa850"
+        },
+        "litter": [
+          "Storage and Kitchen/Keg",
+          "Cave and Ruins/Iron Ore Pile",
+          "Cave and Ruins/Gold Ore Pile",
+          "Workshop/Ingots",
+          "Cave and Ruins/Rubble Small",
+          "Essentials/Barrel",
+          "Workshop/Pickaxe"
+        ],
+        "rubble": ["Variants/Basalt Boulder", "Variants/Basalt Cluster", "Variants/Slate Cluster"],
+        "finds": [
+          "Cave and Ruins/Minecart with Gold",
+          "Stone and Fountains/Statue",
+          "Essentials/Chest",
+          "Cave and Ruins/Large Collapsed Wall"
+        ],
+        "entrance": [
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "red",
+                "roof": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "smithy",
+            "props": [
+              {
+                "variant": "dwarven",
+                "roof": false
+              }
+            ],
+            "weight": 1.5
+          },
+          {
+            "id": "brewery",
+            "props": [
+              {
+                "variant": "dwarven",
+                "roof": false
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "barracks",
+            "props": [
+              {
+                "variant": "red",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "red"
+              }
+            ]
+          },
+          {
+            "id": "banquet-hall",
+            "props": [
+              {
+                "variant": "red",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "golem-workshop",
+            "props": [
+              {
+                "variant": "steel"
+              },
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "store"
+              }
+            ]
+          },
+          {
+            "id": "castle-kitchen",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "noble"
+              }
+            ]
+          },
+          {
+            "id": "ancient-forge",
+            "props": [
+              {
+                "variant": "basalt"
+              },
+              {
+                "variant": "bronze"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "dwarven"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "throne-room",
+            "props": [
+              {
+                "variant": "red",
+                "windows": false
+              }
+            ]
+          }
+        ]
+      },
+      "arcane": {
+        "wall": "Blue Stone Wall",
+        "floor": "Blue-Grey Flagstones",
+        "fineFloor": "Slate Slabs",
+        "hallFloor": "Blue-Grey Flagstones",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Ebony Panel Door", "Blue Painted Door"],
+          "double": ["Ebony Double Door", "Blue Double Door"],
+          "arch": "Blue Magic Doorway",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Bookshelf Secret Door"
+        },
+        "rock": {
+          "far": "Shadow Ground",
+          "mid": "Obsidian Field",
+          "near": "Slate Shards"
+        },
+        "ambient": "#8c8fa8",
+        "torch": {
+          "item": "Cave and Ruins/Blue Orb Lamp",
+          "color": "#8fc4ff"
+        },
+        "litter": [
+          "Magic and Alchemy/Blue Crystals",
+          "Tavern and Treasure/Book Pile",
+          "Magic and Alchemy/Scroll Pile",
+          "Cave and Ruins/Broken Pottery",
+          "Tavern and Treasure/Scattered Books",
+          "Magic and Alchemy/Candle Cluster"
+        ],
+        "rubble": [
+          "Cave and Ruins/Blue Crystal Formation",
+          "Variants/Slate Cluster",
+          "Cave and Ruins/Large Rock Formation",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Variants/Rock Cluster"
+        ],
+        "finds": [
+          "Magic and Alchemy/Teleport Circle",
+          "Magic and Alchemy/Orb on Pedestal",
+          "Stone and Fountains/Statue",
+          "Tavern and Treasure/Mimic"
+        ],
+        "entrance": [
+          {
+            "id": "study",
+            "props": [
+              {
+                "variant": "scholar",
+                "windows": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "wizard-lab",
+            "props": [
+              {
+                "variant": "blue",
+                "round": false
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "library",
+            "props": [
+              {
+                "variant": "dark",
+                "windows": false
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "golem-workshop",
+            "props": [
+              {
+                "variant": "arcane"
+              }
+            ]
+          },
+          {
+            "id": "scriptorium",
+            "props": [
+              {
+                "variant": "royal",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "classroom",
+            "props": [
+              {
+                "variant": "magic",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "study",
+            "props": [
+              {
+                "variant": "scholar",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "observatory",
+            "props": [
+              {
+                "variant": "night",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "void",
+                "round": false
+              }
+            ]
+          },
+          {
+            "id": "rune-vault",
+            "props": [
+              {
+                "variant": "blue"
+              },
+              {
+                "variant": "violet"
+              }
+            ]
+          },
+          {
+            "id": "summoning-room",
+            "props": [
+              {
+                "variant": "void"
+              },
+              {
+                "variant": "spirit"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "portal-chamber",
+            "props": [
+              {
+                "variant": "blue"
+              },
+              {
+                "variant": "purple"
+              }
+            ]
+          }
+        ]
+      },
+      "infernal": {
+        "wall": "Obsidian Wall",
+        "floor": "Basalt Ashlar",
+        "fineFloor": "Basalt Ashlar",
+        "hallFloor": "Basalt Ashlar",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Iron Rivet Door", "Ebony Plank Door"],
+          "double": ["Dark Portcullis", "Ebony Double Door"],
+          "arch": "Fire Magic Doorway",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Dark Secret Door"
+        },
+        "rock": {
+          "far": "Obsidian Field",
+          "mid": "Cooled Lava",
+          "near": "Volcanic Ash"
+        },
+        "ambient": "#b8a0a0",
+        "torch": {
+          "item": "Cave and Ruins/Brazier",
+          "color": "#ff8a4a"
+        },
+        "litter": [
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Ash Pile",
+          "Cave and Ruins/Scorch Mark",
+          "Dungeon/Blood Stain",
+          "Magic and Alchemy/Bones",
+          "Dungeon/Floor Chains"
+        ],
+        "rubble": ["Variants/Basalt Boulder", "Variants/Jagged Basalt", "Variants/Basalt Cluster"],
+        "finds": [
+          "Magic and Alchemy/Chalk Pentagram",
+          "Dungeon/Hanging Cage",
+          "Stone and Fountains/Sacrificial Altar",
+          "Shops and Graveyard/Giant Ribcage"
+        ],
+        "entrance": [
+          {
+            "id": "ossuary",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "blood",
+                "round": false
+              }
+            ],
+            "weight": 1.4
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ],
+            "weight": 1.3
+          },
+          {
+            "id": "ossuary",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "prison",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "dark",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "red"
+              }
+            ]
+          },
+          {
+            "id": "cult-quarters",
+            "props": [
+              {
+                "variant": "crimson"
+              }
+            ]
+          },
+          {
+            "id": "monster-cages",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "cursed"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "blood"
+              }
+            ]
+          },
+          {
+            "id": "arena",
+            "props": [
+              {
+                "variant": "blood"
+              }
+            ]
+          },
+          {
+            "id": "fire-temple",
+            "props": [
+              {
+                "variant": "basalt",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "summoning-room",
+            "props": [
+              {
+                "variant": "infernal"
+              }
+            ]
+          },
+          {
+            "id": "bone-throne",
+            "props": [
+              {
+                "variant": "red"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen": {
+        "wall": "Blue Ice Wall",
+        "floor": "Ice Floor",
+        "fineFloor": "Granite Slabs",
+        "hallFloor": "Ice Floor",
+        "stairs": "Limestone Slabs",
+        "doors": {
+          "single": ["Weathered Plank Door", "Iron Door"],
+          "double": ["Iron Double Door", "Studded Double Door"],
+          "arch": "Stone Arch",
+          "wideArch": "Wide Stone Arch",
+          "secret": "Secret Door"
+        },
+        "rock": {
+          "far": "Snow",
+          "mid": "Icy Snow",
+          "near": "Frost"
+        },
+        "trees": ["Variants/Snowy Pine", "Variants/Snowy Pine", "Variants/Blue Spruce", "Trees/Dead Tree"],
+        "ambient": "#8f9bb8",
+        "torch": {
+          "item": "Cave and Ruins/Blue Fire Brazier Iron",
+          "color": "#9fd0ff"
+        },
+        "litter": [
+          "Cave and Ruins/White Crystal Formation",
+          "Dungeon/Skeleton",
+          "Cave and Ruins/Rubble Small",
+          "Magic and Alchemy/Bones",
+          "Essentials/Crate",
+          "Magic and Alchemy/Blue Crystals"
+        ],
+        "rubble": [
+          "Cave and Ruins/White Crystal Formation",
+          "Cave and Ruins/Blue Crystal Formation",
+          "Variants/Rock (Pale)"
+        ],
+        "finds": ["Dungeon/Skeleton", "Essentials/Chest", "Stone and Fountains/Statue"],
+        "entrance": [
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "blue",
+                "roof": false
+              }
+            ]
+          }
+        ],
+        "common": [
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "noble"
+              }
+            ],
+            "weight": 1.4
+          },
+          {
+            "id": "dungeon-storage",
+            "props": [
+              {
+                "variant": "ruined"
+              },
+              {
+                "variant": "store"
+              }
+            ]
+          },
+          {
+            "id": "barracks",
+            "props": [
+              {
+                "variant": "blue",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "armory",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "light",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "alchemy-lab",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "prison",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "banquet-hall",
+            "props": [
+              {
+                "variant": "blue",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "rune-vault",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "statue-gallery",
+            "props": [
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "collapsed-hall",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          }
+        ],
+        "treasure": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "royal"
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "id": "throne-room",
+            "props": [
+              {
+                "variant": "blue",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "violet"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

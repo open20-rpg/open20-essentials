@@ -1,0 +1,358 @@
+{
+  "format": 1,
+  "id": "islands",
+  "engine": "islands",
+  "order": 20,
+  "name": {
+    "en": "Floating islands",
+    "es": "Islas flotantes"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "astral",
+          "name": {
+            "en": "Astral",
+            "es": "Astral"
+          }
+        },
+        {
+          "id": "verdant",
+          "name": {
+            "en": "Forest",
+            "es": "Bosque"
+          }
+        },
+        {
+          "id": "ember",
+          "name": {
+            "en": "Fire",
+            "es": "Fuego"
+          }
+        },
+        {
+          "id": "frozen",
+          "name": {
+            "en": "Frozen",
+            "es": "Helada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "name": {
+        "en": "Bridges",
+        "es": "Puentes"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "some",
+          "name": {
+            "en": "Just enough",
+            "es": "Los justos"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchos"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "astral": {
+        "biome": {
+          "from": "fey",
+          "ground": "Crystal Ground",
+          "patches": [
+            ["Blue-Green Grass", 6, 0.5, 0.85],
+            ["Amethyst Bed", 4, 0.2, 0.7]
+          ],
+          "woods": 0.3,
+          "crag": "#8d88b0"
+        },
+        "void": "Shadow Ground",
+        "haze": "Amethyst Bed",
+        "drift": ["Magic and Alchemy/Purple Crystals", "Magic and Alchemy/Blue Crystals"],
+        "glow": "#a68cff",
+        "bridge": "Rope Bridge",
+        "places": [
+          {
+            "id": "portal-chamber",
+            "props": [
+              {
+                "variant": "purple"
+              },
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "observatory"
+          },
+          {
+            "id": "scrying-pool"
+          },
+          {
+            "id": "wizard-lab",
+            "props": [
+              {
+                "variant": "violet"
+              }
+            ]
+          },
+          {
+            "id": "stone-circle",
+            "props": [
+              {
+                "variant": "fey",
+                "trees": false
+              }
+            ]
+          },
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "forest"
+              }
+            ]
+          }
+        ],
+        "ambient": "#b3aedb"
+      },
+      "verdant": {
+        "biome": {
+          "from": "forest"
+        },
+        "void": "Shadow Ground",
+        "haze": "Slate Shards",
+        "drift": ["Essentials/Rock", "Variants/Boulder (Small)"],
+        "glow": "#9fe0b0",
+        "bridge": "Old Rope Bridge",
+        "places": [
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "forest"
+              }
+            ]
+          },
+          {
+            "id": "forest-shrine",
+            "props": [
+              {
+                "variant": "green",
+                "trees": 0
+              }
+            ]
+          },
+          {
+            "id": "cottage",
+            "props": [
+              {
+                "variant": "log",
+                "roof": false
+              }
+            ]
+          },
+          {
+            "id": "stone-circle",
+            "props": [
+              {
+                "variant": "druid",
+                "trees": false
+              }
+            ]
+          },
+          {
+            "id": "clearing",
+            "props": [
+              {
+                "variant": "summer",
+                "density": 25
+              }
+            ]
+          },
+          {
+            "id": "meditation-garden"
+          }
+        ],
+        "ambient": "#f2f0ff"
+      },
+      "ember": {
+        "biome": {
+          "from": "volcanic"
+        },
+        "void": "Glowing Lava Crust",
+        "haze": "Lava Crust",
+        "drift": ["Cave and Ruins/Red Crystal Formation", "Essentials/Rock"],
+        "glow": "#ff7a35",
+        "bridge": "Plank Bridge",
+        "places": [
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "blood",
+                "cultists": 4
+              }
+            ]
+          },
+          {
+            "id": "fire-temple"
+          },
+          {
+            "id": "ancient-forge"
+          },
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "desert"
+              }
+            ]
+          },
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "blood"
+              }
+            ]
+          },
+          {
+            "id": "battlefield"
+          }
+        ],
+        "ambient": "#e6b8a0"
+      },
+      "frozen": {
+        "biome": {
+          "from": "snow"
+        },
+        "void": "Shadow Ground",
+        "haze": "Slate Shards",
+        "drift": ["Magic and Alchemy/Blue Crystals", "Essentials/Rock"],
+        "glow": "#9fd4ff",
+        "bridge": "Rope Bridge",
+        "places": [
+          {
+            "id": "stone-circle",
+            "props": [
+              {
+                "variant": "snow",
+                "trees": false
+              }
+            ]
+          },
+          {
+            "id": "ruins",
+            "props": [
+              {
+                "variant": "snow"
+              }
+            ]
+          },
+          {
+            "id": "snow-camp"
+          },
+          {
+            "id": "observatory",
+            "props": [
+              {
+                "variant": "night"
+              }
+            ]
+          },
+          {
+            "id": "igloo"
+          },
+          {
+            "id": "forest-shrine",
+            "props": [
+              {
+                "variant": "snow",
+                "trees": 0
+              }
+            ]
+          }
+        ],
+        "ambient": "#cfdcf5"
+      }
+    },
+    "sizes": {
+      "small": {
+        "w": 30,
+        "h": 22
+      },
+      "medium": {
+        "w": 42,
+        "h": 30
+      },
+      "large": {
+        "w": 56,
+        "h": 40
+      },
+      "huge": {
+        "w": 72,
+        "h": 52
+      }
+    }
+  }
+}

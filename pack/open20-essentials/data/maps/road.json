@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "road",
+  "engine": "road",
+  "order": 8,
+  "name": {
+    "en": "Road",
+    "es": "Camino"
+  },
+  "uses": ["base", "land", "wilds"],
+  "options": [
+    {
+      "id": "biome",
+      "name": {
+        "en": "Biome",
+        "es": "Bioma"
+      },
+      "values": [
+        {
+          "id": "forest",
+          "name": {
+            "en": "Forest",
+            "es": "Bosque"
+          }
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn forest",
+            "es": "Bosque en otoño"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        },
+        {
+          "id": "plains",
+          "name": {
+            "en": "Plains",
+            "es": "Pradera"
+          }
+        },
+        {
+          "id": "desert",
+          "name": {
+            "en": "Desert",
+            "es": "Desierto"
+          }
+        },
+        {
+          "id": "swamp",
+          "name": {
+            "en": "Swamp",
+            "es": "Pantano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "name": {
+        "en": "What's there",
+        "es": "Qué hay"
+      },
+      "values": [
+        {
+          "id": "ambush",
+          "name": {
+            "en": "Ambush",
+            "es": "Emboscada"
+          }
+        },
+        {
+          "id": "camp",
+          "name": {
+            "en": "Camp",
+            "es": "Campamento"
+          }
+        },
+        {
+          "id": "crossroads",
+          "name": {
+            "en": "Crossroads",
+            "es": "Cruce"
+          }
+        },
+        {
+          "id": "bridge",
+          "name": {
+            "en": "Bridge",
+            "es": "Puente"
+          }
+        },
+        {
+          "id": "shrine",
+          "name": {
+            "en": "Shrine",
+            "es": "Santuario"
+          }
+        },
+        {
+          "id": "tavern",
+          "name": {
+            "en": "Inn",
+            "es": "Posada"
+          }
+        },
+        {
+          "id": "ruins",
+          "name": {
+            "en": "Ruins",
+            "es": "Ruinas"
+          }
+        },
+        {
+          "id": "none",
+          "name": {
+            "en": "Nothing",
+            "es": "Nada"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "name": {
+        "en": "Vegetation",
+        "es": "Vegetación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "normal",
+          "name": {
+            "en": "Normal",
+            "es": "Normal"
+          }
+        },
+        {
+          "id": "open",
+          "name": {
+            "en": "Open",
+            "es": "Poca"
+          },
+          "weight": 0
+        },
+        {
+          "id": "thick",
+          "name": {
+            "en": "Thick",
+            "es": "Mucha"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {}
+}

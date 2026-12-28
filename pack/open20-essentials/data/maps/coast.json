@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "coast",
+  "engine": "coast",
+  "order": 10,
+  "name": {
+    "en": "Coast",
+    "es": "Costa"
+  },
+  "uses": ["base", "land", "shores"],
+  "options": [
+    {
+      "id": "biome",
+      "name": {
+        "en": "Biome",
+        "es": "Bioma"
+      },
+      "values": [
+        {
+          "id": "temperate",
+          "name": {
+            "en": "Temperate",
+            "es": "Templado"
+          }
+        },
+        {
+          "id": "tropical",
+          "name": {
+            "en": "Tropical",
+            "es": "Tropical"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "name": {
+        "en": "Place",
+        "es": "Lugar"
+      },
+      "values": [
+        {
+          "id": "dock",
+          "name": {
+            "en": "Dock",
+            "es": "Muelle"
+          }
+        },
+        {
+          "id": "shipwreck",
+          "name": {
+            "en": "Shipwreck",
+            "es": "Naufragio"
+          }
+        },
+        {
+          "id": "camp",
+          "name": {
+            "en": "Camp",
+            "es": "Campamento"
+          }
+        },
+        {
+          "id": "fishing",
+          "name": {
+            "en": "Fishing village",
+            "es": "Aldea de pescadores"
+          }
+        },
+        {
+          "id": "none",
+          "name": {
+            "en": "Nothing",
+            "es": "Nada"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "name": {
+        "en": "Shape",
+        "es": "Forma"
+      },
+      "values": [
+        {
+          "id": "beach",
+          "name": {
+            "en": "Beach",
+            "es": "Playa"
+          }
+        },
+        {
+          "id": "bay",
+          "name": {
+            "en": "Bay",
+            "es": "Bahía"
+          }
+        },
+        {
+          "id": "island",
+          "name": {
+            "en": "Island",
+            "es": "Isla"
+          }
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "name": {
+        "en": "Vegetation",
+        "es": "Vegetación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "normal",
+          "name": {
+            "en": "Normal",
+            "es": "Normal"
+          }
+        },
+        {
+          "id": "open",
+          "name": {
+            "en": "Open",
+            "es": "Poca"
+          },
+          "weight": 0
+        },
+        {
+          "id": "thick",
+          "name": {
+            "en": "Thick",
+            "es": "Mucha"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "rooms": [
+      {
+        "id": "camp"
+      },
+      {
+        "id": "hovel"
+      },
+      {
+        "id": "warehouse"
+      }
+    ]
+  }
+}

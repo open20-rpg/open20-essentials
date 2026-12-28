@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "id": "shores",
+  "data": {
+    "shores": {
+      "temperate": {
+        "biome": {
+          "from": "plains",
+          "trees": [
+            "Trees/Forest Tree",
+            "Trees/Oak Tree",
+            "Variants/Oak Tree (Large)",
+            "Trees/Wide Oak",
+            "Variants/Forest Tree (Large)",
+            "Variants/Oak Tree (Small)",
+            "Trees/Twin Crown Tree"
+          ],
+          "woods": 0.45
+        },
+        "sand": "Sand",
+        "wet": "Wet Sand",
+        "sea": {
+          "deep": "#1f5f82",
+          "shallow": "#6fb3bd"
+        },
+        "hut": "planks"
+      },
+      "tropical": {
+        "biome": {
+          "from": "plains",
+          "ground": "Lush Grass",
+          "floor": "Jungle Floor",
+          "patches": [["Sandy Grass", 5, 0.24, 0.7]],
+          "trees": ["Trees/Palm Tree", "Trees/Palm Tree", "Trees/Forest Tree", "Trees/Wide Oak"],
+          "odd": ["Variants/Teal Tree"],
+          "bushes": ["Essentials/Bush", "Variants/Dark Fern", "Variants/Pink Flower Bush"],
+          "woods": 0.6
+        },
+        "sand": "White Beach Sand",
+        "wet": "Shell Sand",
+        "sea": {
+          "deep": "#137f9c",
+          "shallow": "#7fdccf"
+        },
+        "hut": "planks"
+      },
+      "snow": {
+        "biome": {
+          "from": "snow"
+        },
+        "sand": "Fine Gravel",
+        "wet": "Slush",
+        "sea": {
+          "deep": "#28566f",
+          "shallow": "#8fbccb"
+        },
+        "hut": "planks"
+      }
+    },
+    "coastSprites": {
+      "rocks": [
+        "Farm and Harbor/Coast Rocks in Water",
+        "Farm and Harbor/Coast Rock in Water",
+        "Farm and Harbor/Rocks in Water"
+      ],
+      "beach": [
+        "Farm and Harbor/Seaweed",
+        "Farm and Harbor/Crab",
+        "Nature/Pebbles",
+        "Cave and Ruins/Wood Debris",
+        "Variants/Pebble Patch"
+      ],
+      "boulders": [
+        "Farm and Harbor/Coast Rock",
+        "Farm and Harbor/Coast Rocks",
+        "Farm and Harbor/Coast Rock (Long)"
+      ],
+      "boats": [
+        "Farm and Harbor/Rowboat",
+        "Farm and Harbor/Green Rowboat",
+        "Farm and Harbor/Sailboat",
+        "Farm and Harbor/Small Boat"
+      ],
+      "cargo": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Farm and Harbor/Fish Barrel",
+        "Farm and Harbor/Net Pile",
+        "Farm and Harbor/Lobster Trap",
+        "Town/Rope Coil"
+      ],
+      "posts": ["Farm and Harbor/Mooring Post", "Farm and Harbor/Bollard"],
+      "fishing": [
+        "Farm and Harbor/Fishing Net",
+        "Farm and Harbor/Beached Boat",
+        "Farm and Harbor/Net Pile",
+        "Farm and Harbor/Fish Pile",
+        "Farm and Harbor/Lobster Trap",
+        "Farm and Harbor/Fish Barrel",
+        "Farm and Harbor/Oars"
+      ],
+      "wreck": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Cave and Ruins/Wood Debris",
+        "Dungeon/Broken Barrel",
+        "Essentials/Chest",
+        "Cave and Ruins/Torn Cloth",
+        "Farm and Harbor/Rope Pile",
+        "Farm and Harbor/Anchor"
+      ],
+      "ship": ["SRD Mounts and Vehicles/Longship", "Farm and Harbor/Pier End"]
+    },
+    "coastThings": {
+      "foam": "Sea Foam",
+      "boardwalk": "Boardwalk"
+    },
+    "hull": {
+      "paleHull": "Light Plank Wall",
+      "darkHull": "Dark Plank Wall",
+      "paleDeck": "Pale Ship Deck",
+      "darkDeck": "Ship Deck",
+      "door": "Oak Plank Door"
+    }
+  }
+}

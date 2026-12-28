@@ -1,0 +1,374 @@
+{
+  "format": 1,
+  "id": "land",
+  "data": {
+    "biomes": {
+      "forest": {
+        "ground": "Summer Grass",
+        "floor": "Forest Floor",
+        "patches": [
+          ["Deep Green Grass", 7, 0.45, 0.8],
+          ["Clover Field", 4, 0.16, 0.6]
+        ],
+        "trees": [
+          "Trees/Forest Tree",
+          "Trees/Oak Tree",
+          "Variants/Oak Tree (Large)",
+          "Trees/Wide Oak",
+          "Variants/Forest Tree (Large)",
+          "Variants/Oak Tree (Small)",
+          "Trees/Twin Crown Tree"
+        ],
+        "odd": ["Trees/Birch Tree", "Trees/Pine Tree", "Trees/Dead Tree"],
+        "bushes": ["Essentials/Bush", "Variants/Dark Bush", "Variants/Bush (Large)", "Variants/Light Bush"],
+        "tufts": [
+          "Nature/Grass Tuft",
+          "Variants/Grass Tuft 2",
+          "Nature/Tall Grass",
+          "Nature/Clover",
+          "Nature/White Flowers",
+          "Nature/Yellow Flowers",
+          "Nature/Blue Flowers",
+          "Nature/Fern"
+        ],
+        "rocks": [
+          "Essentials/Rock",
+          "Variants/Boulder (Small)",
+          "Variants/Rock Cluster",
+          "Stone and Fountains/Mossy Boulder",
+          "Variants/Boulder (Large)"
+        ],
+        "litter": [
+          "Nature/Twigs",
+          "Nature/Fallen Branch",
+          "Nature/Pebbles",
+          "Nature/Fallen Log",
+          "Trees/Tree Stump",
+          "Nature/Mossy Log",
+          "Nature/Brown Mushrooms",
+          "Nature/Red Mushrooms"
+        ],
+        "woods": 0.72,
+        "road": "Packed Earth",
+        "roadEdge": "Trampled Grass",
+        "shore": "Riverbank",
+        "water": {
+          "deep": "#2b6f86",
+          "shallow": "#69aab4"
+        },
+        "reeds": ["Farm and Harbor/Reed Clump", "Nature/Reeds", "Variants/Reeds 2"],
+        "crag": "#a9a69c"
+      },
+      "autumn": {
+        "ground": "Autumn Grass",
+        "floor": "Leaf Litter",
+        "patches": [
+          ["Yellow Leaves", 4, 0.18, 0.7],
+          ["Red Leaves", 4, 0.16, 0.65]
+        ],
+        "trees": [
+          "Trees/Autumn Tree",
+          "Variants/Golden Autumn Tree",
+          "Variants/Orange Autumn Tree",
+          "Trees/Crimson Tree",
+          "Variants/Golden Autumn Tree"
+        ],
+        "odd": [
+          "Trees/Pine Tree",
+          "Variants/Withered Tree",
+          "Trees/Dead Tree",
+          "Variants/Crimson Tree (Small)"
+        ],
+        "bushes": ["Variants/Autumn Bush", "Variants/Olive Bush", "Variants/Red Berry Bush"],
+        "tufts": [
+          "Variants/Dry Grass Tuft",
+          "Nature/Fallen Leaves",
+          "Nature/Dry Leaves",
+          "Nature/Tall Grass",
+          "Variants/Dry Grass Tuft"
+        ],
+        "rocks": ["Essentials/Rock", "Variants/Boulder (Small)", "Variants/Rock Cluster"],
+        "litter": [
+          "Nature/Twigs",
+          "Nature/Fallen Branch",
+          "Nature/Pebbles",
+          "Nature/Fallen Log",
+          "Trees/Tree Stump",
+          "Nature/Mossy Log",
+          "Nature/Brown Mushrooms",
+          "Nature/Red Mushrooms",
+          "Nature/Autumn Leaf Pile",
+          "Nature/Dry Leaves"
+        ],
+        "woods": 0.62,
+        "road": "Dirt",
+        "roadEdge": "Dry Grass",
+        "shore": "Riverbank",
+        "water": {
+          "deep": "#2f6672",
+          "shallow": "#7aa39c"
+        },
+        "reeds": ["Farm and Harbor/Reed Clump", "Nature/Reeds", "Variants/Reeds 2"],
+        "crag": "#b0a392"
+      },
+      "snow": {
+        "cold": true,
+        "ground": "Fresh Snow",
+        "floor": "Snowy Grass",
+        "patches": [
+          ["Snow", 7, 0.45, 0.8],
+          ["Icy Snow", 5, 0.22, 0.6]
+        ],
+        "trees": [
+          "Variants/Snowy Pine",
+          "Variants/Snowy Tree",
+          "Variants/Snowy Pine",
+          "Variants/Blue Spruce"
+        ],
+        "odd": ["Trees/Dead Tree", "Variants/Dead Tree 2", "Variants/Dead Pine"],
+        "bushes": ["Variants/Snowy Bush"],
+        "tufts": ["Variants/Dry Grass Tuft", "Variants/Dark Twigs", "Nature/Twigs"],
+        "rocks": ["Variants/Rock (Pale)", "Variants/Granite Boulder", "Variants/Boulder (Small)"],
+        "litter": ["Nature/Fallen Branch", "Nature/Pine Cone", "Trees/Tree Stump", "Variants/Dark Log"],
+        "woods": 0.6,
+        "road": "Dirty Snow",
+        "roadEdge": "Snow with Footprints",
+        "shore": "Slush",
+        "water": {
+          "deep": "#3c7f9f",
+          "shallow": "#a7d3e2"
+        },
+        "reeds": ["Variants/Dry Grass Tuft"],
+        "crag": "#b9c3cf"
+      },
+      "plains": {
+        "ground": "Spring Grass",
+        "floor": "Long Grass",
+        "patches": [
+          ["Wildflower Meadow", 5, 0.22, 0.8],
+          ["Dry Grass", 6, 0.22, 0.6]
+        ],
+        "trees": ["Trees/Oak Tree", "Trees/Wide Oak", "Trees/Young Tree", "Variants/Spring Tree"],
+        "odd": ["Trees/Blossom Tree", "Trees/Birch Tree"],
+        "bushes": [
+          "Essentials/Bush",
+          "Variants/Light Bush",
+          "Variants/Yellow Flower Bush",
+          "Variants/White Flower Bush",
+          "Variants/Blueberry Bush"
+        ],
+        "tufts": [
+          "Nature/Grass Tuft",
+          "Variants/Grass Tuft 2",
+          "Nature/Tall Grass",
+          "Nature/Clover",
+          "Nature/White Flowers",
+          "Nature/Yellow Flowers",
+          "Nature/Blue Flowers",
+          "Nature/Fern",
+          "Nature/Red Flowers",
+          "Variants/Purple Flowers",
+          "Variants/Lavender"
+        ],
+        "rocks": [
+          "Essentials/Rock",
+          "Variants/Boulder (Small)",
+          "Variants/Rock Cluster",
+          "Variants/Flat Rock"
+        ],
+        "litter": ["Nature/Pebbles", "Nature/Twigs", "Trees/Tree Stump"],
+        "woods": 0.2,
+        "road": "Dirt",
+        "roadEdge": "Trampled Grass",
+        "shore": "Riverbank",
+        "water": {
+          "deep": "#2b6f86",
+          "shallow": "#69aab4"
+        },
+        "reeds": ["Farm and Harbor/Reed Clump", "Nature/Reeds", "Variants/Reeds 2"],
+        "crag": "#b3aea2"
+      },
+      "desert": {
+        "ground": "Desert Dunes",
+        "floor": "Cracked Earth",
+        "patches": [
+          ["Sand", 7, 0.4, 0.8],
+          ["Sandstone Ground", 5, 0.17, 0.75]
+        ],
+        "trees": ["Trees/Palm Tree", "Variants/Dead Tree 2", "Trees/Dead Tree"],
+        "odd": ["Variants/Dead Tree (Small)"],
+        "bushes": ["Variants/Dry Grass Tuft", "Variants/Olive Bush"],
+        "tufts": ["Variants/Dry Grass Tuft", "Nature/Pebbles", "Variants/Pebble Patch"],
+        "rocks": [
+          "Variants/Sandstone Boulder",
+          "Variants/Sandstone Cluster",
+          "Variants/Flat Sandstone",
+          "Farm and Harbor/Red Rock"
+        ],
+        "litter": ["Cave and Ruins/Cave Bones", "Nature/Twigs", "Shading and Foliage/Ground Cracks 2"],
+        "woods": 0.17,
+        "road": "Yellow Earth",
+        "roadEdge": "Sandy Grass",
+        "shore": "Sandy Grass",
+        "water": {
+          "deep": "#2a8290",
+          "shallow": "#7cc3bd"
+        },
+        "reeds": ["Farm and Harbor/Reed Clump", "Nature/Reeds", "Variants/Reeds 2"],
+        "crag": "#d0a878"
+      },
+      "swamp": {
+        "ground": "Swamp",
+        "floor": "Bog",
+        "patches": [
+          ["Moss", 5, 0.26, 0.8],
+          ["Wet Mud", 4, 0.2, 0.8]
+        ],
+        "trees": [
+          "Variants/Withered Tree",
+          "Trees/Dead Tree",
+          "Variants/Olive Tree",
+          "Trees/Forest Tree",
+          "Variants/Dead Tree 2"
+        ],
+        "odd": ["Variants/Teal Tree"],
+        "bushes": ["Variants/Olive Bush", "Variants/Dark Bush", "Variants/Dark Fern"],
+        "tufts": [
+          "Variants/Marsh Reeds",
+          "Nature/Fern",
+          "Nature/Tall Grass",
+          "Nature/Reeds",
+          "Nature/Brown Mushrooms",
+          "Nature/Grass Tuft"
+        ],
+        "rocks": [
+          "Stone and Fountains/Mossy Boulder",
+          "Variants/Mossy Boulder 2",
+          "Variants/Mossy Rock (Small)"
+        ],
+        "litter": [
+          "Nature/Mossy Log",
+          "Variants/Mossy Dark Log",
+          "Nature/Twigs",
+          "Cave and Ruins/Root Tangle"
+        ],
+        "woods": 0.45,
+        "road": "Mud",
+        "roadEdge": "Peat",
+        "shore": "Wet Mud",
+        "water": {
+          "deep": "#3a5a3c",
+          "shallow": "#75875a"
+        },
+        "reeds": ["Variants/Marsh Reeds", "Farm and Harbor/Reed Clump", "Nature/Reeds", "Variants/Reeds 2"],
+        "crag": "#8b9478"
+      },
+      "volcanic": {
+        "ground": "Volcanic Ash",
+        "floor": "Scorched Earth",
+        "patches": [
+          ["Basalt Ground", 6, 0.4, 0.85],
+          ["Cooled Lava", 4, 0.2, 0.85]
+        ],
+        "trees": ["Trees/Dead Tree", "Variants/Dead Tree 2", "Variants/Dead Pine"],
+        "odd": ["Variants/Dead Tree (Small)"],
+        "bushes": ["Variants/Basalt Cluster", "Variants/Jagged Basalt"],
+        "tufts": ["Nature/Pebbles", "Variants/Dark Twigs", "Shading and Foliage/Ground Cracks 2"],
+        "rocks": [
+          "Variants/Basalt Boulder",
+          "Variants/Basalt Cluster",
+          "Variants/Jagged Basalt",
+          "Farm and Harbor/Dark Rocks"
+        ],
+        "litter": ["Cave and Ruins/Ash Pile", "Cave and Ruins/Scorch Mark", "Cave and Ruins/Cave Bones"],
+        "woods": 0.14,
+        "road": "Fine Gravel",
+        "roadEdge": "Ash",
+        "shore": "Cooled Lava",
+        "water": {
+          "deep": "#e2560f",
+          "shallow": "#ffb737"
+        },
+        "reeds": ["Variants/Jagged Basalt"],
+        "crag": "#7d7474",
+        "hot": true
+      },
+      "fey": {
+        "ground": "Fey Grass",
+        "floor": "Thick Moss",
+        "patches": [
+          ["Blue-Green Grass", 6, 0.4, 0.8],
+          ["Bluebell Meadow", 4, 0.24, 0.85]
+        ],
+        "trees": [
+          "Variants/Fey Tree",
+          "Variants/Teal Tree",
+          "Trees/Blossom Tree",
+          "Variants/Fey Tree",
+          "Variants/Blossom Tree (Small)"
+        ],
+        "odd": ["Trees/Birch Tree"],
+        "bushes": ["Variants/Fey Bush", "Variants/Pink Flower Bush"],
+        "tufts": [
+          "Variants/Purple Flowers",
+          "Variants/Pink Flowers",
+          "Nature/Blue Flowers",
+          "Variants/Purple Mushrooms",
+          "Variants/Blue Mushrooms",
+          "Nature/Fern",
+          "Nature/Grass Tuft"
+        ],
+        "rocks": ["Stone and Fountains/Mossy Boulder", "Variants/Mossy Rock (Small)"],
+        "litter": [
+          "Magic and Alchemy/Glowing Mushrooms",
+          "Magic and Alchemy/Purple Crystals",
+          "Nature/Mossy Log"
+        ],
+        "woods": 0.6,
+        "road": "Moss",
+        "roadEdge": "Clover with Flowers",
+        "shore": "Moss",
+        "water": {
+          "deep": "#3a5fa8",
+          "shallow": "#8fc6e8"
+        },
+        "reeds": ["Variants/Water Lilies", "Nature/Reeds"],
+        "crag": "#9b98b8"
+      }
+    },
+    "landSprites": {
+      "stream": ["Cave and Ruins/Stream Rocks", "Farm and Harbor/Rocks in Water"],
+      "pads": ["Farm and Harbor/Lily Pads", "Variants/Water Lilies"],
+      "crags": [
+        "Shading and Foliage/Crag",
+        "Shading and Foliage/Crag 2",
+        "Shading and Foliage/Crag 3",
+        "Shading and Foliage/Crag 4"
+      ],
+      "chips": ["Shading and Foliage/Crag (Small)"]
+    },
+    "landSizes": {
+      "small": {
+        "w": 22,
+        "h": 17
+      },
+      "medium": {
+        "w": 30,
+        "h": 22
+      },
+      "large": {
+        "w": 42,
+        "h": 30
+      },
+      "huge": {
+        "w": 58,
+        "h": 42
+      }
+    },
+    "landThings": {
+      "lava": "Lava Flow",
+      "bridge": "Plank Bridge",
+      "castShadow": "Cast Shadow"
+    }
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "format": 1,
+  "id": "village",
+  "engine": "village",
+  "order": 7,
+  "name": {
+    "en": "Village",
+    "es": "Aldea"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "season",
+      "name": {
+        "en": "Season",
+        "es": "Estación"
+      },
+      "values": [
+        {
+          "id": "summer",
+          "name": {
+            "en": "Summer",
+            "es": "Verano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn",
+            "es": "Otoño"
+          }
+        },
+        {
+          "id": "winter",
+          "name": {
+            "en": "Winter",
+            "es": "Invierno"
+          }
+        },
+        {
+          "id": "desert",
+          "name": {
+            "en": "Desert",
+            "es": "Desierto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "es": "Agua"
+      },
+      "values": [
+        {
+          "id": "river",
+          "name": {
+            "en": "River",
+            "es": "Río"
+          }
+        },
+        {
+          "id": "none",
+          "name": {
+            "en": "No water",
+            "es": "Sin agua"
+          }
+        }
+      ]
+    },
+    {
+      "id": "farms",
+      "name": {
+        "en": "Farmland",
+        "es": "Cultivos"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguno"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunos"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchos"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "name": {
+        "en": "Roofs",
+        "es": "Techos"
+      },
+      "values": [
+        {
+          "id": "on",
+          "name": {
+            "en": "On",
+            "es": "Con techo"
+          }
+        },
+        {
+          "id": "off",
+          "name": {
+            "en": "Off",
+            "es": "Sin techo"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "sizes": {
+      "small": {
+        "w": 36,
+        "h": 27
+      },
+      "medium": {
+        "w": 50,
+        "h": 38
+      },
+      "large": {
+        "w": 66,
+        "h": 48
+      },
+      "huge": {
+        "w": 84,
+        "h": 62
+      }
+    },
+    "houses": [
+      {
+        "id": "cottage",
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "stone"
+          },
+          {
+            "variant": "log"
+          }
+        ],
+        "weight": 5
+      },
+      {
+        "id": "hovel",
+        "size": [7, 6],
+        "props": [
+          {
+            "variant": "mud"
+          },
+          {
+            "variant": "planks"
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "barn",
+        "weight": 1
+      }
+    ],
+    "trades": [
+      {
+        "id": "tavern",
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "chapel",
+        "props": [
+          {
+            "variant": "village"
+          }
+        ]
+      },
+      {
+        "id": "smithy",
+        "props": [
+          {
+            "variant": "stone"
+          },
+          {
+            "variant": "timber"
+          }
+        ]
+      },
+      {
+        "id": "general-store",
+        "props": [
+          {
+            "variant": "village"
+          }
+        ]
+      },
+      {
+        "id": "bakery",
+        "props": [
+          {
+            "variant": "warm"
+          },
+          {
+            "variant": "white"
+          }
+        ]
+      },
+      {
+        "id": "stable",
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "thatch"
+          }
+        ]
+      },
+      {
+        "id": "carpentry",
+        "props": [
+          {
+            "variant": "barn"
+          }
+        ]
+      },
+      {
+        "id": "apothecary",
+        "props": [
+          {
+            "variant": "green"
+          }
+        ]
+      },
+      {
+        "id": "mill",
+        "props": [
+          {
+            "variant": "stone"
+          },
+          {
+            "variant": "wood"
+          }
+        ]
+      },
+      {
+        "id": "tailor",
+        "props": [
+          {
+            "variant": "blue"
+          }
+        ]
+      }
+    ],
+    "fields": [
+      {
+        "id": "crop-field",
+        "weight": 3,
+        "props": [
+          {
+            "crop": "wheat"
+          },
+          {
+            "crop": "mixed"
+          },
+          {
+            "crop": "cabbage"
+          },
+          {
+            "crop": "corn"
+          }
+        ]
+      },
+      {
+        "id": "animal-pen",
+        "props": [
+          {
+            "animals": "sheep"
+          },
+          {
+            "animals": "cows"
+          },
+          {
+            "animals": "pigs"
+          },
+          {
+            "animals": "mixed"
+          }
+        ]
+      },
+      {
+        "id": "orchard",
+        "props": [
+          {
+            "variant": "apple"
+          }
+        ]
+      },
+      {
+        "id": "pumpkin-patch"
+      },
+      {
+        "id": "chicken-coop"
+      }
+    ],
+    "props": [
+      "Town/Street Lamp",
+      "Essentials/Well",
+      "Town/Cart",
+      "Town/Hay Pile",
+      "Essentials/Barrel",
+      "Essentials/Crate",
+      "Town/Wheelbarrow",
+      "Camp and Travel/Firewood Bundle",
+      "Farm and Harbor/Chicken",
+      "Farm and Harbor/Dog",
+      "Town/Laundry Line",
+      "Decor and Castle/Vegetable Bed"
+    ],
+    "stalls": ["Town/Market Stall", "Town/Fruit Stall", "Town/Fish Stall", "Town/Flower Cart"],
+    "things": {
+      "well": "Essentials/Well",
+      "lamp": "Town/Street Lamp"
+    }
+  }
+}
