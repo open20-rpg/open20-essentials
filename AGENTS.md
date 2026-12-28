@@ -17,6 +17,11 @@ la suite.
 - `pack/open20-essentials/data/recipes/`: las recetas de habitaciones de Battle
   Maps (Dungeondraft las ignora), un JSON y una miniatura cada una. Se escriben
   a mano, no las dibuja el generador: [recipes/README.md](recipes/README.md).
+- `pack/open20-essentials/data/translations/es.json`: los nombres de assets y
+  etiquetas en español, para la Biblioteca de Battle Maps (Dungeondraft los
+  ignora). El pack va en inglés: los archivos y etiquetas no se traducen, y cada
+  asset nuevo o renombrado lleva su traducción acá (`npm run check` avisa si
+  falta o sobra alguna).
 - `scripts/pack.mjs`: empaqueta `pack/` en el `.dungeondraft_pack`.
 
 ## Comandos
@@ -24,7 +29,8 @@ la suite.
 - `npm run draw`: dibuja el pack en `pack/` (Python 3 + `scripts/requirements.txt`,
   tarda ~15 min; solo reescribe los archivos que cambiaron).
 - `npm run pack`: arma `dist/Open20-Essentials.dungeondraft_pack`.
-- `npm run check`: revisa las recetas (schema, assets que nombran, miniaturas).
+- `npm run check`: revisa las recetas (schema, assets que nombran, miniaturas)
+  y que las traducciones cubran todo el pack.
 
 Dibujar es **solo local**: CI nunca dibuja. Los archivos de `pack/` se
 commitean junto con el cambio de arte. Ningún asset se agrega o cambia sin que

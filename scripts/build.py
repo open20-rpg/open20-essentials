@@ -168,10 +168,15 @@ def main():
     write_dir(files)
 
 
+# Written by hand in the pack, not drawn.
+HANDMADE = (f"{PACK_ID}/data/recipes/", f"{PACK_ID}/data/translations/")
+
+
 def write_dir(files):
     """Sync OUT with the pack's files: rewrite only what changed, drop stale ones.
 
-    Room recipes aren't drawn but written by hand right in the pack: they stay.
+    Room recipes and translations aren't drawn but written by hand right in the
+    pack: they stay.
     """
     want = {f"{PACK_ID}.json": (json.dumps(PACK, indent=2) + "\n").encode()}
     want.update({f"{PACK_ID}/{rel}": data for rel, data in files.items()})
@@ -191,7 +196,7 @@ def write_dir(files):
     for dirpath, _dirs, names in os.walk(OUT, topdown=False):
         for n in names:
             rel = os.path.relpath(os.path.join(dirpath, n), OUT).replace(os.sep, "/")
-            if rel not in want and not rel.startswith(f"{PACK_ID}/data/recipes/"):
+            if rel not in want and not rel.startswith(HANDMADE):
                 os.remove(os.path.join(dirpath, n))
                 removed += 1
         if dirpath != OUT and not os.listdir(dirpath):
