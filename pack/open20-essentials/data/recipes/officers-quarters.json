@@ -169,7 +169,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r0",
       "side": ["e", "s", "w"],
@@ -243,7 +243,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r1",
       "side": ["e", "s", "w"],
@@ -317,7 +317,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r2",
       "side": ["e", "s", "w"],
@@ -391,7 +391,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r3",
       "side": ["e", "s", "w"],
@@ -465,7 +465,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r4",
       "side": ["e", "s", "w"],
@@ -539,7 +539,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r5",
       "side": ["e", "s", "w"],
@@ -613,7 +613,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r6",
       "side": ["e", "s", "w"],
@@ -687,7 +687,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r7",
       "side": ["e", "s", "w"],
@@ -761,7 +761,7 @@
         "Furniture/Wardrobe",
         "Variants/Bookshelf (Dark)",
         "Decor and Castle/Weapon Display",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "in": "r8",
       "side": ["e", "s", "w"],

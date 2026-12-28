@@ -170,7 +170,7 @@
       "id": "more",
       "when": "area>=130",
       "where": "scatter",
-      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Storage and Kitchen/Crate Stack"],
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Essentials/Crate"],
       "count": "floor(area*stock/2000)",
       "pad": 0.12
     },

@@ -180,7 +180,7 @@
       "when": "area>=90",
       "where": "grid",
       "item": [
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Temple/Temple Bell",
         "Cave and Ruins/Timber Props",
         "Essentials/Barrel",

@@ -145,7 +145,7 @@
     },
     {
       "where": "wall",
-      "item": ["Tavern and Treasure/Lectern with Book", "Decor and Castle/Globe", "Tavern and Treasure/Scroll Rack"],
+      "item": ["Tavern and Treasure/Lectern with Book", "Decor and Castle/Globe", "Tavern and Treasure/Tall Bookcase"],
       "side": ["s", "e", "w"],
       "count": "1+floor(area/40)",
       "align": "random",

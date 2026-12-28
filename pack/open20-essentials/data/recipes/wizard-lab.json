@@ -133,7 +133,7 @@
         "Tavern and Treasure/Tall Bookcase",
         "Magic and Alchemy/Ingredient Jars",
         "Tavern and Treasure/Specimen Jars",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "side": ["n", "w", "e"],
       "count": "2+floor((w+h)/4)",

@@ -95,7 +95,7 @@
         "by": "variant",
         "cases": {
           "cellar": ["Storage and Kitchen/Keg", "Essentials/Barrel"],
-          "store": ["Storage and Kitchen/Crate Stack", "Storage and Kitchen/Sack Pile"],
+          "store": ["Essentials/Crate", "Storage and Kitchen/Sack Pile"],
           "ruined": ["Cave and Ruins/Crossed Beams", "Cave and Ruins/Rubble Large"]
         }
       },

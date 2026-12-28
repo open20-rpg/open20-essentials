@@ -476,7 +476,7 @@
       "item": [
         "Cave and Ruins/Rubble Large",
         "Dungeon/Skeleton",
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Stone and Fountains/Broken Pillar"
       ],
       "in": ["w*0.75", "0", "w*1.2", "h"],

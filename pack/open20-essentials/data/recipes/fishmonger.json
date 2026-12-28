@@ -172,7 +172,7 @@
     },
     {
       "where": "wall",
-      "item": ["Shops and Graveyard/Salt Fish Barrel", "Farm and Harbor/Dock Crates"],
+      "item": ["Shops and Graveyard/Salt Fish Barrel", "Essentials/Crate"],
       "in": "front",
       "side": ["w", "e"],
       "count": "2+floor(area/35)",

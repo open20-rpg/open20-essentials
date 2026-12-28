@@ -46,7 +46,7 @@
     "roofA": {"by": "variant", "cases": {"city": "Red Clay Tiles", "village": "Thatch", "snow": "Snowy Slate"}},
     "roofB": {"by": "variant", "cases": {"city": "Slate", "village": "Wood Shingles", "snow": "Snowy Clay Tiles"}},
     "junk": [
-      "Storage and Kitchen/Crate Stack",
+      "Essentials/Crate",
       "Essentials/Barrel",
       "Cave and Ruins/Broken Table",
       "Storage and Kitchen/Sack Pile",
@@ -1687,7 +1687,7 @@
       "where": "scatter",
       "item": [
         "Town/Cart",
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Essentials/Barrel",
         "Essentials/Crate",
         "Essentials/Barrel",

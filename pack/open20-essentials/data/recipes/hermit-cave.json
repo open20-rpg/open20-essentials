@@ -34,7 +34,7 @@
     "side": {
       "by": "variant",
       "cases": {
-        "sage": ["Essentials/Bookshelf", "Tavern and Treasure/Tall Book Pile", "Tavern and Treasure/Scroll Rack"],
+        "sage": ["Essentials/Bookshelf", "Tavern and Treasure/Tall Book Pile", "Tavern and Treasure/Tall Bookcase"],
         "herbalist": ["Magic and Alchemy/Ingredient Jars", "Furniture/Potion Shelf", "Shops and Graveyard/Herb Sack"],
         "monk": ["Temple/Wayside Shrine", "Temple/Reliquary", "Temple/Votive Candles"]
       }

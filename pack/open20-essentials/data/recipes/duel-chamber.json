@@ -243,7 +243,7 @@
     },
     {
       "where": "wall",
-      "item": ["Weapons and War/Weapon Rack", "Tavern and Treasure/Scroll Rack", "Essentials/Bookshelf"],
+      "item": ["Weapons and War/Weapon Rack", "Tavern and Treasure/Tall Bookcase", "Essentials/Bookshelf"],
       "side": ["e", "w"],
       "count": 2,
       "align": "start",

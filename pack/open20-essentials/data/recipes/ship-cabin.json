@@ -94,7 +94,7 @@
         "Decor and Castle/Weapon Display",
         "Essentials/Bookshelf",
         "Storage and Kitchen/Wine Rack",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "side": "any",
       "count": "3+floor(area/16)",

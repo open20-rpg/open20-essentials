@@ -80,30 +80,84 @@
     {
       "id": "back",
       "where": "wall",
-      "item": "Tavern and Treasure/Scroll Rack",
+      "item": ["Tavern and Treasure/Tall Bookcase", "Variants/Bookshelf (Dark)"],
       "side": "n",
       "count": "fill",
       "gap": 0.0,
-      "chance": "racks/100"
+      "chance": "racks/100",
+      "with": [
+        {
+          "item": ["Magic and Alchemy/Rolled Scroll", "Magic and Alchemy/Scroll Pile"],
+          "at": [-0.5, -0.08],
+          "scale": 0.62,
+          "turn": [-12, 12],
+          "chance": 0.75,
+          "loose": true
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Small Book Pile",
+            "Magic and Alchemy/Rolled Scroll",
+            "Storage and Kitchen/Small Crate"
+          ],
+          "at": [0.12, -0.08],
+          "scale": 0.55,
+          "turn": [-15, 15],
+          "chance": 0.55,
+          "loose": true
+        },
+        {
+          "item": ["Magic and Alchemy/Scroll Pile", "Magic and Alchemy/Rolled Scroll", "SRD Adventuring Gear/Paper"],
+          "at": [0.6, -0.08],
+          "scale": 0.55,
+          "turn": [-20, 20],
+          "chance": 0.7,
+          "loose": true
+        }
+      ]
     },
     {
       "id": "racks",
       "where": "grid",
-      "item": [
-        "Tavern and Treasure/Scroll Rack",
-        "Tavern and Treasure/Scroll Rack",
-        "Tavern and Treasure/Tall Bookcase"
-      ],
+      "item": ["Tavern and Treasure/Tall Bookcase", "Variants/Bookshelf (Dark)"],
       "in": [1, 1.75, "w-2", "max(1.6,h-f-2.4)"],
-      "cell": [2.15, 1.62],
+      "cell": [2.35, 1.62],
       "turn": 90,
       "chance": "racks/100",
       "pad": 0,
       "with": [
         {
-          "item": ["Tavern and Treasure/Scroll Rack", "Tavern and Treasure/Tall Bookcase"],
+          "item": ["Tavern and Treasure/Tall Bookcase", "Variants/Bookshelf (Dark)"],
           "side": "back",
           "gap": 0.02
+        },
+        {
+          "item": ["Magic and Alchemy/Rolled Scroll", "Magic and Alchemy/Scroll Pile"],
+          "at": [-0.5, -0.08],
+          "scale": 0.62,
+          "turn": [-12, 12],
+          "chance": 0.75,
+          "loose": true
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Small Book Pile",
+            "Magic and Alchemy/Rolled Scroll",
+            "Storage and Kitchen/Small Crate"
+          ],
+          "at": [0.12, -0.08],
+          "scale": 0.55,
+          "turn": [-15, 15],
+          "chance": 0.55,
+          "loose": true
+        },
+        {
+          "item": ["Magic and Alchemy/Scroll Pile", "Magic and Alchemy/Rolled Scroll", "SRD Adventuring Gear/Paper"],
+          "at": [0.6, -0.08],
+          "scale": 0.55,
+          "turn": [-20, 20],
+          "chance": 0.7,
+          "loose": true
         }
       ]
     },
@@ -142,14 +196,48 @@
     {
       "when": "area>110",
       "where": "grid",
-      "item": "Tavern and Treasure/Scroll Rack",
+      "item": ["Tavern and Treasure/Tall Bookcase", "Variants/Bookshelf (Dark)"],
       "margin": 1.1,
-      "cell": ["max(2.5,w/10.5)", "max(1.7,h/10.5)"],
+      "cell": ["max(2.6,w/10.5)", "max(1.7,h/10.5)"],
       "pad": 0.05,
       "in": "stacks",
       "turn": 90,
       "chance": "racks/100",
-      "with": [{"item": "Tavern and Treasure/Tall Bookcase", "side": "back", "gap": 0.02}]
+      "with": [
+        {
+          "item": ["Tavern and Treasure/Tall Bookcase", "Variants/Bookshelf (Dark)"],
+          "side": "back",
+          "gap": 0.02
+        },
+        {
+          "item": ["Magic and Alchemy/Rolled Scroll", "Magic and Alchemy/Scroll Pile"],
+          "at": [-0.5, -0.08],
+          "scale": 0.62,
+          "turn": [-12, 12],
+          "chance": 0.75,
+          "loose": true
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Small Book Pile",
+            "Magic and Alchemy/Rolled Scroll",
+            "Storage and Kitchen/Small Crate"
+          ],
+          "at": [0.12, -0.08],
+          "scale": 0.55,
+          "turn": [-15, 15],
+          "chance": 0.55,
+          "loose": true
+        },
+        {
+          "item": ["Magic and Alchemy/Scroll Pile", "Magic and Alchemy/Rolled Scroll", "SRD Adventuring Gear/Paper"],
+          "at": [0.6, -0.08],
+          "scale": 0.55,
+          "turn": [-20, 20],
+          "chance": 0.7,
+          "loose": true
+        }
+      ]
     },
     {
       "where": "wall",

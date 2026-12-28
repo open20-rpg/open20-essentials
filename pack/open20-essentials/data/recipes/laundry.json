@@ -68,7 +68,7 @@
     },
     {
       "where": "wall",
-      "item": ["Storage and Kitchen/Sink", "Farm and Harbor/Water Pump"],
+      "item": ["Storage and Kitchen/Sink", "Storage and Kitchen/Water Barrel"],
       "side": "w",
       "align": "start",
       "front": 0.5
