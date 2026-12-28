@@ -1,0 +1,525 @@
+{
+  "format": 1,
+  "id": "farm",
+  "engine": "farm",
+  "order": 11,
+  "name": {
+    "en": "Farm",
+    "es": "Granja"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "mixed",
+          "name": {
+            "en": "Mixed",
+            "es": "Mixta"
+          }
+        },
+        {
+          "id": "grain",
+          "name": {
+            "en": "Grain",
+            "es": "Cereales"
+          }
+        },
+        {
+          "id": "ranch",
+          "name": {
+            "en": "Livestock",
+            "es": "Ganado"
+          }
+        },
+        {
+          "id": "orchard",
+          "name": {
+            "en": "Orchards",
+            "es": "Frutales"
+          }
+        },
+        {
+          "id": "vineyard",
+          "name": {
+            "en": "Vineyard",
+            "es": "Viñedo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "name": {
+        "en": "Season",
+        "es": "Estación"
+      },
+      "values": [
+        {
+          "id": "summer",
+          "name": {
+            "en": "Summer",
+            "es": "Verano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn",
+            "es": "Otoño"
+          }
+        },
+        {
+          "id": "winter",
+          "name": {
+            "en": "Winter",
+            "es": "Invierno"
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "es": "Agua"
+      },
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No water",
+            "es": "Sin agua"
+          }
+        },
+        {
+          "id": "pond",
+          "name": {
+            "en": "Pond",
+            "es": "Estanque"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "name": {
+        "en": "Roofs",
+        "es": "Techos"
+      },
+      "values": [
+        {
+          "id": "on",
+          "name": {
+            "en": "On",
+            "es": "Con techo"
+          }
+        },
+        {
+          "id": "off",
+          "name": {
+            "en": "Off",
+            "es": "Sin techo"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "sizes": {
+      "small": {
+        "w": 34,
+        "h": 26
+      },
+      "medium": {
+        "w": 46,
+        "h": 36
+      },
+      "large": {
+        "w": 60,
+        "h": 46
+      },
+      "huge": {
+        "w": 78,
+        "h": 58
+      }
+    },
+    "houses": [
+      {
+        "id": "cottage",
+        "size": [11, 8],
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "stone"
+          }
+        ]
+      }
+    ],
+    "barns": [
+      {
+        "id": "barn",
+        "props": [
+          {
+            "variant": "red"
+          },
+          {
+            "variant": "grey"
+          },
+          {
+            "variant": "stone"
+          }
+        ],
+        "weight": 3
+      },
+      {
+        "id": "stable",
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "thatch"
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "granary"
+      },
+      {
+        "id": "dairy"
+      },
+      {
+        "id": "shearing-shed"
+      }
+    ],
+    "sheds": [
+      {
+        "id": "chicken-coop"
+      },
+      {
+        "id": "mill",
+        "props": [
+          {
+            "variant": "wood"
+          },
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "hovel",
+        "props": [
+          {
+            "variant": "planks"
+          }
+        ]
+      },
+      {
+        "id": "vegetable-garden"
+      },
+      {
+        "id": "apiary"
+      }
+    ],
+    "fields": {
+      "mixed": [
+        {
+          "id": "crop-field",
+          "props": [
+            {
+              "crop": "wheat"
+            },
+            {
+              "crop": "corn"
+            },
+            {
+              "crop": "cabbage"
+            },
+            {
+              "crop": "mixed"
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "id": "animal-pen",
+          "props": [
+            {
+              "animals": "cows"
+            },
+            {
+              "animals": "sheep"
+            },
+            {
+              "animals": "pigs"
+            },
+            {
+              "animals": "horses"
+            },
+            {
+              "animals": "mixed"
+            }
+          ],
+          "weight": 2
+        },
+        {
+          "id": "orchard"
+        },
+        {
+          "id": "pumpkin-patch"
+        },
+        {
+          "id": "hay-field"
+        }
+      ],
+      "grain": [
+        {
+          "id": "crop-field",
+          "props": [
+            {
+              "crop": "wheat"
+            },
+            {
+              "crop": "corn"
+            }
+          ],
+          "weight": 5
+        },
+        {
+          "id": "hay-field",
+          "weight": 2
+        },
+        {
+          "id": "animal-pen",
+          "props": [
+            {
+              "animals": "cows"
+            }
+          ]
+        }
+      ],
+      "ranch": [
+        {
+          "id": "animal-pen",
+          "props": [
+            {
+              "animals": "cows"
+            },
+            {
+              "animals": "sheep"
+            },
+            {
+              "animals": "pigs"
+            },
+            {
+              "animals": "horses"
+            },
+            {
+              "animals": "mixed"
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "id": "horse-paddock",
+          "weight": 2
+        },
+        {
+          "id": "hay-field"
+        },
+        {
+          "id": "crop-field",
+          "props": [
+            {
+              "crop": "corn"
+            }
+          ]
+        }
+      ],
+      "orchard": [
+        {
+          "id": "orchard",
+          "props": [
+            {
+              "variant": "apple"
+            },
+            {
+              "variant": "blossom"
+            },
+            {
+              "variant": "olive"
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "id": "apiary"
+        },
+        {
+          "id": "lavender-field"
+        },
+        {
+          "id": "pumpkin-patch"
+        }
+      ],
+      "vineyard": [
+        {
+          "id": "vineyard",
+          "weight": 5
+        },
+        {
+          "id": "orchard",
+          "props": [
+            {
+              "variant": "olive"
+            }
+          ]
+        },
+        {
+          "id": "lavender-field"
+        },
+        {
+          "id": "crop-field",
+          "props": [
+            {
+              "crop": "wheat"
+            }
+          ]
+        }
+      ]
+    },
+    "bareSheds": ["chicken-coop", "mill", "hovel"],
+    "bareFields": [
+      {
+        "id": "crop-field",
+        "props": [
+          {
+            "crop": "wheat"
+          },
+          {
+            "crop": "corn"
+          },
+          {
+            "crop": "cabbage"
+          },
+          {
+            "crop": "mixed"
+          }
+        ],
+        "weight": 3
+      },
+      {
+        "id": "animal-pen",
+        "props": [
+          {
+            "animals": "pigs"
+          },
+          {
+            "animals": "horses"
+          }
+        ]
+      }
+    ],
+    "yardStuff": [
+      "Town/Hay Pile",
+      "Town/Round Hay Bale",
+      "Town/Square Hay Bale",
+      "Town/Wheelbarrow",
+      "Essentials/Barrel",
+      "Farm and Harbor/Feed Trough",
+      "Farm and Harbor/Chicken",
+      "Farm and Harbor/Brown Hen",
+      "Farm and Harbor/Dog",
+      "Farm and Harbor/Milk Churn",
+      "Camp and Travel/Firewood Bundle",
+      "Farm and Harbor/Compost Heap"
+    ],
+    "things": {
+      "dirt": "Dirt",
+      "well": "Essentials/Well",
+      "cart": "Town/Cart",
+      "lamp": "Town/Street Lamp"
+    }
+  }
+}

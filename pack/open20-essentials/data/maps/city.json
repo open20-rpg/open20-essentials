@@ -1,0 +1,631 @@
+{
+  "format": 1,
+  "id": "city",
+  "engine": "city",
+  "order": 12,
+  "name": {
+    "en": "City",
+    "es": "Ciudad"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "market",
+          "name": {
+            "en": "Merchant",
+            "es": "Comercial"
+          }
+        },
+        {
+          "id": "noble",
+          "name": {
+            "en": "Noble",
+            "es": "Noble"
+          }
+        },
+        {
+          "id": "poor",
+          "name": {
+            "en": "Slums",
+            "es": "Barrio bajo"
+          }
+        },
+        {
+          "id": "sacred",
+          "name": {
+            "en": "Religious",
+            "es": "Religioso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "name": {
+        "en": "Season",
+        "es": "Estación"
+      },
+      "values": [
+        {
+          "id": "summer",
+          "name": {
+            "en": "Summer",
+            "es": "Verano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn",
+            "es": "Otoño"
+          }
+        },
+        {
+          "id": "winter",
+          "name": {
+            "en": "Winter",
+            "es": "Invierno"
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "es": "Agua"
+      },
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No water",
+            "es": "Sin agua"
+          }
+        },
+        {
+          "id": "river",
+          "name": {
+            "en": "River",
+            "es": "Río"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "name": {
+        "en": "Roofs",
+        "es": "Techos"
+      },
+      "values": [
+        {
+          "id": "on",
+          "name": {
+            "en": "On",
+            "es": "Con techo"
+          }
+        },
+        {
+          "id": "off",
+          "name": {
+            "en": "Off",
+            "es": "Sin techo"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "quarters": {
+      "market": {
+        "houses": [
+          {
+            "id": "cottage",
+            "props": [
+              {
+                "variant": "timber"
+              },
+              {
+                "variant": "stone"
+              }
+            ],
+            "weight": 5
+          },
+          {
+            "id": "general-store",
+            "props": [
+              {
+                "variant": "city"
+              }
+            ]
+          },
+          {
+            "id": "bakery"
+          },
+          {
+            "id": "tailor"
+          },
+          {
+            "id": "butcher"
+          },
+          {
+            "id": "apothecary"
+          },
+          {
+            "id": "bookshop"
+          },
+          {
+            "id": "jeweler"
+          },
+          {
+            "id": "florist"
+          },
+          {
+            "id": "smithy"
+          },
+          {
+            "id": "tavern"
+          },
+          {
+            "id": "cheese-shop"
+          },
+          {
+            "id": "toy-shop"
+          },
+          {
+            "id": "shoemaker"
+          },
+          {
+            "id": "weapon-shop"
+          }
+        ],
+        "landmarks": [
+          {
+            "id": "inn"
+          },
+          {
+            "id": "bank"
+          },
+          {
+            "id": "guild-hall"
+          },
+          {
+            "id": "auction-house"
+          }
+        ],
+        "square": [
+          {
+            "id": "market",
+            "props": [
+              {
+                "variant": "town"
+              }
+            ],
+            "fill": 0.94
+          }
+        ],
+        "courtyard": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Town/Laundry Line",
+          "Town/Produce Crates",
+          "Camp and Travel/Firewood Bundle",
+          "Decor and Castle/Vegetable Bed"
+        ],
+        "ground": "Packed Earth",
+        "street": "Cobblestone",
+        "sidewalk": "Flagstone Path",
+        "paving": "Small Paving Stones",
+        "beds": ["Decor and Castle/Vegetable Bed"],
+        "doorstep": ["Essentials/Barrel", "Essentials/Crate", "Town/Produce Crates"],
+        "seats": ["Essentials/Bench"],
+        "gap": 0.35,
+        "trees": false
+      },
+      "noble": {
+        "houses": [
+          {
+            "id": "cottage",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ],
+            "weight": 3
+          },
+          {
+            "id": "jeweler",
+            "props": [
+              {
+                "variant": "elegant"
+              }
+            ]
+          },
+          {
+            "id": "tea-house",
+            "props": [
+              {
+                "variant": "garden"
+              }
+            ]
+          },
+          {
+            "id": "bookshop",
+            "props": [
+              {
+                "variant": "blue"
+              }
+            ]
+          },
+          {
+            "id": "florist"
+          },
+          {
+            "id": "tailor",
+            "props": [
+              {
+                "variant": "blue"
+              },
+              {
+                "variant": "rose"
+              }
+            ]
+          },
+          {
+            "id": "coffee-house"
+          }
+        ],
+        "landmarks": [
+          {
+            "id": "manor"
+          },
+          {
+            "id": "theater"
+          },
+          {
+            "id": "courtroom"
+          },
+          {
+            "id": "bank"
+          }
+        ],
+        "square": [
+          {
+            "id": "fountain-square"
+          },
+          {
+            "id": "garden",
+            "props": [
+              {
+                "variant": "formal",
+                "center": "fountain"
+              }
+            ]
+          }
+        ],
+        "courtyard": [
+          "Decor and Castle/Topiary Ball",
+          "Decor and Castle/Garden Bench",
+          "Decor and Castle/Flower Bed",
+          "Decor and Castle/White Flower Bed",
+          "Stone and Fountains/Birdbath",
+          "Decor and Castle/Small Topiary"
+        ],
+        "ground": "Mowed Lawn",
+        "street": "Cobblestone",
+        "sidewalk": "Marble Flagstones",
+        "paving": "Limestone Slabs",
+        "beds": [
+          "Decor and Castle/Flower Bed",
+          "Decor and Castle/White Flower Bed",
+          "Decor and Castle/Purple Flower Bed"
+        ],
+        "doorstep": ["Decor and Castle/Small Topiary", "Decor and Castle/Topiary Ball"],
+        "seats": ["Decor and Castle/Garden Bench", "Stone and Fountains/Stone Bench"],
+        "gap": 1.6,
+        "trees": true
+      },
+      "poor": {
+        "houses": [
+          {
+            "id": "hovel",
+            "size": [7, 7],
+            "props": [
+              {
+                "variant": "planks"
+              },
+              {
+                "variant": "mud"
+              },
+              {
+                "variant": "ruined"
+              }
+            ],
+            "weight": 5
+          },
+          {
+            "id": "cottage",
+            "props": [
+              {
+                "variant": "log"
+              },
+              {
+                "variant": "timber"
+              }
+            ],
+            "weight": 3
+          },
+          {
+            "id": "tavern",
+            "props": [
+              {
+                "variant": "timber"
+              }
+            ]
+          },
+          {
+            "id": "butcher",
+            "props": [
+              {
+                "variant": "grim"
+              }
+            ]
+          },
+          {
+            "id": "tannery"
+          },
+          {
+            "id": "carpentry"
+          },
+          {
+            "id": "pawnshop"
+          }
+        ],
+        "landmarks": [
+          {
+            "id": "warehouse"
+          },
+          {
+            "id": "fight-pit"
+          },
+          {
+            "id": "stable"
+          }
+        ],
+        "square": [
+          {
+            "id": "execution-square",
+            "props": [
+              {
+                "variant": "dirt"
+              }
+            ]
+          },
+          {
+            "id": "market",
+            "fill": 0.94
+          }
+        ],
+        "courtyard": [
+          "Cave and Ruins/Wood Debris",
+          "Dungeon/Broken Barrel",
+          "Essentials/Crate",
+          "Town/Outhouse",
+          "Town/Broken Cart",
+          "Town/Laundry Line",
+          "Farm and Harbor/Compost Heap"
+        ],
+        "ground": "Mud",
+        "street": "Dark Cobblestone",
+        "sidewalk": "Worn Cobbles",
+        "paving": "Dirt Floor",
+        "beds": ["Decor and Castle/Vegetable Bed"],
+        "doorstep": [
+          "Essentials/Barrel",
+          "Essentials/Crate",
+          "Dungeon/Broken Barrel",
+          "Cave and Ruins/Wood Debris"
+        ],
+        "seats": ["Essentials/Bench", "Town/Broken Cart"],
+        "gap": 0.8,
+        "trees": false
+      },
+      "sacred": {
+        "houses": [
+          {
+            "id": "cottage",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ],
+            "weight": 5
+          },
+          {
+            "id": "bookshop"
+          },
+          {
+            "id": "apothecary"
+          },
+          {
+            "id": "candle-maker"
+          },
+          {
+            "id": "bakery",
+            "props": [
+              {
+                "variant": "white"
+              }
+            ]
+          },
+          {
+            "id": "pottery"
+          }
+        ],
+        "landmarks": [
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "light"
+              }
+            ]
+          },
+          {
+            "id": "sun-temple"
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          },
+          {
+            "id": "monastery-cells"
+          }
+        ],
+        "square": [
+          {
+            "id": "cloister",
+            "props": [
+              {
+                "center": "fountain"
+              },
+              {
+                "center": "tree"
+              }
+            ]
+          },
+          {
+            "id": "fountain-square"
+          }
+        ],
+        "courtyard": [
+          "Decor and Castle/Vegetable Bed",
+          "Stone and Fountains/Stone Bench",
+          "Decor and Castle/Flower Bed",
+          "Essentials/Barrel",
+          "Stone and Fountains/Statue"
+        ],
+        "ground": "Short Grass",
+        "street": "Cobblestone",
+        "sidewalk": "Large Grey Flagstones",
+        "paving": "Limestone Slabs",
+        "beds": ["Decor and Castle/Vegetable Bed", "Decor and Castle/Flower Bed"],
+        "doorstep": ["Decor and Castle/Small Topiary", "Essentials/Barrel"],
+        "seats": ["Stone and Fountains/Stone Bench", "Stone and Fountains/Statue"],
+        "gap": 0.7,
+        "trees": true
+      }
+    },
+    "props": {
+      "lamp": ["Town/Street Lamp"],
+      "carts": ["Town/Cart", "Town/Covered Wagon"],
+      "stalls": ["Town/Market Stall", "Town/Fruit Stall", "Town/Flower Cart", "Town/Produce Crates"]
+    },
+    "sizes": {
+      "small": {
+        "w": 42,
+        "h": 32
+      },
+      "medium": {
+        "w": 54,
+        "h": 40
+      },
+      "large": {
+        "w": 66,
+        "h": 50
+      },
+      "huge": {
+        "w": 90,
+        "h": 68
+      }
+    },
+    "boats": ["Farm and Harbor/Rowboat", "Farm and Harbor/Canoe"],
+    "things": {
+      "curb": "Stone Curb",
+      "lamp": "Town/Street Lamp"
+    }
+  }
+}

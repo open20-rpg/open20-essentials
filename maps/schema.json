@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tipo de mapa de Open20 Battle Maps",
+  "description": "Con qué se arma un tipo de mapa y qué se le puede pedir. Sin `engine` es un archivo compartido: solo tablas que otros nombran en `uses`.",
+  "type": "object",
+  "required": ["format", "id", "data"],
+  "additionalProperties": false,
+  "if": { "required": ["engine"] },
+  "then": { "required": ["name", "order", "options"] },
+  "else": { "properties": { "name": false, "order": false, "options": false, "uses": false } },
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": 1 },
+    "id": { "$ref": "#/definitions/id", "description": "El nombre del archivo." },
+    "engine": {
+      "description": "Qué motor de la app lo dibuja. Cada uno lee sus propias tablas de `data`.",
+      "enum": [
+        "dungeon", "cavern", "sewer", "maze", "castle", "tavern", "village", "road", "wilderness", "coast",
+        "farm", "city", "harbor", "ship", "arena", "monastery", "mansion", "tower", "camp", "islands"
+      ]
+    },
+    "order": { "type": "number", "description": "Lugar en la lista, de menor a mayor." },
+    "name": { "$ref": "#/definitions/text" },
+    "uses": {
+      "description": "Archivos compartidos cuyas tablas se suman a las suyas (las propias mandan).",
+      "type": "array",
+      "items": { "$ref": "#/definitions/id" }
+    },
+    "options": {
+      "description": "Lo que se puede elegir. Todo es al azar hasta que se elige.",
+      "type": "array",
+      "contains": { "properties": { "id": { "const": "size" } } },
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "values"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "name": { "$ref": "#/definitions/text" },
+          "advanced": { "type": "boolean", "description": "Va en «Más opciones»." },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "#/definitions/id" },
+                "name": { "$ref": "#/definitions/text" },
+                "weight": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Cuánto sale al azar (1 si no se dice). 0: solo si se elige."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "description": "Las tablas del motor: temas, tamaños, assets y habitaciones."
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9-]+$" },
+    "text": {
+      "type": "object",
+      "required": ["en", "es"],
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

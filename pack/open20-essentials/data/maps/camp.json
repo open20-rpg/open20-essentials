@@ -1,0 +1,406 @@
+{
+  "format": 1,
+  "id": "camp",
+  "engine": "camp",
+  "order": 19,
+  "name": {
+    "en": "Camp",
+    "es": "Campamento"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "military",
+          "name": {
+            "en": "Military",
+            "es": "Militar"
+          }
+        },
+        {
+          "id": "bandits",
+          "name": {
+            "en": "Bandits",
+            "es": "Bandidos"
+          }
+        },
+        {
+          "id": "nomads",
+          "name": {
+            "en": "Nomads",
+            "es": "Nómadas"
+          }
+        },
+        {
+          "id": "hunters",
+          "name": {
+            "en": "Hunters",
+            "es": "Cazadores"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biome",
+      "name": {
+        "en": "Biome",
+        "es": "Bioma"
+      },
+      "values": [
+        {
+          "id": "forest",
+          "name": {
+            "en": "Forest",
+            "es": "Bosque"
+          }
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn forest",
+            "es": "Bosque en otoño"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        },
+        {
+          "id": "plains",
+          "name": {
+            "en": "Plains",
+            "es": "Pradera"
+          }
+        },
+        {
+          "id": "desert",
+          "name": {
+            "en": "Desert",
+            "es": "Desierto"
+          }
+        },
+        {
+          "id": "swamp",
+          "name": {
+            "en": "Swamp",
+            "es": "Pantano"
+          },
+          "weight": 0
+        },
+        {
+          "id": "volcanic",
+          "name": {
+            "en": "Volcanic",
+            "es": "Volcánico"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "name": {
+        "en": "Palisade",
+        "es": "Empalizada"
+      },
+      "values": [
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          },
+          "weight": 2
+        },
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "name": {
+        "en": "Vegetation",
+        "es": "Vegetación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "normal",
+          "name": {
+            "en": "Normal",
+            "es": "Normal"
+          }
+        },
+        {
+          "id": "open",
+          "name": {
+            "en": "Open",
+            "es": "Poca"
+          },
+          "weight": 0
+        },
+        {
+          "id": "thick",
+          "name": {
+            "en": "Thick",
+            "es": "Mucha"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "military": {
+        "lead": {
+          "name": "Weapons and War/Military Tent",
+          "scale": 1.9
+        },
+        "tents": ["Weapons and War/Military Tent", "Camp and Travel/Ridge Tent"],
+        "color": ["#8f2a2a", "#2b4f8a", "#3f6b35"],
+        "yards": [
+          {
+            "id": "training-yard",
+            "size": [10, 8]
+          },
+          {
+            "id": "animal-pen",
+            "size": [8, 6],
+            "props": [
+              {
+                "animals": "horses"
+              }
+            ]
+          }
+        ],
+        "stuff": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Camp and Travel/Firewood Bundle",
+          "Storage and Kitchen/Sack Pile",
+          "Camp and Travel/Blanket Roll",
+          "Camp and Travel/Backpack",
+          "Weapons and War/Weapon Rack",
+          "Weapons and War/Spear Stand",
+          "Weapons and War/Arrows",
+          "Weapons and War/Armor Stand",
+          "Weapons and War/War Drum"
+        ],
+        "fence": "Palisade Wall",
+        "loose": 0
+      },
+      "bandits": {
+        "lead": {
+          "name": "Camp and Travel/Round Tent",
+          "scale": 1.5
+        },
+        "tents": [
+          "Camp and Travel/Tarp Shelter",
+          "Camp and Travel/Lean-to",
+          "Camp and Travel/Ridge Tent",
+          "Camp and Travel/Tarp Shelter"
+        ],
+        "color": ["#5a4632", "#4d5a38", "#6b3a30"],
+        "yards": [
+          {
+            "id": "animal-pen",
+            "size": [7, 6],
+            "props": [
+              {
+                "animals": "horses"
+              }
+            ]
+          }
+        ],
+        "stuff": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Camp and Travel/Firewood Bundle",
+          "Storage and Kitchen/Sack Pile",
+          "Camp and Travel/Blanket Roll",
+          "Camp and Travel/Backpack",
+          "Essentials/Chest",
+          "Town/Broken Cart",
+          "Weapons and War/Longsword",
+          "Tavern and Treasure/Ale Mug",
+          "Cave and Ruins/Wood Debris"
+        ],
+        "fence": "Dark Palisade",
+        "loose": 1
+      },
+      "nomads": {
+        "lead": {
+          "name": "Camp and Travel/Round Tent",
+          "scale": 1.9
+        },
+        "tents": ["Camp and Travel/Round Tent", "Town/Covered Wagon", "Camp and Travel/Ridge Tent"],
+        "color": ["#a2542c", "#2f6f78", "#7a3a6a"],
+        "yards": [
+          {
+            "id": "yurt"
+          },
+          {
+            "id": "yurt"
+          },
+          {
+            "id": "animal-pen",
+            "size": [9, 7],
+            "props": [
+              {
+                "animals": "sheep"
+              },
+              {
+                "animals": "horses"
+              },
+              {
+                "animals": "mixed"
+              }
+            ]
+          }
+        ],
+        "stuff": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Camp and Travel/Firewood Bundle",
+          "Storage and Kitchen/Sack Pile",
+          "Camp and Travel/Blanket Roll",
+          "Camp and Travel/Backpack",
+          "Decor and Castle/Floor Cushion",
+          "Storage and Kitchen/Basket",
+          "Town/Cart",
+          "Town/Laundry Line",
+          "Camp and Travel/Saddle"
+        ],
+        "fence": "Wattle Fence",
+        "loose": 0.6
+      },
+      "hunters": {
+        "lead": {
+          "name": "Weapons and War/Military Tent",
+          "scale": 1.4
+        },
+        "tents": ["Camp and Travel/Ridge Tent", "Camp and Travel/Lean-to"],
+        "color": ["#5b4a30", "#4a5a3a", "#6a5238"],
+        "yards": [
+          {
+            "id": "archery-range"
+          },
+          {
+            "id": "animal-pen",
+            "size": [7, 6],
+            "props": [
+              {
+                "animals": "horses"
+              }
+            ]
+          }
+        ],
+        "stuff": [
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Camp and Travel/Firewood Bundle",
+          "Storage and Kitchen/Sack Pile",
+          "Camp and Travel/Blanket Roll",
+          "Camp and Travel/Backpack",
+          "Weapons and War/Bow",
+          "Weapons and War/Quiver",
+          "Camp and Travel/Sleeping Fur",
+          "Farm and Harbor/Hound",
+          "Essentials/Bench"
+        ],
+        "fence": "Thin Palisade",
+        "loose": 0.5
+      }
+    },
+    "things": {
+      "fire": "Camp and Travel/Cooking Fire",
+      "seat": "Camp and Travel/Log Seat",
+      "torch": "Cave and Ruins/Standing Torch"
+    }
+  }
+}

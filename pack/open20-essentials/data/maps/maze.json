@@ -1,0 +1,507 @@
+{
+  "format": 1,
+  "id": "maze",
+  "engine": "maze",
+  "order": 4,
+  "name": {
+    "en": "Maze",
+    "es": "Laberinto"
+  },
+  "uses": ["base"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "stone",
+          "name": {
+            "en": "Stone",
+            "es": "Piedra"
+          }
+        },
+        {
+          "id": "hedge",
+          "name": {
+            "en": "Hedges",
+            "es": "Setos"
+          }
+        },
+        {
+          "id": "ice",
+          "name": {
+            "en": "Ice",
+            "es": "Hielo"
+          }
+        },
+        {
+          "id": "crypt",
+          "name": {
+            "en": "Crypt",
+            "es": "Cripta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "chambers",
+      "name": {
+        "en": "Chambers",
+        "es": "Cámaras"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunas"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchas"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "name": {
+        "en": "Traps",
+        "es": "Trampas"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunas"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchas"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": {
+        "en": "Lighting",
+        "es": "Iluminación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "torchlit",
+          "name": {
+            "en": "Torchlight",
+            "es": "Antorchas"
+          }
+        },
+        {
+          "id": "bright",
+          "name": {
+            "en": "Fully lit",
+            "es": "Todo iluminado"
+          },
+          "weight": 0
+        },
+        {
+          "id": "dark",
+          "name": {
+            "en": "Darkness",
+            "es": "Oscuridad"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "stone": {
+        "wall": "White Ashlar Wall",
+        "floor": "Rough Stone",
+        "fine": "Grey Flagstones",
+        "rock": {
+          "far": "Shadow Ground",
+          "near": "Granite Ground"
+        },
+        "around": ["Variants/Rock Cluster", "Cave and Ruins/Rock Formation"],
+        "gate": "Portcullis",
+        "door": "Stone Arch",
+        "ambient": "#b9b6c2",
+        "torch": {
+          "item": "Cave and Ruins/Wall Torch",
+          "color": "#ffb060"
+        },
+        "litter": ["Cave and Ruins/Rubble Small", "Magic and Alchemy/Bones", "Dungeon/Blood Stain"],
+        "finds": [
+          "Essentials/Chest",
+          "Dungeon/Skeleton",
+          "Dungeon/Skull Pile",
+          "Essentials/Barrel",
+          "Cave and Ruins/Broken Pottery"
+        ],
+        "traps": ["Dungeon/Pit Trap", "Dungeon/Spike Trap", "Dungeon/Pressure Plate", "Dungeon/Bear Trap"],
+        "middle": [
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "royal"
+              }
+            ]
+          },
+          {
+            "id": "arena",
+            "props": [
+              {
+                "variant": "beast"
+              }
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "torture-chamber",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "guard-post",
+            "props": [
+              {
+                "variant": "red",
+                "roof": false
+              }
+            ]
+          }
+        ]
+      },
+      "hedge": {
+        "wall": "Hedge",
+        "floor": null,
+        "fine": "Limestone Slabs",
+        "rock": {
+          "far": "Deep Green Grass",
+          "near": "Mowed Lawn"
+        },
+        "around": ["Trees/Oak Tree", "Trees/Forest Tree", "Variants/Oak Tree (Large)", "Essentials/Bush"],
+        "gate": "Iron Gate",
+        "door": "Wooden Arch",
+        "ambient": "#ffffff",
+        "torch": {
+          "item": "Decor and Castle/Garden Lantern",
+          "color": "#ffd79a"
+        },
+        "litter": [
+          "Nature/White Flowers",
+          "Nature/Grass Tuft",
+          "Nature/Clover",
+          "Nature/Yellow Flowers",
+          "Nature/Fallen Leaves"
+        ],
+        "finds": [
+          "Stone and Fountains/Statue",
+          "Decor and Castle/Garden Bench",
+          "Decor and Castle/Topiary Ball",
+          "Stone and Fountains/Birdbath",
+          "Decor and Castle/Sundial"
+        ],
+        "traps": ["Dungeon/Pit Trap", "Dungeon/Bear Trap", "Nature/Red Mushrooms"],
+        "middle": [
+          {
+            "id": "garden",
+            "props": [
+              {
+                "variant": "formal",
+                "center": "fountain",
+                "hedge": false
+              },
+              {
+                "variant": "rose",
+                "center": "gazebo",
+                "hedge": false
+              }
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "garden",
+            "props": [
+              {
+                "variant": "green",
+                "center": "statue",
+                "hedge": false
+              },
+              {
+                "variant": "rose",
+                "center": "statue",
+                "hedge": false
+              }
+            ]
+          }
+        ]
+      },
+      "ice": {
+        "wall": "Blue Ice Wall",
+        "floor": "Ice Floor",
+        "fine": "Granite Slabs",
+        "rock": {
+          "far": "Snow",
+          "near": "Icy Snow"
+        },
+        "around": ["Variants/Snowy Pine", "Variants/Rock (Pale)", "Cave and Ruins/White Crystal Formation"],
+        "gate": "Portcullis",
+        "door": "Stone Arch",
+        "ambient": "#a8b4d0",
+        "torch": {
+          "item": "Cave and Ruins/Blue Fire Brazier Iron",
+          "color": "#9fd0ff"
+        },
+        "litter": [
+          "Magic and Alchemy/Blue Crystals",
+          "Cave and Ruins/Rubble Small",
+          "Shading and Foliage/Ground Cracks 2"
+        ],
+        "finds": [
+          "Dungeon/Skeleton",
+          "Essentials/Chest",
+          "Cave and Ruins/Blue Crystal Formation",
+          "Cave and Ruins/White Crystal Formation"
+        ],
+        "traps": ["Dungeon/Pit Trap", "Dungeon/Spike Trap"],
+        "middle": [
+          {
+            "id": "throne-room",
+            "props": [
+              {
+                "variant": "blue",
+                "windows": false
+              }
+            ]
+          },
+          {
+            "id": "treasury",
+            "props": [
+              {
+                "variant": "royal"
+              }
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "noble"
+              }
+            ]
+          },
+          {
+            "id": "puzzle-room",
+            "props": [
+              {
+                "variant": "stone"
+              }
+            ]
+          },
+          {
+            "id": "chapel",
+            "props": [
+              {
+                "variant": "light",
+                "roof": false,
+                "windows": false
+              }
+            ]
+          }
+        ]
+      },
+      "crypt": {
+        "wall": "White Stone Wall",
+        "floor": "Granite Slabs",
+        "fine": "Slate Slabs",
+        "rock": {
+          "far": "Shadow Ground",
+          "near": "Cave Dirt"
+        },
+        "around": ["Variants/Rock Cluster", "Cave and Ruins/Rock Formation"],
+        "gate": "Dark Portcullis",
+        "door": "Pointed Stone Arch",
+        "ambient": "#b0afc2",
+        "torch": {
+          "item": "Cave and Ruins/Green Fire Brazier",
+          "color": "#9df0a8"
+        },
+        "litter": [
+          "Dungeon/Skull Pile",
+          "Magic and Alchemy/Bones",
+          "Shops and Graveyard/Bone Scatter",
+          "Cave and Ruins/Melted Candles"
+        ],
+        "finds": [
+          "Stone and Fountains/Sarcophagus",
+          "Shops and Graveyard/Open Coffin",
+          "Dungeon/Skeleton",
+          "Essentials/Chest"
+        ],
+        "traps": ["Dungeon/Pit Trap", "Dungeon/Spike Trap", "Dungeon/Pressure Plate", "Dungeon/Bear Trap"],
+        "middle": [
+          {
+            "id": "necromancer-lair",
+            "props": [
+              {
+                "variant": "green"
+              }
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "crypt",
+            "props": [
+              {
+                "variant": "stone"
+              },
+              {
+                "variant": "ruined"
+              }
+            ]
+          },
+          {
+            "id": "ossuary",
+            "props": [
+              {
+                "variant": "old"
+              },
+              {
+                "variant": "cursed"
+              }
+            ]
+          },
+          {
+            "id": "ritual-chamber",
+            "props": [
+              {
+                "variant": "blood",
+                "round": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sizes": {
+      "small": {
+        "w": 11,
+        "h": 8
+      },
+      "medium": {
+        "w": 15,
+        "h": 11
+      },
+      "large": {
+        "w": 21,
+        "h": 15
+      },
+      "huge": {
+        "w": 29,
+        "h": 21
+      }
+    },
+    "things": {
+      "gravel": "Gravel Path"
+    }
+  }
+}

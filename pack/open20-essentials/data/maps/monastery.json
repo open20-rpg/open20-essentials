@@ -1,0 +1,362 @@
+{
+  "format": 1,
+  "id": "monastery",
+  "engine": "monastery",
+  "order": 16,
+  "name": {
+    "en": "Monastery",
+    "es": "Monasterio"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "stone",
+          "name": {
+            "en": "Stone",
+            "es": "Piedra"
+          }
+        },
+        {
+          "id": "brick",
+          "name": {
+            "en": "Brick",
+            "es": "Ladrillo"
+          }
+        },
+        {
+          "id": "sand",
+          "name": {
+            "en": "Sandstone",
+            "es": "Arenisca"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crypt",
+      "name": {
+        "en": "Crypt",
+        "es": "Cripta"
+      },
+      "values": [
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        },
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "stone": {
+        "biome": {
+          "from": "plains",
+          "trees": [
+            "Trees/Forest Tree",
+            "Trees/Oak Tree",
+            "Variants/Oak Tree (Large)",
+            "Trees/Wide Oak",
+            "Variants/Forest Tree (Large)",
+            "Variants/Oak Tree (Small)",
+            "Trees/Twin Crown Tree"
+          ],
+          "woods": 0.45
+        },
+        "wall": "Abbey Stone Wall",
+        "floor": "Grey Flagstones",
+        "door": "Oak Plank Door",
+        "gate": "Oak Double Door",
+        "window": "Lattice Window",
+        "chapel": "light",
+        "cells": "stone",
+        "cloister": "stone",
+        "garth": "grass",
+        "fence": "Fieldstone Wall"
+      },
+      "brick": {
+        "biome": {
+          "from": "autumn",
+          "woods": 0.5
+        },
+        "wall": "Brown Brick Wall",
+        "floor": "Grey Flagstones",
+        "door": "Oak Plank Door",
+        "gate": "Oak Double Door",
+        "window": "Four Pane Window",
+        "chapel": "village",
+        "cells": "white",
+        "cloister": "stone",
+        "garth": "grass",
+        "fence": "Brown Brick Wall"
+      },
+      "sand": {
+        "biome": {
+          "from": "desert"
+        },
+        "wall": "Sandstone Ashlar Wall",
+        "floor": "Sandstone Flagstones",
+        "door": "Pine Plank Door",
+        "gate": "Pine Double Door",
+        "window": "Lattice Window",
+        "chapel": "light",
+        "cells": "white",
+        "cloister": "sand",
+        "garth": "earth",
+        "fence": "Sandstone Rubble"
+      },
+      "snow": {
+        "biome": {
+          "from": "snow",
+          "woods": 0.5
+        },
+        "wall": "Three-Course Stone Wall",
+        "floor": "Grey Flagstones",
+        "door": "Studded Door",
+        "gate": "Studded Double Door",
+        "window": "Stone Frame Window",
+        "chapel": "dark",
+        "cells": "stone",
+        "cloister": "stone",
+        "garth": "earth",
+        "fence": "Weathered Stone Wall"
+      }
+    },
+    "rooms": [
+      {
+        "id": "chapel"
+      },
+      {
+        "id": "cloister"
+      },
+      {
+        "id": "library"
+      },
+      {
+        "id": "scriptorium"
+      },
+      {
+        "id": "monastery-cells"
+      },
+      {
+        "id": "kitchen"
+      },
+      {
+        "id": "dining-room"
+      },
+      {
+        "id": "infirmary"
+      },
+      {
+        "id": "study"
+      },
+      {
+        "id": "dungeon-storage"
+      },
+      {
+        "id": "crypt"
+      },
+      {
+        "id": "ossuary"
+      }
+    ],
+    "land": [
+      {
+        "id": "graveyard",
+        "size": [11, 9],
+        "props": [
+          {
+            "variant": "kept",
+            "mausoleum": false
+          }
+        ]
+      },
+      {
+        "id": "vegetable-garden"
+      },
+      {
+        "id": "orchard",
+        "props": [
+          {
+            "variant": "apple"
+          }
+        ]
+      },
+      {
+        "id": "apiary"
+      },
+      {
+        "id": "vineyard"
+      },
+      {
+        "id": "meditation-garden"
+      },
+      {
+        "id": "crop-field",
+        "size": [11, 8],
+        "props": [
+          {
+            "crop": "cabbage"
+          },
+          {
+            "crop": "mixed"
+          }
+        ]
+      }
+    ],
+    "harshLand": [
+      {
+        "id": "graveyard",
+        "size": [11, 9],
+        "props": [
+          {
+            "variant": "haunted",
+            "mausoleum": true
+          }
+        ],
+        "bare": true
+      },
+      {
+        "id": "stable",
+        "size": [10, 7],
+        "props": [
+          {
+            "variant": "stone",
+            "roof": false
+          }
+        ]
+      },
+      {
+        "id": "bell-tower"
+      }
+    ],
+    "sizes": {
+      "small": {
+        "church": 7,
+        "court": [9, 8],
+        "range": 5,
+        "rim": [5, 5]
+      },
+      "medium": {
+        "church": 9,
+        "court": [12, 11],
+        "range": 6,
+        "rim": [8, 7]
+      },
+      "large": {
+        "church": 9,
+        "court": [14, 13],
+        "range": 7,
+        "rim": [14, 11]
+      },
+      "huge": {
+        "church": 11,
+        "court": [18, 15],
+        "range": 8,
+        "rim": [18, 14]
+      }
+    },
+    "things": {
+      "lamp": "Town/Street Lamp",
+      "trapdoor": "Dungeon/Trapdoor",
+      "cellarGround": "Shadow Ground",
+      "cellarWall": "Dark Rubble Wall",
+      "cellarFloor": "Rough Stone",
+      "arch": "Stone Arch",
+      "ladder": "Town/Ladder"
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "format": 1,
+  "id": "harbor",
+  "engine": "harbor",
+  "order": 13,
+  "name": {
+    "en": "Harbor",
+    "es": "Puerto"
+  },
+  "uses": ["base", "land", "shores"],
+  "options": [
+    {
+      "id": "biome",
+      "name": {
+        "en": "Biome",
+        "es": "Bioma"
+      },
+      "values": [
+        {
+          "id": "temperate",
+          "name": {
+            "en": "Temperate",
+            "es": "Templado"
+          }
+        },
+        {
+          "id": "tropical",
+          "name": {
+            "en": "Tropical",
+            "es": "Tropical"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ships",
+      "name": {
+        "en": "Ships",
+        "es": "Barcos"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "few",
+          "name": {
+            "en": "Few",
+            "es": "Pocos"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunos"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchos"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "name": {
+        "en": "Roofs",
+        "es": "Techos"
+      },
+      "values": [
+        {
+          "id": "on",
+          "name": {
+            "en": "On",
+            "es": "Con techo"
+          }
+        },
+        {
+          "id": "off",
+          "name": {
+            "en": "Off",
+            "es": "Sin techo"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "sizes": {
+      "small": {
+        "w": 32,
+        "h": 36
+      },
+      "medium": {
+        "w": 46,
+        "h": 46
+      },
+      "large": {
+        "w": 62,
+        "h": 54
+      },
+      "huge": {
+        "w": 82,
+        "h": 62
+      }
+    },
+    "quayHouses": [
+      {
+        "id": "warehouse",
+        "props": [
+          {
+            "variant": "wood"
+          },
+          {
+            "variant": "brick"
+          }
+        ],
+        "weight": 4
+      },
+      {
+        "id": "tavern",
+        "props": [
+          {
+            "variant": "harbor"
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "general-store",
+        "props": [
+          {
+            "variant": "port"
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "fishmonger",
+        "weight": 2
+      },
+      {
+        "id": "pirate-tavern"
+      },
+      {
+        "id": "carpentry",
+        "props": [
+          {
+            "variant": "open"
+          }
+        ]
+      }
+    ],
+    "backHouses": [
+      {
+        "id": "cottage",
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "log"
+          }
+        ],
+        "weight": 5
+      },
+      {
+        "id": "hovel",
+        "size": [8, 7],
+        "props": [
+          {
+            "variant": "planks"
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "inn"
+      },
+      {
+        "id": "bakery"
+      },
+      {
+        "id": "smithy"
+      },
+      {
+        "id": "cartographer"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ship-deck"
+      },
+      {
+        "id": "ship-cabin"
+      }
+    ],
+    "ships": [
+      "SRD Mounts and Vehicles/Sailing Ship",
+      "SRD Mounts and Vehicles/Keelboat",
+      "SRD Mounts and Vehicles/Galley",
+      "SRD Mounts and Vehicles/Longship",
+      "SRD Mounts and Vehicles/Warship"
+    ],
+    "things": {
+      "quay": "Large Flagstones",
+      "curb": "Stone Curb",
+      "lamp": "Town/Street Lamp",
+      "cart": "Town/Cart",
+      "boardwalk": "Boardwalk",
+      "buoy": "Farm and Harbor/Buoy",
+      "bridge": "Plank Bridge"
+    }
+  }
+}

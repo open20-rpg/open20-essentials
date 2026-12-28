@@ -1,0 +1,430 @@
+{
+  "format": 1,
+  "id": "tower",
+  "engine": "tower",
+  "order": 18,
+  "name": {
+    "en": "Wizard's tower",
+    "es": "Torre de mago"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "blue",
+          "name": {
+            "en": "Blue",
+            "es": "Azul"
+          }
+        },
+        {
+          "id": "violet",
+          "name": {
+            "en": "Violet",
+            "es": "Violeta"
+          }
+        },
+        {
+          "id": "green",
+          "name": {
+            "en": "Green",
+            "es": "Verde"
+          }
+        },
+        {
+          "id": "gold",
+          "name": {
+            "en": "Gold",
+            "es": "Dorada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biome",
+      "name": {
+        "en": "Biome",
+        "es": "Bioma"
+      },
+      "values": [
+        {
+          "id": "forest",
+          "name": {
+            "en": "Forest",
+            "es": "Bosque"
+          }
+        },
+        {
+          "id": "autumn",
+          "name": {
+            "en": "Autumn forest",
+            "es": "Bosque en otoño"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        },
+        {
+          "id": "plains",
+          "name": {
+            "en": "Plains",
+            "es": "Pradera"
+          }
+        },
+        {
+          "id": "swamp",
+          "name": {
+            "en": "Swamp",
+            "es": "Pantano"
+          }
+        },
+        {
+          "id": "fey",
+          "name": {
+            "en": "Feywild",
+            "es": "Bosque feérico"
+          }
+        },
+        {
+          "id": "desert",
+          "name": {
+            "en": "Desert",
+            "es": "Desierto"
+          },
+          "weight": 0
+        },
+        {
+          "id": "volcanic",
+          "name": {
+            "en": "Volcanic",
+            "es": "Volcánico"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "es": "Agua"
+      },
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No water",
+            "es": "Sin agua"
+          }
+        },
+        {
+          "id": "lake",
+          "name": {
+            "en": "Lake",
+            "es": "Lago"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "name": {
+        "en": "Cellar",
+        "es": "Sótano"
+      },
+      "values": [
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        },
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "blue": {
+        "wall": "Blue Stone Wall",
+        "floor": "Slate Slabs",
+        "door": "Studded Door",
+        "window": "Lattice Window",
+        "glow": "#7fb4ff",
+        "props": {
+          "portal-chamber": {
+            "variant": "blue",
+            "pillars": 8
+          },
+          "wizard-lab": {
+            "variant": "blue"
+          },
+          "alchemy-lab": {
+            "variant": "blue"
+          },
+          "observatory": {
+            "variant": "night"
+          },
+          "library": {
+            "variant": "pale"
+          }
+        }
+      },
+      "violet": {
+        "wall": "Dark Stone Wall",
+        "floor": "Slate Flagstones",
+        "door": "Iron Rivet Door",
+        "window": "Lattice Window",
+        "glow": "#b48cff",
+        "props": {
+          "portal-chamber": {
+            "variant": "purple",
+            "pillars": 8
+          },
+          "wizard-lab": {
+            "variant": "violet"
+          },
+          "alchemy-lab": {
+            "variant": "crimson"
+          },
+          "noble-bedroom": {
+            "variant": "violet"
+          },
+          "library": {
+            "variant": "dark"
+          }
+        }
+      },
+      "green": {
+        "wall": "Mossy Stone Wall",
+        "floor": "Grey Flagstones",
+        "door": "Oak Plank Door",
+        "window": "Lattice Window",
+        "glow": "#8fe3a0",
+        "props": {
+          "portal-chamber": {
+            "variant": "green",
+            "pillars": 8
+          },
+          "wizard-lab": {
+            "variant": "green"
+          },
+          "alchemy-lab": {
+            "variant": "green"
+          },
+          "library": {
+            "variant": "oak"
+          }
+        }
+      },
+      "gold": {
+        "wall": "White Stone Wall",
+        "floor": "Limestone Slabs",
+        "door": "Bronze Rivet Door",
+        "window": "Lattice Window",
+        "glow": "#ffd98a",
+        "props": {
+          "portal-chamber": {
+            "variant": "blue",
+            "pillars": 8
+          },
+          "observatory": {
+            "variant": "gold"
+          },
+          "noble-bedroom": {
+            "variant": "royal"
+          },
+          "library": {
+            "variant": "pale"
+          }
+        }
+      }
+    },
+    "hearts": [
+      {
+        "id": "portal-chamber"
+      },
+      {
+        "id": "planetarium"
+      },
+      {
+        "id": "summoning-room"
+      },
+      {
+        "id": "ritual-chamber"
+      }
+    ],
+    "studies": [
+      {
+        "id": "wizard-lab"
+      },
+      {
+        "id": "library"
+      },
+      {
+        "id": "alchemy-lab"
+      },
+      {
+        "id": "observatory"
+      },
+      {
+        "id": "noble-bedroom"
+      },
+      {
+        "id": "treasury"
+      },
+      {
+        "id": "scrying-pool"
+      },
+      {
+        "id": "herbarium"
+      },
+      {
+        "id": "enchanters-forge"
+      },
+      {
+        "id": "menagerie"
+      },
+      {
+        "id": "artifact-vault"
+      },
+      {
+        "id": "study"
+      }
+    ],
+    "vaults": [
+      {
+        "id": "golem-workshop"
+      },
+      {
+        "id": "rune-vault"
+      },
+      {
+        "id": "alchemy-lab"
+      }
+    ],
+    "props": [
+      "Magic and Alchemy/Blue Crystals",
+      "Magic and Alchemy/Purple Crystals",
+      "Dungeon/Trapdoor",
+      "Town/Ladder"
+    ],
+    "sizes": {
+      "small": {
+        "hall": 4.6,
+        "turret": 3.4,
+        "arms": [180, 0]
+      },
+      "medium": {
+        "hall": 5.2,
+        "turret": 3.9,
+        "arms": [180, 0]
+      },
+      "large": {
+        "hall": 6.2,
+        "turret": 4.3,
+        "arms": [180, 270, 0]
+      },
+      "huge": {
+        "hall": 7.6,
+        "turret": 4.8,
+        "arms": [180, 225, 270, 315, 0]
+      }
+    },
+    "things": {
+      "gate": "Studded Double Door",
+      "trapdoor": "Dungeon/Trapdoor",
+      "cellarGround": "Shadow Ground",
+      "cellarWall": "Dark Rubble Wall",
+      "cellarFloor": "Rough Stone",
+      "ladder": "Town/Ladder"
+    }
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "format": 1,
+  "id": "cavern",
+  "engine": "cavern",
+  "order": 2,
+  "name": {
+    "en": "Cave",
+    "es": "Cueva"
+  },
+  "uses": ["base"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "natural",
+          "name": {
+            "en": "Natural",
+            "es": "Natural"
+          }
+        },
+        {
+          "id": "mine",
+          "name": {
+            "en": "Mine",
+            "es": "Mina"
+          }
+        },
+        {
+          "id": "crystal",
+          "name": {
+            "en": "Crystals",
+            "es": "Cristales"
+          }
+        },
+        {
+          "id": "fungal",
+          "name": {
+            "en": "Fungal",
+            "es": "Hongos"
+          }
+        },
+        {
+          "id": "lava",
+          "name": {
+            "en": "Lava",
+            "es": "Lava"
+          }
+        },
+        {
+          "id": "ice",
+          "name": {
+            "en": "Ice",
+            "es": "Hielo"
+          }
+        },
+        {
+          "id": "spiders",
+          "name": {
+            "en": "Spiders",
+            "es": "Arañas"
+          }
+        },
+        {
+          "id": "goblins",
+          "name": {
+            "en": "Goblins",
+            "es": "Goblins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "entrances",
+      "name": {
+        "en": "Ways in and out",
+        "es": "Entradas y salidas"
+      },
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          },
+          "weight": 0
+        },
+        {
+          "id": "one",
+          "name": {
+            "en": "One",
+            "es": "Una"
+          },
+          "weight": 2
+        },
+        {
+          "id": "two",
+          "name": {
+            "en": "Two",
+            "es": "Dos"
+          }
+        },
+        {
+          "id": "three",
+          "name": {
+            "en": "Three",
+            "es": "Tres"
+          }
+        },
+        {
+          "id": "four",
+          "name": {
+            "en": "Four",
+            "es": "Cuatro"
+          },
+          "weight": 0
+        },
+        {
+          "id": "six",
+          "name": {
+            "en": "Six",
+            "es": "Seis"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "es": "Agua"
+      },
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No water",
+            "es": "Sin agua"
+          }
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algo"
+          }
+        },
+        {
+          "id": "lots",
+          "name": {
+            "en": "A lot",
+            "es": "Mucha"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "name": {
+        "en": "Loops",
+        "es": "Caminos alternativos"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguno"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunos"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchos"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": {
+        "en": "Furniture",
+        "es": "Mobiliario"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "full",
+          "name": {
+            "en": "Full",
+            "es": "Completo"
+          }
+        },
+        {
+          "id": "sparse",
+          "name": {
+            "en": "Sparse",
+            "es": "Poco"
+          },
+          "weight": 0
+        },
+        {
+          "id": "empty",
+          "name": {
+            "en": "Empty",
+            "es": "Vacío"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": {
+        "en": "Lighting",
+        "es": "Iluminación"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "torchlit",
+          "name": {
+            "en": "Torchlight",
+            "es": "Antorchas"
+          }
+        },
+        {
+          "id": "bright",
+          "name": {
+            "en": "Fully lit",
+            "es": "Todo iluminado"
+          },
+          "weight": 0
+        },
+        {
+          "id": "dark",
+          "name": {
+            "en": "Darkness",
+            "es": "Oscuridad"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "stones": [
+      "Cave and Ruins/Stalagmite Cluster",
+      "Cave and Ruins/Stalagmite",
+      "Cave and Ruins/Small Stalagmites",
+      "Cave and Ruins/Rock Formation",
+      "Cave and Ruins/Large Rock Formation",
+      "Stone and Fountains/Boulder"
+    ],
+    "shades": [
+      "Shading and Foliage/Shade Wash",
+      "Shading and Foliage/Shade Wash 2",
+      "Shading and Foliage/Shade Wash 3"
+    ],
+    "slabs": [
+      "Shading and Foliage/Loose Slabs",
+      "Shading and Foliage/Loose Slabs 2",
+      "Shading and Foliage/Loose Slabs 3"
+    ],
+    "themes": {
+      "natural": {
+        "style": "Smooth Bedrock Cave",
+        "ground": "#8d8b7d",
+        "wall": "#7d7a6e",
+        "rock": {
+          "far": "Shadow Ground",
+          "near": "Cave Dirt"
+        },
+        "ambient": "#a3a1ab",
+        "growth": [
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite",
+          "Cave and Ruins/Small Stalagmites",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Large Rock Formation",
+          "Stone and Fountains/Boulder"
+        ],
+        "litter": [
+          "Cave and Ruins/Rubble Small",
+          "Nature/Pebbles",
+          "Cave and Ruins/Cave Bones",
+          "Cave and Ruins/Broken Stalagmite",
+          "Variants/Pebble Patch",
+          "Shading and Foliage/Ground Cracks 2",
+          "Nature/Brown Mushrooms",
+          "Cave and Ruins/Bat Roost"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Blue Glowing Moss", "Magic and Alchemy/Glowing Mushrooms"],
+          "color": "#8fd0ff"
+        },
+        "pool": {
+          "deep": "#1f5a68",
+          "shallow": "#4d94a0"
+        },
+        "chambers": [
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cave"
+              }
+            ]
+          },
+          {
+            "id": "crystal-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "hermit-cave",
+            "props": [
+              {
+                "variant": "sage"
+              },
+              {
+                "variant": "herbalist"
+              }
+            ]
+          },
+          {
+            "id": "bat-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "bear-den",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "dragon-lair",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "troll-den",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ]
+      },
+      "mine": {
+        "style": "Dusty Cave",
+        "ground": "#9c8a6c",
+        "wall": "#8a7556",
+        "rock": {
+          "far": "Dark Soil",
+          "near": "Cave Dirt"
+        },
+        "ambient": "#a89c90",
+        "growth": [
+          "Cave and Ruins/Large Rock Formation",
+          "Cave and Ruins/Iron Ore Pile",
+          "Cave and Ruins/Copper Ore Pile",
+          "Cave and Ruins/Timber Props",
+          "Essentials/Crate",
+          "Essentials/Barrel",
+          "Workshop/Lumber Stack"
+        ],
+        "litter": [
+          "Cave and Ruins/Rubble Small",
+          "Nature/Pebbles",
+          "Cave and Ruins/Cave Bones",
+          "Cave and Ruins/Broken Stalagmite",
+          "Variants/Pebble Patch",
+          "Shading and Foliage/Ground Cracks 2",
+          "Cave and Ruins/Mining Tools",
+          "Workshop/Pickaxe",
+          "Workshop/Shovel",
+          "Cave and Ruins/Wood Debris"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Hook Lantern"],
+          "color": "#ffb863"
+        },
+        "pool": {
+          "deep": "#1f5a68",
+          "shallow": "#4d94a0"
+        },
+        "chambers": [
+          {
+            "id": "mine",
+            "props": [
+              {
+                "variant": "sandy",
+                "ore": "gold"
+              },
+              {
+                "variant": "sandy",
+                "ore": "iron"
+              }
+            ]
+          },
+          {
+            "id": "mine",
+            "props": [
+              {
+                "variant": "sandy",
+                "ore": "copper"
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cave"
+              }
+            ]
+          },
+          {
+            "id": "bat-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          }
+        ]
+      },
+      "crystal": {
+        "style": "Smooth Stone Cave",
+        "ground": "#8f93ad",
+        "wall": "#7c80a0",
+        "rock": {
+          "far": "Shadow Ground",
+          "near": "Slate Shards"
+        },
+        "ambient": "#9a9cb8",
+        "growth": [
+          "Cave and Ruins/Blue Crystal Formation",
+          "Cave and Ruins/Purple Crystal Formation",
+          "Cave and Ruins/White Crystal Formation",
+          "Magic and Alchemy/Blue Crystals",
+          "Magic and Alchemy/Purple Crystals",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite",
+          "Cave and Ruins/Small Stalagmites"
+        ],
+        "litter": [
+          "Cave and Ruins/Rubble Small",
+          "Nature/Pebbles",
+          "Cave and Ruins/Cave Bones",
+          "Cave and Ruins/Broken Stalagmite",
+          "Variants/Pebble Patch",
+          "Shading and Foliage/Ground Cracks 2"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Blue Light Crystal", "Cave and Ruins/Pink Light Crystal"],
+          "color": "#a9b4ff"
+        },
+        "pool": {
+          "deep": "#2c4f8f",
+          "shallow": "#6f9fd8"
+        },
+        "chambers": [
+          {
+            "id": "crystal-cave",
+            "props": [
+              {
+                "variant": "grey",
+                "color": "blue"
+              }
+            ]
+          },
+          {
+            "id": "crystal-cave",
+            "props": [
+              {
+                "variant": "grey",
+                "color": "purple"
+              }
+            ]
+          },
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "bat-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "dragon-lair",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ]
+      },
+      "fungal": {
+        "style": "Fungal Cave",
+        "ground": "#8a9079",
+        "wall": "#6f7a62",
+        "rock": {
+          "far": "Dark Soil",
+          "near": "Mushroom Floor"
+        },
+        "ambient": "#9ba39c",
+        "growth": [
+          "Cave and Ruins/Purple Giant Mushroom",
+          "Cave and Ruins/Brown Giant Mushroom",
+          "Cave and Ruins/Giant Mushroom Cluster",
+          "Cave and Ruins/Glowing Giant Mushroom",
+          "Cave and Ruins/Red Giant Mushroom",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite"
+        ],
+        "litter": [
+          "Variants/Purple Mushrooms",
+          "Variants/Blue Mushrooms",
+          "Variants/White Mushrooms",
+          "Nature/Fern",
+          "Nature/Brown Mushrooms",
+          "Cave and Ruins/Rubble Small",
+          "Nature/Pebbles"
+        ],
+        "glow": {
+          "items": ["Magic and Alchemy/Glowing Mushrooms", "Cave and Ruins/Glowing Moss"],
+          "color": "#9ff0b8"
+        },
+        "pool": {
+          "deep": "#23614f",
+          "shallow": "#63b08a"
+        },
+        "chambers": [
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "goblin-den",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "troll-den",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "bat-cave",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "mossy"
+              }
+            ]
+          },
+          {
+            "id": "insect-hive",
+            "props": [
+              {
+                "variant": "acid"
+              }
+            ]
+          }
+        ]
+      },
+      "lava": {
+        "style": "Volcanic Cave",
+        "ground": "#7a6c69",
+        "wall": "#64524e",
+        "rock": {
+          "far": "Obsidian Field",
+          "near": "Cooled Lava"
+        },
+        "ambient": "#b09a98",
+        "growth": [
+          "Variants/Basalt Boulder",
+          "Variants/Jagged Basalt",
+          "Variants/Basalt Cluster",
+          "Cave and Ruins/Red Crystal Formation",
+          "Cave and Ruins/Stalagmite Cluster"
+        ],
+        "litter": [
+          "Cave and Ruins/Ash Pile",
+          "Cave and Ruins/Scorch Mark",
+          "Cave and Ruins/Rubble Small",
+          "Cave and Ruins/Cave Bones",
+          "Shading and Foliage/Ground Cracks 2"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Fire Pit"],
+          "color": "#ff8b45"
+        },
+        "pool": {
+          "deep": "#d9480f",
+          "shallow": "#ffb02e"
+        },
+        "chambers": [
+          {
+            "id": "goblin-den",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "crystal-cave",
+            "props": [
+              {
+                "variant": "grey",
+                "color": "amber"
+              }
+            ]
+          },
+          {
+            "id": "troll-den",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "dragon-lair",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ]
+      },
+      "ice": {
+        "style": "Icy Cave",
+        "ground": "#c3d4e4",
+        "wall": "#a9c0d6",
+        "rock": {
+          "far": "Blue Ice",
+          "near": "Snow"
+        },
+        "ambient": "#a3b0cc",
+        "growth": [
+          "Cave and Ruins/White Crystal Formation",
+          "Cave and Ruins/Blue Crystal Formation",
+          "Variants/Rock (Pale)",
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite",
+          "Cave and Ruins/Small Stalagmites"
+        ],
+        "litter": ["Nature/Pebbles", "Cave and Ruins/Cave Bones", "Shading and Foliage/Ground Cracks 2"],
+        "glow": {
+          "items": ["Cave and Ruins/Blue Light Crystal"],
+          "color": "#a8d8ff"
+        },
+        "pool": {
+          "deep": "#2f6f9c",
+          "shallow": "#9fd0ea"
+        },
+        "chambers": [
+          {
+            "id": "crystal-cave",
+            "props": [
+              {
+                "variant": "ice",
+                "color": "blue"
+              }
+            ]
+          },
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "ice"
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cave"
+              }
+            ]
+          },
+          {
+            "id": "troll-den",
+            "props": [
+              {
+                "variant": "ice"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "dragon-lair",
+            "props": [
+              {
+                "variant": "ice"
+              }
+            ]
+          }
+        ]
+      },
+      "spiders": {
+        "style": "Dripping Cave",
+        "ground": "#807c78",
+        "wall": "#66615e",
+        "rock": {
+          "far": "Shadow Ground",
+          "near": "Cave Dirt"
+        },
+        "ambient": "#96939f",
+        "growth": [
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite",
+          "Cave and Ruins/Small Stalagmites",
+          "Cave and Ruins/Rock Formation",
+          "Cave and Ruins/Large Rock Formation",
+          "Stone and Fountains/Boulder",
+          "Shops and Graveyard/Spider Egg Sacs",
+          "Cave and Ruins/Large Spider Web"
+        ],
+        "litter": [
+          "Dungeon/Skull Pile",
+          "Cave and Ruins/Cave Bones",
+          "Dungeon/Skeleton",
+          "Cave and Ruins/Rubble Small"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Blue Glowing Moss"],
+          "color": "#b8a8ff"
+        },
+        "pool": {
+          "deep": "#38593f",
+          "shallow": "#6f9468"
+        },
+        "chambers": [
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "mushroom-cave",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          },
+          {
+            "id": "bat-cave",
+            "props": [
+              {
+                "variant": "dark"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "spider-nest",
+            "props": [
+              {
+                "variant": "grey"
+              }
+            ]
+          }
+        ]
+      },
+      "goblins": {
+        "style": "Muddy Cave",
+        "ground": "#94836a",
+        "wall": "#7c6a52",
+        "rock": {
+          "far": "Dark Soil",
+          "near": "Cave Dirt"
+        },
+        "ambient": "#a69c92",
+        "growth": [
+          "Cave and Ruins/Stalagmite Cluster",
+          "Cave and Ruins/Stalagmite",
+          "Cave and Ruins/Small Stalagmites",
+          "Cave and Ruins/Rock Formation",
+          "Essentials/Barrel",
+          "Essentials/Crate",
+          "Storage and Kitchen/Sack Pile"
+        ],
+        "litter": [
+          "Magic and Alchemy/Bones",
+          "Dungeon/Straw Pile",
+          "Cave and Ruins/Wood Debris",
+          "Cave and Ruins/Broken Pottery",
+          "Cave and Ruins/Rubble Small"
+        ],
+        "glow": {
+          "items": ["Cave and Ruins/Standing Torch"],
+          "color": "#ffad5c"
+        },
+        "pool": {
+          "deep": "#1f5a68",
+          "shallow": "#4d94a0"
+        },
+        "chambers": [
+          {
+            "id": "goblin-den",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          },
+          {
+            "id": "goblin-den",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          },
+          {
+            "id": "bandit-hideout",
+            "props": [
+              {
+                "variant": "cave"
+              }
+            ]
+          },
+          {
+            "id": "mine",
+            "props": [
+              {
+                "variant": "sandy",
+                "ore": "iron"
+              }
+            ]
+          },
+          {
+            "id": "kobold-warren",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          }
+        ],
+        "lair": [
+          {
+            "id": "goblin-den",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          },
+          {
+            "id": "dragon-lair",
+            "props": [
+              {
+                "variant": "sandy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sizes": {
+      "small": {
+        "chambers": [4, 5],
+        "w": 30,
+        "h": 24
+      },
+      "medium": {
+        "chambers": [5, 6],
+        "w": 36,
+        "h": 28
+      },
+      "large": {
+        "chambers": [9, 11],
+        "w": 50,
+        "h": 36
+      },
+      "huge": {
+        "chambers": [15, 18],
+        "w": 66,
+        "h": 48
+      }
+    },
+    "things": {
+      "softShadow": "Soft Shadow"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "format": 1,
+  "id": "arena",
+  "engine": "arena",
+  "order": 15,
+  "name": {
+    "en": "Arena",
+    "es": "Arena"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "sand",
+          "name": {
+            "en": "Sandstone",
+            "es": "Arenisca"
+          }
+        },
+        {
+          "id": "marble",
+          "name": {
+            "en": "Marble",
+            "es": "Mármol"
+          }
+        },
+        {
+          "id": "blood",
+          "name": {
+            "en": "Black stone",
+            "es": "Piedra negra"
+          }
+        },
+        {
+          "id": "wood",
+          "name": {
+            "en": "Wood",
+            "es": "Madera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooms",
+      "name": {
+        "en": "Rooms",
+        "es": "Salas"
+      },
+      "values": [
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        },
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "name": {
+        "en": "Traps",
+        "es": "Trampas"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None",
+            "es": "Ninguna"
+          },
+          "weight": 0
+        },
+        {
+          "id": "some",
+          "name": {
+            "en": "Some",
+            "es": "Algunas"
+          }
+        },
+        {
+          "id": "many",
+          "name": {
+            "en": "Many",
+            "es": "Muchas"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "crowd",
+      "name": {
+        "en": "Stands",
+        "es": "Gradas"
+      },
+      "advanced": true,
+      "values": [
+        {
+          "id": "full",
+          "name": {
+            "en": "With cushions",
+            "es": "Con almohadones"
+          }
+        },
+        {
+          "id": "empty",
+          "name": {
+            "en": "Empty",
+            "es": "Vacías"
+          },
+          "weight": 0
+        }
+      ]
+    }
+  ],
+  "data": {
+    "rings": {
+      "sand": {
+        "biome": {
+          "from": "desert"
+        },
+        "wall": "Sandstone Ashlar Wall",
+        "steps": "Sandstone Flagstones",
+        "floor": "Sandstone Flagstones",
+        "curb": "Stone Curb",
+        "plaza": "Sandstone Cobbles",
+        "sand": "Sand Floor",
+        "center": "Stone and Fountains/Obelisk",
+        "bench": "Stone and Fountains/Stone Bench",
+        "door": "Bronze Rivet Door",
+        "gate": "Spear Gate",
+        "tint": ["#e9d9b8", "#ffffff"]
+      },
+      "marble": {
+        "biome": {
+          "from": "plains",
+          "woods": 0.35
+        },
+        "wall": "White Ashlar Wall",
+        "steps": "Limestone Slabs",
+        "floor": "Limestone Slabs",
+        "curb": "Stone Curb",
+        "plaza": "Large Flagstones",
+        "sand": "Sand Floor",
+        "center": "Stone and Fountains/Statue",
+        "bench": "Stone and Fountains/Stone Bench",
+        "door": "Bronze Rivet Door",
+        "gate": "Gilded Spear Gate",
+        "tint": ["#e4e0d8", "#ffffff"]
+      },
+      "blood": {
+        "biome": {
+          "from": "volcanic"
+        },
+        "wall": "Dark Ashlar Wall",
+        "steps": "Granite Slabs",
+        "floor": "Granite Slabs",
+        "curb": "Stone Curb",
+        "plaza": "Granite Slabs",
+        "sand": "Packed Earth",
+        "center": "Dungeon/Execution Block",
+        "bench": "Stone and Fountains/Stone Bench",
+        "door": "Iron Rivet Door",
+        "gate": "Portcullis",
+        "tint": ["#b9aeb0", "#e6dcdc"]
+      },
+      "wood": {
+        "biome": {
+          "from": "forest"
+        },
+        "wall": "Three-Log Wall",
+        "steps": "Oak Planks",
+        "floor": "Oak Planks",
+        "curb": "Log Edging",
+        "plaza": "Packed Earth",
+        "sand": "Dark Earth",
+        "center": "Cave and Ruins/Deep Pit",
+        "bench": "Essentials/Bench",
+        "door": "Oak Plank Door",
+        "gate": "Wooden Portcullis",
+        "tint": ["#d8c4a4", "#ffffff"]
+      }
+    },
+    "land": [
+      {
+        "id": "market",
+        "props": [
+          {
+            "variant": "town"
+          }
+        ]
+      },
+      {
+        "id": "tavern",
+        "props": [
+          {
+            "variant": "timber",
+            "roof": true
+          }
+        ]
+      },
+      {
+        "id": "stable",
+        "props": [
+          {
+            "variant": "timber",
+            "roof": true
+          }
+        ]
+      },
+      {
+        "id": "camp",
+        "props": [
+          {
+            "trees": false
+          }
+        ]
+      }
+    ],
+    "props": [
+      "Cave and Ruins/Brazier",
+      "Town/Market Stall",
+      "Town/Fruit Stall",
+      "Essentials/Barrel",
+      "Essentials/Crate",
+      "Decor and Castle/Floor Cushion",
+      "Town/Cart",
+      "Essentials/Bench",
+      "Stone and Fountains/Stone Bench"
+    ],
+    "cover": [
+      "Stone and Fountains/Broken Pillar",
+      "Stone and Fountains/Square Pillar",
+      "Cave and Ruins/Column Drums",
+      "Weapons and War/Cheval de Frise",
+      "Stone and Fountains/Boulder"
+    ],
+    "traps": ["Dungeon/Spike Trap", "Dungeon/Pit Trap"],
+    "stains": [
+      "Cave and Ruins/Blood Splatter",
+      "Cave and Ruins/Blood Splatter Small",
+      "Shops and Graveyard/Bone Scatter"
+    ],
+    "fallen": [
+      "Weapons and War/Longsword",
+      "Weapons and War/Round Shield (Flat)",
+      "Weapons and War/Helmet",
+      "Weapons and War/Spear",
+      "Weapons and War/Mace",
+      "Nature/Pebbles",
+      "Dungeon/Skeleton"
+    ],
+    "racks": ["Weapons and War/Weapon Rack", "Weapons and War/Spear Stand"],
+    "sizes": {
+      "small": {
+        "sand": [13, 11],
+        "rows": 1,
+        "rim": 4
+      },
+      "medium": {
+        "sand": [16, 13],
+        "rows": 2,
+        "rim": 6
+      },
+      "large": {
+        "sand": [22, 17],
+        "rows": 3,
+        "rim": 8
+      },
+      "huge": {
+        "sand": [28, 21],
+        "rows": 4,
+        "rim": 11
+      }
+    },
+    "rooms": [
+      {
+        "id": "barracks"
+      },
+      {
+        "id": "armory"
+      },
+      {
+        "id": "infirmary"
+      },
+      {
+        "id": "prison"
+      },
+      {
+        "id": "monster-cages"
+      },
+      {
+        "id": "training-yard"
+      }
+    ],
+    "things": {
+      "brazier": "Cave and Ruins/Brazier",
+      "cushion": "Decor and Castle/Floor Cushion",
+      "barredWindow": "Barred Window"
+    }
+  }
+}

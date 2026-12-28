@@ -1,0 +1,432 @@
+{
+  "format": 1,
+  "id": "mansion",
+  "engine": "mansion",
+  "order": 17,
+  "name": {
+    "en": "Mansion",
+    "es": "Mansión"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "stone",
+          "name": {
+            "en": "Stone",
+            "es": "Piedra"
+          }
+        },
+        {
+          "id": "brick",
+          "name": {
+            "en": "Brick",
+            "es": "Ladrillo"
+          }
+        },
+        {
+          "id": "timber",
+          "name": {
+            "en": "Timber frame",
+            "es": "Entramado de madera"
+          }
+        },
+        {
+          "id": "haunted",
+          "name": {
+            "en": "Haunted",
+            "es": "Embrujada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "name": {
+        "en": "Shape",
+        "es": "Forma"
+      },
+      "values": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Rectangular",
+            "es": "Rectangular"
+          }
+        },
+        {
+          "id": "angled",
+          "name": {
+            "en": "Angled",
+            "es": "En ángulo"
+          }
+        },
+        {
+          "id": "u",
+          "name": {
+            "en": "U-shaped",
+            "es": "En U"
+          }
+        },
+        {
+          "id": "h",
+          "name": {
+            "en": "H-shaped",
+            "es": "En H"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "name": {
+        "en": "Cellar",
+        "es": "Sótano"
+      },
+      "values": [
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        },
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "stone": {
+        "biome": {
+          "from": "plains",
+          "trees": [
+            "Trees/Forest Tree",
+            "Trees/Oak Tree",
+            "Variants/Oak Tree (Large)",
+            "Trees/Wide Oak",
+            "Variants/Forest Tree (Large)",
+            "Variants/Oak Tree (Small)",
+            "Trees/Twin Crown Tree"
+          ],
+          "woods": 0.4
+        },
+        "wall": "Limestone Wall",
+        "floor": "Oak Planks",
+        "drive": "Fine Gravel",
+        "door": "Oak Plank Door",
+        "gate": "Oak Double Door",
+        "window": "Four Pane Window",
+        "fence": "Wrought Iron Fence",
+        "garden": "formal",
+        "variants": {
+          "dining-room": "noble",
+          "living-room": "blue",
+          "kitchen": "manor"
+        }
+      },
+      "brick": {
+        "biome": {
+          "from": "plains",
+          "trees": [
+            "Trees/Forest Tree",
+            "Trees/Oak Tree",
+            "Variants/Oak Tree (Large)",
+            "Trees/Wide Oak",
+            "Variants/Forest Tree (Large)",
+            "Variants/Oak Tree (Small)",
+            "Trees/Twin Crown Tree"
+          ],
+          "woods": 0.4
+        },
+        "wall": "Red Brick Wall",
+        "floor": "Oak Planks",
+        "drive": "Gravel",
+        "door": "Oak Plank Door",
+        "gate": "Oak Double Door",
+        "window": "Four Pane Window",
+        "fence": "Hedge",
+        "garden": "rose",
+        "variants": {
+          "dining-room": "noble",
+          "living-room": "burgundy",
+          "kitchen": "manor"
+        }
+      },
+      "timber": {
+        "biome": {
+          "from": "autumn",
+          "woods": 0.5
+        },
+        "wall": "Half-Timber, Dark Posts",
+        "floor": "Oak Planks",
+        "drive": "Packed Earth",
+        "door": "Oak Plank Door",
+        "gate": "Oak Double Door",
+        "window": "Lattice Window",
+        "fence": "Hedge",
+        "garden": "green",
+        "variants": {
+          "dining-room": "family",
+          "living-room": "forest",
+          "kitchen": "rustic"
+        }
+      },
+      "haunted": {
+        "biome": {
+          "from": "swamp",
+          "woods": 0.4
+        },
+        "wall": "Black Brick Wall",
+        "floor": "Dark Planks",
+        "drive": "Gravel",
+        "door": "Studded Door",
+        "gate": "Studded Double Door",
+        "window": "Lattice Window",
+        "fence": "Wrought Iron Fence",
+        "garden": "green",
+        "variants": {
+          "dining-room": "dark",
+          "living-room": "burgundy",
+          "bedroom": "dark",
+          "library": "dark",
+          "kitchen": "stone",
+          "noble-bedroom": "violet"
+        },
+        "haunted": true
+      }
+    },
+    "frontRooms": [
+      {
+        "id": "living-room"
+      },
+      {
+        "id": "study"
+      },
+      {
+        "id": "music-room"
+      },
+      {
+        "id": "portrait-gallery"
+      }
+    ],
+    "foyer": [
+      {
+        "id": "grand-foyer"
+      }
+    ],
+    "backRooms": [
+      {
+        "id": "dining-room"
+      },
+      {
+        "id": "kitchen"
+      },
+      {
+        "id": "ballroom"
+      },
+      {
+        "id": "library"
+      }
+    ],
+    "wingRooms": [
+      {
+        "id": "noble-bedroom"
+      },
+      {
+        "id": "bedroom"
+      },
+      {
+        "id": "bathroom"
+      },
+      {
+        "id": "kids-room"
+      },
+      {
+        "id": "trophy-room"
+      },
+      {
+        "id": "dressing-room"
+      },
+      {
+        "id": "library"
+      },
+      {
+        "id": "servants-quarters"
+      },
+      {
+        "id": "nursery"
+      },
+      {
+        "id": "painter-studio"
+      },
+      {
+        "id": "greenhouse"
+      }
+    ],
+    "cellarRooms": [
+      {
+        "id": "wine-cellar"
+      },
+      {
+        "id": "dungeon-storage"
+      },
+      {
+        "id": "ritual-chamber"
+      },
+      {
+        "id": "vampire-crypt"
+      },
+      {
+        "id": "crypt"
+      }
+    ],
+    "gardens": [
+      {
+        "id": "garden"
+      },
+      {
+        "id": "greenhouse"
+      },
+      {
+        "id": "graveyard"
+      }
+    ],
+    "props": [
+      "Stone and Fountains/Tiered Fountain",
+      "Stone and Fountains/Dry Fountain",
+      "Stone and Fountains/Statue",
+      "Decor and Castle/Topiary Ball",
+      "Decor and Castle/Garden Bench",
+      "Dungeon/Cobweb",
+      "Essentials/Potted Plant",
+      "Town/Street Lamp",
+      "Dungeon/Trapdoor",
+      "Town/Ladder"
+    ],
+    "sizes": {
+      "small": {
+        "side": 6,
+        "foyer": 5,
+        "deep": 5,
+        "wing": 5,
+        "rooms": 1
+      },
+      "medium": {
+        "side": 8,
+        "foyer": 6,
+        "deep": 6,
+        "wing": 6,
+        "rooms": 1
+      },
+      "large": {
+        "side": 9,
+        "foyer": 7,
+        "deep": 7,
+        "wing": 7,
+        "rooms": 1
+      },
+      "huge": {
+        "side": 16,
+        "foyer": 9,
+        "deep": 7,
+        "wing": 8,
+        "rooms": 2
+      }
+    },
+    "things": {
+      "lamp": "Town/Street Lamp",
+      "topiary": "Decor and Castle/Topiary Ball",
+      "trapdoor": "Dungeon/Trapdoor",
+      "plant": "Essentials/Potted Plant",
+      "cobweb": "Dungeon/Cobweb",
+      "cellarGround": "Shadow Ground",
+      "cellarWall": "Dark Rubble Wall",
+      "cellarFloor": "Rough Stone",
+      "cellarDoor": "Studded Door",
+      "ladder": "Town/Ladder"
+    }
+  }
+}

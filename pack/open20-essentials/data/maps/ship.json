@@ -1,0 +1,265 @@
+{
+  "format": 1,
+  "id": "ship",
+  "engine": "ship",
+  "order": 14,
+  "name": {
+    "en": "Ship",
+    "es": "Barco"
+  },
+  "uses": ["base", "shores"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "oak",
+          "name": {
+            "en": "Dark wood",
+            "es": "Madera oscura"
+          }
+        },
+        {
+          "id": "pale",
+          "name": {
+            "en": "Light wood",
+            "es": "Madera clara"
+          }
+        },
+        {
+          "id": "pirate",
+          "name": {
+            "en": "Pirate",
+            "es": "Pirata"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "name": {
+        "en": "What's there",
+        "es": "Qué hay"
+      },
+      "values": [
+        {
+          "id": "open",
+          "name": {
+            "en": "Open sea",
+            "es": "Mar abierto"
+          }
+        },
+        {
+          "id": "boarding",
+          "name": {
+            "en": "Boarding",
+            "es": "Abordaje"
+          }
+        },
+        {
+          "id": "reef",
+          "name": {
+            "en": "Reef",
+            "es": "Arrecife"
+          }
+        },
+        {
+          "id": "storm",
+          "name": {
+            "en": "Storm",
+            "es": "Tormenta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "name": {
+        "en": "Hold",
+        "es": "Bodega"
+      },
+      "values": [
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        },
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "seas": {
+      "day": {
+        "deep": "#1f5f82",
+        "shallow": "#6fb3bd",
+        "ambient": "#ffffff"
+      },
+      "dusk": {
+        "deep": "#1f5f82",
+        "shallow": "#6fb3bd",
+        "ambient": "#eccab6"
+      },
+      "night": {
+        "deep": "#1f5f82",
+        "shallow": "#6fb3bd",
+        "ambient": "#7983ae"
+      }
+    },
+    "storm": {
+      "deep": "#22424f",
+      "shallow": "#3f6673",
+      "ambient": "#a3b0c0"
+    },
+    "sizes": {
+      "small": {
+        "map": [24, 16],
+        "ship": [16, 6]
+      },
+      "medium": {
+        "map": [32, 20],
+        "ship": [22, 7]
+      },
+      "large": {
+        "map": [44, 28],
+        "ship": [31, 9]
+      },
+      "huge": {
+        "map": [56, 36],
+        "ship": [40, 11]
+      }
+    },
+    "rooms": [
+      {
+        "id": "ship-deck"
+      },
+      {
+        "id": "ship-cabin"
+      }
+    ],
+    "holdRooms": [
+      {
+        "id": "dungeon-storage"
+      },
+      {
+        "id": "kitchen"
+      },
+      {
+        "id": "barracks"
+      },
+      {
+        "id": "prison"
+      },
+      {
+        "id": "treasury"
+      }
+    ],
+    "props": [
+      "Farm and Harbor/Rowboat",
+      "Farm and Harbor/Small Boat",
+      "SRD Mounts and Vehicles/Longship",
+      "Weapons and War/Longsword",
+      "Cave and Ruins/Blood Splatter Large",
+      "Dungeon/Trapdoor",
+      "Town/Ladder",
+      "Dungeon/Broken Barrel",
+      "Cave and Ruins/Wood Debris",
+      "Essentials/Crate"
+    ],
+    "things": {
+      "seabed": "Sand",
+      "trapdoor": "Dungeon/Trapdoor",
+      "paleHull": "Light Plank Wall",
+      "darkHull": "Dark Plank Wall",
+      "door": "Oak Plank Door",
+      "bridge": "Plank Bridge",
+      "foam": "Sea Foam",
+      "cellarGround": "Shadow Ground",
+      "paleFloor": "Pine Planks",
+      "darkFloor": "Worn Dark Planks",
+      "ladder": "Town/Ladder"
+    }
+  }
+}

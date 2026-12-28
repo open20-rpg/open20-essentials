@@ -1,0 +1,411 @@
+{
+  "format": 1,
+  "id": "castle",
+  "engine": "castle",
+  "order": 5,
+  "name": {
+    "en": "Castle",
+    "es": "Castillo"
+  },
+  "uses": ["base", "land"],
+  "options": [
+    {
+      "id": "theme",
+      "name": {
+        "en": "Theme",
+        "es": "Tema"
+      },
+      "values": [
+        {
+          "id": "grey",
+          "name": {
+            "en": "Grey stone",
+            "es": "Piedra gris"
+          }
+        },
+        {
+          "id": "dark",
+          "name": {
+            "en": "Dark stone",
+            "es": "Piedra oscura"
+          }
+        },
+        {
+          "id": "sand",
+          "name": {
+            "en": "Sandstone",
+            "es": "Arenisca"
+          }
+        },
+        {
+          "id": "snow",
+          "name": {
+            "en": "Snow",
+            "es": "Nieve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "name": {
+        "en": "Size",
+        "es": "Tamaño"
+      },
+      "values": [
+        {
+          "id": "small",
+          "name": {
+            "en": "Small",
+            "es": "Pequeño"
+          }
+        },
+        {
+          "id": "medium",
+          "name": {
+            "en": "Medium",
+            "es": "Mediano"
+          },
+          "weight": 2
+        },
+        {
+          "id": "large",
+          "name": {
+            "en": "Large",
+            "es": "Grande"
+          }
+        },
+        {
+          "id": "huge",
+          "name": {
+            "en": "Huge",
+            "es": "Enorme"
+          },
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": {
+        "en": "Time of day",
+        "es": "Momento del día"
+      },
+      "values": [
+        {
+          "id": "day",
+          "name": {
+            "en": "Day",
+            "es": "Día"
+          },
+          "weight": 2
+        },
+        {
+          "id": "dusk",
+          "name": {
+            "en": "Dusk",
+            "es": "Atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "name": {
+            "en": "Night",
+            "es": "Noche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "name": {
+        "en": "Shape",
+        "es": "Forma"
+      },
+      "values": [
+        {
+          "id": "square",
+          "name": {
+            "en": "Square",
+            "es": "Cuadrada"
+          }
+        },
+        {
+          "id": "angled",
+          "name": {
+            "en": "Angled",
+            "es": "En ángulo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moat",
+      "name": {
+        "en": "Moat",
+        "es": "Foso"
+      },
+      "values": [
+        {
+          "id": "yes",
+          "name": {
+            "en": "Yes",
+            "es": "Sí"
+          }
+        },
+        {
+          "id": "no",
+          "name": {
+            "en": "No",
+            "es": "No"
+          }
+        }
+      ]
+    }
+  ],
+  "data": {
+    "themes": {
+      "grey": {
+        "biome": {
+          "from": "plains",
+          "trees": [
+            "Trees/Forest Tree",
+            "Trees/Oak Tree",
+            "Variants/Oak Tree (Large)",
+            "Trees/Wide Oak",
+            "Variants/Forest Tree (Large)",
+            "Variants/Oak Tree (Small)",
+            "Trees/Twin Crown Tree"
+          ],
+          "woods": 0.45
+        },
+        "wall": "Castle Ashlar Wall",
+        "battlements": "Grey Battlements",
+        "walk": "Large Flagstones",
+        "yard": "Trampled Grass",
+        "paving": "Cobble Rubble",
+        "keep": "Grey Flagstones",
+        "variant": "grey",
+        "door": "Studded Door",
+        "gate": "Studded Double Door",
+        "slit": "Cross Arrow Slit"
+      },
+      "dark": {
+        "biome": {
+          "from": "forest",
+          "woods": 0.55
+        },
+        "wall": "Dark Ashlar Wall",
+        "battlements": "Dark Battlements",
+        "walk": "Granite Slabs",
+        "yard": "Packed Earth",
+        "paving": "Gravel",
+        "keep": "Granite Slabs",
+        "variant": "dark",
+        "door": "Iron Rivet Door",
+        "gate": "Iron Double Door",
+        "slit": "Dark Arrow Slit"
+      },
+      "sand": {
+        "biome": {
+          "from": "desert"
+        },
+        "wall": "Sandstone Ashlar Wall",
+        "battlements": "Sandstone Battlements",
+        "walk": "Sandstone Flagstones",
+        "yard": "Yellow Earth",
+        "paving": "Sandstone Ground",
+        "keep": "Sandstone Blocks",
+        "variant": "sand",
+        "door": "Bronze Rivet Door",
+        "gate": "Bronze Double Door",
+        "slit": "Arrow Slit"
+      },
+      "snow": {
+        "biome": {
+          "from": "snow"
+        },
+        "wall": "Castle Ashlar Wall",
+        "battlements": "Grey Battlements",
+        "walk": "Large Flagstones",
+        "yard": "Dirty Snow",
+        "paving": "Gravel",
+        "keep": "Grey Flagstones",
+        "variant": "grey",
+        "door": "Studded Door",
+        "gate": "Studded Double Door",
+        "slit": "Cross Arrow Slit"
+      }
+    },
+    "yard": [
+      {
+        "id": "stable",
+        "size": [11, 7],
+        "props": [
+          {
+            "variant": "timber"
+          },
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "smithy",
+        "size": [9, 7],
+        "props": [
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "barracks",
+        "size": [10, 7],
+        "props": [
+          {
+            "variant": "red",
+            "windows": false
+          }
+        ]
+      },
+      {
+        "id": "chapel",
+        "size": [8, 11],
+        "props": [
+          {
+            "variant": "light"
+          }
+        ]
+      },
+      {
+        "id": "warehouse",
+        "size": [9, 7],
+        "props": [
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "carpentry",
+        "size": [9, 7],
+        "props": [
+          {
+            "variant": "stone"
+          }
+        ]
+      },
+      {
+        "id": "brewery",
+        "size": [9, 7],
+        "props": [
+          {
+            "variant": "brick"
+          }
+        ]
+      }
+    ],
+    "openYard": [
+      {
+        "id": "training-yard",
+        "size": [10, 8]
+      },
+      {
+        "id": "garden",
+        "size": [9, 8],
+        "props": [
+          {
+            "variant": "formal",
+            "center": "fountain"
+          }
+        ]
+      },
+      {
+        "id": "animal-pen",
+        "size": [7, 6],
+        "props": [
+          {
+            "animals": "horses"
+          },
+          {
+            "animals": "mixed"
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "id": "throne-room"
+      },
+      {
+        "id": "castle-kitchen"
+      },
+      {
+        "id": "noble-bedroom"
+      },
+      {
+        "id": "war-room"
+      },
+      {
+        "id": "library"
+      },
+      {
+        "id": "armory"
+      },
+      {
+        "id": "treasury"
+      },
+      {
+        "id": "banquet-hall"
+      },
+      {
+        "id": "watchtower"
+      },
+      {
+        "id": "gatehouse"
+      }
+    ],
+    "props": [
+      "Essentials/Well",
+      "Weapons and War/Ballista",
+      "Weapons and War/Arrows",
+      "Essentials/Barrel",
+      "Essentials/Crate",
+      "Town/Hay Pile",
+      "Town/Cart",
+      "Weapons and War/Weapon Rack",
+      "Cave and Ruins/Brazier"
+    ],
+    "sizes": {
+      "small": {
+        "yard": [23, 25],
+        "keep": [9, 9],
+        "wings": 1
+      },
+      "medium": {
+        "yard": [29, 33],
+        "keep": [10, 11],
+        "wings": 1
+      },
+      "large": {
+        "yard": [36, 40],
+        "keep": [11, 12],
+        "wings": 2
+      },
+      "huge": {
+        "yard": [48, 46],
+        "keep": [13, 14],
+        "wings": 2
+      }
+    },
+    "things": {
+      "brazier": "Cave and Ruins/Brazier",
+      "ballista": "Weapons and War/Ballista",
+      "arrows": "Weapons and War/Arrows",
+      "barrel": "Essentials/Barrel",
+      "crate": "Essentials/Crate",
+      "well": "Essentials/Well"
+    }
+  }
+}

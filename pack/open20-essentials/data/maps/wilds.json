@@ -1,0 +1,309 @@
+{
+  "format": 1,
+  "id": "wilds",
+  "data": {
+    "places": {
+      "clearing": [
+        {
+          "id": "clearing",
+          "props": {
+            "density": 25
+          },
+          "in": {
+            "forest": {
+              "variant": "summer"
+            },
+            "autumn": {
+              "variant": "autumn"
+            },
+            "snow": {
+              "variant": "winter"
+            },
+            "plains": {
+              "variant": "summer"
+            },
+            "desert": {
+              "variant": "summer"
+            },
+            "swamp": {
+              "variant": "summer"
+            },
+            "volcanic": {
+              "variant": "summer"
+            },
+            "fey": {
+              "variant": "summer"
+            }
+          },
+          "suits": ["forest", "autumn", "snow", "plains", "swamp", "fey"]
+        },
+        {
+          "id": "giant-tree",
+          "props": {
+            "forest": 0
+          },
+          "in": {
+            "forest": {
+              "variant": "green"
+            },
+            "autumn": {
+              "variant": "autumn"
+            },
+            "snow": {
+              "variant": "green"
+            },
+            "plains": {
+              "variant": "green"
+            },
+            "desert": {
+              "variant": "green"
+            },
+            "swamp": {
+              "variant": "green"
+            },
+            "volcanic": {
+              "variant": "green"
+            },
+            "fey": {
+              "variant": "green"
+            }
+          },
+          "suits": ["forest", "autumn", "plains", "swamp", "fey"]
+        },
+        {
+          "id": "quarry",
+          "in": {
+            "forest": {
+              "variant": "granite"
+            },
+            "autumn": {
+              "variant": "granite"
+            },
+            "snow": {
+              "variant": "granite"
+            },
+            "plains": {
+              "variant": "granite"
+            },
+            "desert": {
+              "variant": "sandstone"
+            },
+            "swamp": {
+              "variant": "granite"
+            },
+            "volcanic": {
+              "variant": "granite"
+            },
+            "fey": {
+              "variant": "granite"
+            }
+          },
+          "suits": ["desert", "volcanic"]
+        },
+        {
+          "id": "giant-nest",
+          "props": {
+            "variant": "dragon"
+          },
+          "suits": ["desert", "volcanic"]
+        }
+      ],
+      "camp": [
+        {
+          "id": "camp",
+          "props": {
+            "trees": false
+          }
+        },
+        {
+          "id": "war-camp",
+          "props": {
+            "palisade": true
+          }
+        }
+      ],
+      "ruins": [
+        {
+          "id": "ruins",
+          "in": {
+            "forest": {
+              "variant": "forest"
+            },
+            "autumn": {
+              "variant": "forest"
+            },
+            "snow": {
+              "variant": "snow"
+            },
+            "plains": {
+              "variant": "forest"
+            },
+            "desert": {
+              "variant": "desert"
+            },
+            "swamp": {
+              "variant": "forest"
+            },
+            "volcanic": {
+              "variant": "desert"
+            },
+            "fey": {
+              "variant": "forest"
+            }
+          }
+        }
+      ],
+      "stones": [
+        {
+          "id": "stone-circle",
+          "props": {
+            "trees": false
+          },
+          "in": {
+            "forest": {
+              "variant": "druid"
+            },
+            "autumn": {
+              "variant": "druid"
+            },
+            "snow": {
+              "variant": "snow"
+            },
+            "plains": {
+              "variant": "druid"
+            },
+            "desert": {
+              "variant": "druid"
+            },
+            "swamp": {
+              "variant": "druid"
+            },
+            "volcanic": {
+              "variant": "druid"
+            },
+            "fey": {
+              "variant": "fey"
+            }
+          }
+        }
+      ],
+      "shrine": [
+        {
+          "id": "forest-shrine",
+          "props": {
+            "trees": 0
+          },
+          "in": {
+            "forest": {
+              "variant": "green"
+            },
+            "autumn": {
+              "variant": "autumn"
+            },
+            "snow": {
+              "variant": "snow"
+            },
+            "plains": {
+              "variant": "green"
+            },
+            "desert": {
+              "variant": "green"
+            },
+            "swamp": {
+              "variant": "green"
+            },
+            "volcanic": {
+              "variant": "green"
+            },
+            "fey": {
+              "variant": "green"
+            }
+          }
+        }
+      ],
+      "graveyard": [
+        {
+          "id": "graveyard",
+          "in": {
+            "forest": {
+              "variant": "haunted"
+            },
+            "autumn": {
+              "variant": "autumn"
+            },
+            "snow": {
+              "variant": "haunted"
+            },
+            "plains": {
+              "variant": "haunted"
+            },
+            "desert": {
+              "variant": "haunted"
+            },
+            "swamp": {
+              "variant": "haunted"
+            },
+            "volcanic": {
+              "variant": "haunted"
+            },
+            "fey": {
+              "variant": "haunted"
+            }
+          },
+          "lawn": true
+        }
+      ],
+      "battlefield": [
+        {
+          "id": "battlefield"
+        }
+      ]
+    },
+    "travelers": ["Town/Covered Wagon", "SRD Mounts and Vehicles/Carriage", "SRD Mounts and Vehicles/Wagon"],
+    "wreckage": [
+      "Essentials/Crate",
+      "Essentials/Barrel",
+      "Weapons and War/Arrows",
+      "Cave and Ruins/Blood Splatter",
+      "Cave and Ruins/Wood Debris",
+      "Essentials/Sack",
+      "Weapons and War/Longsword",
+      "Weapons and War/Round Shield",
+      "Cave and Ruins/Broken Wheel"
+    ],
+    "rooms": [
+      {
+        "id": "camp"
+      },
+      {
+        "id": "forest-shrine"
+      },
+      {
+        "id": "ruins"
+      },
+      {
+        "id": "inn"
+      },
+      {
+        "id": "tavern"
+      }
+    ],
+    "things": {
+      "sign": "Town/Signpost",
+      "hitchingPost": "Town/Hitching Post",
+      "torch": "Cave and Ruins/Standing Torch",
+      "horse": "SRD Mounts and Vehicles/Draft Horse",
+      "blood": "Cave and Ruins/Blood Splatter Large",
+      "brokenCart": "Town/Broken Cart",
+      "log": "Nature/Fallen Log"
+    },
+    "roadside": [
+      "Town/Broken Cart",
+      "Nature/Fallen Log",
+      "Town/Signpost",
+      "SRD Mounts and Vehicles/Draft Horse",
+      "Weapons and War/Cheval de Frise",
+      "Cave and Ruins/Standing Torch"
+    ]
+  }
+}

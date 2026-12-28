@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "base",
+  "data": {
+    "baseThings": {
+      "softShadow": "Soft Shadow",
+      "chimney": "Grey Brick Floor"
+    }
+  }
+}
