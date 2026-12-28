@@ -1,0 +1,379 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "embalming-room",
+  "name": {"es": "Sala de embalsamado", "en": "Embalming room"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["momia", "funeraria", "vendas", "mummy", "mortuary", "linen"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "desert",
+      "options": [
+        {"id": "desert", "name": {"es": "Del desierto", "en": "Desert"}},
+        {"id": "mortuary", "name": {"es": "Funeraria", "en": "Mortuary"}},
+        {"id": "gloomy", "name": {"es": "Lúgubre", "en": "Gloomy"}}
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas", "en": "Tables"},
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "bodies", "type": "toggle", "name": {"es": "Difuntos", "en": "Bodies"}, "default": true}
+  ],
+  "let": {"t": "min(tables,max(1,floor(w*0.8/2.3)))", "s": "min(1.1,h*0.15)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"desert": "#b08a3f", "mortuary": "#4a5f78", "gloomy": "#4f3a55"}},
+    "glow": {"by": "variant", "cases": {"desert": "#ffb45c", "mortuary": "#ffd08a", "gloomy": "#ffb45c"}},
+    "jar": [
+      "Pots and Vases/Lidded Jar",
+      "Storage and Kitchen/Urn",
+      "Tavern and Treasure/Ornate Urn",
+      "Tavern and Treasure/Specimen Jars"
+    ]
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"desert": "Sandstone Blocks", "mortuary": "Granite Slabs", "gloomy": "Dungeon Stone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"desert": "Sandstone Wall", "mortuary": "White Stone Wall", "gloomy": "Dark Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"desert": "Sandstone Arch", "mortuary": "Oak Double Door", "gloomy": "Iron Rivet Door"}
+      },
+      "side": "s",
+      "clear": 1.1
+    }
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "rect",
+        "rect": [
+          "w/2-(min(w*0.42,0.2+t*1.15))",
+          "h*0.52-(min(1.55,h*0.28))",
+          "2*(min(w*0.42,0.2+t*1.15))",
+          "2*(min(1.55,h*0.28))"
+        ]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"desert": "Sandstone Flagstones", "mortuary": "Slate Slabs", "gloomy": "Slate Slabs"}
+      },
+      "color": {"by": "variant", "cases": {"desert": "#d8c4a0", "mortuary": "#ffffff", "gloomy": "#d0d0d0"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "slab0",
+      "when": "bodies && t>0",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(0-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab1",
+      "when": "bodies && t>1",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(1-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab2",
+      "when": "bodies && t>2",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(2-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab3",
+      "when": "bodies && t>3",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(3-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab4",
+      "when": "bodies && t>4",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(4-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab5",
+      "when": "bodies && t>5",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(5-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab6",
+      "when": "bodies && t>6",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(6-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slab7",
+      "when": "bodies && t>7",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2+(7-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s",
+      "light": {"range": 3.6, "intensity": 0.41, "color": "$glow"},
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [0.88, "s*0.6"], "scale": 0.55},
+        {"item": "Storage and Kitchen/Candle", "at": [-0.82, "0-s*0.7"], "scale": 0.8},
+        {"item": "Dungeon/Floor Grate", "at": [0.88, "0-s*0.55"], "scale": 0.5, "shadow": false}
+      ]
+    },
+    {
+      "id": "slabb0",
+      "when": "!bodies && t>0",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(0-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb1",
+      "when": "!bodies && t>1",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(1-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb2",
+      "when": "!bodies && t>2",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(2-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb3",
+      "when": "!bodies && t>3",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(3-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb4",
+      "when": "!bodies && t>4",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(4-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb5",
+      "when": "!bodies && t>5",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(5-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb6",
+      "when": "!bodies && t>6",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(6-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "slabb7",
+      "when": "!bodies && t>7",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2+(7-(t-1)/2)*2.3", "h*0.52"],
+      "scale": "s*1.3",
+      "with": [{"item": "Shops and Graveyard/Cream Fabric Bolt", "at": [0, 0], "scale": "s*0.6"}]
+    },
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "side": "n",
+      "align": "center",
+      "front": 0.6,
+      "with": [
+        {"item": "Pots and Vases/Lidded Jar", "at": [-0.6, 0], "scale": 0.55},
+        {"item": "Storage and Kitchen/Urn", "at": [-0.2, 0], "scale": 0.5},
+        {"item": "Pots and Vases/Lidded Jar", "at": [0.2, 0], "scale": 0.55},
+        {"item": "Magic and Alchemy/Mortar and Pestle", "at": [0.62, 0], "scale": 0.6}
+      ]
+    },
+    {
+      "id": "cof",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "desert": ["Shops and Graveyard/Coffin", "Shops and Graveyard/Open Coffin"],
+          "mortuary": "Shops and Graveyard/Coffin",
+          "gloomy": ["Shops and Graveyard/Coffin with Skeleton", "Shops and Graveyard/Coffin"]
+        }
+      },
+      "side": ["w", "e"],
+      "count": "1+floor(h/3)",
+      "align": "random",
+      "tall": true,
+      "front": 0.1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Cream Fabric Bolt",
+        "Shops and Graveyard/Washing Tub",
+        "Furniture/Potion Shelf",
+        "Shops and Graveyard/Herb Sack",
+        "Shops and Graveyard/Fabric Stack",
+        "Tavern and Treasure/Specimen Jars"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "4+floor(area/16)",
+      "align": "random",
+      "front": 0.25,
+      "scale": 0.92,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "$jar",
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Bucket",
+        "Shops and Graveyard/Herb Sack",
+        "Essentials/Stool"
+      ],
+      "count": "1+floor(area/30)",
+      "jitter": 30,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Floor Candelabra", "Tavern and Treasure/Candle Stand"],
+      "count": "2+floor(area/40)",
+      "edge": 0.5,
+      "light": {"range": 3.6, "intensity": 0.59, "color": "$glow"}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 1,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.52"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "min(1.9,h*0.35)"
+    },
+    {
+      "when": "area>=100",
+      "where": "grid",
+      "item": ["Shops and Graveyard/Coffin", "Shops and Graveyard/Open Coffin", "Shops and Graveyard/Coffin"],
+      "cell": [2, 2.9],
+      "scale": 0.95,
+      "pad": 0.25
+    },
+    {
+      "when": "area>=100",
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Washing Tub",
+        "Shops and Graveyard/Cream Fabric Bolt",
+        "Storage and Kitchen/Basket"
+      ],
+      "count": "floor(area/35)"
+    }
+  ]
+}

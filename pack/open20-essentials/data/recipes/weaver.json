@@ -1,0 +1,189 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "weaver",
+  "name": {"es": "Taller de tejedor", "en": "Weaver's workshop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["telar", "lana", "tapices", "loom", "wool", "tapestry", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "wool",
+      "options": [
+        {"id": "wool", "name": {"es": "De lana", "en": "Woollen"}},
+        {"id": "silk", "name": {"es": "De seda", "en": "Silk"}},
+        {"id": "nomad", "name": {"es": "Nómada", "en": "Nomad"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "looms",
+      "type": "number",
+      "name": {"es": "Telares (%)", "en": "Looms (%)"},
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"wool": "#8a4a3a", "silk": "#4a4f8f", "nomad": "#b06a2a"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"wool": "Oak Planks", "silk": "Maple Planks", "nomad": "Packed Earth"}},
+  "wall": {"by": "variant", "cases": {"wool": "Wattle and Daub", "silk": "Half-Timber, Sky", "nomad": "Adobe Wall"}},
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"wool": "Rustic Door", "silk": "Blue Painted Door", "nomad": "Tied Curtains"}
+      },
+      "side": "s",
+      "at": "w*0.5"
+    },
+    {"item": "Four Pane Window", "side": "n", "every": 2.6, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"wool": "Thatch", "silk": "Blue Slate", "nomad": "Palm Thatch"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "looms",
+      "where": "grid",
+      "item": "Workshop/Loom",
+      "in": ["w<6 ? 0.2 : 1.15", "h<4.5 ? 0.15 : 0.45", "w<6 ? w-0.4 : w-2.3", "max(2.1,h*0.6)"],
+      "cell": ["w>=8 ? 2.5 : w<6 ? 2.3 : 1.9", 2.1],
+      "chance": "looms/100",
+      "pad": 0.1,
+      "with": [
+        {"item": "Essentials/Bench", "when": "h>=4", "side": "front", "gap": 0.08, "scale": 0.6},
+        {"item": "Storage and Kitchen/Basket", "when": "w>=5", "at": [1.05, 0.3], "scale": 0.62}
+      ]
+    },
+    {
+      "id": "finished",
+      "when": "w>=6 && h>=6",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "wool": "Decor and Castle/Striped Rug",
+          "silk": "Decor and Castle/Medallion Rug",
+          "nomad": "Decor and Castle/Diamond Rug"
+        }
+      },
+      "flat": true,
+      "solid": true,
+      "at": ["w*0.5", "h-1.45"],
+      "turn": 90,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["w", "e", "s"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "wheel",
+      "where": "wall",
+      "item": "Workshop/Spinning Wheel",
+      "side": "w",
+      "align": "end",
+      "front": 0.4,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.05}]
+    },
+    {
+      "id": "wheel-e",
+      "where": "wall",
+      "item": "Workshop/Spinning Wheel",
+      "side": "e",
+      "align": "end",
+      "front": 0.4,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.05}]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Fabric Stack",
+        "Shops and Graveyard/Fabric Bolt",
+        "Shops and Graveyard/Cream Fabric Bolt",
+        "Shops and Graveyard/Fabric Stack"
+      ],
+      "side": ["w", "e"],
+      "count": "3+floor(h/2)",
+      "align": "random",
+      "color": "$cloth",
+      "gap": 0.03
+    },
+    {
+      "when": "w>=7",
+      "where": "wall",
+      "item": "Essentials/Long Table",
+      "side": "s",
+      "align": "start",
+      "front": 0.3,
+      "color": "$cloth",
+      "with": [
+        {"item": "SRD Tools/Weaver's Tools", "at": [-0.45, 0], "scale": 0.62, "color": "$cloth"},
+        {"item": "SRD Adventuring Gear/String", "at": [0.25, -0.1], "scale": 0.8},
+        {"item": "SRD Adventuring Gear/String", "at": [0.62, 0.1], "scale": 0.8, "turn": 120}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Rug Pile",
+      "side": "s",
+      "align": "end",
+      "color": "$cloth",
+      "front": 0.2
+    },
+    {
+      "when": "area>90",
+      "where": "grid",
+      "item": "Workshop/Loom",
+      "margin": 1.1,
+      "cell": ["max(2.8,w/10.5)", "max(2.5,h/10.5)"],
+      "pad": 0.15,
+      "chance": "looms/100",
+      "with": [{"item": "Essentials/Bench", "side": "front", "gap": 0.08, "scale": 0.6}]
+    },
+    {
+      "where": "corner",
+      "item": "Decor and Castle/Sheepskin Rug",
+      "corner": ["nw", "ne"],
+      "count": 1,
+      "scale": 0.75,
+      "solid": true
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Essentials/Sack",
+        "Storage and Kitchen/Grain Sack",
+        "Decor and Castle/Wall Tapestry",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "SRD Adventuring Gear/String",
+      "count": "2+floor(area/20)",
+      "turn": [0, 360],
+      "scale": 0.75,
+      "edge": 1.6
+    }
+  ]
+}

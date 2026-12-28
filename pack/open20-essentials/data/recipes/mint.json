@@ -1,0 +1,264 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "mint",
+  "name": {"es": "Casa de moneda", "en": "Mint"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["monedas", "oro", "acuñar", "coins", "gold", "vault", "building"],
+  "size": {"default": [13, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Gris", "en": "Grey"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "metal",
+      "type": "choice",
+      "name": {"es": "Metal", "en": "Metal"},
+      "default": "gold",
+      "options": [
+        {"id": "gold", "name": {"es": "Oro", "en": "Gold"}},
+        {"id": "silver", "name": {"es": "Plata", "en": "Silver"}}
+      ]
+    },
+    {
+      "id": "coins",
+      "type": "number",
+      "name": {"es": "Monedas (%)", "en": "Coins (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "let": {"v": "w>=8 ? clamp(w*0.3,2.6,8) : 0", "x1": "w>=8 ? w-clamp(w*0.3,2.6,8) : w"},
+  "vars": {
+    "cloth": "#7a3a2a",
+    "pile": {
+      "by": "metal",
+      "cases": {"gold": "Tavern and Treasure/Gold Pile", "silver": "Tavern and Treasure/Silver Pile"}
+    },
+    "small": {
+      "by": "metal",
+      "cases": {"gold": "Tavern and Treasure/Small Gold Pile", "silver": "Tavern and Treasure/Silver Pile"}
+    },
+    "chest": {
+      "by": "metal",
+      "cases": {
+        "gold": [
+          "Tavern and Treasure/Treasure Chest (Gold Only)",
+          "Tavern and Treasure/Iron Treasure Chest",
+          "Tavern and Treasure/Iron-bound Chest"
+        ],
+        "silver": ["Tavern and Treasure/Silver Chest", "Tavern and Treasure/Iron-bound Chest"]
+      }
+    },
+    "bars": {"by": "metal", "cases": {"gold": "Tavern and Treasure/Gold Bars", "silver": "Workshop/Ingots"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Grey Flagstones", "dark": "Dark Cobblestone", "sand": "Sandstone Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"grey": "Large Grey Blocks", "dark": "Dark Ashlar Wall", "sand": "Sandstone Ashlar Wall"}
+  },
+  "zones": [
+    {"id": "shop", "rect": [0, 0, "x1", "h"]},
+    {
+      "id": "vault",
+      "when": "v>0",
+      "rect": ["x1", 0, "v", "h"],
+      "floor": {"by": "variant", "cases": {"grey": "Slate Slabs", "dark": "Basalt Ashlar", "sand": "Granite Slabs"}}
+    }
+  ],
+  "partitions": [{"id": "bars", "when": "v>0", "points": [["x1", 0], ["x1", "h"]], "wall": "Heavy Iron Bars"}],
+  "openings": [
+    {"item": "Iron Double Door", "side": "s", "at": "x1*0.5"},
+    {"on": "bars", "item": "Cell Door", "at": "h*0.68", "clear": 1},
+    {"item": "Barred Window", "side": "n", "every": 3, "clear": 0},
+    {"item": "Barred Window", "side": "w", "every": 3, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"grey": "Slate", "dark": "Black Slate", "sand": "Red Clay Tiles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "forge",
+      "where": "wall",
+      "item": "Workshop/Forge",
+      "in": "shop",
+      "side": "n",
+      "align": "start",
+      "front": 0.5,
+      "scale": 1.25,
+      "light": {"range": 5, "intensity": 0.88, "color": "#ff8a3a", "at": [0, 0.15]},
+      "with": [{"item": "Workshop/Bellows", "at": [1.3, 0.05], "scale": 0.9}]
+    },
+    {
+      "where": "near",
+      "item": "Workshop/Crucible",
+      "to": "forge",
+      "by": "front",
+      "scale": 1.2,
+      "solid": false,
+      "light": {"range": 2.4, "intensity": 0.62, "color": "#ffb040"}
+    },
+    {
+      "id": "press",
+      "where": "grid",
+      "item": "Workshop/Anvil on Stump",
+      "in": ["x1*0.16", "h*0.36", "x1*0.7", "h*0.3"],
+      "cell": [2.1, "min(1.7,h*0.28)"],
+      "rows": "max(1,floor(h/8))",
+      "scale": 1.15,
+      "pad": 0.1,
+      "with": [
+        {"item": "Workshop/Hammer", "at": [0.05, -0.1], "scale": 0.75},
+        {"item": "$small", "at": [0.75, 0.3], "scale": 0.6},
+        {
+          "item": "Tavern and Treasure/Scattered Coins",
+          "at": [-0.45, 0.55],
+          "scale": 0.75,
+          "loose": true,
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "where": "wall",
+      "item": "Essentials/Long Table",
+      "in": "shop",
+      "side": ["s", "w", "e"],
+      "count": "1+floor((w+h)/8)",
+      "align": "random",
+      "front": 0.55,
+      "color": "#4f6b3a",
+      "with": [
+        {"item": "Tavern and Treasure/Coin Stacks", "at": [-0.6, 0], "scale": 0.75},
+        {"item": "Shops and Graveyard/Balance Scale", "at": [0.1, 0], "scale": 0.55},
+        {
+          "item": ["Tavern and Treasure/Coin Stacks", "Shops and Graveyard/Ledger"],
+          "at": [0.68, 0],
+          "scale": 0.65
+        },
+        {"item": "Essentials/Stool", "side": "front", "count": 2, "gap": 0, "jitter": 15}
+      ]
+    },
+    {
+      "id": "bars1",
+      "where": "wall",
+      "item": "$bars",
+      "in": "vault",
+      "side": ["n", "e"],
+      "count": "2+floor(h/4)",
+      "align": "spread",
+      "pad": 0.05,
+      "chance": "(coins+30)/100"
+    },
+    {
+      "id": "hoard",
+      "when": "v>0",
+      "where": "at",
+      "item": "$pile",
+      "in": "vault",
+      "at": ["x1+v*0.52", "h*0.38"],
+      "scale": "clamp(v*0.42,1,2.8)",
+      "pad": 0.05,
+      "light": {"range": 4, "intensity": 0.53, "color": "#ffd58a"}
+    },
+    {
+      "id": "chests",
+      "where": "wall",
+      "item": "$chest",
+      "in": "vault",
+      "side": ["e", "s", "n"],
+      "count": "3+floor(h*coins/250)",
+      "align": "spread",
+      "front": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": "$small",
+      "in": "vault",
+      "count": "1+floor(v*h*coins/900)",
+      "jitter": 180,
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "scatter",
+      "item": "Tavern and Treasure/Scattered Coins",
+      "in": "vault",
+      "count": "1+floor(v*h/12)",
+      "shadow": false,
+      "turn": [0, 360]
+    },
+    {"when": "v<=0", "where": "wall", "item": "$chest", "side": "e", "count": 2},
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Quench Trough",
+        "Workshop/Coal Pile",
+        "Workshop/Tool Rack",
+        "Workshop/Ingots",
+        "Workshop/Workbench",
+        "Workshop/Tool Chest",
+        "Essentials/Barrel"
+      ],
+      "in": "shop",
+      "side": "any",
+      "count": "4+floor((w+h)/5)",
+      "align": "random",
+      "front": 0.1,
+      "scale": 0.92
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Coin Pouch",
+        "Tavern and Treasure/Scattered Coins",
+        "Workshop/Ingots",
+        "Workshop/Tongs"
+      ],
+      "in": "shop",
+      "count": "2+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "when": "x1>=14 && h>=14",
+      "where": "grid",
+      "item": "Essentials/Long Table",
+      "in": ["x1*0.12", "h*0.66", "x1*0.76", "h*0.2"],
+      "cell": [3.4, 2.4],
+      "color": "#4f6b3a",
+      "with": [
+        {"item": "Tavern and Treasure/Coin Stacks", "at": [-0.6, 0], "scale": 0.75},
+        {"item": "Shops and Graveyard/Balance Scale", "at": [0.1, 0], "scale": 0.55},
+        {"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor((w+h)/7)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "fight-pit",
+  "name": {"es": "Foso de peleas", "en": "Fighting pit"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["pelea", "apuestas", "lucha", "boxing", "brawl", "gambling", "ring", "building"],
+  "size": {"default": [13, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "tavern",
+      "options": [
+        {"id": "tavern", "name": {"es": "De taberna", "en": "Tavern"}},
+        {"id": "cellar", "name": {"es": "Clandestino", "en": "Underground"}},
+        {"id": "dockside", "name": {"es": "Del puerto", "en": "Dockside"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Bancos (%)", "en": "Benches (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "let": {"r": "min(w,h)*0.24"},
+  "vars": {"cloth": {"by": "variant", "cases": {"tavern": "#8a2f2a", "cellar": "#4a4a55", "dockside": "#2f5a78"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.2"},
+  "floor": {
+    "by": "variant",
+    "cases": {"tavern": "Worn Oak Planks", "cellar": "Rough Stone", "dockside": "Grey Weathered Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"tavern": "Dark Log Wall", "cellar": "Dark Stone Wall", "dockside": "Weathered Plank Wall"}
+  },
+  "partitions": [
+    {
+      "id": "ring",
+      "points": [
+        ["w/2+r*0.000", "h/2-r*1.000"],
+        ["w/2+r*0.259", "h/2-r*0.966"],
+        ["w/2+r*0.500", "h/2-r*0.866"],
+        ["w/2+r*0.707", "h/2-r*0.707"],
+        ["w/2+r*0.866", "h/2-r*0.500"],
+        ["w/2+r*0.966", "h/2-r*0.259"],
+        ["w/2+r*1.000", "h/2-r*0.000"],
+        ["w/2+r*0.966", "h/2-r*-0.259"],
+        ["w/2+r*0.866", "h/2-r*-0.500"],
+        ["w/2+r*0.707", "h/2-r*-0.707"],
+        ["w/2+r*0.500", "h/2-r*-0.866"],
+        ["w/2+r*0.259", "h/2-r*-0.966"],
+        ["w/2+r*0.000", "h/2-r*-1.000"],
+        ["w/2+r*-0.259", "h/2-r*-0.966"],
+        ["w/2+r*-0.500", "h/2-r*-0.866"],
+        ["w/2+r*-0.707", "h/2-r*-0.707"],
+        ["w/2+r*-0.866", "h/2-r*-0.500"],
+        ["w/2+r*-0.966", "h/2-r*-0.259"],
+        ["w/2+r*-1.000", "h/2-r*-0.000"],
+        ["w/2+r*-0.966", "h/2-r*0.259"],
+        ["w/2+r*-0.866", "h/2-r*0.500"],
+        ["w/2+r*-0.707", "h/2-r*0.707"],
+        ["w/2+r*-0.500", "h/2-r*0.866"],
+        ["w/2+r*-0.259", "h/2-r*0.966"],
+        ["w/2+r*-0.000", "h/2-r*1.000"]
+      ],
+      "wall": {
+        "by": "variant",
+        "cases": {"tavern": "Wood Rail Fence", "cellar": "Heavy Iron Bars", "dockside": "Thin Palisade"}
+      }
+    }
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"tavern": "Oak Double Door", "cellar": "Studded Double Door", "dockside": "Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-r", "h/2-r", "2*r", "2*r"]},
+      "asset": "Sand Floor",
+      "color": "#c9ac86",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"tavern": "Dark Shingles", "cellar": "Dark Stone Slabs", "dockside": "Weathered Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "blood",
+      "where": "scatter",
+      "item": "Dungeon/Blood Stain",
+      "in": ["w/2-r*0.55", "h/2-r*0.55", "r*1.1", "r*1.1"],
+      "count": 2,
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.5, 0.8]
+    },
+    {
+      "id": "lamp",
+      "where": "at",
+      "item": "Cave and Ruins/Wheel Chandelier",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(r*0.42,0.6,2)",
+      "layer": 650,
+      "light": {"range": "r+2.2", "intensity": 0.74, "color": "#ffb060"}
+    },
+    {
+      "when": "r>=1.6",
+      "where": "at",
+      "item": "Essentials/Stool",
+      "at": ["w/2-r*0.68", "h/2-r*0.3"],
+      "with": [{"item": "Storage and Kitchen/Bucket", "at": [-0.02, 0.5], "scale": 0.8}]
+    },
+    {
+      "when": "r>=1.6",
+      "where": "at",
+      "item": "Essentials/Stool",
+      "at": ["w/2+r*0.68", "h/2+r*0.3"],
+      "with": [{"item": "Storage and Kitchen/Bucket", "at": [0.02, -0.5], "scale": 0.8}]
+    },
+    {
+      "id": "row1",
+      "when": "w>=7 && h>=7",
+      "where": "ring",
+      "item": ["Essentials/Bench", "Variants/Bench (Dark)"],
+      "at": ["w/2", "h/2"],
+      "radius": "r+0.75",
+      "count": "floor(6.283*(r+0.75)/2.3*seats/100)",
+      "face": "in",
+      "pad": -0.12,
+      "from": 12,
+      "scale": 0.88
+    },
+    {
+      "id": "row2",
+      "when": "w>=10 && h>=10",
+      "where": "ring",
+      "item": ["Essentials/Bench", "Variants/Bench (Dark)"],
+      "at": ["w/2", "h/2"],
+      "radius": "r+1.7",
+      "count": "floor(6.283*(r+1.7)/2.4*seats/100)",
+      "face": "in",
+      "pad": -0.12,
+      "from": 0,
+      "scale": 0.92
+    },
+    {
+      "id": "row3",
+      "when": "w>=18 && h>=18",
+      "where": "ring",
+      "item": ["Essentials/Bench", "Variants/Bench (Dark)"],
+      "at": ["w/2", "h/2"],
+      "radius": "r+2.65",
+      "count": "floor(6.283*(r+2.65)/2.4*seats/100)",
+      "face": "in",
+      "pad": -0.12,
+      "from": 8,
+      "scale": 0.92
+    },
+    {
+      "id": "bets",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": ["n", "e", "w"],
+      "align": "center",
+      "front": 0.35,
+      "scale": 0.92,
+      "with": [
+        {"item": "Shops and Graveyard/Cash Box", "at": [-0.45, 0], "scale": 0.6},
+        {"item": "Shops and Graveyard/Ledger", "at": [0.2, 0], "scale": 0.5},
+        {"item": "Tavern and Treasure/Coin Stacks", "at": [0.68, 0.08], "scale": 0.5},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"},
+          "at": [0.6, -0.25]
+        }
+      ]
+    },
+    {
+      "id": "kegs",
+      "where": "wall",
+      "item": "Storage and Kitchen/Keg",
+      "side": ["w", "e"],
+      "count": "2+floor(h/7)",
+      "align": "center",
+      "scale": 0.9,
+      "front": 0.2
+    },
+    {
+      "where": "corner",
+      "item": "Essentials/Barrel",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.1,
+      "with": [{"item": "Tavern and Treasure/Tankards", "at": [0, 0], "scale": 0.65}]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Weapons and War/Weapon Rack",
+        "Weapons and War/Armor Stand",
+        "Tavern and Treasure/Trophy Shelf",
+        "Essentials/Bench"
+      ],
+      "side": ["n", "s"],
+      "count": "1+floor(w/7)",
+      "align": "random",
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Essentials/Stool",
+        "Decor and Castle/Coat Rack",
+        "Storage and Kitchen/Bucket"
+      ],
+      "side": "any",
+      "count": "2+floor((w+h)/5)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "id": "more",
+      "when": "area>=220",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Round Table (Ale)",
+      "count": "floor(area/36)",
+      "pad": 0.35,
+      "with": [{"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0.02}]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Ale Mug",
+        "Tavern and Treasure/Spilled Ale",
+        "Tavern and Treasure/Scattered Coins",
+        "Cave and Ruins/Broken Chair"
+      ],
+      "count": "2+floor(area/35)",
+      "edge": 1.8,
+      "turn": [0, 360],
+      "scale": 0.75
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor((w+h)/8)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.68, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

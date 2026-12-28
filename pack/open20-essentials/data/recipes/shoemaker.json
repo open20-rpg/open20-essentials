@@ -1,0 +1,186 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "shoemaker",
+  "name": {"es": "Zapatería", "en": "Shoemaker"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["zapatos", "botas", "cuero", "cobbler", "shoes", "boots", "building"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "village",
+      "options": [
+        {"id": "village", "name": {"es": "De pueblo", "en": "Village"}},
+        {"id": "city", "name": {"es": "De ciudad", "en": "City"}},
+        {"id": "elven", "name": {"es": "Élfica", "en": "Elven"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "racks",
+      "type": "number",
+      "name": {"es": "Zapatos (%)", "en": "Shoes (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"village": "#8a4f2c", "city": "#6b2f3a", "elven": "#4a7a52"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"village": "Pine Planks", "city": "Herringbone Walnut 45", "elven": "Maple Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"village": "Timber Frame Wall", "city": "Orange Brick Wall", "elven": "Half-Timber, Sage"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"village": "Oak Plank Door", "city": "Walnut Panel Door", "elven": "Elven Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Wide Window", "side": "s", "at": "w*0.18", "when": "w>=6", "clear": 0},
+    {"item": "Wide Window", "side": "s", "at": "w*0.82", "when": "w>=6", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"village": "Thatch", "city": "Dark Red Pantiles", "elven": "Green Painted Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bench",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": "n",
+      "align": "center",
+      "front": 0.75,
+      "with": [
+        {"item": "SRD Tools/Cobbler's Tools", "at": [-0.35, 0], "scale": 0.75},
+        {"item": "SRD Tools/Leatherworker's Tools", "at": [0.5, 0], "scale": 0.55},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05}
+      ]
+    },
+    {
+      "id": "rug",
+      "when": "w>=5 && h>=5",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "village": "Decor and Castle/Braided Rug",
+          "city": "Decor and Castle/Oval Rug",
+          "elven": "Decor and Castle/Oval Rug"
+        }
+      },
+      "flat": true,
+      "at": ["w/2", "h*0.62"],
+      "scale": "clamp(w/7,0.9,1.8)",
+      "color": "$cloth"
+    },
+    {
+      "id": "sofa",
+      "when": "w>=5 && h>=5",
+      "where": "at",
+      "item": "Furniture/Sofa",
+      "at": ["w/2", "h*0.62"],
+      "scale": 0.9,
+      "color": "$cloth",
+      "pad": 0.2,
+      "with": [{"item": "Furniture/Footstool", "side": "front", "count": 2, "gap": 0.18, "color": "$cloth"}]
+    },
+    {
+      "id": "racks",
+      "where": "wall",
+      "item": "Shops and Graveyard/Shoe Rack",
+      "side": "w",
+      "count": "fill",
+      "gap": 0.02,
+      "front": 0.35,
+      "chance": "racks/110"
+    },
+    {
+      "id": "racks-e",
+      "where": "wall",
+      "item": "Shops and Graveyard/Shoe Rack",
+      "side": "e",
+      "count": "fill",
+      "gap": 0.02,
+      "front": 0.35,
+      "chance": "racks/110"
+    },
+    {
+      "when": "area>62",
+      "where": "grid",
+      "item": "Shops and Graveyard/Shoe Rack",
+      "margin": 1.1,
+      "cell": ["max(2.4,w/10.5)", "max(1.9,h/10.5)"],
+      "pad": 0.35,
+      "chance": "racks/100",
+      "with": [{"item": "Shops and Graveyard/Shoe Rack", "side": "back", "gap": 0.02}]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["n", "s", "e", "w"],
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Fabric Bolt",
+      "side": ["n", "e", "w"],
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "color": "#8a5a34"
+    },
+    {
+      "where": "corner",
+      "item": ["Workshop/Tanning Rack", "Essentials/Barrel", "Essentials/Potted Plant"],
+      "corner": ["nw", "ne"],
+      "count": 1,
+      "scale": 0.75
+    },
+    {
+      "when": "w>=6",
+      "where": "wall",
+      "item": "Furniture/Side Table",
+      "side": ["s", "e"],
+      "align": "random",
+      "with": [{"item": "Shops and Graveyard/Cash Box", "at": [0, 0], "scale": 0.55}]
+    },
+    {
+      "when": "w>=6",
+      "where": "wall",
+      "item": "Decor and Castle/Standing Mirror",
+      "side": ["s", "w", "e"],
+      "align": "random"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Essentials/Crate",
+        "Storage and Kitchen/Small Crate",
+        "Decor and Castle/Coat Rack"
+      ],
+      "side": "any",
+      "count": "1+floor(area/28)",
+      "align": "random",
+      "scale": 0.85
+    }
+  ]
+}

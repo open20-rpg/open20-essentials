@@ -1,0 +1,225 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "beer-garden",
+  "name": {"es": "Patio cervecero", "en": "Beer garden"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["cerveza", "aire libre", "mesas", "beer", "outdoor", "tables", "festival"],
+  "size": {"default": [15, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "parasols",
+      "options": [
+        {"id": "parasols", "name": {"es": "Con sombrillas", "en": "Parasols"}},
+        {"id": "trees", "name": {"es": "Bajo los árboles", "en": "Under the trees"}},
+        {"id": "harvest", "name": {"es": "Fiesta de la cosecha", "en": "Harvest feast"}}
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number",
+      "name": {"es": "Mesas (%)", "en": "Tables (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "stage", "type": "toggle", "name": {"es": "Escenario", "en": "Stage"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"parasols": "#3f6fa0", "trees": "#5a7a3a", "harvest": "#b0702a"}}},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.06, "rect": ["w*0.01", "h*0.01", "w*0.98", "h*0.98"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"parasols": "Small Flagstones", "trees": "Packed Earth", "harvest": "Dirt Floor"}
+      },
+      "layer": -400
+    },
+    {
+      "when": "stage && w>=9",
+      "area": {"type": "rect", "rect": ["w*0.72", "h*0.1", "min(3.4,w*0.24)", "min(2.4,h*0.24)"]},
+      "asset": "Oak Planks",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "bar",
+      "where": "at",
+      "item": "Furniture/Bar Counter",
+      "at": ["max(1.9,w*0.32)", "max(1.75,h*0.19)"],
+      "scale": 1.1,
+      "pad": 0.1,
+      "with": [
+        {"item": "Tavern and Treasure/Keg on Bar", "at": [-1.1, 0], "scale": 0.75},
+        {"item": "Tavern and Treasure/Tankards", "at": [0.1, 0], "scale": 0.85},
+        {
+          "item": ["Tavern and Treasure/Pewter Mug", "Tavern and Treasure/Ale Mug"],
+          "at": [0.8, 0.05],
+          "scale": 0.9
+        },
+        {"item": "Shops and Graveyard/Ledger", "at": [1.25, 0], "scale": 0.45},
+        {"item": "Tavern and Treasure/Bar Stool", "when": "h>=6", "side": "front", "count": 4, "gap": 0.1},
+        {"item": "Storage and Kitchen/Keg", "at": [-1.1, -1.15], "scale": 0.95},
+        {"item": "Storage and Kitchen/Keg", "at": [0, -1.15], "scale": 0.95},
+        {"item": "Storage and Kitchen/Keg", "at": [1.1, -1.15], "scale": 0.95}
+      ]
+    },
+    {
+      "when": "stage && w>=9",
+      "where": "at",
+      "item": "Essentials/Stool",
+      "at": ["w*0.72+min(1.7,w*0.12)", "h*0.1+min(1.2,h*0.12)"],
+      "scale": 1.1,
+      "pad": "min(1,h*0.1)",
+      "with": [
+        {"item": "Tavern and Treasure/Lute", "at": [0.7, 0.1], "scale": 0.95, "turn": -20},
+        {"item": "SRD Tools/Drum", "at": [-0.8, -0.1], "scale": 0.85, "color": "$cloth"},
+        {"item": "SRD Tools/Viol", "at": [0.15, -0.6], "scale": 0.8, "turn": 10}
+      ]
+    },
+    {
+      "id": "trees",
+      "where": "scatter",
+      "item": ["Trees/Oak Tree", "Trees/Wide Oak", "Variants/Oak Tree (Small)"],
+      "count": {"by": "variant", "cases": {"trees": "3+floor(area/34)"}, "else": "2+floor(area/90)"},
+      "edge": 1.2,
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": {"by": "variant", "cases": {"trees": 1.05}, "else": 0.8},
+      "pad": -0.75
+    },
+    {
+      "id": "sets",
+      "where": "grid",
+      "item": "Tavern and Treasure/Bench Table Set",
+      "in": ["w*0.05", "max(3,h*0.33)", "w*0.9", "h*0.62-0.2"],
+      "cell": [2.9, 2.5],
+      "chance": "tables/100",
+      "jitter": 5,
+      "pad": 0.05,
+      "scale": 1.02,
+      "with": [
+        {
+          "item": "Town/Parasol",
+          "when": "variant=='parasols'",
+          "at": [0, -0.05],
+          "scale": 1.15,
+          "layer": 420,
+          "chance": 0.55,
+          "color": "$cloth"
+        },
+        {
+          "item": ["Tavern and Treasure/Ham Platter", "Tavern and Treasure/Pie", "Tavern and Treasure/Bread Basket"],
+          "when": "variant=='harvest'",
+          "at": [0, 0.05],
+          "scale": 0.55
+        },
+        {
+          "item": "Storage and Kitchen/Lantern",
+          "at": [0.05, 0],
+          "chance": 0.4,
+          "scale": 0.75,
+          "light": {"range": 2.8, "intensity": 0.7, "color": "#ff9c4a", "outdoor": true}
+        }
+      ]
+    },
+    {
+      "id": "wings",
+      "when": "area>=120",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Bench Table Set",
+      "count": "floor(area*tables/3200)",
+      "pad": 0.45,
+      "jitter": 8,
+      "with": [
+        {
+          "item": "Town/Parasol",
+          "when": "variant=='parasols'",
+          "at": [0, -0.05],
+          "scale": 1.15,
+          "layer": 420,
+          "chance": 0.55,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "hay",
+      "when": "variant=='harvest'",
+      "where": "wall",
+      "item": [
+        "Town/Square Hay Bale",
+        "Town/Hay Pile",
+        "Farm and Harbor/Big Pumpkin",
+        "Farm and Harbor/Wheat Sheaf",
+        "Farm and Harbor/Pumpkin"
+      ],
+      "side": "any",
+      "count": "4+floor((w+h)/3)",
+      "align": "random",
+      "gap": 0.4,
+      "jitter": 20
+    },
+    {
+      "id": "edge",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "trees": ["Camp and Travel/Log Seat", "Variants/Short Hedge", "Essentials/Bush"],
+          "harvest": ["Town/Produce Crates", "Essentials/Barrel", "Town/Cart"]
+        },
+        "else": ["Variants/Hedge", "Decor and Castle/Long Hedge", "Decor and Castle/Flower Bed"]
+      },
+      "side": "any",
+      "count": "2+floor((w+h)/4)",
+      "align": "random",
+      "gap": 0.15,
+      "pad": 0.05
+    },
+    {
+      "id": "barrels",
+      "where": "scatter",
+      "item": "Essentials/Barrel",
+      "count": "1+floor(area/50)",
+      "pad": 0.35,
+      "with": [
+        {
+          "item": ["Tavern and Treasure/Ale Mug", "Tavern and Treasure/Pewter Mug", "Tavern and Treasure/Tankards"],
+          "top": 0.1,
+          "count": 2,
+          "scale": 0.6
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Town/Street Lamp",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.6,
+      "light": {"range": 4.6, "intensity": 0.75, "color": "#ff9c4a", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Dog", "Tavern and Treasure/Spilled Ale", "Farm and Harbor/Chicken"],
+      "count": "1+floor(area/80)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Clover", "Nature/Yellow Flowers", "Nature/Leaf"],
+      "count": "floor(area/7)",
+      "edge": 1.2,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

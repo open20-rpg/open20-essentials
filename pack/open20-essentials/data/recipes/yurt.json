@@ -1,0 +1,237 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "yurt",
+  "name": {"es": "Yurta", "en": "Yurt"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["nomadas", "estepa", "tienda", "nomad", "steppe", "tent", "round"],
+  "size": {"default": [9, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Roja", "en": "Red"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "khan", "name": {"es": "Del kan", "en": "Khan's"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas", "en": "Beds"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#a03a2c", "blue": "#2f5a8a", "khan": "#8a6a24"}}},
+  "shape": {"type": "ellipse"},
+  "floor": "Straw Floor",
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "White Plaster Wall", "blue": "Wattle and Daub", "khan": "Ochre Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"red": "Red Painted Door", "blue": "Blue Painted Door", "khan": "Hide Curtain Doorway"}
+      },
+      "side": "s",
+      "clear": 1.3
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w*0.13", "h*0.13", "w*0.74", "h*0.74"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#c05963", "blue": "#487df7", "khan": "#ac9463"}},
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w*0.26", "h*0.26", "w*0.48", "h*0.48"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#dbc0b9", "blue": "#d1d7f7", "khan": "#c0676b"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "stove",
+      "where": "at",
+      "item": "Cave and Ruins/Square Brazier",
+      "at": ["w/2", "h/2"],
+      "scale": 1.25,
+      "pad": 0.4,
+      "light": {"range": "2.5+min(w,h)*0.35", "intensity": 0.62, "color": "#ff9c4a"},
+      "with": [
+        {"item": "Shops and Graveyard/Kettle", "at": [0.3, -0.3], "scale": 0.65},
+        {
+          "item": "Camp and Travel/Round Tent",
+          "when": "roof",
+          "at": [0, 0],
+          "scale": "min(w,h)/1.5*1.42",
+          "layer": 880,
+          "loose": true,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "posts",
+      "when": "w>=6 && h>=6",
+      "where": "ring",
+      "item": "Farm and Harbor/Mooring Post",
+      "count": "2*floor(clamp(w/6,1,3))",
+      "radius": "min(w,h)*0.24",
+      "from": 90,
+      "face": "none",
+      "scale": 0.8
+    },
+    {
+      "id": "altar",
+      "where": "wall",
+      "item": ["Tavern and Treasure/Ornate Chest", "Variants/Chest (Red)", "Decor and Castle/Foot Chest"],
+      "side": "n",
+      "count": "1+2*floor(w/8)",
+      "align": "center",
+      "pad": 0.03,
+      "front": 0.3,
+      "with": [
+        {
+          "item": ["Camp and Travel/Blanket Roll", "Shops and Graveyard/Fabric Stack"],
+          "at": [-0.2, 0],
+          "scale": 0.55,
+          "color": "$cloth"
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.52, "color": "#ffb45c"},
+          "at": [0.35, 0]
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "side": ["w", "e"],
+      "count": "beds",
+      "align": "center",
+      "turn": 90,
+      "scale": 0.95,
+      "pad": 0.04,
+      "color": "$cloth"
+    },
+    {
+      "id": "tea",
+      "when": "w>=6",
+      "where": "scatter",
+      "item": "Variants/Square Table (Pale)",
+      "in": ["w*0.2", "h*0.55", "w*0.6", "h*0.3"],
+      "count": "1+floor(area/110)",
+      "scale": 0.68,
+      "pad": 0.05,
+      "with": [
+        {"item": "Shops and Graveyard/Tea Set", "at": [0, 0], "scale": 0.55},
+        {
+          "item": "Decor and Castle/Floor Cushion",
+          "side": ["left", "right", "back", "front"],
+          "count": 1,
+          "gap": 0.05,
+          "scale": 0.85,
+          "jitter": 10,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "khan": [
+            "Furniture/Throne",
+            "Weapons and War/Armor Stand",
+            "Weapons and War/Weapon Rack",
+            "Camp and Travel/Saddle"
+          ]
+        },
+        "else": ["Camp and Travel/Saddle", "Weapons and War/Weapon Rack", "Weapons and War/Bow", "Workshop/Loom"]
+      },
+      "side": ["e", "w", "s"],
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.95,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Milk Churn",
+        "Farm and Harbor/Butter Churn",
+        "Essentials/Sack",
+        "Camp and Travel/Saddlebags",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Water Jug",
+        "SRD Tools/Viol",
+        "Pots and Vases/Lidded Jar"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Decor and Castle/Large Floor Cushion",
+        "Decor and Castle/Floor Cushion",
+        "Decor and Castle/Sheepskin Rug",
+        "Decor and Castle/Pillow Pile"
+      ],
+      "edge": 1.8,
+      "count": "2+floor(area/22)",
+      "jitter": 40,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "more",
+      "when": "area>=120",
+      "where": "scatter",
+      "item": "Variants/Square Table (Pale)",
+      "count": "floor(area/50)",
+      "scale": 0.68,
+      "pad": 0.3,
+      "with": [
+        {"item": "Shops and Graveyard/Tea Set", "at": [0, 0], "scale": 0.55},
+        {
+          "item": "Decor and Castle/Large Floor Cushion",
+          "ring": true,
+          "count": 4,
+          "gap": 0.05,
+          "scale": 0.85,
+          "jitter": 10,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "scale": 0.7,
+      "light": {"range": 3.2, "intensity": 0.52, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

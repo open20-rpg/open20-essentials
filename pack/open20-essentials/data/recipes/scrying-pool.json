@@ -1,0 +1,199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "scrying-pool",
+  "name": {"es": "Estanque de visión", "en": "Scrying pool"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["vidente", "oraculo", "agua", "adivinacion", "seer", "oracle", "water", "divination"],
+  "size": {"default": [10, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "moon",
+      "options": [
+        {"id": "moon", "name": {"es": "Lunar", "en": "Moon"}},
+        {"id": "grove", "name": {"es": "Del bosque", "en": "Grove"}},
+        {"id": "abyss", "name": {"es": "Abisal", "en": "Abyssal"}}
+      ]
+    },
+    {
+      "id": "cushions",
+      "type": "number",
+      "name": {"es": "Asientos", "en": "Seats"},
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"moon": "#4a5f9a", "grove": "#4a7a4a", "abyss": "#5a3a7a"}},
+    "glow": {"by": "variant", "cases": {"moon": "#a8dcff", "grove": "#8ff0c8", "abyss": "#b79bff"}},
+    "crystal": {
+      "by": "variant",
+      "cases": {
+        "moon": ["Cave and Ruins/White Crystal Formation", "Cave and Ruins/Blue Light Crystal"],
+        "grove": ["Magic and Alchemy/Glowing Mushrooms", "Cave and Ruins/Green Light Crystal"],
+        "abyss": "Cave and Ruins/Purple Crystal Formation"
+      }
+    }
+  },
+  "shape": {
+    "by": "variant",
+    "cases": {
+      "moon": {"type": "ellipse"},
+      "grove": {"type": "blob", "roughness": 0.1},
+      "abyss": {"type": "blob", "roughness": 0.14}
+    }
+  },
+  "floor": {
+    "by": "variant",
+    "cases": {"moon": "Limestone Ashlar", "grove": "Mossy Flagstones", "abyss": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"moon": "White Ashlar Wall", "grove": "Mossy Cave Wall", "abyss": "Cave Rock Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"moon": "Blue Curtain Doorway", "grove": "Round Stone Arch", "abyss": "Dark Stone Arch"}
+      },
+      "side": "s"
+    }
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.29", "h/2-min(w,h)*0.29", "min(w,h)*0.58", "min(w,h)*0.58"]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"moon": "Slate Slabs", "grove": "Green Slate Flagstones", "abyss": "Slate Slabs"}
+      },
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-min(w,h)*0.2", "h/2-min(w,h)*0.2", "min(w,h)*0.4", "min(w,h)*0.4"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"moon": "Granite Slabs", "grove": "Granite Slabs", "abyss": "Granite Slabs"}
+      },
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "seats",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "h/2"],
+      "count": "cushions",
+      "radius": "min(w,h)*0.245",
+      "from": 0,
+      "face": "in",
+      "scale": "clamp(min(w,h)/12,0.55,1.1)",
+      "color": "$cloth"
+    },
+    {
+      "id": "pillars",
+      "when": "pillars && min(w,h)>=7",
+      "where": "ring",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w/2", "h/2"],
+      "count": "min(w,h)>=13 ? 8 : 6",
+      "radius": "min(w,h)*0.36",
+      "from": 30,
+      "face": "none",
+      "scale": "clamp(min(w,h)/11,0.75,1.2)"
+    },
+    {
+      "id": "candles",
+      "when": "min(w,h)>=7",
+      "where": "ring",
+      "item": ["Magic and Alchemy/Candle Cluster", "Cave and Ruins/Many Candles"],
+      "at": ["w/2", "h/2"],
+      "count": "min(w,h)>=13 ? 8 : 6",
+      "radius": "min(w,h)*0.36",
+      "from": 0,
+      "face": "none",
+      "scale": 0.8,
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#ffb45c"}
+    },
+    {
+      "id": "altar",
+      "when": "min(w,h)>=6",
+      "where": "wall",
+      "item": "Temple/Offering Altar",
+      "side": "n",
+      "align": "center",
+      "front": 0.3,
+      "color": "$cloth",
+      "with": [{"item": "Magic and Alchemy/Crystal Ball", "at": [0, 0], "scale": 0.75}]
+    },
+    {
+      "where": "wall",
+      "item": "$crystal",
+      "side": "any",
+      "count": "3+floor(area/30)",
+      "align": "random",
+      "light": {"range": 2.4, "intensity": 0.53, "color": "$glow"},
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Urn",
+        "Pots and Vases/Water Jug",
+        "Temple/Offering Bowl",
+        "Decor and Castle/Large Hourglass",
+        "Pots and Vases/Fern Pot",
+        "Stone and Fountains/Stone Bench"
+      ],
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "id": "pool",
+      "where": "at",
+      "item": "SRD Wondrous Items/Bowl of Commanding Water Elementals",
+      "at": ["w/2", "h/2"],
+      "scale": "min(w,h)*0.24",
+      "pad": "min(w,h)*0.24",
+      "light": {"range": "min(w,h)*0.45", "intensity": 0.84, "color": "$glow"}
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": "Stone and Fountains/Stone Bench",
+      "margin": 1.1,
+      "cell": ["max(3.4,w/10.5)", "max(3.4,h/10.5)"],
+      "pad": 0.6,
+      "with": [
+        {
+          "item": ["Pots and Vases/Fern Pot", "Magic and Alchemy/Candle Cluster", "Storage and Kitchen/Urn"],
+          "side": "right",
+          "gap": 0.1,
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "when": "variant!='moon'",
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Cave and Ruins/Blue Glowing Moss", "Nature/Clover"],
+      "count": "2+floor(area/16)",
+      "flat": true,
+      "edge": 1.6,
+      "turn": [0, 360],
+      "scale": 0.6
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "troll-den",
+  "name": {"es": "Guarida de trol", "en": "Troll den"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["ogro", "gigante", "huesos", "ogre", "giant", "bones", "cauldron"],
+  "size": {"default": [13, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {
+      "id": "bones",
+      "type": "number",
+      "name": {"es": "Restos (%)", "en": "Remains (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "id": "cage",
+      "type": "toggle",
+      "name": {"es": "Jaula y botín", "en": "Cage and loot"},
+      "default": true
+    }
+  ],
+  "let": {"bs": "clamp(min(w,h)*0.22,1.1,3.4)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"grey": "#6b4a34", "mossy": "#4f5a34", "ice": "#4a5f73"}}},
+  "shape": {"type": "blob", "roughness": 0.13},
+  "floor": {"by": "variant", "cases": {"grey": "Dirt Floor", "mossy": "Root-Laced Earth", "ice": "Rough Stone"}},
+  "wall": {"by": "variant", "cases": {"grey": "Cave Rock Wall", "mossy": "Mossy Cave Wall", "ice": "Icy Cave Wall"}},
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2, "at": "w*0.55"}],
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.29+(bs*1.0)*1.096", "h*0.35+(bs*0.82)*0.000"],
+          ["w*0.29+(bs*1.0)*1.055", "h*0.35+(bs*0.82)*0.139"],
+          ["w*0.29+(bs*1.0)*1.027", "h*0.35+(bs*0.82)*0.275"],
+          ["w*0.29+(bs*1.0)*1.010", "h*0.35+(bs*0.82)*0.418"],
+          ["w*0.29+(bs*1.0)*0.971", "h*0.35+(bs*0.82)*0.560"],
+          ["w*0.29+(bs*1.0)*0.889", "h*0.35+(bs*0.82)*0.682"],
+          ["w*0.29+(bs*1.0)*0.775", "h*0.35+(bs*0.82)*0.775"],
+          ["w*0.29+(bs*1.0)*0.653", "h*0.35+(bs*0.82)*0.851"],
+          ["w*0.29+(bs*1.0)*0.530", "h*0.35+(bs*0.82)*0.918"],
+          ["w*0.29+(bs*1.0)*0.401", "h*0.35+(bs*0.82)*0.967"],
+          ["w*0.29+(bs*1.0)*0.264", "h*0.35+(bs*0.82)*0.986"],
+          ["w*0.29+(bs*1.0)*0.129", "h*0.35+(bs*0.82)*0.983"],
+          ["w*0.29+(bs*1.0)*0.000", "h*0.35+(bs*0.82)*0.992"],
+          ["w*0.29+(bs*1.0)*-0.135", "h*0.35+(bs*0.82)*1.028"],
+          ["w*0.29+(bs*1.0)*-0.287", "h*0.35+(bs*0.82)*1.069"],
+          ["w*0.29+(bs*1.0)*-0.445", "h*0.35+(bs*0.82)*1.075"],
+          ["w*0.29+(bs*1.0)*-0.592", "h*0.35+(bs*0.82)*1.026"],
+          ["w*0.29+(bs*1.0)*-0.722", "h*0.35+(bs*0.82)*0.941"],
+          ["w*0.29+(bs*1.0)*-0.841", "h*0.35+(bs*0.82)*0.841"],
+          ["w*0.29+(bs*1.0)*-0.951", "h*0.35+(bs*0.82)*0.729"],
+          ["w*0.29+(bs*1.0)*-1.035", "h*0.35+(bs*0.82)*0.598"],
+          ["w*0.29+(bs*1.0)*-1.080", "h*0.35+(bs*0.82)*0.447"],
+          ["w*0.29+(bs*1.0)*-1.095", "h*0.35+(bs*0.82)*0.293"],
+          ["w*0.29+(bs*1.0)*-1.107", "h*0.35+(bs*0.82)*0.146"],
+          ["w*0.29+(bs*1.0)*-1.121", "h*0.35+(bs*0.82)*0.000"],
+          ["w*0.29+(bs*1.0)*-1.112", "h*0.35+(bs*0.82)*-0.146"],
+          ["w*0.29+(bs*1.0)*-1.055", "h*0.35+(bs*0.82)*-0.283"],
+          ["w*0.29+(bs*1.0)*-0.957", "h*0.35+(bs*0.82)*-0.396"],
+          ["w*0.29+(bs*1.0)*-0.854", "h*0.35+(bs*0.82)*-0.493"],
+          ["w*0.29+(bs*1.0)*-0.770", "h*0.35+(bs*0.82)*-0.591"],
+          ["w*0.29+(bs*1.0)*-0.697", "h*0.35+(bs*0.82)*-0.697"],
+          ["w*0.29+(bs*1.0)*-0.614", "h*0.35+(bs*0.82)*-0.801"],
+          ["w*0.29+(bs*1.0)*-0.515", "h*0.35+(bs*0.82)*-0.892"],
+          ["w*0.29+(bs*1.0)*-0.405", "h*0.35+(bs*0.82)*-0.977"],
+          ["w*0.29+(bs*1.0)*-0.286", "h*0.35+(bs*0.82)*-1.069"],
+          ["w*0.29+(bs*1.0)*-0.152", "h*0.35+(bs*0.82)*-1.152"],
+          ["w*0.29+(bs*1.0)*-0.000", "h*0.35+(bs*0.82)*-1.192"],
+          ["w*0.29+(bs*1.0)*0.154", "h*0.35+(bs*0.82)*-1.167"],
+          ["w*0.29+(bs*1.0)*0.294", "h*0.35+(bs*0.82)*-1.099"],
+          ["w*0.29+(bs*1.0)*0.424", "h*0.35+(bs*0.82)*-1.024"],
+          ["w*0.29+(bs*1.0)*0.554", "h*0.35+(bs*0.82)*-0.960"],
+          ["w*0.29+(bs*1.0)*0.684", "h*0.35+(bs*0.82)*-0.891"],
+          ["w*0.29+(bs*1.0)*0.798", "h*0.35+(bs*0.82)*-0.798"],
+          ["w*0.29+(bs*1.0)*0.888", "h*0.35+(bs*0.82)*-0.682"],
+          ["w*0.29+(bs*1.0)*0.966", "h*0.35+(bs*0.82)*-0.558"],
+          ["w*0.29+(bs*1.0)*1.041", "h*0.35+(bs*0.82)*-0.431"],
+          ["w*0.29+(bs*1.0)*1.101", "h*0.35+(bs*0.82)*-0.295"],
+          ["w*0.29+(bs*1.0)*1.121", "h*0.35+(bs*0.82)*-0.148"]
+        ]
+      },
+      "asset": "Hay Floor",
+      "color": "#a89078",
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.29+(bs*1.0)*0.817", "h*0.35+(bs*0.82)*0.000"],
+          ["w*0.29+(bs*1.0)*0.787", "h*0.35+(bs*0.82)*0.104"],
+          ["w*0.29+(bs*1.0)*0.766", "h*0.35+(bs*0.82)*0.205"],
+          ["w*0.29+(bs*1.0)*0.753", "h*0.35+(bs*0.82)*0.312"],
+          ["w*0.29+(bs*1.0)*0.723", "h*0.35+(bs*0.82)*0.418"],
+          ["w*0.29+(bs*1.0)*0.663", "h*0.35+(bs*0.82)*0.509"],
+          ["w*0.29+(bs*1.0)*0.578", "h*0.35+(bs*0.82)*0.578"],
+          ["w*0.29+(bs*1.0)*0.487", "h*0.35+(bs*0.82)*0.634"],
+          ["w*0.29+(bs*1.0)*0.395", "h*0.35+(bs*0.82)*0.684"],
+          ["w*0.29+(bs*1.0)*0.299", "h*0.35+(bs*0.82)*0.721"],
+          ["w*0.29+(bs*1.0)*0.197", "h*0.35+(bs*0.82)*0.735"],
+          ["w*0.29+(bs*1.0)*0.096", "h*0.35+(bs*0.82)*0.733"],
+          ["w*0.29+(bs*1.0)*0.000", "h*0.35+(bs*0.82)*0.739"],
+          ["w*0.29+(bs*1.0)*-0.101", "h*0.35+(bs*0.82)*0.766"],
+          ["w*0.29+(bs*1.0)*-0.214", "h*0.35+(bs*0.82)*0.797"],
+          ["w*0.29+(bs*1.0)*-0.332", "h*0.35+(bs*0.82)*0.801"],
+          ["w*0.29+(bs*1.0)*-0.442", "h*0.35+(bs*0.82)*0.765"],
+          ["w*0.29+(bs*1.0)*-0.538", "h*0.35+(bs*0.82)*0.701"],
+          ["w*0.29+(bs*1.0)*-0.627", "h*0.35+(bs*0.82)*0.627"],
+          ["w*0.29+(bs*1.0)*-0.709", "h*0.35+(bs*0.82)*0.544"],
+          ["w*0.29+(bs*1.0)*-0.772", "h*0.35+(bs*0.82)*0.445"],
+          ["w*0.29+(bs*1.0)*-0.805", "h*0.35+(bs*0.82)*0.333"],
+          ["w*0.29+(bs*1.0)*-0.816", "h*0.35+(bs*0.82)*0.219"],
+          ["w*0.29+(bs*1.0)*-0.825", "h*0.35+(bs*0.82)*0.109"],
+          ["w*0.29+(bs*1.0)*-0.835", "h*0.35+(bs*0.82)*0.000"],
+          ["w*0.29+(bs*1.0)*-0.829", "h*0.35+(bs*0.82)*-0.109"],
+          ["w*0.29+(bs*1.0)*-0.786", "h*0.35+(bs*0.82)*-0.211"],
+          ["w*0.29+(bs*1.0)*-0.713", "h*0.35+(bs*0.82)*-0.295"],
+          ["w*0.29+(bs*1.0)*-0.636", "h*0.35+(bs*0.82)*-0.367"],
+          ["w*0.29+(bs*1.0)*-0.574", "h*0.35+(bs*0.82)*-0.440"],
+          ["w*0.29+(bs*1.0)*-0.520", "h*0.35+(bs*0.82)*-0.520"],
+          ["w*0.29+(bs*1.0)*-0.458", "h*0.35+(bs*0.82)*-0.597"],
+          ["w*0.29+(bs*1.0)*-0.384", "h*0.35+(bs*0.82)*-0.665"],
+          ["w*0.29+(bs*1.0)*-0.302", "h*0.35+(bs*0.82)*-0.729"],
+          ["w*0.29+(bs*1.0)*-0.213", "h*0.35+(bs*0.82)*-0.797"],
+          ["w*0.29+(bs*1.0)*-0.113", "h*0.35+(bs*0.82)*-0.859"],
+          ["w*0.29+(bs*1.0)*-0.000", "h*0.35+(bs*0.82)*-0.888"],
+          ["w*0.29+(bs*1.0)*0.115", "h*0.35+(bs*0.82)*-0.870"],
+          ["w*0.29+(bs*1.0)*0.219", "h*0.35+(bs*0.82)*-0.819"],
+          ["w*0.29+(bs*1.0)*0.316", "h*0.35+(bs*0.82)*-0.763"],
+          ["w*0.29+(bs*1.0)*0.413", "h*0.35+(bs*0.82)*-0.716"],
+          ["w*0.29+(bs*1.0)*0.510", "h*0.35+(bs*0.82)*-0.664"],
+          ["w*0.29+(bs*1.0)*0.595", "h*0.35+(bs*0.82)*-0.595"],
+          ["w*0.29+(bs*1.0)*0.662", "h*0.35+(bs*0.82)*-0.508"],
+          ["w*0.29+(bs*1.0)*0.720", "h*0.35+(bs*0.82)*-0.416"],
+          ["w*0.29+(bs*1.0)*0.776", "h*0.35+(bs*0.82)*-0.321"],
+          ["w*0.29+(bs*1.0)*0.821", "h*0.35+(bs*0.82)*-0.220"],
+          ["w*0.29+(bs*1.0)*0.836", "h*0.35+(bs*0.82)*-0.110"]
+        ]
+      },
+      "asset": "Hay Floor",
+      "color": "#c8b0a0"
+    }
+  ],
+  "place": [
+    {
+      "id": "bed",
+      "where": "at",
+      "item": "Furniture/Bearskin Rug",
+      "at": ["w*0.29", "h*0.35"],
+      "turn": -62,
+      "scale": "bs*0.52",
+      "layer": 90,
+      "pad": 0.1
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.29", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "bs*0.9"
+    },
+    {
+      "where": "at",
+      "item": "Decor and Castle/Dark Fur Rug",
+      "at": ["w*0.29+bs*0.35", "h*0.35+bs*0.35"],
+      "turn": 25,
+      "scale": "bs*0.42",
+      "layer": 89
+    },
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Essentials/Campfire",
+      "at": ["w*0.64", "h*0.48"],
+      "scale": "bs*0.75",
+      "light": {"range": "bs+3.6", "intensity": 0.79, "color": "#ff8f3f"}
+    },
+    {
+      "id": "pot",
+      "where": "at",
+      "item": "Shops and Graveyard/Soup Cauldron",
+      "at": ["w*0.64", "h*0.48"],
+      "scale": "bs*0.62",
+      "pad": 0.35
+    },
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Boulder",
+      "at": ["w*0.64+bs*0.85", "h*0.48+bs*0.6"],
+      "scale": "bs*0.42"
+    },
+    {
+      "when": "w>=9",
+      "where": "at",
+      "item": "Stone and Fountains/Boulder",
+      "at": ["w*0.64-bs*0.75", "h*0.48+bs*0.75"],
+      "scale": "bs*0.38",
+      "turn": 70
+    },
+    {
+      "when": "w>=6",
+      "where": "at",
+      "item": "SRD Weapons/Greatclub",
+      "at": ["w*0.27-bs*0.1", "h*0.33+bs*1.12"],
+      "turn": 78,
+      "scale": "bs*0.85"
+    },
+    {
+      "id": "rib",
+      "where": "wall",
+      "item": "Shops and Graveyard/Giant Ribcage",
+      "side": "n",
+      "align": 0.72,
+      "scale": "bs*0.5",
+      "gap": 0.15
+    },
+    {
+      "id": "cage",
+      "when": "cage",
+      "where": "wall",
+      "item": "Dungeon/Hanging Cage",
+      "side": "e",
+      "align": "center",
+      "count": "1+floor(area/140)",
+      "scale": 1.2,
+      "gap": 0.1
+    },
+    {
+      "when": "cage",
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Treasure Sack",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Dungeon/Broken Barrel",
+        "Cave and Ruins/Wrecked Cart",
+        "Tavern and Treasure/Small Gold Pile"
+      ],
+      "side": ["e", "s", "n"],
+      "count": "2+floor(area/40)",
+      "align": "random",
+      "jitter": 25
+    },
+    {
+      "id": "bones",
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Pile",
+        "Cave and Ruins/Cave Bones",
+        "Dungeon/Skull Pile",
+        "Shops and Graveyard/Bone Scatter 2",
+        "Shops and Graveyard/Ham Leg",
+        "Dungeon/Skeleton"
+      ],
+      "count": "floor((3+area/14)*bones/100)",
+      "edge": 2.4,
+      "jitter": 180,
+      "scale": [0.8, 1.05]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Helmet",
+        "Weapons and War/Round Shield (Flat)",
+        "Cave and Ruins/Broken Wheel",
+        "Weapons and War/Longsword",
+        "Cave and Ruins/Torn Cloth",
+        "Cave and Ruins/Broken Pottery"
+      ],
+      "count": "2+floor(area/40)",
+      "edge": 2.6,
+      "jitter": 180,
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Mossy Boulder",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Rock Formation",
+        "Stone and Fountains/Boulder"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": [0.9, 1.35],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Blood Splatter", "Cave and Ruins/Scorch Mark"],
+      "count": "1+floor(area/70)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Standing Torch",
+      "side": "any",
+      "count": "1+floor(area/70)",
+      "align": "random",
+      "light": {"range": 3.4, "intensity": 0.7, "color": "#ff8f3f"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    },
+    {
+      "when": "area>=180",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Large Rock Formation",
+        "Stone and Fountains/Boulder",
+        "Stone and Fountains/Mossy Boulder",
+        "Cave and Ruins/Stalagmite Cluster"
+      ],
+      "count": "floor(area/28)",
+      "scale": [1, 1.6],
+      "turn": [0, 360]
+    },
+    {
+      "when": "area>=180",
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Pile",
+        "Cave and Ruins/Broken Table",
+        "Dungeon/Skull Pile",
+        "Cave and Ruins/Wrecked Cart"
+      ],
+      "count": "floor(area/45)",
+      "jitter": 180
+    }
+  ]
+}

@@ -1,0 +1,2652 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "archery-range",
+  "name": {"es": "Campo de tiro con arco", "en": "Archery range"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["arqueros", "entrenamiento", "flechas", "archers", "training", "arrows", "bows"],
+  "size": {"default": [13, 15], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "meadow",
+      "options": [
+        {"id": "meadow", "name": {"es": "En el prado", "en": "Meadow"}},
+        {"id": "castle", "name": {"es": "De castillo", "en": "Castle yard"}},
+        {"id": "camp", "name": {"es": "De campaña", "en": "Field camp"}}
+      ]
+    },
+    {
+      "id": "practice",
+      "type": "number",
+      "name": {"es": "Flechas (%)", "en": "Arrows (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    },
+    {"id": "trees", "type": "toggle", "name": {"es": "Árboles", "en": "Trees"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor(w/2.5),1,14)", "ys": "h*0.76", "yb": "clamp(h*0.13,1,2.6)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"meadow": "#7a4a34", "castle": "#2f4f86", "camp": "#5a6a3a"}},
+    "bush": ["Essentials/Bush", "Nature/Tall Grass", "Nature/Fern", "Variants/Bush (Small)"]
+  },
+  "ground": [
+    {
+      "area": "room",
+      "asset": "Packed Earth",
+      "color": "#f4e4d0",
+      "when": "variant=='castle'",
+      "layer": -402
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          [0, "yb-1.35"],
+          ["w*0.000", "max(0,yb-1.5+0.000)"],
+          ["w*0.042", "max(0,yb-1.5+0.139)"],
+          ["w*0.083", "max(0,yb-1.5+-0.036)"],
+          ["w*0.125", "max(0,yb-1.5+-0.130)"],
+          ["w*0.167", "max(0,yb-1.5+0.069)"],
+          ["w*0.208", "max(0,yb-1.5+0.112)"],
+          ["w*0.250", "max(0,yb-1.5+-0.098)"],
+          ["w*0.292", "max(0,yb-1.5+-0.087)"],
+          ["w*0.333", "max(0,yb-1.5+0.120)"],
+          ["w*0.375", "max(0,yb-1.5+0.056)"],
+          ["w*0.417", "max(0,yb-1.5+-0.135)"],
+          ["w*0.458", "max(0,yb-1.5+-0.021)"],
+          ["w*0.500", "max(0,yb-1.5+0.140)"],
+          ["w*0.542", "max(0,yb-1.5+-0.015)"],
+          ["w*0.583", "max(0,yb-1.5+-0.136)"],
+          ["w*0.625", "max(0,yb-1.5+0.050)"],
+          ["w*0.667", "max(0,yb-1.5+0.123)"],
+          ["w*0.708", "max(0,yb-1.5+-0.082)"],
+          ["w*0.750", "max(0,yb-1.5+-0.102)"],
+          ["w*0.792", "max(0,yb-1.5+0.108)"],
+          ["w*0.833", "max(0,yb-1.5+0.074)"],
+          ["w*0.875", "max(0,yb-1.5+-0.127)"],
+          ["w*0.917", "max(0,yb-1.5+-0.041)"],
+          ["w*0.958", "max(0,yb-1.5+0.138)"],
+          ["w*1.000", "max(0,yb-1.5+0.006)"],
+          ["w*1.000", "yb-0.15+0.135"],
+          ["w*0.958", "yb-0.15+0.119"],
+          ["w*0.917", "yb-0.15+-0.071"],
+          ["w*0.875", "yb-0.15+-0.157"],
+          ["w*0.833", "yb-0.15+-0.013"],
+          ["w*0.792", "yb-0.15+0.150"],
+          ["w*0.750", "yb-0.15+0.094"],
+          ["w*0.708", "yb-0.15+-0.100"],
+          ["w*0.667", "yb-0.15+-0.147"],
+          ["w*0.625", "yb-0.15+0.021"],
+          ["w*0.583", "yb-0.15+0.158"],
+          ["w*0.542", "yb-0.15+0.063"],
+          ["w*0.500", "yb-0.15+-0.125"],
+          ["w*0.458", "yb-0.15+-0.130"],
+          ["w*0.417", "yb-0.15+0.055"],
+          ["w*0.375", "yb-0.15+0.159"],
+          ["w*0.333", "yb-0.15+0.030"],
+          ["w*0.292", "yb-0.15+-0.143"],
+          ["w*0.250", "yb-0.15+-0.107"],
+          ["w*0.208", "yb-0.15+0.086"],
+          ["w*0.167", "yb-0.15+0.153"],
+          ["w*0.125", "yb-0.15+-0.004"],
+          ["w*0.083", "yb-0.15+-0.155"],
+          ["w*0.042", "yb-0.15+-0.079"],
+          ["w*0.000", "yb-0.15+0.113"]
+        ]
+      },
+      "asset": "Dirt Floor",
+      "color": "#d8c0a8",
+      "layer": -398
+    },
+    {
+      "area": {"type": "rect", "rect": [0, "ys", "w", "clamp(h*0.1,0.9,1.8)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"meadow": "Packed Earth", "castle": "Large Flagstones", "camp": "Packed Earth"}
+      },
+      "color": "#e8dccc",
+      "outline": true,
+      "layer": -396
+    },
+    {
+      "area": {"type": "rect", "rect": ["0*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>0",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["2*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>2",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["4*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>4",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["6*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>6",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["8*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>8",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["10*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>10",
+      "layer": -401
+    },
+    {
+      "area": {"type": "rect", "rect": ["12*w/n", "yb-0.3", "w/n", "ys-yb+0.3"]},
+      "asset": {"by": "variant", "cases": {"meadow": "Lawn", "castle": "Packed Earth", "camp": "Lawn"}},
+      "color": {"by": "variant", "cases": {"meadow": "#dce8c4", "castle": "#dcc8b0", "camp": "#ccd0a4"}},
+      "when": "n>12",
+      "layer": -401
+    }
+  ],
+  "paths": [
+    {
+      "asset": "Soft Shadow",
+      "points": [[0, "yb-0.1"], ["w/2", "yb-0.15"], ["w", "yb-0.1"]],
+      "width": 0.7,
+      "layer": -397
+    }
+  ],
+  "place": [
+    {
+      "id": "bt0",
+      "when": "n>0",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(0+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt1",
+      "when": "n>1",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(1+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt2",
+      "when": "n>2",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(2+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt3",
+      "when": "n>3",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(3+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt4",
+      "when": "n>4",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(4+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt5",
+      "when": "n>5",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(5+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt6",
+      "when": "n>6",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(6+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt7",
+      "when": "n>7",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(7+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt8",
+      "when": "n>8",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(8+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt9",
+      "when": "n>9",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(9+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt10",
+      "when": "n>10",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(10+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt11",
+      "when": "n>11",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(11+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt12",
+      "when": "n>12",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(12+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "id": "bt13",
+      "when": "n>13",
+      "where": "at",
+      "item": "Town/Square Hay Bale",
+      "at": ["(13+0.5)*w/n", "yb+0.28"],
+      "scale": 1.5,
+      "pad": 0.05,
+      "with": [
+        {"item": "Town/Square Hay Bale", "at": [0, -0.5], "scale": 1.28, "layer": 98},
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.12, 0.42],
+          "turn": -86,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=10"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.1, 0.38],
+          "turn": -95,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=30"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [0.32, 0.5],
+          "turn": -81,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=60"
+        },
+        {
+          "item": "Weapons and War/Arrow",
+          "at": [-0.38, 0.52],
+          "turn": -100,
+          "scale": 0.62,
+          "layer": 130,
+          "loose": true,
+          "when": "practice>=80"
+        }
+      ]
+    },
+    {
+      "when": "n>0 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>0 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(0+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(1+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>2 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(2+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>3 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(3+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>4 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(4+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>5 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(5+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>6 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(6+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>7 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(7+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>8 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(8+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>9 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(9+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>10 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(10+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>11 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(11+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>12 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(12+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+1.6<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+1.6"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+2.9000000000000004<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+2.9000000000000004"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+4.2<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+4.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+5.5<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+6.800000000000001<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+6.800000000000001"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+8.1<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+8.1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+9.4<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+9.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>13 && yb+10.7<ys",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["(13+0.5)*w/n", "yb+10.7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.55
+    },
+    {
+      "when": "n>1 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["1*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>2 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["2*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>3 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["3*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>4 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["4*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>5 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["5*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>6 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["6*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>7 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["7*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>8 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["8*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>9 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["9*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>10 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["10*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>11 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["11*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>12 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["12*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>13 && w>=5",
+      "where": "at",
+      "item": "Town/Short Fence",
+      "at": ["13*w/n", "ys-0.2"],
+      "turn": 90,
+      "scale": 0.9,
+      "solid": false
+    },
+    {
+      "when": "n>0",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(0+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>1",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(1+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>2",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(2+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>3",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(3+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>4",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(4+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>5",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(5+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>6",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(6+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>7",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(7+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>8",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(8+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>9",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(9+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>10",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(10+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>11",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(11+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>12",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(12+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>13",
+      "where": "at",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Weapons and War/Quiver"],
+      "at": ["(13+0.86)*w/n", "ys+0.5"],
+      "scale": 0.82
+    },
+    {
+      "when": "n>0 && practice>=20",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["0*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>1 && practice>=50",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["1*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>2 && practice>=80",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["2*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>3 && practice>=40",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["3*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>4 && practice>=70",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["4*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>5 && practice>=30",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["5*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>6 && practice>=60",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["6*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>7 && practice>=20",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["7*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>8 && practice>=50",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["8*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>9 && practice>=80",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["9*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>10 && practice>=40",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["10*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>11 && practice>=70",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["11*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>12 && practice>=30",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["12*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "when": "n>13 && practice>=60",
+      "where": "scatter",
+      "item": "Weapons and War/Arrow",
+      "in": ["13*w/n+0.2", "yb+1.2", "w/n-0.4", "(ys-yb)*0.5"],
+      "count": "1+floor((ys-yb)/7)",
+      "turn": [-115, -65],
+      "scale": 0.62
+    },
+    {
+      "id": "tab",
+      "where": "scatter",
+      "item": "Essentials/Long Table",
+      "in": [0, "ys+clamp(h*0.1,0.9,1.8)+0.15", "w", "h-ys-clamp(h*0.1,0.9,1.8)-0.2"],
+      "count": "1+floor(w/9)",
+      "jitter": 3,
+      "with": [
+        {"item": "SRD Weapons/Longbow", "at": [-0.35, 0], "turn": 84, "scale": 0.8},
+        {"item": "Weapons and War/Quiver", "at": [0.55, 0], "turn": 70, "scale": 0.55}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Bench",
+        "Weapons and War/Weapon Rack",
+        "Shops and Graveyard/Arrow Barrel",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Essentials/Bench"
+      ],
+      "in": [0, "ys+clamp(h*0.1,0.9,1.8)+0.1", "w", "h-ys-clamp(h*0.1,0.9,1.8)-0.1"],
+      "count": "2+floor(w/3)",
+      "jitter": 8,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "meadow": "Town/Street Lamp",
+          "castle": "Cave and Ruins/Standing Torch",
+          "camp": "Cave and Ruins/Standing Torch"
+        }
+      },
+      "in": [0, "ys+clamp(h*0.1,0.9,1.8)", "w", "h-ys-clamp(h*0.1,0.9,1.8)"],
+      "count": "1+floor(w/9)",
+      "light": {"range": 3.4, "intensity": 0.53, "color": "#ffc478", "outdoor": true}
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "in": [0, 0, "w", "yb-0.6"],
+      "count": "3+floor(w/1.8)",
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "when": "trees && variant!='castle'",
+      "where": "scatter",
+      "item": ["Variants/Oak Tree (Small)", "Trees/Young Tree"],
+      "in": [0, 0, "w", "yb"],
+      "count": "floor(w/5)",
+      "layer": 900,
+      "turn": [0, 360],
+      "pad": -0.45
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.12", "h*0.93"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.37", "h*0.93"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.63", "h*0.93"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.05"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.35"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.65"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.8"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.88", "h*0.93"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "w*0.13"
+    },
+    {
+      "when": "trees && area>=250",
+      "where": "scatter",
+      "item": ["Trees/Oak Tree", "Essentials/Tree", "Trees/Young Tree"],
+      "count": "floor(area/60)",
+      "layer": 900,
+      "turn": [0, 360],
+      "pad": -0.2
+    },
+    {
+      "when": "area>=250",
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Essentials/Bench",
+        "Weapons and War/Weapon Rack",
+        "Town/Square Hay Bale",
+        "Essentials/Bush"
+      ],
+      "count": "floor(area/40)",
+      "jitter": 20
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Clover", "Nature/Pebbles"],
+      "count": "floor(area/8)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

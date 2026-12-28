@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dwarven-hall",
+  "name": {"es": "Cervecería enana", "en": "Dwarven beer hall"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["enanos", "piedra", "cerveza", "dwarves", "stone", "ale", "feast", "building"],
+  "size": {"default": [21, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "granite",
+      "options": [
+        {"id": "granite", "name": {"es": "De granito", "en": "Granite"}},
+        {"id": "runic", "name": {"es": "Rúnica", "en": "Runic"}},
+        {"id": "mine", "name": {"es": "De la mina", "en": "Mine"}}
+      ]
+    },
+    {"id": "columns", "type": "toggle", "name": {"es": "Columnas", "en": "Columns"}, "default": true},
+    {
+      "id": "kegs",
+      "type": "number",
+      "name": {"es": "Toneles (%)", "en": "Casks (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "let": {"cy": "h*0.54"},
+  "vars": {"cloth": {"by": "variant", "cases": {"granite": "#8a2f2a", "runic": "#2f5f8a", "mine": "#8a5a24"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.17"},
+  "floor": {"by": "variant", "cases": {"granite": "Granite Ashlar", "runic": "Dungeon Stone", "mine": "Rough Stone"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"granite": "Large Grey Blocks", "runic": "Blue Runic Wall", "mine": "Cave Rock Wall"}
+  },
+  "openings": [{"item": "Dwarven Double Door", "side": "s", "clear": 1.5}],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.09", "cy-min(1.5,h*0.17)", "w*0.82", "2*min(1.5,h*0.17)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"granite": "Slate Slabs", "runic": "Slate Slabs", "mine": "Granite Slabs"}
+      },
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "n",
+      "align": "center",
+      "scale": 1.4,
+      "front": 0.8,
+      "light": {"range": "5+min(w,h)*0.25", "intensity": 0.92, "color": "#ff9040", "at": [0, 0.5]}
+    },
+    {
+      "id": "pit",
+      "when": "w>=9 && h>=7",
+      "where": "grid",
+      "item": "Cave and Ruins/Fire Pit",
+      "in": ["w/2-0.8", "cy-0.8", 1.6, 1.6],
+      "cell": [1.6, 1.6],
+      "scale": 1.2,
+      "pad": 0.05,
+      "light": {"range": 4, "intensity": 0.7, "color": "#ff9c4a"}
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": "Variants/Long Table (Dark)",
+      "in": ["w*0.09", "cy-1.4", "w*0.82", 2.8],
+      "cell": ["2.35", 2.8],
+      "pad": 0,
+      "scale": 1.12,
+      "with": [
+        {"item": "Variants/Bench (Dark)", "side": ["front", "back"], "count": 1, "gap": 0.03, "scale": 1.02},
+        {"item": "Tavern and Treasure/Tankards", "at": [-0.6, 0.05], "scale": 0.75},
+        {
+          "item": [
+            "Tavern and Treasure/Ham Platter",
+            "Tavern and Treasure/Roast Pig",
+            "Tavern and Treasure/Bread Basket",
+            "Tavern and Treasure/Roast Chicken Platter"
+          ],
+          "at": [0.1, 0],
+          "scale": 0.6
+        },
+        {
+          "item": ["Tavern and Treasure/Tankards", "Tavern and Treasure/Drinking Horn"],
+          "at": [0.75, -0.05],
+          "scale": 0.7
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.42, 0.2],
+          "chance": 0.5,
+          "light": {"range": 2.4, "intensity": 0.62, "color": "#ffb45c"}
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "kegs",
+      "where": "wall",
+      "item": "Storage and Kitchen/Keg",
+      "side": ["e", "w"],
+      "count": "fill",
+      "pad": 0.03,
+      "chance": "kegs/100",
+      "scale": 1.3,
+      "front": 0.3
+    },
+    {
+      "id": "bar",
+      "when": "w>=11",
+      "where": "wall",
+      "item": "Furniture/Bar Counter",
+      "side": "n",
+      "align": 0.2,
+      "gap": 0.95,
+      "with": [
+        {"item": "Tavern and Treasure/Tankards", "at": [-0.9, 0]},
+        {"item": "Tavern and Treasure/Keg on Bar", "at": [0.1, 0], "scale": 0.8},
+        {"item": "Tavern and Treasure/Drinking Horn", "at": [1, 0], "scale": 0.7},
+        {"item": "Tavern and Treasure/Bar Stool", "side": "front", "count": 3, "gap": 0.05}
+      ]
+    },
+    {
+      "id": "colsn",
+      "when": "columns && w>=9 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "in": ["w*0.09", "cy-min(1.5,h*0.17)-1.3", "w*0.82", 1],
+      "cell": ["max(2.6,w*0.82/6)", 1],
+      "scale": 1.05,
+      "pad": 0.02
+    },
+    {
+      "id": "colss",
+      "when": "columns && w>=9 && h>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "in": ["w*0.09", "cy+min(1.5,h*0.17)+0.35", "w*0.82", 1],
+      "cell": ["max(2.6,w*0.82/6)", 1],
+      "scale": 1.05,
+      "pad": 0.02
+    },
+    {
+      "id": "deco",
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Keg",
+        "Essentials/Barrel",
+        "Tavern and Treasure/Trophy Shelf",
+        "Weapons and War/Weapon Rack",
+        "Workshop/Anvil on Stump"
+      ],
+      "side": ["n", "s"],
+      "count": "2+floor(w/3)",
+      "align": "random",
+      "pad": 0.05,
+      "scale": 0.98,
+      "color": "#7a4a34"
+    },
+    {
+      "where": "corner",
+      "item": "Stone and Fountains/Statue",
+      "corner": ["nw", "ne"],
+      "count": 2,
+      "gap": 0.1,
+      "scale": 1.15
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Square Brazier",
+      "corner": ["sw", "se"],
+      "count": 2,
+      "gap": 0.15,
+      "light": {"range": 3.8, "intensity": 0.75, "color": "#ff9c4a"}
+    },
+    {
+      "id": "more",
+      "when": "h>=11",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Round Table (Ale)",
+      "count": "floor(area/42)",
+      "pad": 0.25,
+      "with": [{"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0.02}]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Ale Mug",
+        "Tavern and Treasure/Spilled Ale",
+        "Essentials/Barrel",
+        "Workshop/Hammer"
+      ],
+      "count": "2+floor(area/45)",
+      "edge": 1.6,
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "3+floor(w/4)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.75, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

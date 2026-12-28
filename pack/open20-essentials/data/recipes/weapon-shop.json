@@ -1,0 +1,287 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "weapon-shop",
+  "name": {"es": "Tienda de armas", "en": "Weapon shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["espadas", "arcos", "hachas", "swords", "weapons", "shop", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "town",
+      "options": [
+        {"id": "town", "name": {"es": "De pueblo", "en": "Town"}},
+        {"id": "guild", "name": {"es": "Señorial", "en": "Stately"}},
+        {"id": "dwarven", "name": {"es": "Enana", "en": "Dwarven"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Mercadería (%)", "en": "Goods (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"town": "#7d2f35", "guild": "#2f4b80", "dwarven": "#8a5a22"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"town": "Oak Planks", "guild": "Chevron Oak", "dwarven": "Granite Slabs"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"town": "Timber Frame Wall", "guild": "Castle Ashlar Wall", "dwarven": "Large Grey Blocks"}
+  },
+  "zones": [
+    {"id": "left", "rect": [0, "0", "w/2-0.95", "h-(0)"]},
+    {"id": "right", "rect": ["w/2+0.95", "0", "w/2-0.95", "h-(0)"]}
+  ],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"town": "Oak Double Door", "guild": "Studded Double Door", "dwarven": "Dwarven Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Barred Window", "side": "s", "at": "w*0.18", "when": "w>=6", "clear": 0},
+    {"item": "Barred Window", "side": "s", "at": "w*0.82", "when": "w>=6", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "w>=7 && h>=6",
+      "area": {"type": "rect", "rect": ["w/2-0.8", "h*0.42", "1.6", "h*0.58-0.15"]},
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"town": "#9b3b69", "guild": "#3c6ef9", "dwarven": "#85676d"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"town": "Wood Shingles", "guild": "Blue Slate", "dwarven": "Dark Stone Slabs"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "at",
+      "item": "Shops and Graveyard/Blacksmith Counter",
+      "at": ["w/2", "max(1.9,h*0.3)"],
+      "scale": 1.15,
+      "front": 0.6,
+      "with": [
+        {"item": "Essentials/Stool", "side": "back", "gap": 0.12},
+        {"item": "Shops and Graveyard/Cash Box", "at": [0.72, 0.02], "scale": 0.45}
+      ]
+    },
+    {
+      "id": "racks",
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": "n",
+      "count": "fill",
+      "gap": 0.05,
+      "front": 0.2,
+      "chance": "stock/100"
+    },
+    {
+      "id": "tables",
+      "when": "w>=6",
+      "where": "grid",
+      "item": "Essentials/Long Table",
+      "in": [1.4, "h*0.46", "w-2.8", "h*0.54-1.1"],
+      "cell": [2.15, 1.5],
+      "aisle": 1.8,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0, -0.16],
+          "scale": 0.95,
+          "turn": [-8, 4]
+        },
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0.05, 0.17],
+          "scale": 0.95,
+          "turn": [172, 184]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Decor and Castle/Weapon Display", "Weapons and War/Weapon Rack"],
+      "side": "w",
+      "count": "floor(h*stock/320)+1",
+      "align": "spread",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Decor and Castle/Weapon Display", "Weapons and War/Weapon Rack"],
+      "side": "e",
+      "count": "floor(h*stock/320)+1",
+      "align": "spread",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {"where": "corner", "item": "Weapons and War/Spear Stand", "corner": ["sw", "se"], "count": 2},
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {"where": "corner", "item": "Shops and Graveyard/Arrow Barrel", "corner": ["nw", "ne"], "count": 1},
+    {
+      "when": "area>95",
+      "where": "grid",
+      "item": "Essentials/Long Table",
+      "margin": 1.1,
+      "cell": ["max(2.9,w/10.5)", "max(2.1,h/10.5)"],
+      "pad": 0.35,
+      "in": "left",
+      "chance": "stock/100",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0, -0.16],
+          "scale": 0.95,
+          "turn": [-8, 4]
+        },
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0.05, 0.17],
+          "scale": 0.95,
+          "turn": [172, 184]
+        }
+      ]
+    },
+    {
+      "when": "area>95",
+      "where": "grid",
+      "item": "Essentials/Long Table",
+      "margin": 1.1,
+      "cell": ["max(2.9,w/10.5)", "max(2.1,h/10.5)"],
+      "pad": 0.35,
+      "in": "right",
+      "chance": "stock/100",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0, -0.16],
+          "scale": 0.95,
+          "turn": [-8, 4]
+        },
+        {
+          "item": [
+            "Weapons and War/Longsword",
+            "SRD Weapons/Greatsword",
+            "SRD Weapons/Scimitar",
+            "SRD Weapons/Shortsword",
+            "SRD Weapons/Rapier",
+            "Weapons and War/Battle Axe",
+            "Weapons and War/Warhammer",
+            "Weapons and War/Mace",
+            "SRD Weapons/Morningstar"
+          ],
+          "at": [0.05, 0.17],
+          "scale": 0.95,
+          "turn": [172, 184]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Bow", "SRD Weapons/Longbow"],
+      "side": ["w", "e"],
+      "count": "1+floor(area/50)",
+      "align": "random"
+    },
+    {
+      "when": "w>=7",
+      "where": "wall",
+      "item": ["Workshop/Grindstone", "Weapons and War/Training Dummy"],
+      "side": ["e", "w"],
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Arrow Barrel",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Workshop/Anvil on Stump",
+        "Weapons and War/Spear Stand",
+        "Essentials/Crate"
+      ],
+      "side": "any",
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "scale": 0.9
+    }
+  ]
+}

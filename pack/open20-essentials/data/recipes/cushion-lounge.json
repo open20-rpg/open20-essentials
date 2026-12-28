@@ -1,0 +1,241 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "cushion-lounge",
+  "name": {"es": "Salón de cojines", "en": "Cushion lounge"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["narguile", "te", "almohadones", "hookah", "tea", "pillows", "desert", "building"],
+  "size": {"default": [11, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "plum",
+      "options": [
+        {"id": "plum", "name": {"es": "Ciruela", "en": "Plum"}},
+        {"id": "saffron", "name": {"es": "Azafrán", "en": "Saffron"}},
+        {"id": "teal", "name": {"es": "Verde azulado", "en": "Teal"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "curtains", "type": "toggle", "name": {"es": "Cortinados", "en": "Drapes"}, "default": true},
+    {
+      "id": "sets",
+      "type": "number",
+      "name": {"es": "Rincones (%)", "en": "Seating (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"plum": "#7a3a6a", "saffron": "#b5682a", "teal": "#2f7a78"}},
+    "pile": {
+      "by": "variant",
+      "cases": {
+        "plum": "Decor and Castle/Purple Floor Cushion",
+        "saffron": "Decor and Castle/Gold Floor Cushion",
+        "teal": "Decor and Castle/Blue Floor Cushion"
+      }
+    }
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.22"},
+  "floor": {
+    "by": "variant",
+    "cases": {"plum": "Walnut Planks", "saffron": "Sandstone Blocks", "teal": "Teak Planks"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"plum": "Rose Plaster Wall", "saffron": "Adobe Wall", "teal": "Ochre Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"plum": "Tied Purple Curtains", "saffron": "Bead Curtain", "teal": "Blue Curtain Doorway"}
+      },
+      "side": "s",
+      "clear": 1.2
+    },
+    {"item": "Lattice Window", "side": "w", "clear": 0},
+    {"item": "Lattice Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "chamfer", "rect": ["w*0.1", "h*0.1", "w*0.8", "h*0.76"], "corner": "min(w,h)*0.18"},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"plum": "#724ab5", "saffron": "#ac6763", "teal": "#3a7dbd"}},
+      "outline": true
+    },
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.25", "h*0.48-min(w,h)*0.25", "min(w,h)*0.5", "min(w,h)*0.5"]
+      },
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"plum": "#dbc0a9", "saffron": "#e5c098", "teal": "#d1c0b9"}},
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"plum": "Purple Slate", "saffron": "Orange Clay Tiles", "teal": "Teal Shingles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "main",
+      "where": "at",
+      "item": "Variants/Round Table (Red)",
+      "at": ["w/2", "h*0.48"],
+      "scale": 0.95,
+      "pad": 0.1,
+      "with": [
+        {"item": "Tavern and Treasure/Ornate Urn", "at": [0, 0], "scale": 0.85},
+        {"item": "Shops and Graveyard/Tea Set", "at": [-0.1, 0.42], "scale": 0.42},
+        {"item": "Storage and Kitchen/Fruit Bowl", "at": [0.35, -0.28], "scale": 0.42},
+        {
+          "item": "Tavern and Treasure/Necklace",
+          "at": [0.75, 0.55],
+          "scale": 0.9,
+          "turn": 70,
+          "loose": true
+        },
+        {
+          "item": "Tavern and Treasure/Necklace",
+          "at": [-0.8, -0.45],
+          "scale": 0.9,
+          "turn": 250,
+          "loose": true
+        },
+        {
+          "item": "Decor and Castle/Large Floor Cushion",
+          "ring": true,
+          "count": 6,
+          "gap": 0.06,
+          "jitter": 12,
+          "scale": 0.85,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "nooks",
+      "when": "w>=7 && h>=7",
+      "where": "corner",
+      "item": "Variants/Round Table (Dark)",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.1,
+      "chance": "sets/100",
+      "scale": 0.55,
+      "pad": 0.03,
+      "with": [
+        {"item": "Tavern and Treasure/Ornate Urn", "at": [0, 0], "scale": 0.65},
+        {"item": "Tavern and Treasure/Necklace", "at": [0.42, 0.3], "scale": 0.85, "turn": 70},
+        {"item": "$pile", "ring": true, "count": 4, "gap": 0.06, "jitter": 14, "scale": 1.05}
+      ]
+    },
+    {
+      "id": "divans",
+      "where": "wall",
+      "item": "Furniture/Sofa",
+      "side": ["n", "w", "e"],
+      "count": "1+floor((w+h)/7)",
+      "align": "center",
+      "front": 0.3,
+      "with": [
+        {"item": "$pile", "at": [-0.5, 0.05], "scale": 0.6},
+        {"item": "Decor and Castle/Floor Cushion", "at": [0.5, 0.05], "scale": 0.6, "color": "$cloth"}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "when": "curtains",
+      "where": "wall",
+      "item": "Decor and Castle/Curtains",
+      "side": ["n", "s"],
+      "count": "2+floor(w/5)",
+      "align": "spread",
+      "solid": false,
+      "scale": 1.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "teas",
+      "where": "wall",
+      "item": "Furniture/Cabinet",
+      "side": ["s", "w", "e"],
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {"item": "Shops and Graveyard/Kettle", "at": [-0.3, 0], "scale": 0.65},
+        {"item": "Shops and Graveyard/Tea Set", "at": [0.25, 0], "scale": 0.45}
+      ]
+    },
+    {
+      "id": "more",
+      "when": "area>=90",
+      "where": "scatter",
+      "item": "Variants/Round Table (Dark)",
+      "count": "floor(area*sets/3400)",
+      "scale": 0.55,
+      "pad": 0.2,
+      "with": [
+        {
+          "item": ["Tavern and Treasure/Ornate Urn", "Shops and Graveyard/Tea Set"],
+          "at": [0, 0],
+          "scale": 0.6
+        },
+        {"item": "$pile", "ring": true, "count": 4, "gap": 0.06, "jitter": 14, "scale": 1.05}
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Decor and Castle/Potted Palm",
+      "corner": ["nw", "ne"],
+      "count": 2,
+      "gap": 0.05,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Pots and Vases/Red Vase",
+        "Tavern and Treasure/Ornate Urn",
+        "SRD Tools/Lyre",
+        "Decor and Castle/Potted Palm",
+        "Decor and Castle/Pillow Pile",
+        "Shops and Graveyard/Rug Pile"
+      ],
+      "side": "any",
+      "count": "3+floor(area/30)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Decor and Castle/Pillow Pile", "Decor and Castle/Floor Cushion"],
+      "count": "2+floor(area/28)",
+      "edge": 1.8,
+      "jitter": 60,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Brass Lantern",
+      "side": "any",
+      "count": "4+floor(area/35)",
+      "align": "random",
+      "gap": 0.08,
+      "scale": 0.8,
+      "light": {"range": 3.2, "intensity": 0.75, "color": "#ffb45c"}
+    }
+  ]
+}

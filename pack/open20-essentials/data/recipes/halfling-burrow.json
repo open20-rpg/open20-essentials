@@ -1,0 +1,361 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "halfling-burrow",
+  "name": {"es": "Madriguera de medianos", "en": "Halfling burrow"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["mediano", "colina", "redonda", "hobbit", "hill", "cozy", "building"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "cozy",
+      "options": [
+        {"id": "cozy", "name": {"es": "Acogedora", "en": "Cozy"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "root", "name": {"es": "Entre raíces", "en": "Among roots"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "rooms",
+      "type": "toggle",
+      "name": {"es": "Habitaciones", "en": "Separate rooms"},
+      "default": true
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"r": "min(w,h)*0.34", "a": "w*0.3", "b": "w*0.68"},
+  "vars": {"cloth": {"by": "variant", "cases": {"cozy": "#4f7a3f", "stone": "#8a4a2f", "root": "#8a6a2a"}}},
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-1.000)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.259)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.966)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.500)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.866)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.707)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.707)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.866)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.500)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.966)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.259)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(1.000)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(1.000)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.966)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.259)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.866)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.500)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.707)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.707)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.500)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.866)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.259)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.966)"],
+      ["0+w-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(1.000)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(1.000)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.259)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.966)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.500)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.866)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.707)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.707)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.866)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.500)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.966)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.259)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-1.000)", "0+h-(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-1.000)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(0.000)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.966)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.259)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.866)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.500)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.707)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.707)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.500)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.866)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.259)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.966)"],
+      ["0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-0.000)", "0+(min(w,h)*0.3)+(min(w,h)*0.3)*(-1.000)"]
+    ]
+  },
+  "floor": {"by": "variant", "cases": {"cozy": "Oak Planks", "stone": "Terracotta Tiles", "root": "Wide Oak Boards"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"cozy": "Ochre Plaster Wall", "stone": "River Rock Wall", "root": "Living Roots"}
+  },
+  "zones": [
+    {"id": "kitchen", "when": "w>=10", "rect": [0, 0, "a-h*0.05", "h"]},
+    {"id": "den", "when": "w>=10", "rect": ["a+h*0.05", 0, "b-a-h*0.1", "h"]},
+    {"id": "nook", "when": "w>=10", "rect": ["b+h*0.05", 0, "w-b-h*0.05", "h"]}
+  ],
+  "partitions": [
+    {
+      "id": "pa",
+      "when": "rooms && w>=10 && h>=6",
+      "points": [
+        ["a+h*0.1*0.000-h*0.05", "h*0.0"],
+        ["a+h*0.1*0.309-h*0.05", "h*0.1"],
+        ["a+h*0.1*0.588-h*0.05", "h*0.2"],
+        ["a+h*0.1*0.809-h*0.05", "h*0.3"],
+        ["a+h*0.1*0.951-h*0.05", "h*0.4"],
+        ["a+h*0.1*1.000-h*0.05", "h*0.5"],
+        ["a+h*0.1*0.951-h*0.05", "h*0.6"],
+        ["a+h*0.1*0.809-h*0.05", "h*0.7"],
+        ["a+h*0.1*0.588-h*0.05", "h*0.8"],
+        ["a+h*0.1*0.309-h*0.05", "h*0.9"],
+        ["a+h*0.1*0.000-h*0.05", "h*1.0"]
+      ]
+    },
+    {
+      "id": "pb",
+      "when": "rooms && w>=10 && h>=6",
+      "points": [
+        ["b-h*0.1*0.000+h*0.05", "h*0.0"],
+        ["b-h*0.1*0.309+h*0.05", "h*0.1"],
+        ["b-h*0.1*0.588+h*0.05", "h*0.2"],
+        ["b-h*0.1*0.809+h*0.05", "h*0.3"],
+        ["b-h*0.1*0.951+h*0.05", "h*0.4"],
+        ["b-h*0.1*1.000+h*0.05", "h*0.5"],
+        ["b-h*0.1*0.951+h*0.05", "h*0.6"],
+        ["b-h*0.1*0.809+h*0.05", "h*0.7"],
+        ["b-h*0.1*0.588+h*0.05", "h*0.8"],
+        ["b-h*0.1*0.309+h*0.05", "h*0.9"],
+        ["b-h*0.1*0.000+h*0.05", "h*1.0"]
+      ]
+    }
+  ],
+  "openings": [
+    {"item": "Round Door", "side": "s", "clear": 1.2},
+    {"on": "pa", "item": "Round Stone Arch", "clear": 0.9},
+    {"on": "pb", "item": "Round Stone Arch", "clear": 0.9},
+    {"when": "windows", "item": "Round Window", "side": "s", "clear": 0, "at": "w*0.36"},
+    {"when": "windows", "item": "Round Window", "side": "s", "clear": 0, "at": "w*0.64"},
+    {"when": "windows", "item": "Round Window", "side": "w", "clear": 0},
+    {"when": "windows", "item": "Round Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "w>=6 && h>=6",
+      "area": {
+        "type": "ellipse",
+        "rect": [
+          "w/2-min(w*0.115,h*0.24)",
+          "h*0.54-min(w*0.115,h*0.24)",
+          "2*min(w*0.115,h*0.24)",
+          "2*min(w*0.115,h*0.24)"
+        ]
+      },
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"cozy": "#76aa88", "stone": "#b87b7b", "root": "#b8a77b"}},
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"cozy": "Turf Roof", "stone": "Turf Roof", "root": "Dry Turf Roof"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "in": ["den", "room"],
+      "side": "n",
+      "align": "center",
+      "front": 0.7,
+      "scale": 1.05,
+      "light": {"range": 4.8, "intensity": 0.74, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "id": "table",
+      "when": "w>=6 && h>=6",
+      "where": "at",
+      "item": "Essentials/Round Table",
+      "at": ["w/2", "h*0.54"],
+      "scale": 0.85,
+      "with": [
+        {"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0.03, "jitter": 15},
+        {"item": "Shops and Graveyard/Apple Pie", "at": [-0.2, -0.1], "scale": 0.75},
+        {"item": "Shops and Graveyard/Tea Set", "at": [0.18, 0.15], "scale": 0.5},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"},
+          "at": [0.2, -0.3]
+        }
+      ]
+    },
+    {
+      "when": "w>=9",
+      "where": "wall",
+      "item": "Furniture/Armchair",
+      "in": ["den", "room"],
+      "side": "n",
+      "align": "start",
+      "turn": 30,
+      "gap": 0.15,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "id": "kit",
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "in": ["kitchen", "room"],
+      "side": "w",
+      "align": "center",
+      "scale": 0.85,
+      "front": 0.5,
+      "with": [
+        {"item": "Shops and Graveyard/Berry Pie", "at": [-0.6, 0], "scale": 0.75},
+        {"item": "Shops and Graveyard/Kettle", "at": [0.7, 0], "scale": 0.7}
+      ]
+    },
+    {
+      "id": "dough",
+      "when": "w>=10 && h>=6",
+      "where": "at",
+      "item": "Shops and Graveyard/Dough Table",
+      "at": ["a*0.5", "h*0.72"],
+      "scale": 0.9,
+      "pad": 0.05,
+      "with": [
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.02},
+        {"item": "Shops and Graveyard/Cherry Pie", "at": [-0.5, 0.1], "scale": 0.75}
+      ]
+    },
+    {
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "in": "nook",
+      "scale": 0.95,
+      "turn": 160,
+      "with": [{"item": "Furniture/Footstool", "side": "front", "gap": 0.1, "scale": 0.8, "color": "$cloth"}],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Oven",
+      "in": ["kitchen"],
+      "side": "n",
+      "align": "end",
+      "front": 0.4,
+      "scale": 0.95,
+      "light": {"range": 3, "intensity": 0.52, "color": "#ff8a3a", "at": [0, 0.4]}
+    },
+    {
+      "id": "food",
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Pantry Shelf",
+        "Shops and Graveyard/Apple Barrel (Open)",
+        "Storage and Kitchen/Keg",
+        "Shops and Graveyard/Flour Barrel",
+        "Tavern and Treasure/Bread Basket",
+        "Farm and Harbor/Pumpkin"
+      ],
+      "in": ["kitchen", "room"],
+      "side": ["w", "s", "n"],
+      "count": "4+floor(area/24)",
+      "align": "random",
+      "pad": 0.03,
+      "scale": 0.9
+    },
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": "Variants/Bed (Pale)",
+      "in": ["nook", "room"],
+      "side": "n",
+      "align": "center",
+      "scale": 0.82,
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Side Table",
+      "to": "bed",
+      "count": 1,
+      "scale": 0.7,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.59, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Variants/Bookshelf (Pale)",
+        "Variants/Chest (Painted Green)",
+        "Furniture/Dresser",
+        "Furniture/Wardrobe"
+      ],
+      "in": ["nook", "room"],
+      "side": ["e", "s"],
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.85,
+      "front": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Sack Pile",
+        "Farm and Harbor/Pumpkin",
+        "Storage and Kitchen/Apple Basket",
+        "Farm and Harbor/Egg Basket",
+        "Essentials/Barrel"
+      ],
+      "in": ["kitchen"],
+      "count": "2+floor(area/40)",
+      "jitter": 20,
+      "scale": 0.85,
+      "pad": 0.05
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Umbrella Stand", "Decor and Castle/Coat Rack"],
+      "in": ["den", "room"],
+      "side": "s",
+      "align": "random",
+      "count": "1+floor(w/10)",
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Potted Plant",
+        "Pots and Vases/Herb Pot",
+        "Pots and Vases/Yellow Flower Pot",
+        "Tavern and Treasure/Cheese Wheel",
+        "Pots and Vases/Jug",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "3+floor(area/18)",
+      "align": "random",
+      "scale": 0.75
+    },
+    {
+      "id": "more",
+      "when": "area>=170",
+      "where": "scatter",
+      "item": "Furniture/Small Round Table",
+      "in": ["nook", "room"],
+      "count": "floor(area/70)",
+      "pad": 0.4,
+      "with": [
+        {"item": "Essentials/Stool", "ring": true, "count": 3, "gap": 0.02},
+        {
+          "item": ["Shops and Graveyard/Berry Pie", "Tavern and Treasure/Ale Mug"],
+          "at": [0, 0],
+          "scale": 0.6
+        }
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Orange Cat", "Farm and Harbor/Cat"],
+      "count": 1,
+      "turn": [0, 360],
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

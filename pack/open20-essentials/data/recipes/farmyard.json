@@ -1,0 +1,309 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "farmyard",
+  "name": {"es": "Patio de granja", "en": "Farmyard"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["corral", "animales", "pozo", "farm", "yard", "chickens", "well", "barnyard"],
+  "size": {"default": [17, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "summer",
+      "options": [
+        {"id": "summer", "name": {"es": "De todos los días", "en": "Everyday"}},
+        {"id": "mud", "name": {"es": "Embarrado", "en": "Muddy"}},
+        {"id": "harvest", "name": {"es": "De cosecha", "en": "Harvest"}}
+      ]
+    },
+    {
+      "id": "fence",
+      "type": "choice",
+      "name": {"es": "Cerca", "en": "Fence"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De troncos", "en": "Split-rail"}},
+        {"id": "wattle", "name": {"es": "De mimbre", "en": "Wattle"}},
+        {"id": "picket", "name": {"es": "Blanca", "en": "White picket"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "none", "name": {"es": "Sin cerca", "en": "None"}}
+      ]
+    },
+    {
+      "id": "animals",
+      "type": "number",
+      "name": {"es": "Animales (%)", "en": "Animals (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75
+    },
+    {"id": "sty", "type": "toggle", "name": {"es": "Chiquero", "en": "Pigsty"}, "default": true}
+  ],
+  "let": {"pw": "clamp(w*0.27,2.4,7)", "ph": "clamp(h*0.27,2,6)"},
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.1"},
+  "floor": "Lawn",
+  "wall": {
+    "by": "fence",
+    "cases": {
+      "wood": "Split-Rail Fence",
+      "wattle": "Wattle Fence",
+      "picket": "White Picket Fence",
+      "stone": "Mossy Fieldstone"
+    }
+  },
+  "wallInset": 0.15,
+  "partitions": [
+    {
+      "id": "pen",
+      "when": "sty && w>=8 && h>=8",
+      "points": [["w-pw", 0.15], ["w-pw", "ph"], ["w-0.15", "ph"]],
+      "wall": "Wood Rail Fence"
+    }
+  ],
+  "openings": [{"when": "fence!='none'", "item": "Farm Gate", "side": "s", "clear": 1.6}],
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.06, "rect": ["w*0.08", "h*0.12", "w*0.84", "h*0.84"]},
+      "asset": {"by": "variant", "cases": {"summer": "Packed Earth", "mud": "Mud Floor", "harvest": "Dirt Floor"}}
+    },
+    {
+      "when": "sty && w>=8 && h>=8",
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w-pw", 0.15],
+          ["w-min(w,h)*0.1", 0.15],
+          ["w-0.15", "min(w,h)*0.1"],
+          ["w-0.15", "ph"],
+          ["w-pw", "ph"]
+        ]
+      },
+      "asset": "Mud Floor"
+    }
+  ],
+  "place": [
+    {
+      "id": "well",
+      "when": "w>=5 && h>=5",
+      "where": "at",
+      "item": "Essentials/Well",
+      "at": ["w*0.46", "h*0.5"],
+      "scale": 1.4,
+      "pad": 0.45,
+      "with": [
+        {"item": "Storage and Kitchen/Bucket", "at": [1.05, 0.3], "scale": 0.8},
+        {"item": "Pots and Vases/Water Jug", "at": [-1.05, 0.35], "scale": 0.7}
+      ]
+    },
+    {
+      "id": "pigs",
+      "when": "sty && w>=8 && h>=8",
+      "where": "grid",
+      "item": ["Farm and Harbor/Pig", "Farm and Harbor/Black Pig", "Farm and Harbor/Piglet"],
+      "in": ["w-pw+0.3", "0.5", "pw-0.9", "ph-0.8"],
+      "cell": [1.2, 1.25],
+      "chance": "animals/130",
+      "turn": [0, 360],
+      "jitter": 30,
+      "pad": -0.1
+    },
+    {
+      "id": "coop",
+      "where": "wall",
+      "item": "Camp and Travel/Lean-to",
+      "side": ["n"],
+      "align": "start",
+      "scale": 1.5,
+      "gap": 0.2,
+      "with": [
+        {"item": "Town/Hay Pile", "at": [-0.6, 1.05], "scale": 0.7},
+        {
+          "item": ["Storage and Kitchen/Basket", "Farm and Harbor/Egg Basket"],
+          "at": [0.45, 1.05],
+          "scale": 0.6
+        },
+        {"item": "Farm and Harbor/Chicken", "at": [1.45, 0.9], "turn": 40},
+        {"item": "Farm and Harbor/Chicken", "at": [0, 1.6], "turn": 200}
+      ]
+    },
+    {
+      "id": "privy",
+      "when": "w>=8",
+      "where": "wall",
+      "item": "Town/Outhouse",
+      "side": "w",
+      "align": "end",
+      "scale": 1.35,
+      "gap": 1.2
+    },
+    {
+      "id": "kennel",
+      "when": "w>=7",
+      "where": "wall",
+      "item": "Town/Dog House",
+      "side": "e",
+      "align": "end",
+      "scale": 1.15,
+      "front": 0.7,
+      "with": [{"item": "Farm and Harbor/Dog", "side": "front", "count": 1, "gap": 0.15}]
+    },
+    {
+      "id": "cart",
+      "where": "scatter",
+      "item": "Town/Cart",
+      "count": "1+floor(area/260)",
+      "scale": 1.35,
+      "jitter": 18,
+      "pad": 0.35,
+      "with": [
+        {
+          "item": {"by": "variant", "cases": {"harvest": "Farm and Harbor/Big Pumpkin"}, "else": "Town/Hay Pile"},
+          "at": [-0.2, 0],
+          "scale": 0.85
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "when": "w>=9 && h>=8",
+      "where": "at",
+      "item": "Town/Laundry Line",
+      "at": ["w*0.24", "h*0.42"],
+      "turn": 80,
+      "scale": 1.5,
+      "pad": 0.2,
+      "with": [{"item": "Storage and Kitchen/Basket", "at": [0.3, 0.75], "scale": 0.75}],
+      "color": "$cloth"
+    },
+    {
+      "id": "puddles",
+      "when": "variant=='mud'",
+      "where": "scatter",
+      "item": "Nature/Puddle",
+      "count": "2+floor(area/45)",
+      "flat": true,
+      "solid": true,
+      "turn": [0, 360],
+      "scale": [0.8, 1.3],
+      "color": "#a8937c",
+      "pad": 0.25
+    },
+    {
+      "id": "chop",
+      "where": "scatter",
+      "item": "Workshop/Chopping Block",
+      "count": 1,
+      "pad": 0.5,
+      "with": [
+        {"item": "Workshop/Axe", "at": [0.1, 0], "scale": 0.75, "turn": 30},
+        {"item": "Camp and Travel/Firewood Bundle", "at": [0.95, 0.3], "scale": 0.8, "turn": 15}
+      ]
+    },
+    {
+      "id": "water",
+      "where": "wall",
+      "item": "Storage and Kitchen/Trough",
+      "side": ["w", "s", "e"],
+      "align": "center",
+      "front": 0.4
+    },
+    {
+      "id": "stock",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "harvest": [
+            "Town/Produce Crates",
+            "Farm and Harbor/Pumpkin",
+            "Farm and Harbor/Big Pumpkin",
+            "Farm and Harbor/Wheat Sheaf",
+            "Town/Square Hay Bale"
+          ]
+        },
+        "else": [
+          "Town/Round Hay Bale",
+          "Town/Square Hay Bale",
+          "Camp and Travel/Firewood Bundle",
+          "Essentials/Barrel"
+        ]
+      },
+      "side": "any",
+      "count": "4+floor(area/30)",
+      "align": "random",
+      "pad": 0.06,
+      "jitter": 8
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Wheelbarrow",
+        "Town/Ladder",
+        "Farm and Harbor/Hay Fork",
+        "Town/Produce Crates",
+        "Storage and Kitchen/Bucket",
+        "Farm and Harbor/Compost Heap"
+      ],
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "pad": 0.06,
+      "jitter": 10
+    },
+    {
+      "id": "birds",
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Chicken",
+        "Farm and Harbor/Chicken",
+        "Farm and Harbor/Rooster",
+        "Farm and Harbor/Goose",
+        "Farm and Harbor/White Duck"
+      ],
+      "count": "floor(area*animals/1400)",
+      "turn": [0, 360],
+      "pad": 0.05
+    },
+    {
+      "id": "beasts",
+      "when": "area>=60",
+      "where": "scatter",
+      "item": ["Farm and Harbor/Goat", "Farm and Harbor/Cow", "Farm and Harbor/Brown Cow", "Farm and Harbor/Sheep"],
+      "count": "floor(area*animals/6000)",
+      "turn": [0, 360],
+      "pad": 0.15
+    },
+    {
+      "id": "tree",
+      "where": "corner",
+      "item": ["Trees/Oak Tree", "Trees/Wide Oak"],
+      "corner": ["sw", "nw"],
+      "count": "1+floor(area/250)",
+      "layer": 900,
+      "turn": [0, 360],
+      "gap": -0.2,
+      "pad": -0.7
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "count": "3+floor(area/28)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.4, 0.8]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Clover", "Nature/Yellow Flowers"],
+      "count": "floor(area/12)",
+      "edge": 1.3,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

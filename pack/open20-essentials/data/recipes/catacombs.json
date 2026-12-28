@@ -1,0 +1,1003 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "catacombs",
+  "name": {"es": "Catacumbas", "en": "Catacombs"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["nichos", "huesos", "galerias", "niches", "bones", "tunnels", "undead"],
+  "size": {"default": [15, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "earth", "name": {"es": "Excavadas en tierra", "en": "Dug in earth"}},
+        {"id": "sand", "name": {"es": "De arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {
+      "id": "burials",
+      "type": "number",
+      "name": {"es": "Nichos ocupados (%)", "en": "Filled niches (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "altar", "type": "toggle", "name": {"es": "Altar", "en": "Altar"}, "default": true},
+    {"id": "webs", "type": "toggle", "name": {"es": "Telarañas", "en": "Cobwebs"}, "default": true}
+  ],
+  "let": {
+    "mx": "w>=9 ? 1.5 : 0.25",
+    "n": "clamp(floor((h-2.95)/3.2),1,11)",
+    "ph": "n>1 ? min(4.2,(h-2.75-2.1-1.3)/(n-1)) : 3.3"
+  },
+  "vars": {
+    "cloth": "#5b4038",
+    "cof": [
+      "Shops and Graveyard/Coffin with Skeleton",
+      "Shops and Graveyard/Coffin with Skeleton",
+      "Shops and Graveyard/Open Coffin",
+      "Shops and Graveyard/Coffin"
+    ]
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"stone": "Dungeon Stone", "earth": "Dirt Floor", "sand": "Sandstone Blocks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Dark Rubble Wall", "earth": "Cave Rock Wall", "sand": "Sandstone Rubble"}
+  },
+  "wallInset": 0.2,
+  "partitions": [
+    {
+      "id": "u00",
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+0*ph+2.1"],
+        ["mx", "2.75+0*ph"],
+        ["w/2-0.85", "2.75+0*ph"],
+        ["w/2-0.85", "2.75+0*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u01",
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+0*ph+2.1"],
+        ["w/2+0.85", "2.75+0*ph"],
+        ["w-mx", "2.75+0*ph"],
+        ["w-mx", "2.75+0*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u10",
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+1*ph+2.1"],
+        ["mx", "2.75+1*ph"],
+        ["w/2-0.85", "2.75+1*ph"],
+        ["w/2-0.85", "2.75+1*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u11",
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+1*ph+2.1"],
+        ["w/2+0.85", "2.75+1*ph"],
+        ["w-mx", "2.75+1*ph"],
+        ["w-mx", "2.75+1*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u20",
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+2*ph+2.1"],
+        ["mx", "2.75+2*ph"],
+        ["w/2-0.85", "2.75+2*ph"],
+        ["w/2-0.85", "2.75+2*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u21",
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+2*ph+2.1"],
+        ["w/2+0.85", "2.75+2*ph"],
+        ["w-mx", "2.75+2*ph"],
+        ["w-mx", "2.75+2*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u30",
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+3*ph+2.1"],
+        ["mx", "2.75+3*ph"],
+        ["w/2-0.85", "2.75+3*ph"],
+        ["w/2-0.85", "2.75+3*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u31",
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+3*ph+2.1"],
+        ["w/2+0.85", "2.75+3*ph"],
+        ["w-mx", "2.75+3*ph"],
+        ["w-mx", "2.75+3*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u40",
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+4*ph+2.1"],
+        ["mx", "2.75+4*ph"],
+        ["w/2-0.85", "2.75+4*ph"],
+        ["w/2-0.85", "2.75+4*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u41",
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+4*ph+2.1"],
+        ["w/2+0.85", "2.75+4*ph"],
+        ["w-mx", "2.75+4*ph"],
+        ["w-mx", "2.75+4*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u50",
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+5*ph+2.1"],
+        ["mx", "2.75+5*ph"],
+        ["w/2-0.85", "2.75+5*ph"],
+        ["w/2-0.85", "2.75+5*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u51",
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+5*ph+2.1"],
+        ["w/2+0.85", "2.75+5*ph"],
+        ["w-mx", "2.75+5*ph"],
+        ["w-mx", "2.75+5*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u60",
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+6*ph+2.1"],
+        ["mx", "2.75+6*ph"],
+        ["w/2-0.85", "2.75+6*ph"],
+        ["w/2-0.85", "2.75+6*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u61",
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+6*ph+2.1"],
+        ["w/2+0.85", "2.75+6*ph"],
+        ["w-mx", "2.75+6*ph"],
+        ["w-mx", "2.75+6*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u70",
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+7*ph+2.1"],
+        ["mx", "2.75+7*ph"],
+        ["w/2-0.85", "2.75+7*ph"],
+        ["w/2-0.85", "2.75+7*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u71",
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+7*ph+2.1"],
+        ["w/2+0.85", "2.75+7*ph"],
+        ["w-mx", "2.75+7*ph"],
+        ["w-mx", "2.75+7*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u80",
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+8*ph+2.1"],
+        ["mx", "2.75+8*ph"],
+        ["w/2-0.85", "2.75+8*ph"],
+        ["w/2-0.85", "2.75+8*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u81",
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+8*ph+2.1"],
+        ["w/2+0.85", "2.75+8*ph"],
+        ["w-mx", "2.75+8*ph"],
+        ["w-mx", "2.75+8*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u90",
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+9*ph+2.1"],
+        ["mx", "2.75+9*ph"],
+        ["w/2-0.85", "2.75+9*ph"],
+        ["w/2-0.85", "2.75+9*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u91",
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+9*ph+2.1"],
+        ["w/2+0.85", "2.75+9*ph"],
+        ["w-mx", "2.75+9*ph"],
+        ["w-mx", "2.75+9*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u100",
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["mx", "2.75+10*ph+2.1"],
+        ["mx", "2.75+10*ph"],
+        ["w/2-0.85", "2.75+10*ph"],
+        ["w/2-0.85", "2.75+10*ph+2.1"]
+      ]
+    },
+    {
+      "id": "u101",
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9 && w>=5",
+      "points": [
+        ["w/2+0.85", "2.75+10*ph+2.1"],
+        ["w/2+0.85", "2.75+10*ph"],
+        ["w-mx", "2.75+10*ph"],
+        ["w-mx", "2.75+10*ph+2.1"]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "item": {"by": "variant", "cases": {"stone": "Stone Arch", "earth": "Broken Arch", "sand": "Sandstone Arch"}},
+      "side": "s",
+      "clear": 1.1
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+0*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+0*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+1*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+1*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+2*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+2*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+3*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+3*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+4*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+4*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+5*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+5*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+6*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+6*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+7*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+7*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+8*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+8*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+9*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+9*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["mx", "2.75+10*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2+0.85", "2.75+10*ph", "w/2-0.85-mx", "2.1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Basalt Ashlar", "earth": "Mud Floor", "sand": "Sandstone Flagstones"}
+      },
+      "color": {"by": "variant", "cases": {"stone": "#b8aca0", "earth": "#c8b8a8", "sand": "#a88f6c"}},
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "altar",
+      "when": "altar",
+      "where": "at",
+      "item": "Stone and Fountains/Altar",
+      "at": ["w/2", 0.95],
+      "scale": 1.05,
+      "color": "#5a2330",
+      "light": {"range": 4.2, "intensity": 0.7, "color": "#ffb45c"},
+      "with": [
+        {"item": "Magic and Alchemy/Skull Candle", "at": [-0.5, 0], "scale": 0.8},
+        {"item": "Magic and Alchemy/Skull Candle", "at": [0.5, 0], "scale": 0.8}
+      ]
+    },
+    {
+      "id": "n0l",
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+0*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n0r",
+      "when": "n>0 && 2.75+0*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+0*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n1l",
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+1*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n1r",
+      "when": "n>1 && 2.75+1*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+1*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n2l",
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+2*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n2r",
+      "when": "n>2 && 2.75+2*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+2*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n3l",
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+3*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n3r",
+      "when": "n>3 && 2.75+3*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+3*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n4l",
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+4*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n4r",
+      "when": "n>4 && 2.75+4*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+4*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n5l",
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+5*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n5r",
+      "when": "n>5 && 2.75+5*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+5*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n6l",
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+6*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n6r",
+      "when": "n>6 && 2.75+6*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+6*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n7l",
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+7*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n7r",
+      "when": "n>7 && 2.75+7*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+7*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n8l",
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+8*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n8r",
+      "when": "n>8 && 2.75+8*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+8*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n9l",
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+9*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n9r",
+      "when": "n>9 && 2.75+9*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+9*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n10l",
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["mx", "2.75+10*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "n10r",
+      "when": "n>10 && 2.75+10*ph+2.1<h-0.9",
+      "where": "grid",
+      "item": "$cof",
+      "in": ["w/2+0.85", "2.75+10*ph", "w/2-0.85-mx", "2.1"],
+      "cell": ["1.02", 2.1],
+      "turn": 0,
+      "scale": 1.02,
+      "chance": "burials/100",
+      "with": []
+    },
+    {
+      "id": "skulls",
+      "where": "wall",
+      "item": "Dungeon/Skull Pile",
+      "side": "n",
+      "count": "fill",
+      "pad": 0.08,
+      "chance": 0.85,
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["w", "e"],
+      "count": "2+2*floor(h/6)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.75, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Urn",
+        "Shops and Graveyard/Bone Pile",
+        "Dungeon/Skull Pile",
+        "Tavern and Treasure/Ornate Urn"
+      ],
+      "side": ["w", "e", "s"],
+      "count": "3+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Scatter",
+        "Shops and Graveyard/Skull and Bones",
+        "Magic and Alchemy/Bones",
+        "Cave and Ruins/Rubble Small"
+      ],
+      "count": "2+floor(area/28)",
+      "jitter": 180,
+      "scale": 0.8
+    },
+    {
+      "when": "webs",
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 4,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", 1.6],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.4
+    },
+    {
+      "when": "h>4",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "2.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>7",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "5.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>10",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "8.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>13",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "11.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>16",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "14.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>19",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "17.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>22",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "20.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>25",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "23.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>28",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "26.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>31",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "29.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>34",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "32.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "h>37",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "35.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 1.3
+    },
+    {
+      "when": "area>=190",
+      "where": "grid",
+      "item": "Stone and Fountains/Sarcophagus",
+      "cell": [3.4, 3.6],
+      "scale": 1,
+      "pad": 0.35,
+      "light": {"range": 3.4, "intensity": 0.53, "color": "#ffb45c"},
+      "with": [
+        {"item": "Magic and Alchemy/Skull Candle", "at": [0.95, 0.9], "scale": 0.8},
+        {"item": "Magic and Alchemy/Skull Candle", "at": [-0.95, 0.9], "scale": 0.8}
+      ]
+    }
+  ]
+}

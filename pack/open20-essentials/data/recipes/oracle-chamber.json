@@ -1,0 +1,361 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "oracle-chamber",
+  "name": {"es": "Cámara del oráculo", "en": "Oracle chamber"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["profecia", "vidente", "vision", "prophecy", "seer", "divination"],
+  "size": {"default": [11, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Oráculo", "en": "Oracle"},
+      "default": "pool",
+      "options": [
+        {"id": "pool", "name": {"es": "Del estanque", "en": "Of the pool"}},
+        {"id": "orb", "name": {"es": "De la esfera", "en": "Of the orb"}},
+        {"id": "vapor", "name": {"es": "De los vapores", "en": "Of the vapors"}}
+      ]
+    },
+    {
+      "id": "pilgrims",
+      "type": "number",
+      "name": {"es": "Cojines", "en": "Cushions"},
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "default": 7
+    },
+    {"id": "veils", "type": "toggle", "name": {"es": "Velos", "en": "Veils"}, "default": true}
+  ],
+  "let": {"r": "clamp(min(w,h)*0.17,0.75,2.8)", "cy": "h*0.44"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"pool": "#2f5a86", "orb": "#553a80", "vapor": "#3f6b4f"}},
+    "glow": {"by": "variant", "cases": {"pool": "#8fd8ff", "orb": "#c49aff", "vapor": "#a4ffb0"}}
+  },
+  "shape": {"type": "ellipse"},
+  "floor": {"by": "variant", "cases": {"pool": "Granite Slabs", "orb": "Slate Slabs", "vapor": "Large Flagstones"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"pool": "White Stone Wall", "orb": "Dark Ashlar Wall", "vapor": "Limestone Cave Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"pool": "Blue Curtain Doorway", "orb": "Tied Purple Curtains", "vapor": "Green Curtain Doorway"}
+      },
+      "side": "s",
+      "clear": 1.2
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*1.9)", "cy-(r*1.9)", "2*(r*1.9)", "2*(r*1.9)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"pool": "Limestone Slabs", "orb": "Granite Slabs", "vapor": "Grey Flagstones"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*1.5)", "cy-(r*1.5)", "2*(r*1.5)", "2*(r*1.5)"]},
+      "asset": "Sand Floor",
+      "color": {"by": "variant", "cases": {"pool": "#64acff", "orb": "#54508f", "vapor": "#4a5a52"}},
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*0.95)", "cy-(r*0.95)", "2*(r*0.95)", "2*(r*0.95)"]},
+      "asset": {"by": "variant", "cases": {"pool": "Cream Flagstones", "orb": "Slate Slabs", "vapor": "Rough Stone"}},
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {
+        "type": "rect",
+        "rect": ["w/2-(clamp(r*0.42,0.35,0.9))", "cy-r*1.35-(r*0.6)", "2*(clamp(r*0.42,0.35,0.9))", "2*(r*0.6)"]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"pool": "Limestone Slabs", "orb": "Granite Slabs", "vapor": "Grey Flagstones"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "pool": "SRD Wondrous Items/Bowl of Commanding Water Elementals",
+          "orb": "Magic and Alchemy/Orb on Pedestal",
+          "vapor": "Cave and Ruins/Cave Hole"
+        }
+      },
+      "at": ["w/2", "cy"],
+      "scale": {"by": "variant", "cases": {"pool": "r*1.35", "orb": "r*1.5", "vapor": "r*0.95"}},
+      "light": {"range": "r*2+3", "intensity": 0.48, "color": "$glow"}
+    },
+    {
+      "id": "seat",
+      "where": "wall",
+      "item": "Decor and Castle/High-Backed Chair",
+      "side": "n",
+      "align": "center",
+      "scale": 1.25,
+      "front": 0.2,
+      "gap": 0.25,
+      "color": "$cloth"
+    },
+    {
+      "when": "min(w,h)>=8",
+      "where": "at",
+      "item": "Temple/Offering Bowl",
+      "at": ["w/2-r*2.25", "cy-r*0.9"],
+      "scale": 0.95,
+      "light": {"range": 2.6, "intensity": 0.41, "color": "#ffb45c"}
+    },
+    {
+      "when": "min(w,h)>=8",
+      "where": "at",
+      "item": "Temple/Offering Bowl",
+      "at": ["w/2+r*2.25", "cy-r*0.9"],
+      "scale": 0.95,
+      "light": {"range": 2.6, "intensity": 0.41, "color": "#ffb45c"}
+    },
+    {
+      "id": "c0",
+      "when": "pilgrims>0",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 158,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "c1",
+      "when": "pilgrims>1",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 202,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "c2",
+      "when": "pilgrims>2",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 128,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "c3",
+      "when": "pilgrims>3",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 232,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "c4",
+      "when": "pilgrims>4",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 98,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "id": "c5",
+      "when": "pilgrims>5",
+      "where": "ring",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+0.6",
+      "from": 262,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>6 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 142,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>7 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 218,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>8 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 166,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>9 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 194,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>10 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 118,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "pilgrims>11 && min(w,h)>=9",
+      "where": "ring",
+      "item": "Decor and Castle/Floor Cushion",
+      "at": ["w/2", "cy"],
+      "count": 1,
+      "radius": "r*1.9+1.6",
+      "from": 242,
+      "face": "in",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "veils",
+      "where": "wall",
+      "item": "Decor and Castle/Curtains",
+      "side": "w",
+      "align": "center",
+      "scale": 1,
+      "color": "$cloth"
+    },
+    {
+      "when": "veils",
+      "where": "wall",
+      "item": "Decor and Castle/Curtains",
+      "side": "e",
+      "align": "center",
+      "scale": 1,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "pool": ["Tavern and Treasure/Ornate Urn", "Temple/Offering Table", "Temple/Holy Water Basin"],
+          "orb": ["Magic and Alchemy/Astrolabe", "Magic and Alchemy/Tome Stack", "Temple/Offering Table"],
+          "vapor": ["Pots and Vases/Herb Pot", "Storage and Kitchen/Urn", "Temple/Offering Table"]
+        }
+      },
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "scale": 0.88,
+      "front": 0.1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Many Candles",
+        "Magic and Alchemy/Candle Cluster",
+        "Tavern and Treasure/Melted Candles"
+      ],
+      "side": "any",
+      "count": "3+floor(area/30)",
+      "align": "random",
+      "light": {"range": 2.4, "intensity": 0.44, "color": "#ffb45c"}
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Tall Candelabrum",
+      "side": "any",
+      "count": "1+floor(area/60)",
+      "align": "random",
+      "light": {"range": 3, "intensity": 0.48, "color": "#ffb45c"}
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "cy"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "r*1.9+1"
+    },
+    {
+      "when": "area>=160",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "cell": [3.6, 3.6],
+      "scale": 0.95,
+      "pad": 0.45
+    },
+    {
+      "when": "area>=160",
+      "where": "scatter",
+      "item": ["Decor and Castle/Floor Cushion", "Decor and Castle/Large Floor Cushion"],
+      "count": "floor(area/28)",
+      "jitter": 30,
+      "color": "$cloth"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "siege-workshop",
+  "name": {"es": "Taller de asedio", "en": "Siege workshop"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["catapulta", "balista", "guerra", "catapult", "ballista", "engineer", "building"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "dark", "name": {"es": "Oscuro", "en": "Dark"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "engine",
+      "type": "choice",
+      "name": {"es": "En armado", "en": "Being built"},
+      "default": "catapult",
+      "options": [
+        {"id": "catapult", "name": {"es": "Catapulta", "en": "Catapult"}},
+        {"id": "ballista", "name": {"es": "Balista", "en": "Ballista"}},
+        {"id": "ram", "name": {"es": "Ariete", "en": "Battering ram"}}
+      ]
+    }
+  ],
+  "let": {"k": "clamp(min(w/7.2,h/5),0.75,2.6)"},
+  "vars": {"cloth": "#7a4a34"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"timber": "Packed Earth", "stone": "Large Flagstones", "dark": "Dark Cobblestone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"timber": "Board and Batten", "stone": "Castle Ashlar Wall", "dark": "Dark Log Wall"}
+  },
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "clear": 1.8},
+    {"item": "Barn Door", "side": "e", "when": "h>=8", "clear": 1.2},
+    {"item": "Shuttered Window", "side": "n", "every": 3.4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.42-1.75*k", "h*0.5-1.3*k", "3.5*k", "2.6*k"]},
+      "asset": "Grey Weathered Planks",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Wood Shingles", "stone": "Slate", "dark": "Dark Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "cat",
+      "when": "engine=='catapult'",
+      "where": "at",
+      "item": "Weapons and War/Catapult",
+      "at": ["w*0.42", "h*0.5"],
+      "turn": 90,
+      "scale": "1.35*k",
+      "pad": "k*0.45"
+    },
+    {
+      "id": "bal",
+      "when": "engine=='ballista'",
+      "where": "at",
+      "item": "Weapons and War/Ballista",
+      "at": ["w*0.42", "h*0.5"],
+      "turn": 90,
+      "scale": "1.6*k",
+      "pad": "k*0.4"
+    },
+    {
+      "id": "ram",
+      "when": "engine=='ram'",
+      "where": "at",
+      "item": "Nature/Fallen Log",
+      "at": ["w*0.42", "h*0.5"],
+      "scale": "1.5*k",
+      "layer": 130,
+      "pad": 0.2,
+      "with": [
+        {
+          "item": "Town/Cart Wheel",
+          "at": ["-0.8*k", "-0.7*k"],
+          "scale": "0.6*k",
+          "loose": true,
+          "layer": 110
+        },
+        {
+          "item": "Town/Cart Wheel",
+          "at": ["-0.8*k", "0.7*k"],
+          "scale": "0.6*k",
+          "loose": true,
+          "layer": 110
+        },
+        {
+          "item": "Town/Cart Wheel",
+          "at": ["0.8*k", "-0.7*k"],
+          "scale": "0.6*k",
+          "loose": true,
+          "layer": 110
+        },
+        {"item": "Town/Cart Wheel", "at": ["0.8*k", "0.7*k"], "scale": "0.6*k", "loose": true, "layer": 110}
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Workshop/Hammer",
+        "Workshop/Saw",
+        "Workshop/Axe",
+        "Town/Rope Coil",
+        "Workshop/Tongs",
+        "Storage and Kitchen/Bucket"
+      ],
+      "in": ["w*0.42-1.6*k", "h*0.5-1.2*k", "3.2*k", "2.4*k"],
+      "count": 5,
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "id": "done",
+      "when": "w>=11 && engine!='ballista'",
+      "where": "at",
+      "item": "Weapons and War/Ballista",
+      "at": ["w*0.82", "h*0.3"],
+      "turn": -20,
+      "scale": 1.35,
+      "pad": 0.15
+    },
+    {
+      "when": "w>=11 && engine=='ballista'",
+      "where": "at",
+      "item": "Weapons and War/Catapult",
+      "at": ["w*0.82", "h*0.3"],
+      "turn": 10,
+      "scale": 1.25,
+      "pad": 0.15
+    },
+    {
+      "when": "w>=20 && h>=14",
+      "where": "grid",
+      "item": ["Weapons and War/Catapult", "Weapons and War/Ballista"],
+      "in": ["w*0.68", "h*0.55", "w*0.28", "h*0.35"],
+      "cell": [2.8, 3],
+      "jitter": 8,
+      "scale": 1.3
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["n", "w"],
+      "count": "1+floor(w/6)",
+      "align": "random",
+      "front": 0.5,
+      "with": [
+        {
+          "item": ["Camp and Travel/Map on the Ground", "Magic and Alchemy/Open Scroll"],
+          "at": [0.35, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "lum",
+      "where": "wall",
+      "item": "Workshop/Lumber Stack",
+      "side": ["n", "s", "w"],
+      "count": "1+floor(w/5)",
+      "align": "random",
+      "scale": 1.05
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Tool Rack",
+      "side": ["n", "w", "s"],
+      "count": "1+floor(w/8)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": ["Town/Cart Wheel", "Stone and Fountains/Stone Pile", "Town/Cart Wheel", "Variants/Boulder (Small)"],
+      "side": "any",
+      "count": "2+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Farm and Harbor/Rope Pile",
+        "Workshop/Coal Pile",
+        "Workshop/Tool Chest",
+        "Shops and Graveyard/Arrow Barrel"
+      ],
+      "side": "any",
+      "count": "3+floor((w+h)/6)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "scatter",
+      "item": "Workshop/Sawhorse",
+      "count": "1+floor(area/70)",
+      "edge": 2.5,
+      "jitter": 20,
+      "pad": 0.2,
+      "with": [{"item": ["Variants/Fallen Log 2", "Workshop/Saw"], "at": [0, 0], "scale": 0.8}]
+    },
+    {
+      "when": "area>=150",
+      "where": "scatter",
+      "item": ["Stone and Fountains/Stone Pile", "Workshop/Lumber Stack", "Town/Cart Wheel"],
+      "count": "floor(area/28)",
+      "jitter": 30,
+      "pad": 0.2
+    },
+    {
+      "where": "scatter",
+      "item": "Workshop/Sawdust",
+      "count": "2+floor(area/25)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.7, 1.3]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor((w+h)/7)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

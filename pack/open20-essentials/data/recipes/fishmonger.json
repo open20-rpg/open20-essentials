@@ -1,0 +1,236 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "fishmonger",
+  "name": {"es": "Pescadería", "en": "Fishmonger"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["pescado", "mariscos", "puerto", "fish", "seafood", "harbor", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "port",
+      "options": [
+        {"id": "port", "name": {"es": "Portuaria", "en": "Harbor"}},
+        {"id": "white", "name": {"es": "Encalada", "en": "Whitewashed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "fish",
+      "type": "number",
+      "name": {"es": "Mercadería (%)", "en": "Goods (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"port": "#2f5f86", "white": "#3f7f8a", "stone": "#7a3a34"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"port": "Grey Weathered Planks", "white": "Limestone Slabs", "stone": "Blue-Grey Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"port": "Weathered Plank Wall", "white": "White Plaster Wall", "stone": "River Rock Wall"}
+  },
+  "zones": [{"id": "back", "rect": [0, 0, "w", "h*0.6"]}, {"id": "front", "rect": [0, "h*0.6", "w", "h*0.4"]}],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"port": "Barn Door Open", "white": "Blue Double Door", "stone": "Oak Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Wide Window", "side": "s", "at": "w*0.15", "when": "w>=7", "clear": 0},
+    {"item": "Wide Window", "side": "s", "at": "w*0.85", "when": "w>=7", "clear": 0},
+    {"item": "Weathered Plank Door", "side": "n", "at": "w-1.2", "when": "w>=6 && h>=5"}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"port": "Weathered Shingles", "white": "Blue Slate", "stone": "Fish Scale"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Town/Fish Stall",
+      "in": ["w*0.12", "h*0.5-0.45", "w*0.76", 0.9],
+      "cell": [1.42, 0.85],
+      "pack": true,
+      "scale": 1.02,
+      "chance": "0.4+fish/160",
+      "with": [
+        {
+          "item": ["Farm and Harbor/Crab", "Farm and Harbor/Fish", "Shops and Graveyard/Balance Scale"],
+          "at": [0, -0.02],
+          "scale": 0.5,
+          "chance": 0.45,
+          "turn": [-40, 40]
+        }
+      ]
+    },
+    {
+      "id": "gut",
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "side": "n",
+      "align": "center",
+      "front": 0.6,
+      "with": [
+        {"item": "Tavern and Treasure/Fish Platter", "at": [0.75, 0], "scale": 0.75},
+        {"item": "Farm and Harbor/Fish", "at": [-0.15, 0.06], "turn": 20},
+        {"item": "Weapons and War/Dagger", "at": [0.25, -0.05], "scale": 0.7, "turn": 60}
+      ]
+    },
+    {
+      "id": "barrels",
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Fish Barrel",
+        "Shops and Graveyard/Salt Fish Barrel",
+        "Farm and Harbor/Fish Barrel",
+        "Storage and Kitchen/Water Barrel"
+      ],
+      "side": "w",
+      "in": "back",
+      "count": "1+floor(h*fish/220)",
+      "align": "start",
+      "gap": 0.04
+    },
+    {
+      "id": "barrels-e",
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Fish Barrel",
+        "Shops and Graveyard/Salt Fish Barrel",
+        "Farm and Harbor/Fish Barrel",
+        "Storage and Kitchen/Water Barrel"
+      ],
+      "side": "e",
+      "in": "back",
+      "count": "1+floor(h*fish/220)",
+      "align": "start",
+      "gap": 0.04
+    },
+    {
+      "where": "wall",
+      "item": "Farm and Harbor/Lobster Trap",
+      "in": "back",
+      "side": "n",
+      "align": "start",
+      "count": "1+floor(w/9)",
+      "with": [{"item": "Farm and Harbor/Crab", "at": [0, 0], "scale": 0.8}]
+    },
+    {
+      "when": "w>=7",
+      "where": "wall",
+      "item": "Storage and Kitchen/Sink",
+      "side": ["n", "e"],
+      "align": "end",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {"where": "corner", "item": "Farm and Harbor/Net Pile", "corner": ["sw", "se"], "count": 1},
+    {
+      "id": "boxes",
+      "when": "w>=7 && h>=6",
+      "where": "grid",
+      "item": "Storage and Kitchen/Straw Crate",
+      "in": ["w*0.1", "h*0.7", "w*0.8", "max(1,h*0.3-0.9)"],
+      "cell": [1.05, 1],
+      "aisle": 2,
+      "chance": "fish/100",
+      "scale": 1.02,
+      "with": [
+        {
+          "item": [
+            "Farm and Harbor/Fish Pile",
+            "Farm and Harbor/Fish Pile",
+            "Farm and Harbor/Crab",
+            "Farm and Harbor/Lobster Trap"
+          ],
+          "at": [0, 0],
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Salt Fish Barrel", "Farm and Harbor/Dock Crates"],
+      "in": "front",
+      "side": ["w", "e"],
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Fishing Net",
+        "Farm and Harbor/Oars",
+        "Farm and Harbor/Rope Pile",
+        "Farm and Harbor/Anchor"
+      ],
+      "side": "any",
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "when": "area>75",
+      "where": "grid",
+      "item": "Town/Fish Stall",
+      "margin": 1.1,
+      "cell": ["max(2.6,w/10.5)", "max(2.3,h/10.5)"],
+      "pad": 0.35,
+      "chance": "fish/100",
+      "with": [
+        {
+          "item": ["Farm and Harbor/Crab", "Shops and Graveyard/Balance Scale"],
+          "at": [0, 0],
+          "scale": 0.5,
+          "chance": 0.3
+        },
+        {
+          "item": ["Shops and Graveyard/Salt Fish Barrel", "Farm and Harbor/Fish Barrel"],
+          "side": "right",
+          "gap": 0.04,
+          "scale": 0.85,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "where": "scatter",
+      "item": "Farm and Harbor/Fish",
+      "in": [0, 0, "w", "h*0.4"],
+      "count": "1+floor(area/40)",
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": "Nature/Puddle",
+      "count": "2+floor(area/24)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.35, 0.6]
+    }
+  ]
+}

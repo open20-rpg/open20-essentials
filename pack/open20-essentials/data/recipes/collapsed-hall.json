@@ -1,0 +1,306 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "collapsed-hall",
+  "name": {"es": "Salón derrumbado", "en": "Collapsed hall"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["derrumbe", "escombros", "ruina", "rubble", "cave-in", "ruined"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "dark", "name": {"es": "Oscuro", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "rubble",
+      "type": "number",
+      "name": {"es": "Escombros (%)", "en": "Rubble (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    },
+    {"id": "victims", "type": "toggle", "name": {"es": "Víctimas", "en": "Victims"}, "default": true}
+  ],
+  "vars": {
+    "cloth": "#7a2f2f",
+    "rk": {"by": "variant", "cases": {"stone": "#8d877e", "sand": "#c2a679", "dark": "#5c5856"}},
+    "rkb": {"by": "variant", "cases": {"stone": "#a19a90", "sand": "#cfb487", "dark": "#6e6a68"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Large Flagstones", "sand": "Sandstone Flagstones", "dark": "Dungeon Stone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Ruined Stone Wall", "sand": "Ruined Sandstone Wall", "dark": "Ruined Dark Wall"}
+  },
+  "openings": [
+    {"item": "Broken Door", "side": "s", "at": "w*0.25", "clear": 1.2},
+    {"item": "Broken Arch", "side": "w", "when": "h>=6", "clear": 1}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.06", "h*0.42", "w*0.5", "h*0.16"]},
+      "asset": "Straw Floor",
+      "color": "#843d63",
+      "layer": -101
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*1.100", "h*-0.020"],
+          ["w*1.170", "h*0.080"],
+          ["w*1.090", "h*0.200"],
+          ["w*1.150", "h*0.330"],
+          ["w*1.070", "h*0.470"],
+          ["w*1.120", "h*0.600"],
+          ["w*1.050", "h*0.720"],
+          ["w*1.020", "h*0.800"],
+          ["w*0.930", "h*0.740"],
+          ["w*0.880", "h*0.630"],
+          ["w*0.800", "h*0.620"],
+          ["w*0.740", "h*0.520"],
+          ["w*0.660", "h*0.500"],
+          ["w*0.600", "h*0.400"],
+          ["w*0.530", "h*0.350"],
+          ["w*0.500", "h*0.240"],
+          ["w*0.430", "h*0.180"],
+          ["w*0.400", "h*0.080"],
+          ["w*0.330", "h*-0.020"]
+        ]
+      },
+      "asset": "Dirt Floor",
+      "color": "#a89c90",
+      "layer": -100
+    }
+  ],
+  "place": [
+    {
+      "id": "big",
+      "where": "at",
+      "item": "Shading and Foliage/Crag",
+      "at": ["w*0.800", "h*0.240"],
+      "scale": "clamp(min(w/11,h/8),0.4,2.2)",
+      "color": "$rk",
+      "pad": -0.4,
+      "turn": 35,
+      "layer": 140
+    },
+    {
+      "id": "big2",
+      "where": "at",
+      "item": "Shading and Foliage/Crag 4",
+      "at": ["w*0.600", "h*0.170"],
+      "scale": "clamp(min(w/11,h/8),0.4,2.2)",
+      "color": "$rkb",
+      "pad": -0.35,
+      "turn": -10,
+      "layer": 139
+    },
+    {
+      "id": "big3",
+      "where": "at",
+      "item": "Shading and Foliage/Crag 4",
+      "at": ["w*0.900", "h*0.560"],
+      "scale": "clamp(min(w/12,h/8.5),0.38,2.1)",
+      "color": "$rkb",
+      "pad": -0.35,
+      "turn": 60,
+      "layer": 139
+    },
+    {
+      "id": "beams",
+      "where": "at",
+      "item": "Cave and Ruins/Crossed Beams",
+      "at": ["w*0.660", "h*0.420"],
+      "scale": "clamp(w/9,0.8,2)",
+      "turn": 20,
+      "layer": 150,
+      "pad": -0.4
+    },
+    {
+      "where": "at",
+      "item": "Cave and Ruins/Fallen Beam",
+      "at": ["w*0.740", "h*0.630"],
+      "scale": "clamp(w/8,0.8,2.2)",
+      "turn": 35,
+      "layer": 151,
+      "solid": false
+    },
+    {
+      "id": "p0",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.170", "h*0.200"],
+      "scale": 1.15,
+      "turn": 0
+    },
+    {
+      "id": "p1",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Broken Pillar",
+      "at": ["w*0.380", "h*0.240"],
+      "scale": 1.15,
+      "turn": 20
+    },
+    {
+      "id": "p2",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.170", "h*0.780"],
+      "scale": 1.15,
+      "turn": 0
+    },
+    {
+      "id": "p3",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.400", "h*0.780"],
+      "scale": 1.15,
+      "turn": 0
+    },
+    {
+      "id": "p4",
+      "when": "w>=8 && h>=6",
+      "where": "at",
+      "item": "Stone and Fountains/Broken Pillar",
+      "at": ["w*0.630", "h*0.800"],
+      "scale": 1.15,
+      "turn": 20
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Rubble Large", "Shading and Foliage/Crag (Small)", "Cave and Ruins/Rubble Large"],
+      "in": ["w*0.5", "h*0.01", "w*0.6", "h*0.6"],
+      "count": "6+floor(area*rubble/450)",
+      "turn": [0, 360],
+      "scale": [0.9, 1.35],
+      "color": "$rk",
+      "pad": -0.3,
+      "layer": 120
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Rubble Medium",
+        "Cave and Ruins/Column Drums",
+        "Cave and Ruins/Rubble Small",
+        "Shading and Foliage/Crag (Small)"
+      ],
+      "in": ["w*0.35", "h*0.3", "w*0.62", "h*0.6"],
+      "count": "5+floor(area*rubble/800)",
+      "turn": [0, 360],
+      "scale": [0.8, 1.1],
+      "color": "$rk"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shading and Foliage/Loose Slabs",
+        "Shading and Foliage/Loose Slabs 3",
+        "Shading and Foliage/Loose Slabs 2"
+      ],
+      "count": "2+floor(area*rubble/2600)",
+      "turn": [0, 360],
+      "scale": [0.6, 0.9],
+      "color": "$rkb",
+      "shadow": false
+    },
+    {
+      "when": "area>=170",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Rubble Large",
+        "Cave and Ruins/Overgrown Rubble",
+        "Cave and Ruins/Crossed Beams",
+        "Stone and Fountains/Broken Pillar"
+      ],
+      "count": "floor(area/26)",
+      "turn": [0, 360],
+      "pad": 0.2
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Stone and Fountains/Statue",
+        "Cave and Ruins/Broken Table",
+        "Stone and Fountains/Broken Pillar",
+        "Cave and Ruins/Broken Chair"
+      ],
+      "side": ["w", "s", "n"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "when": "victims",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Magic and Alchemy/Bones"],
+      "count": "1+floor(area/50)",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "id": "chand",
+      "when": "w>=6",
+      "where": "at",
+      "item": "Cave and Ruins/Wheel Chandelier",
+      "at": ["w*0.360", "h*0.520"],
+      "turn": 20,
+      "scale": 1.25,
+      "light": {"range": 3, "intensity": 0.44, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shading and Foliage/Ground Cracks",
+        "Shading and Foliage/Ground Cracks 3",
+        "Cave and Ruins/Cracked Tiles"
+      ],
+      "count": "2+floor(area/30)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Small Wood Debris", "Cave and Ruins/Broken Pottery", "Nature/Pebbles"],
+      "count": "3+floor(area/16)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": ["w", "s"],
+      "count": "1+floor((w+h)/12)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 3,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

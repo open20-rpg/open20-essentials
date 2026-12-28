@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "sewing-room",
+  "name": {"es": "Cuarto de costura", "en": "Sewing room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["telar", "telas", "hilo", "loom", "fabric", "weaving"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "wine", "name": {"es": "Vino", "en": "Wine"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {
+      "id": "mannequins",
+      "type": "number",
+      "name": {"es": "Maniquíes", "en": "Mannequins"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"green": "#4f7a55", "wine": "#8a3446", "blue": "#3f6490"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"green": "Oak Planks", "wine": "Walnut Planks", "blue": "Pale Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"green": "Half-Timber, Sage", "wine": "Timber Frame Wall", "blue": "White Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"green": "Green Painted Door", "wine": "Walnut Plank Door", "blue": "Blue Painted Door"}
+      },
+      "side": "s",
+      "at": "w*0.28"
+    },
+    {"when": "windows", "item": "Bay Window", "side": "n", "clear": 0, "every": 3.4},
+    {"when": "windows", "item": "Four Pane Window", "side": "e", "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "cut",
+      "when": "w>=6 && h>=5",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w*0.5", "h*0.56"],
+      "scale": 1.15,
+      "pad": 0.3,
+      "with": [
+        {"item": "SRD Adventuring Gear/Blanket", "at": [-0.5, 0], "scale": 0.95, "color": "$cloth"},
+        {"item": "SRD Armor and Apparel/Fine Clothes", "at": [0.42, 0.02], "scale": 0.55, "color": "$cloth"},
+        {
+          "item": "Shops and Graveyard/Fabric Bolt",
+          "at": [-0.95, 0],
+          "turn": 90,
+          "scale": 0.75,
+          "color": "$cloth"
+        },
+        {"item": "SRD Adventuring Gear/String", "at": [0.95, 0.2], "scale": 0.4},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.7, "color": "#ffb45c"},
+          "at": [0.95, -0.22]
+        },
+        {"item": "Essentials/Stool", "side": ["front", "back"], "count": 1, "gap": 0.02}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "loom",
+      "where": "wall",
+      "item": "Workshop/Loom",
+      "side": ["n"],
+      "align": "start",
+      "scale": 1.15,
+      "front": 0.75,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.05}]
+    },
+    {
+      "id": "wheel",
+      "where": "wall",
+      "item": "Workshop/Spinning Wheel",
+      "side": ["n", "e"],
+      "align": "end",
+      "scale": 1.05,
+      "front": 0.4,
+      "with": [
+        {"item": "Storage and Kitchen/Basket", "at": [-0.85, 0.15], "scale": 0.75},
+        {"item": "SRD Adventuring Gear/String", "at": [-0.95, 0.08], "scale": 0.42},
+        {"item": "SRD Adventuring Gear/String", "at": [-0.75, 0.24], "scale": 0.42}
+      ]
+    },
+    {
+      "id": "cloths",
+      "where": "wall",
+      "item": "Shops and Graveyard/Fabric Stack",
+      "side": ["e", "w"],
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "pad": 0.05,
+      "front": 0.2,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Clothes Rack",
+      "side": ["s", "w"],
+      "count": "1+floor(w/12)",
+      "align": "end",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "id": "mann",
+      "where": "wall",
+      "item": "Shops and Graveyard/Mannequin",
+      "side": ["s", "e", "w"],
+      "count": "mannequins",
+      "align": "random",
+      "scale": 1.05,
+      "pad": 0.06,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Cabinet", "Decor and Castle/Wall Shelf", "Furniture/Dresser"],
+      "side": ["w", "s", "e"],
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "front": 0.3,
+      "with": [
+        {
+          "item": [
+            "SRD Adventuring Gear/String",
+            "Shops and Graveyard/Blue Fabric Bolt",
+            "Shops and Graveyard/Cream Fabric Bolt"
+          ],
+          "top": 0.05,
+          "count": 2,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "when": "area>=66",
+      "where": "scatter",
+      "item": "Variants/Square Table (Pale)",
+      "count": "floor(area/24)",
+      "pad": 0.45,
+      "with": [
+        {
+          "item": [
+            "Shops and Graveyard/Fabric Bolt",
+            "Shops and Graveyard/Blue Fabric Bolt",
+            "Shops and Graveyard/Green Fabric Bolt"
+          ],
+          "at": [0, -0.25],
+          "scale": 0.9,
+          "color": "$cloth"
+        },
+        {
+          "item": ["SRD Tools/Weaver's Tools", "SRD Armor and Apparel/Fine Clothes", "SRD Adventuring Gear/String"],
+          "at": [0, 0.22],
+          "scale": 0.5,
+          "color": "$cloth"
+        },
+        {"item": "Essentials/Stool", "side": ["left", "right"], "count": 1, "gap": 0.03}
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Furniture/Armchair",
+      "corner": ["se", "sw"],
+      "count": 1,
+      "gap": 0.15,
+      "scale": 0.95,
+      "with": [{"item": "SRD Adventuring Gear/String", "at": [0.55, 0.35], "scale": 0.42, "loose": true}],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Blue Fabric Bolt",
+        "Shops and Graveyard/Green Fabric Bolt",
+        "Shops and Graveyard/Purple Fabric Bolt",
+        "Shops and Graveyard/Cream Fabric Bolt",
+        "Storage and Kitchen/Basket"
+      ],
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "jitter": 10,
+      "gap": 0.05
+    },
+    {
+      "where": "scatter",
+      "item": ["SRD Adventuring Gear/String", "Shops and Graveyard/Fabric Bolt", "Cave and Ruins/Torn Cloth"],
+      "count": "2+floor(area/22)",
+      "turn": [0, 360],
+      "scale": [0.42, 0.55],
+      "color": "$cloth"
+    },
+    {"where": "corner", "item": "Essentials/Potted Plant", "corner": "any"},
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "1+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

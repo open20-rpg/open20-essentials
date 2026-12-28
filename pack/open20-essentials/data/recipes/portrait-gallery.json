@@ -1,0 +1,460 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "portrait-gallery",
+  "name": {"es": "Galería de retratos", "en": "Portrait gallery"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["arte", "cuadros", "noble", "paintings", "art", "manor", "hallway"],
+  "size": {"default": [17, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Roja", "en": "Red"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {
+      "id": "art",
+      "type": "number",
+      "name": {"es": "Cuadros (%)", "en": "Paintings (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    },
+    {"id": "statues", "type": "toggle", "name": {"es": "Esculturas", "en": "Sculptures"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8a2f35", "green": "#3f6a4a", "blue": "#34588a"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.2"},
+  "floor": {"by": "variant", "cases": {"red": "Walnut Planks", "green": "Oak Planks", "blue": "Granite Slabs"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Half-Timber, Dark Posts", "green": "Sage Plaster Wall", "blue": "White Ashlar Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"red": "Panelled Double Door", "green": "Oak Double Door", "blue": "Blue Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"when": "windows", "item": "Stained Glass Window", "side": "e", "clear": 0},
+    {"when": "windows", "item": "Stained Glass Window", "side": "w", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.08", "h/2-min(1.1,h*0.18)", "w*0.84", "2*min(1.1,h*0.18)"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9f4377", "green": "#558e98", "blue": "#3c6ef9"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "star",
+      "when": "statues && w>=6",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "red": "Temple/Goddess Statue",
+          "green": "Stone and Fountains/Statue",
+          "blue": "Shops and Graveyard/Angel Statue"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": 1.45,
+      "pad": 0.2,
+      "light": {"range": 3.4, "intensity": 0.62, "color": "#ffb45c"}
+    },
+    {
+      "id": "benches",
+      "when": "w>=9",
+      "where": "grid",
+      "item": "Variants/Bench (Dark)",
+      "in": ["w*0.1", "h/2-0.5", "w*0.8", 1],
+      "cell": ["w*0.2", 1],
+      "pad": 0.1,
+      "chance": 0.95,
+      "scale": 0.85
+    },
+    {
+      "id": "pa",
+      "where": "wall",
+      "item": "Workshop/Tanning Rack",
+      "side": "n",
+      "count": "max(1,floor(w*art/100/3.2))",
+      "align": "spread",
+      "scale": 1.05,
+      "front": 0.35,
+      "color": "#ffffff",
+      "with": [
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.21],
+          "scale": 0.452,
+          "color": "#4a5a4c",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, 0.21],
+          "scale": 0.452,
+          "color": "#4a5a4c",
+          "shadow": false,
+          "loose": true,
+          "turn": 180
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, 0.0],
+          "scale": 0.42,
+          "color": "#4a5a4c",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 2",
+          "at": [0.0, 0.326],
+          "scale": 0.2,
+          "color": "$cloth",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.074],
+          "scale": 0.21,
+          "color": "#5a3a26",
+          "shadow": false,
+          "loose": true,
+          "turn": 90
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.042],
+          "scale": 0.131,
+          "color": "#e0b08c",
+          "shadow": false,
+          "loose": true,
+          "turn": 90
+        }
+      ]
+    },
+    {
+      "id": "la",
+      "where": "wall",
+      "item": "Workshop/Tanning Rack",
+      "side": "n",
+      "count": "max(1,floor(w*art/100/3.4))",
+      "align": "spread",
+      "scale": 0.95,
+      "front": 0.35,
+      "pad": 0.08,
+      "with": [
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.19],
+          "scale": 0.408,
+          "color": "#7fa8c8",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.076],
+          "scale": 0.38,
+          "color": "#7fa8c8",
+          "shadow": false,
+          "loose": true,
+          "turn": 180
+        },
+        {
+          "item": "Shading and Foliage/Drift 2",
+          "at": [0.0, 0.228],
+          "scale": 0.257,
+          "color": "#5f8a4a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [-0.171, 0.123],
+          "scale": 0.19,
+          "color": "#5f8a4a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.19, -0.237],
+          "scale": 0.095,
+          "color": "#e8c060",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.076, 0.266],
+          "scale": 0.123,
+          "color": "#d8c89a",
+          "shadow": false,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": "lb",
+      "where": "wall",
+      "item": "Workshop/Tanning Rack",
+      "side": "s",
+      "count": "floor(w*art/100/3.4)",
+      "align": "spread",
+      "scale": 0.95,
+      "front": 0.35,
+      "pad": 0.08,
+      "with": [
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.19],
+          "scale": 0.408,
+          "color": "#c08a5a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.076],
+          "scale": 0.38,
+          "color": "#c08a5a",
+          "shadow": false,
+          "loose": true,
+          "turn": 180
+        },
+        {
+          "item": "Shading and Foliage/Drift 2",
+          "at": [0.0, 0.228],
+          "scale": 0.257,
+          "color": "#5a6a7a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [-0.171, 0.123],
+          "scale": 0.19,
+          "color": "#5a6a7a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.19, -0.237],
+          "scale": 0.095,
+          "color": "#e8c86a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.076, 0.266],
+          "scale": 0.123,
+          "color": "#d8c89a",
+          "shadow": false,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": "pb",
+      "where": "wall",
+      "item": "Workshop/Tanning Rack",
+      "side": "s",
+      "count": "floor(w*art/100/3)",
+      "align": "random",
+      "scale": 1.05,
+      "front": 0.35,
+      "pad": 0.08,
+      "with": [
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.21],
+          "scale": 0.452,
+          "color": "#6a4a3a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, 0.21],
+          "scale": 0.452,
+          "color": "#6a4a3a",
+          "shadow": false,
+          "loose": true,
+          "turn": 180
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, 0.0],
+          "scale": 0.42,
+          "color": "#6a4a3a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 2",
+          "at": [0.0, 0.326],
+          "scale": 0.2,
+          "color": "#3f4f6a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.074],
+          "scale": 0.21,
+          "color": "#c8a050",
+          "shadow": false,
+          "loose": true,
+          "turn": 90
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.042],
+          "scale": 0.131,
+          "color": "#e8c0a0",
+          "shadow": false,
+          "loose": true,
+          "turn": 90
+        }
+      ]
+    },
+    {
+      "id": "busts",
+      "when": "statues",
+      "where": "wall",
+      "item": "Furniture/Side Table",
+      "side": ["n", "s"],
+      "count": "floor(w/4)",
+      "align": "random",
+      "scale": 0.95,
+      "pad": 0.06,
+      "with": [
+        {
+          "item": [
+            "Cave and Ruins/Statue Head",
+            "Tavern and Treasure/Ornate Urn",
+            "Pots and Vases/Red Vase",
+            "SRD Wondrous Items/Figurine - Marble Elephant"
+          ],
+          "at": [0, 0],
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Cave and Ruins/Gold Floor Candelabra"],
+      "corner": "any",
+      "count": 4,
+      "gap": 0.1
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Armor Display",
+      "side": ["w", "e"],
+      "count": 2,
+      "align": "spread",
+      "scale": 1.1,
+      "color": "#8a939c"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Double Sconce",
+      "side": ["n", "s"],
+      "count": "floor(w/3)",
+      "align": "random",
+      "solid": false,
+      "scale": 0.8,
+      "light": {"range": 3.4, "intensity": 0.75, "color": "#ffb45c", "at": [0, 0.2]}
+    },
+    {
+      "id": "more",
+      "when": "h>=11",
+      "where": "scatter",
+      "item": "Workshop/Tanning Rack",
+      "count": "floor(area/30)",
+      "scale": 1.1,
+      "pad": 0.5,
+      "with": [
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.22],
+          "scale": 0.473,
+          "color": "#7fa8c8",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.0, -0.088],
+          "scale": 0.44,
+          "color": "#7fa8c8",
+          "shadow": false,
+          "loose": true,
+          "turn": 180
+        },
+        {
+          "item": "Shading and Foliage/Drift 2",
+          "at": [0.0, 0.264],
+          "scale": 0.297,
+          "color": "#5f8a4a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [-0.198, 0.143],
+          "scale": 0.22,
+          "color": "#5f8a4a",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.22, -0.275],
+          "scale": 0.11,
+          "color": "#e8c060",
+          "shadow": false,
+          "loose": true
+        },
+        {
+          "item": "Shading and Foliage/Drift 3",
+          "at": [0.088, 0.308],
+          "scale": 0.143,
+          "color": "#d8c89a",
+          "shadow": false,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "when": "area>=100",
+      "where": "scatter",
+      "item": "Furniture/Armchair",
+      "count": "floor(area/60)",
+      "edge": 2.2,
+      "jitter": 30,
+      "color": "$cloth"
+    }
+  ]
+}

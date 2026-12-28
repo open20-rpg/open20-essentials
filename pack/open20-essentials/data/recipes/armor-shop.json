@@ -1,0 +1,244 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "armor-shop",
+  "name": {"es": "Tienda de armaduras", "en": "Armor shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["escudos", "yelmos", "corazas", "armour", "shields", "shop", "building"],
+  "size": {"default": [10, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "royal",
+      "options": [
+        {"id": "royal", "name": {"es": "Real", "en": "Royal"}},
+        {"id": "town", "name": {"es": "De pueblo", "en": "Town"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "stands",
+      "type": "number",
+      "name": {"es": "Armaduras", "en": "Suits of armor"},
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"royal": "#2f4f8a", "town": "#4f6b3a", "dark": "#6b2430"}}},
+  "shape": {"type": "chamfer", "corner": "clamp(min(w,h)*0.17,0.6,2.2)"},
+  "floor": {
+    "by": "variant",
+    "cases": {"royal": "Limestone Ashlar", "town": "Worn Oak Planks", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"royal": "White Ashlar Wall", "town": "Red Brick Wall", "dark": "Dark Ashlar Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"royal": "Blue Double Door", "town": "Banded Door", "dark": "Iron Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Wide Barred Window", "side": "w", "when": "h>=6", "clear": 0},
+    {"item": "Wide Barred Window", "side": "e", "when": "h>=6", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.24", "h*0.55-min(w,h)*0.24", "min(w,h)*0.48", "min(w,h)*0.48"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"royal": "#3c6ef9", "town": "#428488", "dark": "#9b3b69"}}
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"royal": "Blue Slate", "town": "Red Clay Tiles", "dark": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": "n",
+      "align": "center",
+      "front": 0.6,
+      "with": [
+        {"item": "SRD Tools/Smith's Tools", "at": [-0.5, 0], "scale": 0.6},
+        {"item": "Weapons and War/Helmet", "at": [0.15, 0], "scale": 0.85},
+        {"item": "Shops and Graveyard/Cash Box", "at": [0.65, 0], "scale": 0.45},
+        {"item": "Essentials/Stool", "side": "front", "gap": 0.05}
+      ]
+    },
+    {
+      "id": "stands",
+      "when": "min(w,h)>=8",
+      "where": "ring",
+      "item": "Weapons and War/Armor Stand",
+      "count": "clamp(stands-2,2,14)",
+      "radius": "min(w,h)*0.33",
+      "from": "360/clamp(stands-2,2,14)/2",
+      "face": "out",
+      "color": "$cloth",
+      "pad": 0.05
+    },
+    {
+      "id": "wstands",
+      "when": "min(w,h)<8 || area>150",
+      "where": "wall",
+      "item": "Weapons and War/Armor Stand",
+      "side": ["w", "e"],
+      "count": "max(2,stands/2)",
+      "align": "spread",
+      "color": "$cloth"
+    },
+    {
+      "id": "tables",
+      "where": "wall",
+      "item": "Variants/Long Table (Dark)",
+      "side": "w",
+      "count": "1+floor(h/7)",
+      "align": "spread",
+      "front": 0.4,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "SRD Armor and Apparel/Plate Armor",
+            "SRD Armor and Apparel/Half Plate Armor",
+            "SRD Armor and Apparel/Breastplate",
+            "SRD Armor and Apparel/Chain Mail",
+            "SRD Armor and Apparel/Scale Mail",
+            "SRD Armor and Apparel/Splint Armor",
+            "SRD Armor and Apparel/Studded Leather Armor",
+            "SRD Armor and Apparel/Leather Armor"
+          ],
+          "at": [-0.45, 0],
+          "scale": 0.55
+        },
+        {
+          "item": [
+            "SRD Armor and Apparel/Plate Armor",
+            "SRD Armor and Apparel/Half Plate Armor",
+            "SRD Armor and Apparel/Breastplate",
+            "SRD Armor and Apparel/Chain Mail",
+            "SRD Armor and Apparel/Scale Mail",
+            "SRD Armor and Apparel/Splint Armor",
+            "SRD Armor and Apparel/Studded Leather Armor",
+            "SRD Armor and Apparel/Leather Armor"
+          ],
+          "at": [0.45, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "id": "tables-e",
+      "where": "wall",
+      "item": "Variants/Long Table (Dark)",
+      "side": "e",
+      "count": "1+floor(h/7)",
+      "align": "spread",
+      "front": 0.4,
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "SRD Armor and Apparel/Plate Armor",
+            "SRD Armor and Apparel/Half Plate Armor",
+            "SRD Armor and Apparel/Breastplate",
+            "SRD Armor and Apparel/Chain Mail",
+            "SRD Armor and Apparel/Scale Mail",
+            "SRD Armor and Apparel/Splint Armor",
+            "SRD Armor and Apparel/Studded Leather Armor",
+            "SRD Armor and Apparel/Leather Armor"
+          ],
+          "at": [-0.45, 0],
+          "scale": 0.55
+        },
+        {
+          "item": [
+            "SRD Armor and Apparel/Plate Armor",
+            "SRD Armor and Apparel/Half Plate Armor",
+            "SRD Armor and Apparel/Breastplate",
+            "SRD Armor and Apparel/Chain Mail",
+            "SRD Armor and Apparel/Scale Mail",
+            "SRD Armor and Apparel/Splint Armor",
+            "SRD Armor and Apparel/Studded Leather Armor",
+            "SRD Armor and Apparel/Leather Armor"
+          ],
+          "at": [0.45, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "shields",
+      "where": "wall",
+      "item": [
+        "Weapons and War/Heater Shield (Flat)",
+        "Weapons and War/Kite Shield (Flat)",
+        "Weapons and War/Round Shield (Flat)"
+      ],
+      "side": ["n", "s"],
+      "count": "2+floor(w/2.5)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.85,
+      "gap": 0.02
+    },
+    {"where": "corner", "item": "Decor and Castle/Standing Mirror", "corner": ["se", "sw"], "count": 1},
+    {
+      "where": "wall",
+      "item": [
+        "Workshop/Tool Chest",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Workshop/Anvil on Stump",
+        "Essentials/Barrel"
+      ],
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "id": "dais",
+      "where": "at",
+      "item": "Stone and Fountains/Throne Dais",
+      "at": ["w/2", "h*0.55"],
+      "scale": "clamp(min(w,h)/9,0.65,1.2)",
+      "pad": "min(w,h)*0.17",
+      "with": [{"item": "Weapons and War/Armor Stand", "at": [0, -0.1], "scale": 1.15, "color": "$cloth"}]
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": "Weapons and War/Armor Stand",
+      "margin": 1.1,
+      "cell": ["max(2.4,w/10.5)", "max(2.6,h/10.5)"],
+      "pad": 0.35,
+      "color": "$cloth",
+      "chance": "stands/16"
+    }
+  ]
+}

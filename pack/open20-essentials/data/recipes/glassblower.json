@@ -1,0 +1,339 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "glassblower",
+  "name": {"es": "Taller de vidrio soplado", "en": "Glassblower"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["vidrio", "cristal", "horno", "glass", "furnace", "workshop", "building"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "brick",
+      "options": [
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "island", "name": {"es": "Isleña", "en": "Island"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "glass",
+      "type": "number",
+      "name": {"es": "Piezas (%)", "en": "Glassware (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"brick": "#2f6f8a", "stone": "#4a4f8a", "island": "#2f8a7a"}}},
+  "shape": {"type": "chamfer", "corner": "clamp(min(w,h)*0.2,0.5,2.4)"},
+  "floor": {
+    "by": "variant",
+    "cases": {"brick": "Grey Brick Floor", "stone": "Large Flagstones", "island": "Sandstone Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"brick": "Red Brick, Dark Mortar", "stone": "Fieldstone Wall", "island": "White Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"brick": "Barn Door Open", "stone": "Double Door", "island": "Blue Double Door"}
+      },
+      "side": "s",
+      "clear": 1.2
+    },
+    {"item": "Wide Window", "side": "w", "when": "h>=6", "clear": 0},
+    {"item": "Wide Window", "side": "e", "when": "h>=6", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,h)*0.27", "h*0.46-min(w,h)*0.27", "min(w,h)*0.54", "min(w,h)*0.54"]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"brick": "Basalt Ashlar", "stone": "Basalt Ashlar", "island": "Granite Ashlar"}
+      },
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"brick": "Red Flat Tiles", "stone": "Slate", "island": "Terracotta Pantiles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "benches",
+      "when": "min(w,h)>=6.5",
+      "where": "ring",
+      "item": "Essentials/Bench",
+      "at": ["w/2", "h*0.46"],
+      "count": "clamp(floor(min(w,h)/2.4),3,7)",
+      "radius": "min(w,h)*0.27+0.25",
+      "from": 60,
+      "face": "in",
+      "scale": 0.75,
+      "with": [
+        {"item": "SRD Tools/Glassblower's Tools", "at": [0, 0], "scale": 0.62, "turn": [-6, 6]},
+        {"item": "Essentials/Stool", "side": "back", "gap": 0.05}
+      ]
+    },
+    {
+      "id": "marver",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": "n",
+      "align": "center",
+      "front": 0.5,
+      "with": [
+        {"item": "SRD Tools/Glassblower's Tools", "at": [-0.42, 0], "scale": 0.68},
+        {"item": "Magic and Alchemy/Flasks", "at": [0.45, -0.02], "scale": 0.62}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "id": "shelf",
+      "where": "wall",
+      "item": ["Essentials/Bench", "Variants/Long Table (Pale)"],
+      "side": "w",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "front": 0.3,
+      "chance": "0.2+glass/110",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.65, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.2, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [0.25, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [0.68, 0],
+          "scale": 0.62
+        }
+      ]
+    },
+    {
+      "id": "shelf-e",
+      "where": "wall",
+      "item": ["Essentials/Bench", "Variants/Long Table (Pale)"],
+      "side": "e",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "front": 0.3,
+      "chance": "0.2+glass/110",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.65, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.2, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [0.25, 0],
+          "scale": 0.62
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [0.68, 0],
+          "scale": 0.62
+        }
+      ]
+    },
+    {
+      "when": "area>85",
+      "where": "wall",
+      "item": "Workshop/Kiln",
+      "side": ["n"],
+      "align": "start",
+      "light": {"range": 3.5, "intensity": 0.7, "color": "#ff8a3c"}
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Sawdust",
+      "side": ["n", "s"],
+      "count": "1+floor(area/70)",
+      "align": "end",
+      "scale": 1.25,
+      "with": [{"item": "Workshop/Shovel", "at": [0.1, 0.05], "scale": 0.75, "turn": [-40, 40]}]
+    },
+    {
+      "where": "wall",
+      "item": ["Workshop/Quench Trough", "Storage and Kitchen/Water Barrel"],
+      "side": ["s", "n"],
+      "count": "1+floor(area/70)",
+      "align": "start"
+    },
+    {
+      "id": "furnace",
+      "where": "at",
+      "item": "Workshop/Kiln",
+      "at": ["w/2", "h*0.46"],
+      "scale": "clamp(min(w,h)/6.4,0.8,1.9)",
+      "pad": "min(w,h)*0.2",
+      "light": {"range": 5.5, "intensity": 0.92, "color": "#ff8a3c"},
+      "with": [{"item": "Workshop/Crucible", "at": [0, 0], "scale": 1.15}]
+    },
+    {
+      "when": "area>90",
+      "where": "grid",
+      "item": "Variants/Long Table (Pale)",
+      "margin": 1.1,
+      "cell": ["max(3,w/10.5)", "max(2.4,h/10.5)"],
+      "pad": 0.3,
+      "chance": "glass/100",
+      "color": "$cloth",
+      "with": [
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.6, 0],
+          "scale": 0.7
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [-0.05, 0],
+          "scale": 0.7
+        },
+        {
+          "item": [
+            "Pots and Vases/Blue Vase",
+            "Pots and Vases/Green Vase",
+            "Pots and Vases/Red Vase",
+            "Pots and Vases/Cream Vase",
+            "Storage and Kitchen/Bottle",
+            "Magic and Alchemy/Crystal Ball"
+          ],
+          "at": [0.55, 0],
+          "scale": 0.7
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Firewood Bundle",
+        "Workshop/Coal Pile",
+        "Storage and Kitchen/Straw Crate",
+        "Essentials/Crate",
+        "Workshop/Tool Chest"
+      ],
+      "side": "any",
+      "count": "2+floor(area/24)",
+      "align": "random",
+      "scale": 0.88
+    },
+    {
+      "where": "scatter",
+      "item": ["Storage and Kitchen/Bottle", "Pots and Vases/Green Vase", "Pots and Vases/Blue Vase"],
+      "count": "floor(area*glass/3000)",
+      "edge": 0.8,
+      "scale": 0.7
+    }
+  ]
+}

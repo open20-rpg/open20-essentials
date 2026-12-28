@@ -1,0 +1,378 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bear-den",
+  "name": {"es": "Guarida de osos", "en": "Bear den"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["oso", "cueva", "hojas", "bear", "cave", "lair", "animal"],
+  "size": {"default": [12, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "mossy",
+      "options": [
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}}
+      ]
+    },
+    {
+      "id": "bears",
+      "type": "number",
+      "name": {"es": "Osos", "en": "Bears"},
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "stream", "type": "toggle", "name": {"es": "Arroyo", "en": "Stream"}, "default": true}
+  ],
+  "let": {"k": "clamp(min(w,h)*0.115,0.62,2)"},
+  "vars": {"cloth": "#7a5a3a"},
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["w*0.400", "h*0.990"],
+      ["w*0.350", "h*0.900"],
+      ["w*0.290", "h*0.840"],
+      ["w*0.180", "h*0.820"],
+      ["w*0.090", "h*0.730"],
+      ["w*0.055", "h*0.600"],
+      ["w*0.090", "h*0.490"],
+      ["w*0.170", "h*0.420"],
+      ["w*0.200", "h*0.350"],
+      ["w*0.210", "h*0.240"],
+      ["w*0.280", "h*0.120"],
+      ["w*0.400", "h*0.045"],
+      ["w*0.550", "h*0.020"],
+      ["w*0.710", "h*0.050"],
+      ["w*0.850", "h*0.120"],
+      ["w*0.950", "h*0.250"],
+      ["w*0.985", "h*0.410"],
+      ["w*0.950", "h*0.570"],
+      ["w*0.860", "h*0.690"],
+      ["w*0.750", "h*0.750"],
+      ["w*0.680", "h*0.800"],
+      ["w*0.650", "h*0.890"],
+      ["w*0.600", "h*0.990"]
+    ]
+  },
+  "floor": {"by": "variant", "cases": {"mossy": "Root-Laced Earth", "grey": "Rough Stone", "sandy": "Packed Earth"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"mossy": "Mossy Cave Wall", "grey": "Cave Rock Wall", "sandy": "Sandy Cave Wall"}
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.590", "h*0.122"],
+          ["w*0.627", "h*0.134"],
+          ["w*0.664", "h*0.135"],
+          ["w*0.708", "h*0.131"],
+          ["w*0.751", "h*0.138"],
+          ["w*0.784", "h*0.162"],
+          ["w*0.808", "h*0.195"],
+          ["w*0.830", "h*0.227"],
+          ["w*0.848", "h*0.261"],
+          ["w*0.852", "h*0.299"],
+          ["w*0.842", "h*0.337"],
+          ["w*0.831", "h*0.370"],
+          ["w*0.832", "h*0.402"],
+          ["w*0.835", "h*0.437"],
+          ["w*0.822", "h*0.468"],
+          ["w*0.795", "h*0.492"],
+          ["w*0.768", "h*0.513"],
+          ["w*0.749", "h*0.540"],
+          ["w*0.729", "h*0.571"],
+          ["w*0.702", "h*0.596"],
+          ["w*0.667", "h*0.614"],
+          ["w*0.631", "h*0.634"],
+          ["w*0.590", "h*0.657"],
+          ["w*0.544", "h*0.668"],
+          ["w*0.500", "h*0.653"],
+          ["w*0.467", "h*0.620"],
+          ["w*0.440", "h*0.586"],
+          ["w*0.413", "h*0.559"],
+          ["w*0.388", "h*0.532"],
+          ["w*0.372", "h*0.500"],
+          ["w*0.364", "h*0.466"],
+          ["w*0.353", "h*0.434"],
+          ["w*0.336", "h*0.404"],
+          ["w*0.328", "h*0.370"],
+          ["w*0.339", "h*0.337"],
+          ["w*0.358", "h*0.307"],
+          ["w*0.369", "h*0.276"],
+          ["w*0.371", "h*0.240"],
+          ["w*0.381", "h*0.202"],
+          ["w*0.406", "h*0.174"],
+          ["w*0.440", "h*0.154"],
+          ["w*0.474", "h*0.135"],
+          ["w*0.510", "h*0.117"],
+          ["w*0.550", "h*0.112"]
+        ]
+      },
+      "asset": "Dark Earth",
+      "color": "#e8dccb",
+      "layer": -120
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w*0.600", "h*0.221"],
+          ["w*0.622", "h*0.214"],
+          ["w*0.646", "h*0.213"],
+          ["w*0.668", "h*0.219"],
+          ["w*0.690", "h*0.227"],
+          ["w*0.716", "h*0.234"],
+          ["w*0.741", "h*0.245"],
+          ["w*0.756", "h*0.265"],
+          ["w*0.763", "h*0.290"],
+          ["w*0.771", "h*0.313"],
+          ["w*0.787", "h*0.335"],
+          ["w*0.800", "h*0.360"],
+          ["w*0.799", "h*0.387"],
+          ["w*0.784", "h*0.411"],
+          ["w*0.768", "h*0.432"],
+          ["w*0.755", "h*0.454"],
+          ["w*0.739", "h*0.474"],
+          ["w*0.717", "h*0.487"],
+          ["w*0.693", "h*0.497"],
+          ["w*0.673", "h*0.511"],
+          ["w*0.653", "h*0.531"],
+          ["w*0.628", "h*0.544"],
+          ["w*0.600", "h*0.540"],
+          ["w*0.575", "h*0.524"],
+          ["w*0.553", "h*0.510"],
+          ["w*0.532", "h*0.501"],
+          ["w*0.512", "h*0.489"],
+          ["w*0.497", "h*0.472"],
+          ["w*0.484", "h*0.455"],
+          ["w*0.463", "h*0.443"],
+          ["w*0.438", "h*0.430"],
+          ["w*0.420", "h*0.410"],
+          ["w*0.416", "h*0.385"],
+          ["w*0.418", "h*0.360"],
+          ["w*0.414", "h*0.335"],
+          ["w*0.408", "h*0.307"],
+          ["w*0.411", "h*0.279"],
+          ["w*0.427", "h*0.255"],
+          ["w*0.447", "h*0.235"],
+          ["w*0.468", "h*0.216"],
+          ["w*0.492", "h*0.202"],
+          ["w*0.522", "h*0.200"],
+          ["w*0.553", "h*0.210"],
+          ["w*0.579", "h*0.221"]
+        ]
+      },
+      "asset": "Hay Floor",
+      "color": "#cbb89c",
+      "layer": -119
+    }
+  ],
+  "paths": [
+    {
+      "when": "stream",
+      "asset": "Shallow Stream",
+      "points": [
+        ["w*0.100", "h*0.570"],
+        ["w*0.170", "h*0.610"],
+        ["w*0.235", "h*0.680"],
+        ["w*0.265", "h*0.760"],
+        ["w*0.270", "h*0.800"]
+      ],
+      "width": "clamp(w*0.07,0.45,1.6)",
+      "layer": -110,
+      "transitionOut": "fade",
+      "transitionIn": "fade"
+    }
+  ],
+  "place": [
+    {
+      "id": "bear0",
+      "when": "bears>=1",
+      "where": "at",
+      "item": "Furniture/Bearskin Rug",
+      "at": ["w*0.600", "h*0.350"],
+      "turn": 55,
+      "scale": "k*0.95",
+      "shadow": true,
+      "layer": 130,
+      "pad": "min(w,h)*0.1"
+    },
+    {
+      "id": "bear1",
+      "when": "bears>=2 && min(w,h)>=7",
+      "where": "at",
+      "item": "Furniture/Bearskin Rug",
+      "at": ["w*0.430", "h*0.560"],
+      "turn": -120,
+      "scale": "k*0.5",
+      "shadow": true,
+      "layer": 130,
+      "pad": 0
+    },
+    {
+      "id": "bear2",
+      "when": "bears>=3 && min(w,h)>=7",
+      "where": "at",
+      "item": "Furniture/Bearskin Rug",
+      "at": ["w*0.760", "h*0.520"],
+      "turn": 150,
+      "scale": "k*0.5",
+      "shadow": true,
+      "layer": 130,
+      "pad": 0
+    },
+    {
+      "id": "bear3",
+      "when": "bears>=4 && min(w,h)>=7",
+      "where": "at",
+      "item": "Furniture/Bearskin Rug",
+      "at": ["w*0.360", "h*0.240"],
+      "turn": 20,
+      "scale": "k*0.9",
+      "shadow": true,
+      "layer": 130,
+      "pad": 0
+    },
+    {
+      "id": "nest",
+      "where": "ring",
+      "item": ["Nature/Dry Leaves", "Nature/Autumn Leaf Pile", "Nature/Fallen Leaves", "Nature/Twigs"],
+      "at": ["w*0.600", "h*0.360"],
+      "count": 11,
+      "radius": "min(w*0.19,h*0.18)",
+      "face": "none",
+      "jitter": 180,
+      "scale": "k*0.95",
+      "flat": true,
+      "layer": 90
+    },
+    {
+      "where": "ring",
+      "item": ["Nature/Fallen Branch", "Variants/Twigs 2", "Variants/Fallen Branch 2"],
+      "at": ["w*0.600", "h*0.360"],
+      "count": 7,
+      "from": 12,
+      "radius": "min(w*0.235,h*0.22)",
+      "face": "in",
+      "jitter": 25,
+      "scale": "clamp(k*0.8,0.6,1.3)",
+      "solid": false
+    },
+    {
+      "when": "stream",
+      "where": "at",
+      "item": "Variants/Round Stone",
+      "at": ["w*0.170", "h*0.615"],
+      "scale": "clamp(min(w,h)*0.035,0.3,0.7)",
+      "pad": "w*0.035"
+    },
+    {
+      "when": "stream",
+      "where": "at",
+      "item": "Variants/Round Stone",
+      "at": ["w*0.255", "h*0.720"],
+      "scale": "clamp(min(w,h)*0.035,0.3,0.7)",
+      "pad": "w*0.035"
+    },
+    {
+      "when": "stream",
+      "where": "scatter",
+      "item": ["Farm and Harbor/Fish", "Farm and Harbor/Fish Pile", "Farm and Harbor/Fish"],
+      "in": ["w*0.1", "h*0.46", "w*0.28", "h*0.36"],
+      "count": "2+floor(area/50)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "id": "rk",
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "5+floor(area/12)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Variants/Red Berry Bush",
+        "Nature/Fern",
+        "Variants/Blueberry Bush",
+        "Nature/Mossy Log",
+        "Nature/Hollow Log",
+        "Nature/Brown Mushrooms"
+      ],
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "turn": [0, 360],
+      "scale": [0.8, 1]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Cave Bones",
+        "Magic and Alchemy/Bones",
+        "Shops and Graveyard/Bone Pile",
+        "Shops and Graveyard/Giant Ribcage"
+      ],
+      "count": "3+floor(area/28)",
+      "jitter": 180,
+      "scale": [0.75, 0.95]
+    },
+    {
+      "when": "area>=150",
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Boulder",
+        "Nature/Fallen Log",
+        "Stone and Fountains/Mossy Boulder",
+        "Nature/Mossy Log"
+      ],
+      "count": "floor(area/24)",
+      "turn": [0, 360],
+      "pad": 0.25
+    },
+    {
+      "where": "scatter",
+      "item": ["Shading and Foliage/Ink Hatching", "Shading and Foliage/Ink Hatching 2"],
+      "count": "3+floor(area/25)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 1
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Dry Leaves", "Nature/Leaf", "Nature/Twigs", "Nature/Pine Cone"],
+      "count": "4+floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.5, 0.8]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Cave and Ruins/Rubble Small", "Variants/Pebble Patch"],
+      "count": "2+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

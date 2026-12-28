@@ -1,0 +1,283 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "cult-quarters",
+  "name": {"es": "Cuartos de una secta", "en": "Cult quarters"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["culto", "secta", "capuchas", "cult", "robes", "hideout", "shrine"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "crimson",
+      "options": [
+        {"id": "crimson", "name": {"es": "Carmesí", "en": "Crimson"}},
+        {"id": "violet", "name": {"es": "Violeta", "en": "Violet"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas (%)", "en": "Beds (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {
+      "id": "circle",
+      "type": "toggle",
+      "name": {"es": "Círculo ritual", "en": "Ritual circle"},
+      "default": true
+    }
+  ],
+  "let": {
+    "two": "w>=8",
+    "x1": "w>=8 ? w*0.55 : w",
+    "sx": "w>=8 ? w*0.55 : 0",
+    "sw": "w>=8 ? w*0.45 : w",
+    "k": "clamp(min(w*0.4,h*0.75)*0.17,0.48,2.4)"
+  },
+  "vars": {"cloth": {"by": "variant", "cases": {"crimson": "#7c1f28", "violet": "#4c2f6e", "green": "#2f5a40"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.16"},
+  "floor": {
+    "by": "variant",
+    "cases": {"crimson": "Dungeon Stone", "violet": "Slate Flagstones", "green": "Dark Cobblestone"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"crimson": "Dark Red Brick Wall", "violet": "Dark Stone Wall", "green": "Mossy Basalt Wall"}
+  },
+  "zones": [{"id": "dorm", "rect": [0, 0, "x1", "h"]}, {"id": "rite", "when": "two", "rect": ["x1", 0, "w-x1", "h"]}],
+  "partitions": [{"id": "mid", "when": "two", "points": [["x1", 0], ["x1", "h"]]}],
+  "openings": [
+    {"item": "Studded Door", "side": "s", "at": "x1*0.5"},
+    {
+      "on": "mid",
+      "when": "two",
+      "item": {
+        "by": "variant",
+        "cases": {"crimson": "Curtain Doorway", "violet": "Tied Purple Curtains", "green": "Green Curtain Doorway"}
+      },
+      "at": "h*0.62",
+      "clear": 1
+    },
+    {"item": "Dark Secret Door", "side": "e", "at": "h*0.8", "when": "two", "clear": 0.7}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": [0, 0, "x1", "h"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"crimson": "Worn Dark Planks", "violet": "Ebony Planks", "green": "Dark Planks"}
+      },
+      "layer": -150
+    },
+    {
+      "when": "two",
+      "area": {"type": "ellipse", "rect": ["sx+sw*0.5-k*2.2", "h*0.45-k*2.2", "4.4*k", "4.4*k"]},
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"crimson": "#68213e", "violet": "#3f2e9c", "green": "#28595a"}},
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "circ",
+      "when": "circle && two",
+      "where": "at",
+      "item": "Magic and Alchemy/Summoning Circle",
+      "at": ["sx+sw*0.5", "h*0.45"],
+      "scale": "k*2",
+      "flat": true,
+      "solid": false
+    },
+    {
+      "id": "altar",
+      "when": "two",
+      "where": "at",
+      "item": "Temple/Offering Altar",
+      "at": ["sx+sw*0.5", "h*0.45"],
+      "scale": "clamp(k*0.8,0.8,1.8)",
+      "pad": "k*0.6",
+      "light": {"range": "3+k", "intensity": 0.57, "color": "#ffb070"},
+      "with": [
+        {"item": "Magic and Alchemy/Skull Candle", "at": [-0.5, 0], "scale": 0.7},
+        {"item": "Magic and Alchemy/Spellbook", "at": [0.05, 0.05], "scale": 0.6},
+        {"item": "Magic and Alchemy/Skull Candle", "at": [0.5, 0], "scale": 0.7}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "mats",
+      "when": "two",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "at": ["sx+sw*0.5", "h*0.45"],
+      "count": 6,
+      "from": 30,
+      "radius": "k*2.45",
+      "face": "in",
+      "scale": "clamp(k*0.42,0.42,0.85)",
+      "pad": -0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": ["Variants/Bed (Dark)", "Variants/Bed (Dark)", "Furniture/Bedroll"],
+      "in": "dorm",
+      "side": ["n", "w"],
+      "count": "fill",
+      "pad": 0.22,
+      "chance": "beds/100",
+      "front": 0.1,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "beds",
+      "by": "front",
+      "each": true,
+      "scale": 0.72,
+      "gap": 0.03,
+      "chance": 0.85
+    },
+    {
+      "id": "tab",
+      "when": "h>=6 && x1>=6",
+      "where": "at",
+      "item": "Variants/Long Table (Dark)",
+      "at": ["x1*0.56", "h*0.68"],
+      "scale": 1.15,
+      "pad": 0.05,
+      "with": [
+        {"item": "Variants/Bench (Dark)", "side": ["front", "back"], "count": 1, "gap": 0.03, "scale": 0.95},
+        {"item": "Storage and Kitchen/Plate of Food", "at": [-0.7, 0.1], "scale": 0.55},
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0, 0],
+          "scale": 0.65,
+          "light": {"range": 3.4, "intensity": 0.66, "color": "#ffb45c"}
+        },
+        {"item": "Storage and Kitchen/Goblet", "at": [0.65, -0.1], "scale": 0.8}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "robes",
+      "where": "wall",
+      "item": ["Decor and Castle/Coat Rack", "Shops and Graveyard/Clothes Rack", "Furniture/Wardrobe"],
+      "in": "dorm",
+      "side": ["s", "e"],
+      "count": "2+floor(x1/7)",
+      "align": "random",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": "SRD Armor and Apparel/Robe",
+      "in": "dorm",
+      "count": "1+floor(area/70)",
+      "edge": 1.2,
+      "jitter": 180,
+      "scale": 0.7,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Variants/Bookshelf (Dark)",
+        "Tavern and Treasure/Lectern with Book",
+        "Tavern and Treasure/Scroll Rack",
+        "Dungeon/Skull Pile",
+        "Temple/Votive Candles"
+      ],
+      "in": ["rite", "dorm"],
+      "side": ["n", "e", "s", "w"],
+      "count": "3+floor((w+h)/7)",
+      "align": "random",
+      "tall": true,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Decor and Castle/Foot Chest",
+        "Storage and Kitchen/Sack Pile"
+      ],
+      "in": "dorm",
+      "side": ["s", "w", "e"],
+      "count": "1+floor((w+h)/8)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Wall Tapestry",
+      "in": ["rite", "dorm"],
+      "side": ["n", "e", "s"],
+      "count": "2+floor(h/5)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": "Variants/Round Table (Dark)",
+      "in": "dorm",
+      "count": "floor(area/60)",
+      "pad": 0.4,
+      "with": [{"item": "Essentials/Stool", "ring": true, "count": 4, "gap": 0}]
+    },
+    {
+      "when": "area>=190",
+      "where": "scatter",
+      "item": "Variants/Long Table (Dark)",
+      "in": "rite",
+      "count": "floor(area/60)",
+      "pad": 0.6,
+      "with": [{"item": "Variants/Bench (Dark)", "side": ["front", "back"], "count": 1, "gap": 0.03, "scale": 0.95}],
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Melted Candles",
+        "Magic and Alchemy/Skull Candle",
+        "Magic and Alchemy/Candle Cluster"
+      ],
+      "in": ["rite", "dorm"],
+      "count": "3+floor(area/35)",
+      "edge": 1.2,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ffb45c"}
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(x1/5)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]},
+      "in": "dorm"
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    }
+  ]
+}

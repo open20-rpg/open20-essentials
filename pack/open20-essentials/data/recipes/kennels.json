@@ -1,0 +1,303 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "kennels",
+  "name": {"es": "Perreras", "en": "Kennels"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["perros", "sabuesos", "caza", "dogs", "hounds", "hunting", "building"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "dogs",
+      "type": "number",
+      "name": {"es": "Perros (%)", "en": "Dogs (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "let": {"n": "clamp(floor(w/2.1),1,12)", "pw": "w/n", "two": "h>=7", "d": "clamp(h*0.33,2,2.7)"},
+  "vars": {
+    "cloth": "#7a3a2a",
+    "rail": {
+      "by": "variant",
+      "cases": {"timber": "Split-Rail Fence", "stone": "Iron Fence", "dark": "Wood Rail Fence"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"timber": "Packed Earth", "stone": "Cobblestone", "dark": "Worn Dark Planks"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"timber": "Timber Frame Wall", "stone": "Fieldstone Wall", "dark": "Dark Log Wall"}
+  },
+  "zones": [
+    {"id": "kn", "rect": [0, 0, "w", "d"], "floor": "Straw Floor"},
+    {"id": "ks", "when": "two", "rect": [0, "h-d", "w", "d"], "floor": "Straw Floor"},
+    {"id": "aisle", "rect": [0, "d", "w", "two ? h-2*d : h-d"]}
+  ],
+  "partitions": [
+    {"id": "fn", "points": [[0, "d"], ["w", "d"]], "wall": "$rail"},
+    {"id": "fs", "when": "two", "points": [[0, "h-d"], ["w", "h-d"]], "wall": "$rail"}
+  ],
+  "openings": [
+    {"item": "Oak Plank Door", "side": "e", "at": "two ? h/2 : (h+d)/2"},
+    {"item": "Oak Plank Door", "side": "w", "at": "two ? h/2 : (h+d)/2", "when": "w>=7"},
+    {"on": "fn", "item": "Farm Gate", "at": "(0+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(1+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(2+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(3+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(4+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(5+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(6+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(7+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(8+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(9+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(10+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(11+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(12+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(13+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(14+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(15+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(16+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(17+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(18+0.5)*pw", "clear": 0.3},
+    {"on": "fn", "item": "Farm Gate", "at": "(19+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(0+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(1+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(2+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(3+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(4+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(5+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(6+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(7+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(8+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(9+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(10+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(11+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(12+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(13+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(14+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(15+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(16+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(17+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(18+0.5)*pw", "clear": 0.3},
+    {"on": "fs", "when": "two", "item": "Farm Gate", "at": "(19+0.5)*pw", "clear": 0.3}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Thatch", "stone": "Slate", "dark": "Dark Shingles"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "divn",
+      "when": "true",
+      "where": "grid",
+      "item": "Town/Fence",
+      "in": ["pw/2", 0, "2*w", "d"],
+      "cell": ["pw", "d"],
+      "turn": 90,
+      "scale": "d*0.44",
+      "solid": false
+    },
+    {
+      "id": "divs",
+      "when": "two",
+      "where": "grid",
+      "item": "Town/Fence",
+      "in": ["pw/2", "h-d", "2*w", "d"],
+      "cell": ["pw", "d"],
+      "turn": 90,
+      "scale": "d*0.44",
+      "solid": false
+    },
+    {
+      "id": "dogn",
+      "when": "true",
+      "where": "grid",
+      "item": [
+        "Farm and Harbor/Hound",
+        "SRD Mounts and Vehicles/Mastiff",
+        "Farm and Harbor/Dog",
+        "SRD Mounts and Vehicles/Black Mastiff",
+        "Farm and Harbor/Hound",
+        "Farm and Harbor/Black Dog"
+      ],
+      "in": [0, "0.15", "2*w", "d-0.5"],
+      "cell": ["pw", "d-0.5"],
+      "chance": "dogs/100",
+      "turn": [-75, 75],
+      "scale": 1,
+      "solid": false,
+      "layer": 120
+    },
+    {
+      "id": "dogs",
+      "when": "two",
+      "where": "grid",
+      "item": [
+        "Farm and Harbor/Hound",
+        "SRD Mounts and Vehicles/Mastiff",
+        "Farm and Harbor/Dog",
+        "SRD Mounts and Vehicles/Black Mastiff",
+        "Farm and Harbor/Hound",
+        "Farm and Harbor/Black Dog"
+      ],
+      "in": [0, "h-d+0.35", "2*w", "d-0.5"],
+      "cell": ["pw", "d-0.5"],
+      "chance": "dogs/100",
+      "turn": [-75, 75],
+      "scale": 1,
+      "solid": false,
+      "layer": 120
+    },
+    {
+      "id": "bedn",
+      "when": "true",
+      "where": "grid",
+      "item": ["Dungeon/Straw Pile", "Camp and Travel/Sleeping Fur", "Decor and Castle/Dark Fur Rug"],
+      "in": [0, "0.2", "2*w", "d-0.6"],
+      "cell": ["pw", "d-0.6"],
+      "scale": "clamp(d*0.38,0.75,0.95)",
+      "turn": [70, 110],
+      "flat": true
+    },
+    {
+      "id": "beds",
+      "when": "two",
+      "where": "grid",
+      "item": ["Dungeon/Straw Pile", "Camp and Travel/Sleeping Fur", "Decor and Castle/Dark Fur Rug"],
+      "in": [0, "h-d+0.4", "2*w", "d-0.6"],
+      "cell": ["pw", "d-0.6"],
+      "scale": "clamp(d*0.38,0.75,0.95)",
+      "turn": [70, 110],
+      "flat": true
+    },
+    {
+      "id": "bowln",
+      "when": "true",
+      "where": "grid",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Soup Bowl",
+        "Shops and Graveyard/Ham Leg",
+        "Magic and Alchemy/Bones"
+      ],
+      "in": ["0.42*pw", "0.15", "2*w", 0.5],
+      "cell": ["pw", 0.5],
+      "scale": 0.7,
+      "solid": false,
+      "jitter": 40
+    },
+    {
+      "id": "bowls",
+      "when": "two",
+      "where": "grid",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Soup Bowl",
+        "Shops and Graveyard/Ham Leg",
+        "Magic and Alchemy/Bones"
+      ],
+      "in": ["0.42*pw", "h-0.7", "2*w", 0.5],
+      "cell": ["pw", 0.5],
+      "scale": 0.7,
+      "solid": false,
+      "jitter": 40
+    },
+    {
+      "id": "meat",
+      "when": "h>=5",
+      "where": "at",
+      "item": "Shops and Graveyard/Butcher Block",
+      "at": ["w*0.42", "two ? h/2 : (h+d)/2+0.2"],
+      "scale": 0.9,
+      "pad": 0.15,
+      "with": [{"item": "Shops and Graveyard/Ham Leg", "at": [-0.05, 0.12], "scale": 0.6}]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Storage and Kitchen/Grain Sack",
+        "Decor and Castle/Coat Rack"
+      ],
+      "in": "aisle",
+      "side": ["w", "e", "s"],
+      "count": "two ? 2 : 3+floor(w/5)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "area>=130",
+      "where": "scatter",
+      "item": ["Town/Round Hay Bale", "Town/Dog House", "Storage and Kitchen/Trough", "Farm and Harbor/Feed Trough"],
+      "in": "aisle",
+      "count": "floor(area/22)",
+      "pad": 0.6,
+      "jitter": 10
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Town/Rope Coil",
+        "SRD Weapons/Whip",
+        "Magic and Alchemy/Bones",
+        "Farm and Harbor/Dog"
+      ],
+      "in": "aisle",
+      "count": "2+floor(w/3)",
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "in": "aisle",
+      "count": "1+floor(w/5)",
+      "flat": true,
+      "scale": [0.4, 0.7],
+      "turn": [0, 360]
+    },
+    {
+      "when": "true",
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "kn",
+      "side": "n",
+      "count": "1+floor(w/6)",
+      "align": "spread",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.75, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "when": "two",
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "ks",
+      "side": "s",
+      "count": "1+floor(w/6)",
+      "align": "spread",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.75, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

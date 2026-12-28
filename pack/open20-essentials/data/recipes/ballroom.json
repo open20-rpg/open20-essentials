@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "ballroom",
+  "name": {"es": "Salón de baile", "en": "Ballroom"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["baile", "fiesta", "noble", "musicos", "dance", "party", "ball"],
+  "size": {"default": [17, 13], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "gold",
+      "options": [
+        {"id": "gold", "name": {"es": "Dorado", "en": "Gold"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "winter", "name": {"es": "Blanco", "en": "White"}}
+      ]
+    },
+    {"id": "band", "type": "toggle", "name": {"es": "Músicos", "en": "Musicians"}, "default": true},
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Asientos (%)", "en": "Seating (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "let": {"r": "min(w*0.36,h*0.36)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"gold": "#b08a35", "blue": "#345a9a", "winter": "#7a8fa8"}}},
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.18"},
+  "floor": {"by": "variant", "cases": {"gold": "Walnut Planks", "blue": "Slate Slabs", "winter": "Granite Slabs"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"gold": "Ochre Plaster Wall", "blue": "Marble Wall", "winter": "White Ashlar Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"gold": "Panelled Double Door", "blue": "Blue Double Door", "winter": "Temple Double Door"}
+      },
+      "side": "s",
+      "clear": 1.6
+    },
+    {"item": "Wide Window", "side": "w", "every": 3.4, "clear": 0},
+    {"item": "Wide Window", "side": "e", "every": 3.4, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-w*0.33", "h*0.54-h*0.33", "w*0.66", "h*0.66"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"gold": "Cherry Planks", "blue": "Granite Slabs", "winter": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-w*0.33+0.5", "h*0.54-h*0.33+0.5", "w*0.66-1", "h*0.66-1"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"gold": "Oak Planks", "blue": "Limestone Slabs", "winter": "Limestone Slabs"}
+      },
+      "outline": true
+    },
+    {
+      "when": "band && w>=9",
+      "area": {"type": "rect", "rect": ["w/2-w*0.17", 0.12, "w*0.34", "max(1.7,h*0.15)"]},
+      "asset": "Walnut Planks",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "lamp",
+      "where": "at",
+      "item": "Decor and Castle/Chandelier",
+      "at": ["w/2", "h*0.54"],
+      "scale": "clamp(min(w,h)*0.22,0.9,3.6)",
+      "pad": "max(0,min(w,h)*0.33-1.4)",
+      "shadow": true,
+      "layer": 640,
+      "light": {"range": "min(w,h)*0.42+1.6", "intensity": 0.36, "color": "#ffb45c"}
+    },
+    {
+      "id": "band",
+      "when": "band && w<9",
+      "where": "wall",
+      "item": ["SRD Tools/Dulcimer", "Tavern and Treasure/Bard Stage"],
+      "side": "n",
+      "color": "$cloth"
+    },
+    {
+      "when": "band && w>=9",
+      "where": "at",
+      "item": "SRD Tools/Dulcimer",
+      "at": ["w/2", "max(0.8,h*0.075)"],
+      "scale": 1.5,
+      "with": [{"item": "Essentials/Stool", "side": "back", "gap": -0.02, "scale": 0.9}]
+    },
+    {
+      "when": "band && w>=9",
+      "where": "at",
+      "item": "Essentials/Chair",
+      "at": ["w/2-w*0.115", "max(0.75,h*0.07)"],
+      "with": [{"item": "SRD Tools/Viol", "at": [0.1, 0.28], "scale": 0.8, "turn": 20}]
+    },
+    {
+      "when": "band && w>=9",
+      "where": "at",
+      "item": "Essentials/Chair",
+      "at": ["w/2+w*0.115", "max(0.75,h*0.07)"],
+      "with": [{"item": "Tavern and Treasure/Lute", "at": [-0.05, 0.28], "scale": 0.85, "turn": -25}]
+    },
+    {
+      "when": "band && w>=12",
+      "where": "scatter",
+      "item": ["SRD Tools/Drum", "SRD Tools/Pan Flute", "SRD Tools/Horn", "SRD Tools/Shawm"],
+      "in": ["w/2-w*0.17", 0.3, "w*0.34", "max(1.4,h*0.13)"],
+      "count": "floor(w/6)",
+      "jitter": 30,
+      "scale": 0.75,
+      "color": "$cloth"
+    },
+    {
+      "id": "buffet",
+      "when": "w>=8",
+      "where": "wall",
+      "item": ["Tavern and Treasure/Feast Table", "Decor and Castle/Long Banquet Table"],
+      "side": ["w", "e"],
+      "count": "1+floor(w/15)",
+      "align": 0.5,
+      "scale": 0.95,
+      "front": 0.7,
+      "gap": 0.15,
+      "with": [
+        {"item": "Storage and Kitchen/Fruit Bowl", "at": [-0.85, 0], "scale": 0.6},
+        {"item": "Decor and Castle/White Flower Arrangement", "at": [0.3, 0], "scale": 0.55},
+        {"item": "Tavern and Treasure/Wine Bottles", "at": [0.95, 0], "scale": 0.8}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "seats",
+      "where": "wall",
+      "item": "Decor and Castle/High-Backed Chair",
+      "side": ["s", "n", "e", "w"],
+      "count": "floor((w+h)*seats/55)",
+      "align": "random",
+      "pad": 0.04,
+      "front": 0.35,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=10",
+      "where": "wall",
+      "item": "Furniture/Sofa",
+      "side": ["s", "n"],
+      "count": "floor(w*seats/700)",
+      "align": "random",
+      "front": 0.5,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": [
+        "Decor and Castle/White Flower Arrangement",
+        "Decor and Castle/Yellow Flower Arrangement",
+        "Decor and Castle/Potted Palm"
+      ],
+      "corner": "any",
+      "count": 4,
+      "gap": 0.1,
+      "scale": 1.1
+    },
+    {
+      "id": "lights",
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "side": "any",
+      "count": "clamp(floor((w+h)/4),2,14)",
+      "align": "random",
+      "gap": 0.1,
+      "light": {"range": 3.6, "intensity": 0.49, "color": "#ffb45c"}
+    },
+    {
+      "id": "tables",
+      "when": "area>=230",
+      "where": "scatter",
+      "item": "Tavern and Treasure/Clothed Round Table",
+      "count": "floor(area/40)",
+      "pad": 0.4,
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "ring": true,
+          "count": 4,
+          "gap": 0,
+          "jitter": 8,
+          "color": "$cloth"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Curtains",
+      "side": ["n", "s"],
+      "count": "floor(w/5)",
+      "align": "spread",
+      "solid": false,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": "Storage and Kitchen/Goblet",
+      "count": "1+floor(area/90)",
+      "edge": 1.6,
+      "scale": 0.8
+    }
+  ]
+}

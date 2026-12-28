@@ -1,0 +1,321 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "artifact-vault",
+  "name": {"es": "Cámara de artefactos", "en": "Artifact vault"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["reliquias", "boveda", "objetos magicos", "relics", "vault", "magic items", "artifact"],
+  "size": {"default": [13, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "gilded",
+      "options": [
+        {"id": "gilded", "name": {"es": "Dorada", "en": "Gilded"}},
+        {"id": "arcane", "name": {"es": "Arcana", "en": "Arcane"}},
+        {"id": "cursed", "name": {"es": "Maldita", "en": "Cursed"}}
+      ]
+    },
+    {
+      "id": "relics",
+      "type": "number",
+      "name": {"es": "Artefactos (%)", "en": "Artifacts (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "id": "field",
+      "type": "toggle",
+      "name": {"es": "Campo de fuerza", "en": "Force field"},
+      "default": true
+    }
+  ],
+  "let": {"a": "h>=8 ? clamp(h*0.24,2.2,3.4) : 0", "vh": "h-a"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"gilded": "#8a2a34", "arcane": "#2f4f9a", "cursed": "#4a2f6a"}},
+    "glow": {"by": "variant", "cases": {"gilded": "#ffd58a", "arcane": "#8fd0ff", "cursed": "#c08bff"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"gilded": "Limestone Ashlar", "arcane": "Slate Slabs", "cursed": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"gilded": "Yellow Stone Wall", "arcane": "Steel Plate Wall", "cursed": "Obsidian Wall"}
+  },
+  "zones": [
+    {"id": "vault", "rect": [0, 0, "w", "vh"]},
+    {
+      "id": "ante",
+      "when": "a>0",
+      "rect": [0, "vh", "w", "a"],
+      "floor": {
+        "by": "variant",
+        "cases": {"gilded": "Granite Slabs", "arcane": "Granite Slabs", "cursed": "Dungeon Stone"}
+      }
+    }
+  ],
+  "partitions": [{"id": "div", "when": "a>0", "points": [[0, "vh"], ["w", "vh"]]}],
+  "openings": [
+    {"on": "div", "when": "a>0", "item": "Vault Door", "at": "w/2"},
+    {"item": "Iron Double Door", "side": "s"}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "ellipse",
+        "rect": ["w/2-min(w,vh)*0.27", "vh/2-min(w,vh)*0.27", "min(w,vh)*0.54", "min(w,vh)*0.54"]
+      },
+      "asset": "Straw Floor",
+      "outline": true,
+      "color": {"by": "variant", "cases": {"gilded": "#9b3b69", "arcane": "#3c6ef9", "cursed": "#6c4fe2"}}
+    }
+  ],
+  "place": [
+    {
+      "id": "ring",
+      "when": "min(w,vh)>=6.5",
+      "where": "ring",
+      "item": "Stone and Fountains/Square Pillar",
+      "at": ["w/2", "vh/2"],
+      "count": "min(w,vh)>=10 ? 8 : 6",
+      "radius": "min(w,vh)*0.37",
+      "from": 30,
+      "face": "none",
+      "chance": "relics/100",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Silver Crown",
+            "SRD Wondrous Items/Cube of Force",
+            "SRD Wondrous Items/Lantern of Revealing",
+            "SRD Wondrous Items/Efreeti Bottle",
+            "SRD Wondrous Items/Iron Flask",
+            "SRD Armor and Apparel/Helm of Brilliance",
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Chalice",
+            "SRD Wondrous Items/Cubic Gate",
+            "Magic and Alchemy/Crystal Ball",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.88,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "side",
+      "where": "wall",
+      "item": "Stone and Fountains/Square Pillar",
+      "side": "w",
+      "in": "vault",
+      "count": "1+floor(vh/2.4)",
+      "align": "spread",
+      "gap": 0.12,
+      "front": 0.2,
+      "chance": "relics/100",
+      "light": {"range": 1.8, "intensity": 0.35, "color": "$glow"},
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Silver Crown",
+            "SRD Wondrous Items/Cube of Force",
+            "SRD Wondrous Items/Lantern of Revealing",
+            "SRD Wondrous Items/Efreeti Bottle",
+            "SRD Wondrous Items/Iron Flask",
+            "SRD Armor and Apparel/Helm of Brilliance",
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Chalice",
+            "SRD Wondrous Items/Cubic Gate",
+            "Magic and Alchemy/Crystal Ball",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.88,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "side-e",
+      "where": "wall",
+      "item": "Stone and Fountains/Square Pillar",
+      "side": "e",
+      "in": "vault",
+      "count": "1+floor(vh/2.4)",
+      "align": "spread",
+      "gap": 0.12,
+      "front": 0.2,
+      "chance": "relics/100",
+      "light": {"range": 1.8, "intensity": 0.35, "color": "$glow"},
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Silver Crown",
+            "SRD Wondrous Items/Cube of Force",
+            "SRD Wondrous Items/Lantern of Revealing",
+            "SRD Wondrous Items/Efreeti Bottle",
+            "SRD Wondrous Items/Iron Flask",
+            "SRD Armor and Apparel/Helm of Brilliance",
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Chalice",
+            "SRD Wondrous Items/Cubic Gate",
+            "Magic and Alchemy/Crystal Ball",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.88,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Trophy Shelf",
+        "Tavern and Treasure/Ornate Chest",
+        "Tavern and Treasure/Dark Ornate Chest",
+        "Tavern and Treasure/Silver Chest",
+        "Temple/Reliquary"
+      ],
+      "in": "vault",
+      "side": "n",
+      "count": "2+floor(w/3.2)",
+      "align": "spread",
+      "front": 0.2,
+      "chance": "relics/90"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "in": "vault",
+      "side": ["s", "n"],
+      "count": "2+floor(w/9)",
+      "align": "spread",
+      "light": {"range": 3.2, "intensity": 0.66, "color": "#ffb45c"}
+    },
+    {
+      "id": "main",
+      "where": "at",
+      "item": "Stone and Fountains/Throne Dais",
+      "at": ["w/2", "vh/2"],
+      "scale": "clamp(min(w,vh)/8.5,0.6,1.6)",
+      "pad": "min(w,vh)*0.24",
+      "light": {"range": "min(w,vh)*0.45", "intensity": 0.79, "color": "$glow"},
+      "with": [
+        {
+          "item": "Stone and Fountains/Square Pillar",
+          "at": [0, -0.05],
+          "scale": "clamp(min(w,vh)/8.5,0.6,1.6)*0.95"
+        },
+        {
+          "item": {
+            "by": "variant",
+            "cases": {
+              "gilded": "Tavern and Treasure/Crown on Cushion",
+              "arcane": "Magic and Alchemy/Crystal Ball",
+              "cursed": "SRD Wondrous Items/Sphere of Annihilation"
+            }
+          },
+          "at": [0, -0.05],
+          "scale": "clamp(min(w,vh)/8.5,0.6,1.6)*0.85",
+          "color": "$cloth"
+        },
+        {
+          "item": "SRD Wondrous Items/Cube of Force (Active)",
+          "when": "field",
+          "at": [0, 0],
+          "scale": "clamp(min(w,vh)/8.5,0.6,1.6)*0.66",
+          "shadow": false,
+          "layer": 400,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "when": "area>130",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "margin": 1.1,
+      "cell": ["max(2.6,w/10.5)", "max(2.4,h/10.5)"],
+      "pad": 0.7,
+      "in": "vault",
+      "chance": "relics/100",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Silver Crown",
+            "SRD Wondrous Items/Cube of Force",
+            "SRD Wondrous Items/Lantern of Revealing",
+            "SRD Wondrous Items/Efreeti Bottle",
+            "SRD Wondrous Items/Iron Flask",
+            "SRD Armor and Apparel/Helm of Brilliance",
+            "Tavern and Treasure/Ornate Urn",
+            "Tavern and Treasure/Chalice",
+            "SRD Wondrous Items/Cubic Gate",
+            "Magic and Alchemy/Crystal Ball",
+            "Decor and Castle/Music Box"
+          ],
+          "at": [0, 0],
+          "scale": 0.88,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "guards",
+      "when": "a>0",
+      "where": "wall",
+      "item": "Weapons and War/Armor Stand",
+      "in": "ante",
+      "side": "n",
+      "count": "w>=11 ? 4 : 2",
+      "align": "spread",
+      "color": "$cloth"
+    },
+    {
+      "when": "a>0 && w>=8",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "in": "ante",
+      "side": "w",
+      "align": "center",
+      "front": 0.3,
+      "scale": 0.9,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.1},
+        {"item": "Storage and Kitchen/Key Ring", "at": [0.5, 0.1], "scale": 0.6}
+      ]
+    },
+    {
+      "when": "a>0 && w>=8",
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "in": "ante",
+      "side": "e",
+      "align": "center",
+      "scale": 0.9,
+      "front": 0.2
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": ["s", "e", "w"],
+      "count": "1+floor(w/6)",
+      "align": "random",
+      "scale": 0.75,
+      "light": {"range": 3.6, "intensity": 0.79, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": ["ante", "vault"]
+    }
+  ]
+}

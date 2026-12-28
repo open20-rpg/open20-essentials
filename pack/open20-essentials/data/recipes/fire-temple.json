@@ -1,0 +1,584 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "fire-temple",
+  "name": {"es": "Templo del fuego", "en": "Fire temple"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["llama", "brasas", "fuego sagrado", "flame", "sacred fire", "cult", "building"],
+  "size": {"default": [12, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "basalt",
+      "options": [
+        {"id": "basalt", "name": {"es": "De basalto", "en": "Basalt"}},
+        {"id": "sand", "name": {"es": "De arenisca", "en": "Sandstone"}},
+        {"id": "blue", "name": {"es": "De llama azul", "en": "Blue flame"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "mats",
+      "type": "number",
+      "name": {"es": "Fieles", "en": "Worshippers"},
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "id": "channels",
+      "type": "toggle",
+      "name": {"es": "Canales de brasas", "en": "Ember channels"},
+      "default": true
+    }
+  ],
+  "let": {"r": "clamp(min(w,h)*0.17,0.75,3)", "cw": "clamp(min(w,h)*0.028,0.18,0.5)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"basalt": "#8f2f1f", "sand": "#a8602a", "blue": "#2f4f8a"}},
+    "glow": {"by": "variant", "cases": {"basalt": "#ff8a3a", "sand": "#ff9c4a", "blue": "#6fb8ff"}},
+    "ember": {"by": "variant", "cases": {"basalt": "#ff6a1c", "sand": "#ff7a24", "blue": "#5fa8ff"}},
+    "br": {
+      "by": "variant",
+      "cases": {
+        "basalt": "Cave and Ruins/Square Brazier",
+        "sand": "Stone and Fountains/Stone Brazier",
+        "blue": "Magic and Alchemy/Blue Fire Brazier"
+      }
+    },
+    "mid": {
+      "by": "variant",
+      "cases": {
+        "basalt": "Stone and Fountains/Stone Brazier",
+        "sand": "Stone and Fountains/Stone Brazier",
+        "blue": "Magic and Alchemy/Blue Fire Brazier"
+      }
+    }
+  },
+  "shape": {"type": "ellipse"},
+  "floor": {
+    "by": "variant",
+    "cases": {"basalt": "Basalt Ashlar", "sand": "Sandstone Blocks", "blue": "Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"basalt": "Basalt Wall", "sand": "Red Sandstone Wall", "blue": "Dark Ashlar Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"basalt": "Bronze Double Door", "sand": "Sandstone Arch", "blue": "Iron Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-(w*0.4)", "h/2-(cw)", "2*(w*0.4)", "2*(cw)"]},
+      "asset": "Sand Floor",
+      "color": "$ember",
+      "when": "channels",
+      "outline": true
+    },
+    {
+      "area": {"type": "rect", "rect": ["w/2-cw", "h*0.1", "2*cw", "h*0.4"]},
+      "asset": "Sand Floor",
+      "color": "$ember",
+      "when": "channels",
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*1.75)", "h/2-(r*1.75)", "2*(r*1.75)", "2*(r*1.75)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"basalt": "Slate Slabs", "sand": "Red Flagstones", "blue": "Granite Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*1.36)", "h/2-(r*1.36)", "2*(r*1.36)", "2*(r*1.36)"]},
+      "asset": "Sand Floor",
+      "color": "$ember",
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(r*1.12)", "h/2-(r*1.12)", "2*(r*1.12)", "2*(r*1.12)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"basalt": "Granite Ashlar", "sand": "Sandstone Flagstones", "blue": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"basalt": "Copper Scale", "sand": "Gold Roof", "blue": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "$mid",
+      "at": ["w/2", "h/2"],
+      "scale": "r*2.1",
+      "pad": 0.1,
+      "light": {"range": "r*2+4", "intensity": 0.66, "color": "$glow"}
+    },
+    {
+      "id": "b0",
+      "when": "channels && min(w,h)>=6",
+      "where": "at",
+      "item": "$br",
+      "at": ["w*0.1", "h/2"],
+      "scale": "clamp(min(w,h)*0.09,0.8,1.7)",
+      "pad": 0.1,
+      "light": {"range": 3.2, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "id": "b1",
+      "when": "channels && min(w,h)>=6",
+      "where": "at",
+      "item": "$br",
+      "at": ["w*0.9", "h/2"],
+      "scale": "clamp(min(w,h)*0.09,0.8,1.7)",
+      "pad": 0.1,
+      "light": {"range": 3.2, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "id": "b2",
+      "when": "channels && min(w,h)>=6",
+      "where": "at",
+      "item": "$br",
+      "at": ["w/2", "h*0.1"],
+      "scale": "clamp(min(w,h)*0.09,0.8,1.7)",
+      "pad": 0.1,
+      "light": {"range": 3.2, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "id": "mat0",
+      "when": "mats>0",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": 155,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat1",
+      "when": "mats>1",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": -155,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat2",
+      "when": "mats>2",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": 122,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat3",
+      "when": "mats>3",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": -122,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat4",
+      "when": "mats>4",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": 60,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat5",
+      "when": "mats>5",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": -60,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat6",
+      "when": "mats>6",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": 30,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat7",
+      "when": "mats>7",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+0.85",
+      "from": -30,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat8",
+      "when": "mats>8 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 165,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat9",
+      "when": "mats>9 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -165,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat10",
+      "when": "mats>10 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 145,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat11",
+      "when": "mats>11 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -145,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat12",
+      "when": "mats>12 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 125,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat13",
+      "when": "mats>13 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -125,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat14",
+      "when": "mats>14 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 55,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat15",
+      "when": "mats>15 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -55,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat16",
+      "when": "mats>16 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 35,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat17",
+      "when": "mats>17 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -35,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat18",
+      "when": "mats>18 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": 70,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "mat19",
+      "when": "mats>19 && min(w,h)>=14",
+      "where": "ring",
+      "item": "Temple/Prayer Mat",
+      "count": 1,
+      "at": ["w/2", "h/2"],
+      "radius": "r*1.75+2.3",
+      "from": -70,
+      "face": "in",
+      "scale": 0.66,
+      "shadow": false,
+      "pad": 0.02,
+      "color": "$cloth"
+    },
+    {
+      "id": "obn",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "basalt": "Stone and Fountains/Obelisk",
+          "sand": "Stone and Fountains/Statue",
+          "blue": "Stone and Fountains/Obelisk"
+        }
+      },
+      "side": "n",
+      "count": 2,
+      "align": "spread",
+      "tall": true,
+      "gap": 0.08
+    },
+    {
+      "id": "obs",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "basalt": "Stone and Fountains/Obelisk",
+          "sand": "Stone and Fountains/Statue",
+          "blue": "Stone and Fountains/Obelisk"
+        }
+      },
+      "side": "s",
+      "count": 2,
+      "align": "spread",
+      "tall": true,
+      "gap": 0.08
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Temple/Offering Table",
+        "Storage and Kitchen/Urn",
+        "Temple/Offering Bowl",
+        "Workshop/Coal Pile",
+        "Camp and Travel/Firewood Bundle"
+      ],
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "scale": 0.88,
+      "front": 0.1
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Tall Candelabrum",
+      "side": "any",
+      "count": "2+floor(area/50)",
+      "align": "random",
+      "light": {"range": 3, "intensity": 0.57, "color": "$glow"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Scorch Mark", "Cave and Ruins/Ash Pile"],
+      "count": "2+floor(area/50)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": 0.8,
+      "color": "#3a3432"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "r*1.75+1.3"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.15", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.8
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.25", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.8
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.75", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.8
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.85", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": 0.8
+    },
+    {
+      "when": "area>=190",
+      "where": "grid",
+      "item": "Stone and Fountains/Obelisk",
+      "cell": [3.6, 3.6],
+      "scale": 0.95,
+      "pad": 0.45
+    }
+  ]
+}

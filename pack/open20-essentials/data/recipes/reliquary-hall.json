@@ -1,0 +1,401 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "reliquary-hall",
+  "name": {"es": "Sala de reliquias", "en": "Reliquary hall"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["reliquias", "santos", "peregrinos", "relics", "saints", "pilgrims", "building"],
+  "size": {"default": [10, 14], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "gold",
+      "options": [
+        {"id": "gold", "name": {"es": "Dorada", "en": "Golden"}},
+        {"id": "monastic", "name": {"es": "Monacal", "en": "Monastic"}},
+        {"id": "dark", "name": {"es": "Sombría", "en": "Somber"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "relics",
+      "type": "number",
+      "name": {"es": "Relicarios (%)", "en": "Reliquaries (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"k": "min(w*0.42,h*0.35)", "d": "clamp(min(w,h)*0.17,0.8,2.6)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"gold": "#7d2a33", "monastic": "#4a5a3a", "dark": "#46305c"}},
+    "relic": [
+      "Temple/Reliquary",
+      "Tavern and Treasure/Crown on Cushion",
+      "Temple/Reliquary",
+      "Temple/Tabernacle",
+      "Tavern and Treasure/Silver Chest"
+    ],
+    "glow": {"by": "variant", "cases": {"gold": "#ffd08a", "monastic": "#ffc070", "dark": "#c9a4ff"}}
+  },
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["w/2-(w/2)*1.000", "k-k*0.000"],
+      ["w/2-(w/2)*0.975", "k-k*0.223"],
+      ["w/2-(w/2)*0.901", "k-k*0.434"],
+      ["w/2-(w/2)*0.782", "k-k*0.623"],
+      ["w/2-(w/2)*0.623", "k-k*0.782"],
+      ["w/2-(w/2)*0.434", "k-k*0.901"],
+      ["w/2-(w/2)*0.223", "k-k*0.975"],
+      ["w/2-(w/2)*0.000", "k-k*1.000"],
+      ["w/2-(w/2)*-0.223", "k-k*0.975"],
+      ["w/2-(w/2)*-0.434", "k-k*0.901"],
+      ["w/2-(w/2)*-0.623", "k-k*0.782"],
+      ["w/2-(w/2)*-0.782", "k-k*0.623"],
+      ["w/2-(w/2)*-0.901", "k-k*0.434"],
+      ["w/2-(w/2)*-0.975", "k-k*0.223"],
+      ["w/2-(w/2)*-1.000", "k-k*0.000"],
+      ["w", "h"],
+      [0, "h"]
+    ]
+  },
+  "floor": {
+    "by": "variant",
+    "cases": {"gold": "Limestone Ashlar", "monastic": "Long Ashlar", "dark": "Slate Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"gold": "White Ashlar Wall", "monastic": "Abbey Stone Wall", "dark": "Dark Ashlar Wall"}
+  },
+  "zones": [{"id": "nave", "rect": [0, "k+d+0.5", "w", "h-k-d-0.6"]}],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"gold": "Temple Gold Door", "monastic": "Oak Double Door", "dark": "Ebony Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"when": "windows", "item": "Stained Glass Window", "side": "w", "every": 4.2, "clear": 0},
+    {"when": "windows", "item": "Stained Glass Window", "side": "e", "every": 4.2, "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "rect",
+        "rect": [
+          "w/2-(clamp(w*0.09,0.45,1.3))",
+          "(h+k)/2-((h-k)/2-0.2)",
+          "2*(clamp(w*0.09,0.45,1.3))",
+          "2*((h-k)/2-0.2)"
+        ]
+      },
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"gold": "#9a3a43", "monastic": "#6d8a70", "dark": "#7a5aa8"}},
+      "outline": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(d+0.35)", "k-(d+0.35)", "2*(d+0.35)", "2*(d+0.35)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"gold": "Granite Slabs", "monastic": "Grey Flagstones", "dark": "Basalt Ashlar"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-(d)", "k-(d)", "2*(d)", "2*(d)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"gold": "Cream Flagstones", "monastic": "Limestone Slabs", "dark": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"gold": "Blue Slate", "monastic": "Wood Shingles", "dark": "Black Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "main",
+      "where": "at",
+      "item": "Temple/Offering Altar",
+      "at": ["w/2", "k-0.15"],
+      "scale": "clamp(d*0.8,0.65,1.7)",
+      "light": {"range": 4.8, "intensity": 0.38, "color": "$glow"},
+      "pad": 0.15,
+      "with": [{"item": "SRD Adventuring Gear/Holy Symbol (Reliquary)", "at": [0, -0.02], "scale": 1}],
+      "color": "$cloth"
+    },
+    {
+      "when": "min(w,h)>=8",
+      "where": "at",
+      "item": "Temple/Tall Candelabrum",
+      "at": ["w/2-(d+0.75)", "k"],
+      "scale": 0.95,
+      "light": {"range": 3.4, "intensity": 0.36, "color": "$glow"}
+    },
+    {
+      "when": "min(w,h)>=8",
+      "where": "at",
+      "item": "Temple/Tall Candelabrum",
+      "at": ["w/2+(d+0.75)", "k"],
+      "scale": 0.95,
+      "light": {"range": 3.4, "intensity": 0.36, "color": "$glow"}
+    },
+    {
+      "when": "w>=7",
+      "where": "wall",
+      "item": ["Shops and Graveyard/Angel Statue", "Temple/Goddess Statue"],
+      "side": "n",
+      "align": "center",
+      "count": 1,
+      "scale": 1.1,
+      "gap": 0.1
+    },
+    {
+      "id": "relw",
+      "where": "wall",
+      "item": "$relic",
+      "in": "nave",
+      "side": "w",
+      "count": "fill",
+      "pad": 0.38,
+      "chance": "relics/100",
+      "tall": false,
+      "front": 0.35,
+      "scale": 1.15,
+      "light": {"range": 2.3, "intensity": 0.26, "color": "$glow"},
+      "color": "$cloth"
+    },
+    {
+      "id": "rele",
+      "where": "wall",
+      "item": "$relic",
+      "in": "nave",
+      "side": "e",
+      "count": "fill",
+      "pad": 0.38,
+      "chance": "relics/100",
+      "tall": false,
+      "front": 0.35,
+      "scale": 1.15,
+      "light": {"range": 2.3, "intensity": 0.26, "color": "$glow"},
+      "color": "$cloth"
+    },
+    {
+      "id": "ped",
+      "when": "w>=8",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "in": ["w*0.17", "k+d+0.5", "w*0.66", "h-k-d-1.7"],
+      "cell": ["w*0.16", 1.9],
+      "aisle": "w*0.18+0.7",
+      "scale": 1.05,
+      "chance": "relics/100",
+      "light": {"range": 1.9, "intensity": 0.22, "color": "$glow"},
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Chalice",
+            "Shops and Graveyard/Statue Hand",
+            "SRD Adventuring Gear/Holy Symbol (Reliquary)",
+            "Tavern and Treasure/Scepter",
+            "Tavern and Treasure/Silver Chalice",
+            "Shops and Graveyard/Skull and Bones"
+          ],
+          "at": [0, 0],
+          "scale": 0.62,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Temple/Votive Candles",
+      "in": "nave",
+      "side": "s",
+      "count": "2*floor(w/7)",
+      "align": "spread",
+      "light": {"range": 3, "intensity": 0.36, "color": "$glow"},
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Candle Stand", "Tavern and Treasure/Ornate Urn", "Temple/Offering Table"],
+      "in": "nave",
+      "side": ["w", "e"],
+      "count": "floor(h/5)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "corner",
+      "item": ["Temple/Offering Bowl", "Temple/Holy Water Basin"],
+      "corner": ["sw", "se"],
+      "scale": 0.95
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "d+1.1"
+    },
+    {
+      "when": "h>k+d+1",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+1"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+3",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+3"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+5",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+7",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+7"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+9",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+9"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+11",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+11"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+13",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+13"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+15",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+15"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+17",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+17"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+19",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+19"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+21",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+21"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "h>k+d+23",
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "k+d+23"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "clamp(w*0.09,0.45,1.3)+0.3"
+    },
+    {
+      "when": "area>=190",
+      "where": "grid",
+      "item": "Stone and Fountains/Square Pillar",
+      "cell": [3.4, 3.4],
+      "scale": 1.05,
+      "pad": 0.45,
+      "light": {"range": 1.9, "intensity": 0.22, "color": "$glow"},
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Crown on Cushion",
+            "Tavern and Treasure/Chalice",
+            "Shops and Graveyard/Statue Hand",
+            "SRD Adventuring Gear/Holy Symbol (Reliquary)",
+            "Tavern and Treasure/Silver Chalice"
+          ],
+          "at": [0, 0],
+          "scale": 0.62,
+          "color": "$cloth"
+        }
+      ]
+    }
+  ]
+}

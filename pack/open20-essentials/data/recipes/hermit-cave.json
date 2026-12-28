@@ -1,0 +1,231 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "hermit-cave",
+  "name": {"es": "Cueva del ermitaño", "en": "Hermit's cave"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["sabio", "refugio", "hogar", "sage", "recluse", "dwelling", "herbs"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Ermitaño", "en": "Hermit"},
+      "default": "sage",
+      "options": [
+        {"id": "sage", "name": {"es": "Sabio", "en": "Sage"}},
+        {"id": "herbalist", "name": {"es": "Herborista", "en": "Herbalist"}},
+        {"id": "monk", "name": {"es": "Devoto", "en": "Devout"}}
+      ]
+    },
+    {"id": "spring", "type": "toggle", "name": {"es": "Manantial", "en": "Spring"}, "default": true},
+    {"id": "pet", "type": "toggle", "name": {"es": "Mascota", "en": "Pet"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"sage": "#4a5f86", "herbalist": "#55703a", "monk": "#8a4a30"}},
+    "main": {
+      "by": "variant",
+      "cases": {
+        "sage": "Tavern and Treasure/Study Desk",
+        "herbalist": "Magic and Alchemy/Alchemy Table",
+        "monk": "Temple/Offering Table"
+      }
+    },
+    "side": {
+      "by": "variant",
+      "cases": {
+        "sage": ["Essentials/Bookshelf", "Tavern and Treasure/Tall Book Pile", "Tavern and Treasure/Scroll Rack"],
+        "herbalist": ["Magic and Alchemy/Ingredient Jars", "Furniture/Potion Shelf", "Shops and Graveyard/Herb Sack"],
+        "monk": ["Temple/Wayside Shrine", "Temple/Reliquary", "Temple/Votive Candles"]
+      }
+    },
+    "bits": {
+      "by": "variant",
+      "cases": {
+        "sage": ["Tavern and Treasure/Book Pile", "Magic and Alchemy/Scroll Pile", "Tavern and Treasure/Open Book"],
+        "herbalist": ["Pots and Vases/Herb Pot", "Storage and Kitchen/Basket", "Magic and Alchemy/Mortar and Pestle"],
+        "monk": ["Temple/Offering Bowl", "Magic and Alchemy/Candle Cluster", "Temple/Prayer Mat"]
+      }
+    }
+  },
+  "shape": {"type": "blob", "roughness": 0.14},
+  "floor": {
+    "by": "variant",
+    "cases": {"sage": "Packed Earth", "herbalist": "Root-Laced Earth", "monk": "Packed Earth"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"sage": "Cave Rock Wall", "herbalist": "Mossy Cave Wall", "monk": "Limestone Cave Wall"}
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Hide Curtain Doorway", "side": "s", "at": "w*0.42", "clear": 1}],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Camp and Travel/Cooking Fire",
+      "at": ["w*0.5", "h*0.49"],
+      "scale": "clamp(min(w,h)*0.15,0.65,1.4)",
+      "pad": 0.3,
+      "light": {"range": 4.8, "intensity": 0.79, "color": "#ff9c4a"}
+    },
+    {
+      "when": "h>=5",
+      "where": "at",
+      "item": "Decor and Castle/Dark Fur Rug",
+      "at": ["w*0.5+clamp(min(w,h)*0.07,0.3,0.8)", "h*0.49+clamp(min(w,h)*0.22,1,1.7)"],
+      "flat": true,
+      "scale": "clamp(min(w,h)*0.1,0.5,0.9)"
+    },
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": "Decor and Castle/Sheepskin Rug",
+      "at": ["w*0.5+clamp(w*0.19,1.3,1.8)", "h*0.49+0.1"],
+      "flat": true,
+      "scale": 0.62,
+      "turn": 80
+    },
+    {
+      "when": "w>=6",
+      "where": "at",
+      "item": "Essentials/Stool",
+      "at": ["w*0.5-clamp(w*0.15,0.9,1.4)", "h*0.49+0.5"],
+      "scale": 0.85
+    },
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": "Furniture/Bedroll",
+      "side": "w",
+      "align": "center",
+      "scale": 1.05,
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "work",
+      "where": "wall",
+      "item": "$main",
+      "side": "n",
+      "align": "center",
+      "front": 0.5,
+      "scale": 0.95,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.45, 0],
+          "scale": 0.85,
+          "light": {"range": 2.4, "intensity": 0.53, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "when": "spring && w>=6",
+      "where": "wall",
+      "item": "Cave and Ruins/Cave Pool",
+      "side": "e",
+      "align": 0.4,
+      "scale": "clamp(w*0.13,0.7,1.5)",
+      "gap": -0.05,
+      "with": [{"item": "Storage and Kitchen/Bucket", "at": [0.75, 0.75], "scale": 0.7, "loose": true}]
+    },
+    {
+      "where": "wall",
+      "item": "$side",
+      "side": ["n", "w", "e"],
+      "count": "2+floor(area/24)",
+      "align": "random",
+      "front": 0.15,
+      "scale": 0.88
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Chest",
+        "Storage and Kitchen/Sack Pile",
+        "Pots and Vases/Stacked Pots",
+        "Camp and Travel/Firewood Bundle",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Water Jug"
+      ],
+      "side": "any",
+      "count": "3+floor(area/14)",
+      "align": "random",
+      "scale": 0.82
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Rock Formation", "Cave and Ruins/Stalagmite", "Cave and Ruins/Small Stalagmites"],
+      "side": "any",
+      "count": "2+floor(area/16)",
+      "align": "random",
+      "scale": [0.75, 1.05],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": "$bits",
+      "count": "2+floor(area/24)",
+      "edge": 1.4,
+      "jitter": 60,
+      "scale": 0.8,
+      "color": "$cloth"
+    },
+    {
+      "when": "pet",
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {"sage": "Farm and Harbor/Owl", "herbalist": "Farm and Harbor/Cat", "monk": "Farm and Harbor/Dog"}
+      },
+      "count": 1,
+      "edge": 1.8,
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Melted Candles", "Magic and Alchemy/Candle Cluster"],
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "light": {"range": 2.4, "intensity": 0.57, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Brown Mushrooms", "Nature/Fern"],
+      "count": "1+floor(area/30)",
+      "edge": 0.6,
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    },
+    {
+      "when": "area>=90",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation"
+      ],
+      "count": "floor(area/16)",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360]
+    }
+  ]
+}

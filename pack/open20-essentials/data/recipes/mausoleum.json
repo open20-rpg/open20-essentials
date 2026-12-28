@@ -1,0 +1,298 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "mausoleum",
+  "name": {"es": "Mausoleo", "en": "Mausoleum"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["tumba", "sepulcro", "familia", "tomb", "grave", "noble", "building"],
+  "size": {"default": [10, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "marble",
+      "options": [
+        {"id": "marble", "name": {"es": "De mármol", "en": "Marble"}},
+        {"id": "granite", "name": {"es": "De granito", "en": "Granite"}},
+        {"id": "forgotten", "name": {"es": "Olvidado", "en": "Forgotten"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "family",
+      "type": "number",
+      "name": {"es": "Tumbas de la familia", "en": "Family tombs"},
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"c": "max(0.3,min(w,h)*0.2-0.3)", "d": "clamp(min(w,h)*0.2,0.95,2.6)"},
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"marble": "#7a2f3a", "granite": "#33436b", "forgotten": "#5a5a42"}},
+    "pil": {
+      "by": "variant",
+      "cases": {
+        "marble": "Stone and Fountains/Round Pillar",
+        "granite": "Stone and Fountains/Square Pillar",
+        "forgotten": "Stone and Fountains/Round Pillar"
+      }
+    },
+    "flo": {
+      "by": "variant",
+      "cases": {
+        "marble": [
+          "Shops and Graveyard/Flower Wreath",
+          "Decor and Castle/White Flower Arrangement",
+          "Decor and Castle/Red Rose Arrangement"
+        ],
+        "granite": [
+          "Shops and Graveyard/Flower Wreath",
+          "Shops and Graveyard/Grave Candles",
+          "Decor and Castle/Purple Flower Arrangement"
+        ],
+        "forgotten": ["Cave and Ruins/Broken Pottery", "Nature/Dry Leaves", "Cave and Ruins/Rubble Small"]
+      }
+    }
+  },
+  "shape": {
+    "type": "poly",
+    "points": [
+      ["c", 0],
+      ["w-c", 0],
+      ["w-c", "c"],
+      ["w", "c"],
+      ["w", "h-c"],
+      ["w-c", "h-c"],
+      ["w-c", "h"],
+      ["c", "h"],
+      ["c", "h-c"],
+      [0, "h-c"],
+      [0, "c"],
+      ["c", "c"]
+    ]
+  },
+  "floor": {
+    "by": "variant",
+    "cases": {"marble": "Limestone Ashlar", "granite": "Granite Ashlar", "forgotten": "Broken Mossy Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"marble": "Marble Wall", "granite": "Granite Wall", "forgotten": "Ivy Stone Wall"}
+  },
+  "zones": [{"id": "arms", "rect": [0, "c+0.1", "w", "h-2*c-0.2"]}],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"marble": "Bronze Double Door", "granite": "Iron Double Door", "forgotten": "Broken Arch"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"when": "windows", "item": "Stained Glass Window", "side": "w", "clear": 0},
+    {"when": "windows", "item": "Stained Glass Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {
+        "type": "chamfer",
+        "corner": "0.586*(d+0.35)",
+        "rect": ["w/2-(d+0.35)", "h/2-(d+0.35)", "2*(d+0.35)", "2*(d+0.35)"]
+      },
+      "asset": {
+        "by": "variant",
+        "cases": {"marble": "Granite Slabs", "granite": "Slate Slabs", "forgotten": "Mossy Ashlar"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "chamfer", "corner": "0.586*(d)", "rect": ["w/2-(d)", "h/2-(d)", "2*(d)", "2*(d)"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"marble": "Limestone Slabs", "granite": "Granite Slabs", "forgotten": "Mossy Flagstones"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"marble": "Light Slate", "granite": "Charcoal Slate", "forgotten": "Mossy Stone Slabs"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "main",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)*0.14,0.75,1.9)",
+      "light": {"range": 4.6, "intensity": 0.45, "color": "#ffb45c"},
+      "with": [{"item": "Shops and Graveyard/Flower Wreath", "at": [0, 0.15], "scale": 0.6, "color": "$cloth"}]
+    },
+    {
+      "id": "p0",
+      "when": "min(w,h)>=7",
+      "where": "at",
+      "item": "$pil",
+      "at": ["w/2-(d+0.55)", "h/2-(d+0.55)"],
+      "scale": 0.85
+    },
+    {
+      "id": "p1",
+      "when": "min(w,h)>=7",
+      "where": "at",
+      "item": "$pil",
+      "at": ["w/2+(d+0.55)", "h/2-(d+0.55)"],
+      "scale": 0.85
+    },
+    {
+      "id": "p2",
+      "when": "min(w,h)>=7",
+      "where": "at",
+      "item": "$pil",
+      "at": ["w/2-(d+0.55)", "h/2+(d+0.55)"],
+      "scale": 0.85
+    },
+    {
+      "id": "p3",
+      "when": "min(w,h)>=7",
+      "where": "at",
+      "item": "$pil",
+      "at": ["w/2+(d+0.55)", "h/2+(d+0.55)"],
+      "scale": 0.85
+    },
+    {
+      "id": "angel",
+      "when": "h>=6",
+      "where": "wall",
+      "item": "Shops and Graveyard/Angel Statue",
+      "side": "n",
+      "align": "center",
+      "scale": 1.25,
+      "tall": true,
+      "with": [
+        {
+          "item": "Shops and Graveyard/Grave Candles",
+          "side": ["left", "right"],
+          "gap": 0.12,
+          "scale": 0.55,
+          "light": {"range": 2.8, "intensity": 0.45, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "fam",
+      "where": "wall",
+      "item": "Stone and Fountains/Sarcophagus",
+      "in": "arms",
+      "side": ["w", "e"],
+      "count": "family",
+      "align": "random",
+      "scale": 0.92,
+      "pad": 0.12,
+      "tall": true
+    },
+    {
+      "when": "h>=8",
+      "where": "wall",
+      "item": "Temple/Kneeler",
+      "side": "s",
+      "count": "2",
+      "align": "spread",
+      "gap": 0.25,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": ["Tavern and Treasure/Ornate Urn", "Storage and Kitchen/Urn"],
+      "corner": "any",
+      "count": 4,
+      "gap": 0.08
+    },
+    {
+      "where": "wall",
+      "item": "$flo",
+      "side": "any",
+      "count": "3+floor(area/20)",
+      "align": "random",
+      "scale": 0.75,
+      "gap": 0.08,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Candle Stand", "Temple/Tall Candelabrum"],
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "light": {"range": 3.2, "intensity": 0.45, "color": "#ffb45c"}
+    },
+    {
+      "when": "variant=='forgotten'",
+      "where": "scatter",
+      "item": [
+        "Shading and Foliage/Creeping Ivy 2",
+        "Shading and Foliage/Ground Cracks 2",
+        "Shading and Foliage/Loose Slabs 3"
+      ],
+      "count": "3+floor(area/22)",
+      "flat": true,
+      "turn": [0, 360],
+      "color": "#8a8476",
+      "scale": 0.7
+    },
+    {
+      "when": "variant=='forgotten'",
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 3,
+      "face": "in",
+      "solid": false,
+      "gap": -0.05,
+      "layer": 700
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "d+0.9"
+    },
+    {
+      "when": "area>=130",
+      "where": "grid",
+      "item": "Stone and Fountains/Sarcophagus",
+      "cell": [3.9, 4],
+      "scale": 0.95,
+      "pad": 0.5,
+      "with": [
+        {
+          "item": "Shops and Graveyard/Grave Candles",
+          "at": [0, 1.35],
+          "scale": 0.5,
+          "light": {"range": 2.4, "intensity": 0.36, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "area>=130",
+      "where": "scatter",
+      "item": ["Shops and Graveyard/Flower Wreath", "Decor and Castle/White Flower Arrangement"],
+      "count": "floor(area/40)",
+      "scale": 0.75,
+      "color": "$cloth"
+    }
+  ]
+}

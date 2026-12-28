@@ -1,0 +1,956 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "officers-quarters",
+  "name": {"es": "Cuartos de oficiales", "en": "Officers' quarters"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["oficiales", "capitan", "dormitorios", "captain", "bedrooms", "soldiers", "building"],
+  "size": {"default": [13, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor(w/3.9),1,9)", "rw": "w/n", "d": "h>=6 ? clamp(h*0.47,3.1,6) : h"},
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"red": "Oak Planks", "blue": "Walnut Planks", "green": "Herringbone Oak 45"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "zones": [
+    {"id": "r0", "when": "n>=1", "rect": ["0*rw", 0, "rw", "d"]},
+    {"id": "r1", "when": "n>=2", "rect": ["1*rw", 0, "rw", "d"]},
+    {"id": "r2", "when": "n>=3", "rect": ["2*rw", 0, "rw", "d"]},
+    {"id": "r3", "when": "n>=4", "rect": ["3*rw", 0, "rw", "d"]},
+    {"id": "r4", "when": "n>=5", "rect": ["4*rw", 0, "rw", "d"]},
+    {"id": "r5", "when": "n>=6", "rect": ["5*rw", 0, "rw", "d"]},
+    {"id": "r6", "when": "n>=7", "rect": ["6*rw", 0, "rw", "d"]},
+    {"id": "r7", "when": "n>=8", "rect": ["7*rw", 0, "rw", "d"]},
+    {"id": "r8", "when": "n>=9", "rect": ["8*rw", 0, "rw", "d"]},
+    {
+      "id": "hall",
+      "when": "h>=6",
+      "rect": [0, "d", "w", "h-d"],
+      "floor": {
+        "by": "variant",
+        "cases": {"red": "Grey Flagstones", "blue": "Slate Flagstones", "green": "Large Flagstones"}
+      }
+    }
+  ],
+  "partitions": [
+    {"id": "front", "when": "h>=6", "points": [[0, "d"], ["w", "d"]]},
+    {"id": "p1", "when": "n>=2", "points": [["1*rw", 0], ["1*rw", "d"]]},
+    {"id": "p2", "when": "n>=3", "points": [["2*rw", 0], ["2*rw", "d"]]},
+    {"id": "p3", "when": "n>=4", "points": [["3*rw", 0], ["3*rw", "d"]]},
+    {"id": "p4", "when": "n>=5", "points": [["4*rw", 0], ["4*rw", "d"]]},
+    {"id": "p5", "when": "n>=6", "points": [["5*rw", 0], ["5*rw", "d"]]},
+    {"id": "p6", "when": "n>=7", "points": [["6*rw", 0], ["6*rw", "d"]]},
+    {"id": "p7", "when": "n>=8", "points": [["7*rw", 0], ["7*rw", "d"]]},
+    {"id": "p8", "when": "n>=9", "points": [["8*rw", 0], ["8*rw", "d"]]}
+  ],
+  "openings": [
+    {"on": "front", "when": "n>=1 && h>=6", "item": "Oak Panel Door", "at": "0*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=2 && h>=6", "item": "Oak Panel Door", "at": "1*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=3 && h>=6", "item": "Oak Panel Door", "at": "2*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=4 && h>=6", "item": "Oak Panel Door", "at": "3*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=5 && h>=6", "item": "Oak Panel Door", "at": "4*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=6 && h>=6", "item": "Oak Panel Door", "at": "5*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=7 && h>=6", "item": "Oak Panel Door", "at": "6*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=8 && h>=6", "item": "Oak Panel Door", "at": "7*rw+rw*0.32", "clear": 0.8},
+    {"on": "front", "when": "n>=9 && h>=6", "item": "Oak Panel Door", "at": "8*rw+rw*0.32", "clear": 0.8},
+    {"item": "Studded Door", "side": "s"},
+    {"when": "windows && n>=1", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(0+0.5)*rw"},
+    {"when": "windows && n>=2", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(1+0.5)*rw"},
+    {"when": "windows && n>=3", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(2+0.5)*rw"},
+    {"when": "windows && n>=4", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(3+0.5)*rw"},
+    {"when": "windows && n>=5", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(4+0.5)*rw"},
+    {"when": "windows && n>=6", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(5+0.5)*rw"},
+    {"when": "windows && n>=7", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(6+0.5)*rw"},
+    {"when": "windows && n>=8", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(7+0.5)*rw"},
+    {"when": "windows && n>=9", "item": "Lattice Window", "side": "n", "clear": 0, "at": "(8+0.5)*rw"}
+  ],
+  "ground": [
+    {
+      "when": "h>=6",
+      "area": {
+        "type": "rect",
+        "rect": [
+          "w*0.5-min(w*0.2,2.6)",
+          "d+(h-d)*0.5-min((h-d)*0.27,1.6)",
+          "2*min(w*0.2,2.6)",
+          "2*min((h-d)*0.27,1.6)"
+        ]
+      },
+      "asset": "Straw Floor",
+      "color": {"by": "variant", "cases": {"red": "#9b3b69", "blue": "#3c6ef9", "green": "#428488"}},
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"red": "Red Clay Tiles", "blue": "Blue Slate", "green": "Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "bed0",
+      "when": "n>=1",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r0",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns0",
+      "when": "n>=1",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed0",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk0",
+      "when": "n>=1",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r0",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=1",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed0",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r0",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r0",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed1",
+      "when": "n>=2",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r1",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns1",
+      "when": "n>=2",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed1",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk1",
+      "when": "n>=2",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r1",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=2",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed1",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r1",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r1",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed2",
+      "when": "n>=3",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r2",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns2",
+      "when": "n>=3",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed2",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk2",
+      "when": "n>=3",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r2",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=3",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed2",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r2",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r2",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed3",
+      "when": "n>=4",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r3",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns3",
+      "when": "n>=4",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed3",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk3",
+      "when": "n>=4",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r3",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=4",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed3",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r3",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r3",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed4",
+      "when": "n>=5",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r4",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns4",
+      "when": "n>=5",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed4",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk4",
+      "when": "n>=5",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r4",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=5",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed4",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r4",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r4",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed5",
+      "when": "n>=6",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r5",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns5",
+      "when": "n>=6",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed5",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk5",
+      "when": "n>=6",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r5",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=6",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed5",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r5",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r5",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed6",
+      "when": "n>=7",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r6",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns6",
+      "when": "n>=7",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed6",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk6",
+      "when": "n>=7",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r6",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=7",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed6",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r6",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r6",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed7",
+      "when": "n>=8",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r7",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns7",
+      "when": "n>=8",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed7",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk7",
+      "when": "n>=8",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r7",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=8",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed7",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r7",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r7",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "bed8",
+      "when": "n>=9",
+      "where": "wall",
+      "item": "Variants/Bed (Dark)",
+      "in": "r8",
+      "side": "n",
+      "align": "end",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "ns8",
+      "when": "n>=9",
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed8",
+      "by": "left",
+      "scale": 0.8,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [-0.1, -0.1],
+          "scale": 0.9,
+          "light": {"range": 3.2, "intensity": 0.7, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "id": "dk8",
+      "when": "n>=9",
+      "where": "wall",
+      "item": ["Variants/Desk (Dark)", "Tavern and Treasure/Study Desk"],
+      "in": "r8",
+      "side": "w",
+      "align": "start",
+      "front": 0.55,
+      "scale": 0.85,
+      "with": [{"item": "Variants/Chair (Dark)", "side": "front", "gap": -0.1, "jitter": 12}]
+    },
+    {
+      "when": "n>=9",
+      "where": "near",
+      "item": "Decor and Castle/Foot Chest",
+      "to": "bed8",
+      "by": "front",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=9",
+      "where": "wall",
+      "item": ["Weapons and War/Armor Stand", "Decor and Castle/Weapon Display", "Decor and Castle/Coat Rack"],
+      "in": "r8",
+      "side": ["e", "s"],
+      "align": "end",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=9",
+      "where": "wall",
+      "item": [
+        "Furniture/Wardrobe",
+        "Variants/Bookshelf (Dark)",
+        "Decor and Castle/Weapon Display",
+        "Tavern and Treasure/Scroll Rack"
+      ],
+      "in": "r8",
+      "side": ["e", "s", "w"],
+      "align": "random",
+      "scale": 0.85,
+      "tall": true,
+      "color": "$cloth"
+    },
+    {
+      "id": "tab",
+      "when": "h>=6",
+      "where": "at",
+      "item": "Tavern and Treasure/Candlelit Table",
+      "at": ["w/2", "d+(h-d)*0.5"],
+      "scale": 1.1,
+      "pad": "w>=17 ? 1.1 : 0.02",
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "ring": true,
+          "count": 4,
+          "gap": -0.05,
+          "jitter": 8,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "when": "h>=6",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "in": "hall",
+      "side": ["w", "e"],
+      "align": "center",
+      "scale": 0.8,
+      "front": 0.6,
+      "light": {"range": 5, "intensity": 0.88, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "in": "hall",
+      "side": "s",
+      "count": "1+floor(w/10)",
+      "align": "start",
+      "front": 0.3,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Wine Rack",
+        "Tavern and Treasure/Map Table",
+        "Furniture/Cabinet",
+        "Decor and Castle/Armor Display",
+        "Tavern and Treasure/Tall Bookcase"
+      ],
+      "in": "hall",
+      "side": ["e", "s", "w"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "front": 0.2,
+      "scale": 0.88
+    },
+    {
+      "when": "w>=17",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": ["w*0.06", "d+0.4", "w*0.2", "h-d-0.8"],
+      "cell": [3, 3],
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=17",
+      "where": "grid",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": ["w*0.68", "d+0.4", "w*0.24", "h-d-0.8"],
+      "cell": [3, 3],
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "hall",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r0",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r1",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r2",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r3",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r4",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r5",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r6",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r7",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "when": "w>=11",
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Card Table", "Tavern and Treasure/Round Table (Ale)"],
+      "in": "r8",
+      "count": 3,
+      "pad": 0.65,
+      "with": [{"item": "Variants/Chair (Dark)", "ring": true, "count": 4, "gap": -0.05, "jitter": 10}]
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Essentials/Barrel"],
+      "in": "hall",
+      "corner": ["se", "sw"],
+      "count": 2,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "hall",
+      "side": ["s", "e", "w"],
+      "count": "1+floor(w/6)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.7, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

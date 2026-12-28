@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "anatomy-theater",
+  "name": {"es": "Anfiteatro de anatomía", "en": "Anatomy theatre"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["medicina", "esqueleto", "cirujano", "universidad", "medicine", "skeleton", "surgeon", "lecture"],
+  "size": {"default": [12, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "university",
+      "options": [
+        {"id": "university", "name": {"es": "Universitario", "en": "University"}},
+        {"id": "old", "name": {"es": "Antiguo", "en": "Old"}},
+        {"id": "temple", "name": {"es": "De templo", "en": "Temple"}}
+      ]
+    },
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Bancos (%)", "en": "Benches (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {"id": "skeleton", "type": "toggle", "name": {"es": "Esqueleto", "en": "Skeleton"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"university": "#5a2f34", "old": "#4a4a3a", "temple": "#2f5a6a"}}},
+  "shape": {"type": "ellipse"},
+  "floor": {
+    "by": "variant",
+    "cases": {"university": "Walnut Planks", "old": "Dungeon Stone", "temple": "Limestone Slabs"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"university": "Red Brick Wall", "old": "Weathered Stone Wall", "temple": "Marble Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"university": "Walnut Double Door", "old": "Studded Double Door", "temple": "Temple Double Door"}
+      },
+      "side": "s"
+    },
+    {"item": "Four Pane Window", "side": "n", "clear": 0},
+    {"item": "Four Pane Window", "side": "w", "clear": 0},
+    {"item": "Four Pane Window", "side": "e", "clear": 0}
+  ],
+  "ground": [
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-min(w,h)*0.4", "h/2-min(w,h)*0.4", "min(w,h)*0.8", "min(w,h)*0.8"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"university": "Oak Planks", "old": "Granite Ashlar", "temple": "Granite Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-min(w,h)*0.3", "h/2-min(w,h)*0.3", "min(w,h)*0.6", "min(w,h)*0.6"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"university": "Teak Planks", "old": "Long Ashlar", "temple": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w/2-min(w,h)*0.2", "h/2-min(w,h)*0.2", "min(w,h)*0.4", "min(w,h)*0.4"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"university": "Granite Slabs", "old": "Granite Slabs", "temple": "Granite Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "tools",
+      "when": "min(w,h)>=8",
+      "where": "at",
+      "item": "Furniture/Side Table",
+      "at": ["w/2", "h/2-min(w,h)*0.125"],
+      "pad": 0,
+      "with": [{"item": "SRD Adventuring Gear/Healer's Kit", "at": [0, 0], "scale": 0.62}]
+    },
+    {
+      "when": "min(w,h)>=10",
+      "where": "at",
+      "item": "Temple/Lectern",
+      "at": ["w/2-min(w,h)*0.145", "h/2"],
+      "turn": -90,
+      "scale": 0.8
+    },
+    {
+      "id": "lamps",
+      "when": "min(w,h)>=8",
+      "where": "ring",
+      "item": ["Cave and Ruins/Gold Floor Candelabra", "Cave and Ruins/Floor Candelabra"],
+      "at": ["w/2", "h/2"],
+      "count": 4,
+      "radius": "min(w,h)*0.165",
+      "from": 45,
+      "face": "none",
+      "scale": 0.8,
+      "light": {"range": 3.6, "intensity": 0.61, "color": "#ffb45c"}
+    },
+    {
+      "id": "aisle",
+      "when": "min(w,h)>=7",
+      "where": "at",
+      "item": "Decor and Castle/Long Runner",
+      "flat": true,
+      "solid": true,
+      "at": ["w/2", "h/2+min(w,h)*0.345"],
+      "scale": "min(w,h)*0.083",
+      "color": "$cloth"
+    },
+    {
+      "id": "row0",
+      "when": "min(w,h)>=6",
+      "where": "ring",
+      "item": "Temple/Temple Bench",
+      "at": ["w/2", "h/2"],
+      "count": "2*floor(min(w,h)*0.25*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "radius": "min(w,h)*0.25",
+      "from": "90/floor(min(w,h)*0.25*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "face": "in",
+      "scale": "min(w,h)<9 ? 0.7 : 0.88",
+      "chance": "seats/100"
+    },
+    {
+      "id": "row1",
+      "when": "min(w,h)>=8",
+      "where": "ring",
+      "item": "Temple/Temple Bench",
+      "at": ["w/2", "h/2"],
+      "count": "2*floor(min(w,h)*0.35*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "radius": "min(w,h)*0.35",
+      "from": "90/floor(min(w,h)*0.35*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "face": "in",
+      "scale": "min(w,h)<9 ? 0.7 : 0.88",
+      "chance": "seats/100"
+    },
+    {
+      "id": "row2",
+      "when": "min(w,h)>=11",
+      "where": "ring",
+      "item": "Temple/Temple Bench",
+      "at": ["w/2", "h/2"],
+      "count": "2*floor(min(w,h)*0.445*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "radius": "min(w,h)*0.445",
+      "from": "90/floor(min(w,h)*0.445*3.1416/(min(w,h)<9 ? 1.6 : 2.05))",
+      "face": "in",
+      "scale": "min(w,h)<9 ? 0.7 : 0.88",
+      "chance": "seats/100"
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Gold Floor Candelabra", "Cave and Ruins/Floor Candelabra"],
+      "side": "any",
+      "count": "2+floor(area/110)",
+      "align": "random",
+      "light": {"range": 3.4, "intensity": 0.65, "color": "#ffb45c"},
+      "scale": 0.85
+    },
+    {
+      "id": "table",
+      "where": "at",
+      "item": "Variants/Long Table (Pale)",
+      "at": ["w/2", "h/2"],
+      "scale": "clamp(min(w,h)/11,0.7,1.3)",
+      "pad": "min(w,h)*0.33",
+      "color": "$cloth",
+      "light": {"range": "min(w,h)*0.33", "intensity": 0.73, "color": "#ffe2b8"},
+      "with": [
+        {
+          "item": "Dungeon/Skeleton",
+          "when": "skeleton",
+          "at": [0, 0],
+          "turn": 90,
+          "scale": "clamp(min(w,h)/11,0.7,1.3)*0.95"
+        }
+      ]
+    },
+    {
+      "when": "area>200",
+      "where": "grid",
+      "item": "Temple/Temple Bench",
+      "margin": 1.1,
+      "cell": ["max(2.4,w/10.5)", "max(1.7,h/10.5)"],
+      "pad": 0.25,
+      "turn": 180,
+      "chance": "seats/100"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Specimen Jars",
+        "Tavern and Treasure/Tall Bookcase",
+        "Furniture/Cabinet",
+        "Tavern and Treasure/Specimen Jars",
+        "Decor and Castle/Globe",
+        "Tavern and Treasure/Lectern with Book"
+      ],
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "scale": 0.85
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "vegetable-garden",
+  "name": {"es": "Huerto con bancales", "en": "Vegetable garden"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["verduras", "hierbas", "bancales", "vegetables", "herbs", "raised beds", "kitchen garden"],
+  "size": {"default": [13, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "gravel",
+      "options": [
+        {"id": "gravel", "name": {"es": "De casa", "en": "Homestead"}},
+        {"id": "castle", "name": {"es": "De castillo", "en": "Castle"}},
+        {"id": "wild", "name": {"es": "Descuidado", "en": "Overgrown"}}
+      ]
+    },
+    {
+      "id": "fence",
+      "type": "choice",
+      "name": {"es": "Cerca", "en": "Fence"},
+      "default": "picket",
+      "options": [
+        {"id": "wood", "name": {"es": "De troncos", "en": "Split-rail"}},
+        {"id": "wattle", "name": {"es": "De mimbre", "en": "Wattle"}},
+        {"id": "picket", "name": {"es": "Blanca", "en": "White picket"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "none", "name": {"es": "Sin cerca", "en": "None"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Bancales (%)", "en": "Beds (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 95
+    }
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "path": {
+      "by": "variant",
+      "cases": {"gravel": "Small Flagstones", "castle": "Grey Brick Floor", "wild": "Dirt Floor"}
+    },
+    "mid": {
+      "by": "variant",
+      "cases": {
+        "gravel": "Essentials/Well",
+        "castle": "Stone and Fountains/Round Fountain",
+        "wild": "Farm and Harbor/Scarecrow"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"wild": "Dark Lawn"}, "else": "Lawn"},
+  "wall": {
+    "by": "fence",
+    "cases": {
+      "wood": "Split-Rail Fence",
+      "wattle": "Wattle Fence",
+      "picket": "White Picket Fence",
+      "stone": "Mossy Fieldstone"
+    }
+  },
+  "wallInset": 0.15,
+  "openings": [
+    {
+      "when": "fence!='none'",
+      "item": {
+        "by": "fence",
+        "cases": {"picket": "White Picket Gate", "stone": "Wooden Picket Gate"},
+        "else": "Farm Gate"
+      },
+      "side": "s",
+      "clear": 1.2
+    }
+  ],
+  "ground": [
+    {"area": {"type": "rect", "rect": ["w/2-0.6", 0.2, 1.2, "h-0.2"]}, "asset": "$path", "outline": true},
+    {
+      "when": "w>=6 && h>=6",
+      "area": {"type": "rect", "rect": [".3", "h/2-0.55", "w-0.6", 1.1]},
+      "asset": "$path",
+      "outline": true
+    },
+    {
+      "when": "w>=6 && h>=6",
+      "area": {"type": "ellipse", "rect": ["w/2-1.5", "h/2-1.5", 3, 3]},
+      "asset": "$path",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "when": "w>=6 && h>=6",
+      "where": "at",
+      "item": "$mid",
+      "at": ["w/2", "h/2"],
+      "scale": 1.15,
+      "pad": 0.3
+    },
+    {
+      "id": "nw",
+      "where": "grid",
+      "item": "Decor and Castle/Vegetable Bed",
+      "in": [0.4, 0.5, "w/2-1.1", "h/2-1.15"],
+      "cell": [2.05, 1.55],
+      "chance": "beds/100",
+      "scale": 1.1,
+      "pad": 0.02
+    },
+    {
+      "id": "ne",
+      "where": "grid",
+      "item": ["Decor and Castle/Vegetable Bed", "Decor and Castle/Vegetable Bed", "Pots and Vases/Planter Box"],
+      "in": ["w/2+0.7", 0.5, "w/2-1.1", "h/2-1.15"],
+      "cell": [2.05, 1.55],
+      "chance": "beds/100",
+      "scale": 1.1,
+      "pad": 0.02
+    },
+    {
+      "id": "sw",
+      "when": "h>=6",
+      "where": "grid",
+      "item": ["Farm and Harbor/Cabbage Rows", "Farm and Harbor/Carrot Rows", "Farm and Harbor/Corn Rows"],
+      "in": [0.4, "h/2+0.7", "w/2-1.1", "h/2-1.2"],
+      "cell": [2.15, 2.1],
+      "chance": "beds/100",
+      "pad": -0.03
+    },
+    {
+      "id": "se",
+      "when": "h>=6",
+      "where": "grid",
+      "item": ["Farm and Harbor/Cabbage Rows", "Farm and Harbor/Pumpkin Patch", "Farm and Harbor/Carrot Rows"],
+      "in": ["w/2+0.7", "h/2+0.7", "w/2-1.1", "h/2-1.2"],
+      "cell": [2.15, 2.1],
+      "chance": "beds/100",
+      "pad": -0.03
+    },
+    {
+      "id": "corners",
+      "where": "corner",
+      "item": ["Farm and Harbor/Compost Heap", "Farm and Harbor/Beehive Box", "Storage and Kitchen/Water Barrel"],
+      "corner": "any",
+      "count": 3,
+      "gap": 0.1
+    },
+    {
+      "id": "climb",
+      "where": "wall",
+      "item": ["Farm and Harbor/Grape Trellis", "Decor and Castle/Trellis"],
+      "side": ["e", "w"],
+      "count": "floor(h/3.5)",
+      "align": "spread",
+      "gap": 0.05
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Wheelbarrow",
+        "Town/Produce Crates",
+        "Pots and Vases/Stacked Pots",
+        "Storage and Kitchen/Basket",
+        "Workshop/Shovel",
+        "Pots and Vases/Herb Pot",
+        "Storage and Kitchen/Bucket",
+        "Town/Ladder"
+      ],
+      "side": ["s", "n", "e", "w"],
+      "count": "4+floor(area/24)",
+      "align": "random",
+      "scale": 0.88,
+      "jitter": 8
+    },
+    {
+      "id": "wing",
+      "where": "grid",
+      "item": ["Decor and Castle/Vegetable Bed", "Farm and Harbor/Cabbage Rows", "Farm and Harbor/Carrot Rows"],
+      "in": ["w+0.8", 0.9, "w*1.5", "h"],
+      "cell": [2.6, 2.4],
+      "chance": "beds/110",
+      "pad": 0.05
+    },
+    {
+      "id": "more",
+      "when": "area>=170",
+      "where": "wall",
+      "item": "Decor and Castle/Vegetable Bed",
+      "side": "any",
+      "count": "floor((w+h)*beds/420)",
+      "align": "spread",
+      "scale": 1.1,
+      "pad": 0.25
+    },
+    {
+      "id": "weeds",
+      "when": "variant=='wild'",
+      "where": "scatter",
+      "item": ["Nature/Tall Grass", "Nature/Fern", "Variants/Bush (Small)"],
+      "count": "4+floor(area/9)",
+      "turn": [0, 360],
+      "scale": 0.8
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Crow", "Farm and Harbor/Chicken", "Farm and Harbor/Cat"],
+      "count": "1+floor(area/70)",
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Grass Tuft", "Nature/Clover", "Nature/White Flowers", "Pots and Vases/Herb Pot"],
+      "count": "floor(area/12)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

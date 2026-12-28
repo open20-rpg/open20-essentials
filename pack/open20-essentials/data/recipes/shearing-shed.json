@@ -1,0 +1,314 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "shearing-shed",
+  "name": {"es": "Galpón de esquila", "en": "Shearing shed"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["ovejas", "lana", "esquila", "sheep", "wool", "fleece", "barn", "building"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De madera", "en": "Wooden"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "sod", "name": {"es": "De turba", "en": "Turf"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "sheep",
+      "type": "number",
+      "name": {"es": "Ovejas (%)", "en": "Sheep (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75
+    },
+    {
+      "id": "wool",
+      "type": "number",
+      "name": {"es": "Lana (%)", "en": "Wool (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    }
+  ],
+  "let": {"d": "h*0.36", "n": "clamp(floor(w/3.4),1,8)"},
+  "vars": {"cloth": "#e8e0d0"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"wood": "Grey Weathered Planks", "stone": "Pine Planks", "sod": "Packed Earth"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"wood": "Board and Batten", "stone": "Fieldstone Wall", "sod": "Three-Log Wall"}
+  },
+  "zones": [{"id": "floor", "rect": [0, "d+0.15", "w", "h-d-0.15"]}],
+  "partitions": [
+    {"id": "front", "when": "h>=5", "points": [[0, "d"], ["w", "d"]], "wall": "Split-Rail Fence"},
+    {
+      "id": "p1",
+      "when": "h>=5 && n>=2",
+      "points": [["1*w/n", 0], ["1*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p2",
+      "when": "h>=5 && n>=3",
+      "points": [["2*w/n", 0], ["2*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p3",
+      "when": "h>=5 && n>=4",
+      "points": [["3*w/n", 0], ["3*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p4",
+      "when": "h>=5 && n>=5",
+      "points": [["4*w/n", 0], ["4*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p5",
+      "when": "h>=5 && n>=6",
+      "points": [["5*w/n", 0], ["5*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p6",
+      "when": "h>=5 && n>=7",
+      "points": [["6*w/n", 0], ["6*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    },
+    {
+      "id": "p7",
+      "when": "h>=5 && n>=8",
+      "points": [["7*w/n", 0], ["7*w/n", "d"]],
+      "wall": "Split-Rail Fence"
+    }
+  ],
+  "openings": [
+    {
+      "item": {"by": "variant", "cases": {"wood": "Barn Door", "stone": "Double Door", "sod": "Barn Door Open"}},
+      "side": "s",
+      "clear": 1.4
+    },
+    {"item": "Shuttered Window", "side": "e", "at": "h*0.7", "clear": 0},
+    {"item": "Shuttered Window", "side": "w", "at": "h*0.7", "clear": 0}
+  ],
+  "ground": [{"when": "h>=5", "area": {"type": "rect", "rect": [0, 0, "w*3", "d"]}, "asset": "Straw Floor"}],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"wood": "Grey Plank Roof", "stone": "Slate", "sod": "Turf Roof"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "flock",
+      "when": "h>=5",
+      "where": "grid",
+      "item": [
+        "Farm and Harbor/Sheep",
+        "Farm and Harbor/Sheep",
+        "Farm and Harbor/Black Sheep",
+        "Farm and Harbor/Brown Sheep"
+      ],
+      "in": [0, 0.55, "w", "d-0.45"],
+      "cell": ["w/n/2", 1.2],
+      "chance": "sheep/105",
+      "turn": [0, 360],
+      "jitter": 30,
+      "pad": -0.12,
+      "scale": 0.95
+    },
+    {
+      "id": "flock2",
+      "when": "h>=5",
+      "where": "grid",
+      "item": ["Farm and Harbor/Sheep", "Farm and Harbor/Brown Sheep"],
+      "in": ["w", 0.55, "w*1.6", "d-0.45"],
+      "cell": [1.7, 1.2],
+      "chance": "sheep/105",
+      "turn": [0, 360],
+      "jitter": 30,
+      "pad": -0.12,
+      "scale": 0.95
+    },
+    {
+      "id": "stations",
+      "where": "grid",
+      "item": "Decor and Castle/Sheepskin Rug",
+      "in": [0, "d+0.35", "w", "min(3.4,h-d-0.4)"],
+      "cell": ["w/n", 2.5],
+      "count": "n",
+      "solid": true,
+      "pad": -0.1,
+      "scale": 1.15,
+      "flat": true,
+      "with": [
+        {"item": "Farm and Harbor/Sheep", "at": [0, -0.02], "turn": 90, "scale": 1.05, "layer": 105},
+        {"item": "Essentials/Stool", "at": [0.15, 0.8], "scale": 0.8, "layer": 105},
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [-0.95, 0.45],
+          "scale": 0.65,
+          "color": "#ffffff",
+          "layer": 104
+        },
+        {"item": "Weapons and War/Dagger", "at": [0.6, 0.75], "scale": 0.45, "turn": 40, "layer": 105}
+      ]
+    },
+    {
+      "id": "sort",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "in": "floor",
+      "side": "s",
+      "count": "1+floor(w/9)",
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {"item": "Decor and Castle/Sheepskin Rug", "at": [-0.55, 0], "scale": 0.6, "color": "#ffffff"},
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [0, 0.02],
+          "scale": 0.6,
+          "turn": 70,
+          "color": "#d8c8b0"
+        },
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [0.55, 0],
+          "scale": 0.6,
+          "turn": 150,
+          "color": "#ffffff"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "pile",
+      "where": "corner",
+      "item": "Decor and Castle/Sheepskin Rug",
+      "in": "floor",
+      "corner": ["se"],
+      "count": 1,
+      "gap": 0.05,
+      "scale": 1,
+      "color": "#ffffff",
+      "with": [
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [-1.0, 0.2],
+          "scale": 0.95,
+          "turn": 80,
+          "color": "#ffffff"
+        },
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [0.05, -1.0],
+          "scale": 1,
+          "turn": 140,
+          "color": "#e4d8c4"
+        },
+        {
+          "item": "Decor and Castle/Sheepskin Rug",
+          "at": [-0.5, -0.5],
+          "scale": 0.9,
+          "turn": 30,
+          "color": "#fff8e8",
+          "layer": 105
+        }
+      ]
+    },
+    {
+      "id": "spin",
+      "where": "wall",
+      "item": "Workshop/Spinning Wheel",
+      "in": "floor",
+      "side": ["w", "e"],
+      "align": "end",
+      "front": 0.2
+    },
+    {
+      "id": "bags",
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Sack Pile",
+        "Essentials/Sack",
+        "Essentials/Crate",
+        "Storage and Kitchen/Straw Crate"
+      ],
+      "in": "floor",
+      "side": ["s", "e", "w"],
+      "count": "1+floor(w*wool/330)",
+      "align": "random",
+      "pad": 0.05
+    },
+    {
+      "id": "tufts",
+      "where": "scatter",
+      "item": "Decor and Castle/Sheepskin Rug",
+      "in": "floor",
+      "count": "floor(w*(h-d)*wool/1500)",
+      "scale": [0.35, 0.65],
+      "turn": [0, 360],
+      "pad": 0.1
+    },
+    {
+      "id": "loose",
+      "when": "area>=90",
+      "where": "scatter",
+      "item": ["Farm and Harbor/Sheep", "Farm and Harbor/Black Sheep"],
+      "in": "floor",
+      "count": "floor(area/60)",
+      "turn": [0, 360],
+      "pad": 0.1
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Essentials/Stool",
+        "Essentials/Barrel",
+        "Town/Hay Pile",
+        "Storage and Kitchen/Basket",
+        "Decor and Castle/Coat Rack"
+      ],
+      "in": "floor",
+      "side": "any",
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "scale": 0.88
+    },
+    {"where": "scatter", "item": "Farm and Harbor/Dog", "in": "floor", "count": 1, "turn": [0, 360]},
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "in": "floor",
+      "count": "2+floor(area/35)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.4, 0.7]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.67, "color": "#ffb45c", "at": [0, 0.1]},
+      "in": "floor"
+    }
+  ]
+}

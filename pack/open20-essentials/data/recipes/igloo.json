@@ -1,0 +1,215 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "igloo",
+  "name": {"es": "Iglú", "en": "Igloo"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["nieve", "hielo", "redondo", "snow", "ice", "arctic", "round"],
+  "size": {"default": [8, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "family",
+      "options": [
+        {"id": "family", "name": {"es": "Familiar", "en": "Family"}},
+        {"id": "hunter", "name": {"es": "De cazador", "en": "Hunter's"}},
+        {"id": "shaman", "name": {"es": "De chamán", "en": "Shaman's"}}
+      ]
+    },
+    {
+      "id": "hole",
+      "type": "toggle",
+      "name": {"es": "Agujero de pesca", "en": "Fishing hole"},
+      "default": false
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Pieles para dormir", "en": "Sleeping furs"},
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "let": {"ch": "h*0.82", "t": "clamp(w*0.1,0.6,1.1)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"family": "#8a4a3a", "hunter": "#5a6a4a", "shaman": "#4a4a7a"}}},
+  "shape": {"type": "ellipse", "rect": [0, 0, "w", "h*0.82"]},
+  "floor": "Ice Floor",
+  "wall": {"asset": "Ice Wall", "shadow": true},
+  "partitions": [
+    {"id": "tw", "points": [["w/2-t", "h*0.81"], ["w/2-t", "h"]]},
+    {"id": "te", "points": [["w/2+t", "h*0.81"], ["w/2+t", "h"]]}
+  ],
+  "openings": [{"item": "Hide Curtain Doorway", "side": "s", "clear": 1.1}],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-t", "h*0.8", "2*t", "h*0.2"]},
+      "asset": "Ice Floor",
+      "layer": -201
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["w*0.17", "h*0.16", "w*0.66", "h*0.5"]},
+      "asset": "Straw Floor",
+      "color": "#a79cb9",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "when": "!hole",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Brazier",
+      "at": ["w/2", "h*0.43"],
+      "scale": 1.25,
+      "pad": 0.45,
+      "light": {"range": "2.5+min(w,h)*0.4", "intensity": 0.61, "color": "#ffab5c"},
+      "with": [{"item": "Shops and Graveyard/Soup Cauldron", "at": [0, 0], "scale": 0.6}]
+    },
+    {
+      "id": "pool",
+      "when": "hole",
+      "where": "at",
+      "item": "Cave and Ruins/Small Cave Pool",
+      "at": ["w/2", "h*0.43"],
+      "scale": "clamp(min(w,h)*0.27,1.2,4)",
+      "pad": 0.3,
+      "shadow": false
+    },
+    {
+      "when": "hole",
+      "where": "near",
+      "item": "Farm and Harbor/Fish",
+      "to": "pool",
+      "count": 2,
+      "by": ["right"],
+      "align": "center",
+      "gap": 0.4,
+      "scale": 0.9,
+      "turn": 20,
+      "solid": true
+    },
+    {
+      "when": "hole",
+      "where": "near",
+      "item": "SRD Weapons/Trident",
+      "to": "pool",
+      "count": 1,
+      "by": ["left"],
+      "align": "center",
+      "gap": 0.4,
+      "scale": 0.7
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Sleeping Fur",
+        "Decor and Castle/Wolf Fur Rug",
+        "Decor and Castle/Dark Fur Rug",
+        "Decor and Castle/Sheepskin Rug"
+      ],
+      "side": "n",
+      "count": "beds",
+      "align": "spread",
+      "scale": 1.1,
+      "turn": 0,
+      "pad": 0.02,
+      "gap": 0.05
+    },
+    {
+      "id": "gear",
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "family": [
+            "Workshop/Tanning Rack",
+            "Storage and Kitchen/Basket",
+            "Decor and Castle/Foot Chest",
+            "Camp and Travel/Blanket Roll",
+            "Pots and Vases/Stacked Pots"
+          ],
+          "hunter": [
+            "Workshop/Tanning Rack",
+            "Weapons and War/Spear Stand",
+            "Farm and Harbor/Net Pile",
+            "Farm and Harbor/Fish Barrel"
+          ],
+          "shaman": [
+            "Shops and Graveyard/Totem Top",
+            "Shops and Graveyard/Bone Pile",
+            "Magic and Alchemy/Ingredient Jars",
+            "Weapons and War/War Drum"
+          ]
+        }
+      },
+      "side": ["e", "w", "s"],
+      "count": "3+floor(area/14)",
+      "align": "random",
+      "scale": 0.9,
+      "pad": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Farm and Harbor/Fish Barrel",
+        "Farm and Harbor/Fish Pile",
+        "Essentials/Sack",
+        "Storage and Kitchen/Bucket",
+        "Camp and Travel/Backpack",
+        "Camp and Travel/Waterskin",
+        "Pots and Vases/Stone Pot"
+      ],
+      "side": ["s", "e", "w"],
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "where": "ring",
+      "item": "Cave and Ruins/Brass Oil Lamp",
+      "count": "2+floor(w/7)",
+      "radius": "min(w,h)*0.27",
+      "at": ["w/2", "h*0.41"],
+      "from": 60,
+      "face": "none",
+      "solid": false,
+      "light": {"range": 2.6, "intensity": 0.49, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Farm and Harbor/Fish",
+        "Weapons and War/Spear",
+        "SRD Armor and Apparel/Boots of the Winterlands",
+        "Essentials/Stool"
+      ],
+      "count": "2+floor(area/20)",
+      "jitter": 180,
+      "scale": 0.75
+    },
+    {
+      "id": "furs",
+      "when": "area<45 || area>=110",
+      "where": "scatter",
+      "item": ["Camp and Travel/Sleeping Fur", "Decor and Castle/Wolf Fur Rug", "Decor and Castle/Dark Fur Rug"],
+      "count": "1+floor(area/60)",
+      "jitter": 40,
+      "scale": 0.85,
+      "pad": 0.02
+    },
+    {
+      "where": "scatter",
+      "item": "Farm and Harbor/Hound",
+      "count": "1+floor(area/80)",
+      "turn": [0, 360],
+      "scale": 0.9
+    }
+  ]
+}

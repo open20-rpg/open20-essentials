@@ -1,0 +1,310 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "royal-bath",
+  "name": {"es": "Baños reales", "en": "Royal baths"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["pileta", "termas", "vapor", "pool", "spa", "steam"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "white",
+      "options": [
+        {"id": "white", "name": {"es": "Piedra clara", "en": "Pale stone"}},
+        {"id": "sand", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "blue", "name": {"es": "Piedra azul", "en": "Blue stone"}}
+      ]
+    },
+    {"id": "steam", "type": "toggle", "name": {"es": "Vapor", "en": "Steam"}, "default": true},
+    {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true}
+  ],
+  "let": {
+    "px": "clamp(w*0.24,0.8,8)",
+    "py": "clamp(h*0.25,0.85,8)",
+    "pw": "w-2*px",
+    "ph": "h-2*py",
+    "q": "min(pw,ph)*0.22"
+  },
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"white": "#7c2f4a", "sand": "#a5522f", "blue": "#2f5f91"}},
+    "rim": {
+      "by": "variant",
+      "cases": {"white": "Limestone Ashlar", "sand": "Cream Flagstones", "blue": "Granite Slabs"}
+    }
+  },
+  "shape": {"type": "chamfer", "corner": "min(w,h)*0.12"},
+  "floor": {
+    "by": "variant",
+    "cases": {"white": "Limestone Slabs", "sand": "Sandstone Blocks", "blue": "Blue-Grey Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"white": "Marble Wall", "sand": "Sandstone Ashlar Wall", "blue": "Blue Stone Wall"}
+  },
+  "openings": [
+    {"item": "Marble Arch", "side": "s", "clear": 0.7},
+    {"when": "true", "item": "Stained Glass Window", "side": "n", "clear": 0, "every": 3},
+    {"item": "Tied Curtains", "side": "e", "at": "h*0.75", "when": "h>=7"}
+  ],
+  "ground": [
+    {
+      "area": {"type": "chamfer", "corner": "q", "rect": ["px-0.42", "py-0.42", "pw+0.84", "ph+0.84"]},
+      "asset": "$rim",
+      "color": "#ffffff",
+      "outline": true,
+      "shadow": true,
+      "layer": -100
+    },
+    {
+      "area": {"type": "chamfer", "corner": "q", "rect": ["px-0", "py-0", "pw+0", "ph+0"]},
+      "asset": "$rim",
+      "color": "#a9c4cc",
+      "outline": true,
+      "shadow": false,
+      "layer": -99
+    },
+    {
+      "area": {"type": "chamfer", "corner": "q", "rect": ["px--0.28", "py--0.28", "pw+-0.56", "ph+-0.56"]},
+      "asset": "Sand Floor",
+      "color": "#74bce0",
+      "outline": true,
+      "shadow": false,
+      "layer": -98
+    },
+    {
+      "area": {"type": "chamfer", "corner": "q", "rect": ["px--0.9", "py--0.9", "pw+-1.8", "ph+-1.8"]},
+      "asset": "Sand Floor",
+      "color": "#5fa9d0",
+      "outline": true,
+      "shadow": false,
+      "layer": -97
+    }
+  ],
+  "place": [
+    {
+      "id": "font",
+      "when": "min(pw,ph)>=3",
+      "where": "at",
+      "item": "Temple/Goddess Statue",
+      "at": ["w/2", "h/2"],
+      "pad": "min(pw,ph)*0.4",
+      "scale": "clamp(min(pw,ph)*0.2,0.7,1.7)"
+    },
+    {
+      "when": "pillars && min(w,h)>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["px-0.75", "py-0.75"],
+      "scale": 1.15,
+      "pad": 0.05
+    },
+    {
+      "when": "pillars && min(w,h)>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["px-0.75", "h-py+0.75"],
+      "scale": 1.15,
+      "pad": 0.05
+    },
+    {
+      "when": "pillars && min(w,h)>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w-px+0.75", "py-0.75"],
+      "scale": 1.15,
+      "pad": 0.05
+    },
+    {
+      "when": "pillars && min(w,h)>=7",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w-px+0.75", "h-py+0.75"],
+      "scale": 1.15,
+      "pad": 0.05
+    },
+    {
+      "id": "agua0",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["px+min(pw,ph)*0.5", "py+min(pw,ph)*0.5"],
+      "scale": 0.15,
+      "flat": true,
+      "solid": true,
+      "layer": -96,
+      "pad": "min(pw,ph)*0.5+0.4"
+    },
+    {
+      "id": "agua1",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["px+min(pw,ph)*0.5", "h-py-min(pw,ph)*0.5"],
+      "scale": 0.15,
+      "flat": true,
+      "solid": true,
+      "layer": -96,
+      "pad": "min(pw,ph)*0.5+0.4"
+    },
+    {
+      "id": "agua2",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w-px-min(pw,ph)*0.5", "py+min(pw,ph)*0.5"],
+      "scale": 0.15,
+      "flat": true,
+      "solid": true,
+      "layer": -96,
+      "pad": "min(pw,ph)*0.5+0.4"
+    },
+    {
+      "id": "agua3",
+      "where": "at",
+      "item": "Shading and Foliage/Shade Wash",
+      "at": ["w-px-min(pw,ph)*0.5", "h-py-min(pw,ph)*0.5"],
+      "scale": 0.15,
+      "flat": true,
+      "solid": true,
+      "layer": -96,
+      "pad": "min(pw,ph)*0.5+0.4"
+    },
+    {
+      "id": "font2",
+      "when": "area>=170",
+      "where": "scatter",
+      "item": [
+        "Stone and Fountains/Square Fountain",
+        "Stone and Fountains/Round Fountain",
+        "Stone and Fountains/Quatrefoil Fountain"
+      ],
+      "count": "floor(area/90)",
+      "scale": 1.6,
+      "pad": 0.9
+    },
+    {
+      "when": "pillars && w>=17 && h>=14",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["px+1.2", "py-1.3", "pw-2.4", 1],
+      "cell": [3.4, 1],
+      "rows": 1,
+      "scale": 1.15
+    },
+    {
+      "when": "pillars && w>=17 && h>=14",
+      "where": "grid",
+      "item": "Stone and Fountains/Round Pillar",
+      "in": ["px+1.2", "h-py+0.3", "pw-2.4", 1],
+      "cell": [3.4, 1],
+      "rows": 1,
+      "scale": 1.15
+    },
+    {
+      "id": "ben_w",
+      "where": "wall",
+      "item": "Stone and Fountains/Stone Bench",
+      "side": "w",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "front": 0.1,
+      "with": [
+        {
+          "item": ["Shops and Graveyard/Cream Fabric Bolt", "Shops and Graveyard/Fabric Bolt"],
+          "at": [0.42, 0.02],
+          "scale": 0.5,
+          "turn": 90,
+          "chance": 0.85,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "id": "ben_e",
+      "where": "wall",
+      "item": "Stone and Fountains/Stone Bench",
+      "side": "e",
+      "count": "1+floor(h/4)",
+      "align": "spread",
+      "front": 0.1,
+      "with": [
+        {
+          "item": ["Shops and Graveyard/Cream Fabric Bolt", "Shops and Graveyard/Fabric Bolt"],
+          "at": [0.42, 0.02],
+          "scale": 0.5,
+          "turn": 90,
+          "chance": 0.85,
+          "color": "$cloth"
+        }
+      ]
+    },
+    {
+      "when": "w>=7",
+      "where": "wall",
+      "item": "Decor and Castle/Vanity Table",
+      "side": ["n", "w"],
+      "align": "random",
+      "front": 0.3,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Fabric Stack",
+        "Pots and Vases/Water Jug",
+        "Pots and Vases/Lidded Jar",
+        "Storage and Kitchen/Basket",
+        "Temple/Holy Water Basin",
+        "Decor and Castle/Pink Flower Arrangement"
+      ],
+      "side": "any",
+      "count": "2+floor((w+h)/4)",
+      "align": "random",
+      "scale": 0.85,
+      "color": "$cloth"
+    },
+    {
+      "when": "min(w,h)>=6",
+      "where": "corner",
+      "item": "Decor and Castle/Potted Palm",
+      "corner": "any",
+      "count": 4,
+      "gap": 0.1
+    },
+    {
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "at": ["w*0.1+0.35", "h*0.5+0.9"],
+      "scale": 0.9,
+      "light": {"range": 4, "intensity": 0.48, "color": "#ffcf90"}
+    },
+    {
+      "when": "min(w,h)>=6",
+      "where": "at",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "at": ["w*0.9-0.35", "h*0.5+0.9"],
+      "scale": 0.9,
+      "light": {"range": 4, "intensity": 0.48, "color": "#ffcf90"}
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Double Sconce",
+      "side": ["n", "w", "e"],
+      "count": "2+floor((w+h)/7)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.45, "color": "#ffcf90", "at": [0, 0.2]}
+    },
+    {
+      "when": "steam",
+      "where": "scatter",
+      "item": ["Shading and Foliage/Light Wash", "Shading and Foliage/Light Wash 2"],
+      "count": "3+floor(pw*ph/8)",
+      "flat": true,
+      "layer": 650,
+      "turn": [0, 360],
+      "scale": [0.35, 0.55],
+      "in": ["px-0.4", "py-0.4", "pw+0.8", "ph+0.8"]
+    }
+  ]
+}

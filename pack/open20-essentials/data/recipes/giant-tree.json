@@ -1,0 +1,685 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "giant-tree",
+  "name": {"es": "Árbol colosal", "en": "Colossal tree"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["bosque", "raices", "sagrado", "druida", "forest", "roots", "sacred", "world tree"],
+  "size": {"default": [17, 17], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "green",
+      "options": [
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "autumn", "name": {"es": "Otoñal", "en": "Autumnal"}},
+        {"id": "dead", "name": {"es": "Talado", "en": "Felled"}}
+      ]
+    },
+    {"id": "shrine", "type": "toggle", "name": {"es": "Ofrendas", "en": "Offerings"}, "default": true},
+    {
+      "id": "forest",
+      "type": "number",
+      "name": {"es": "Bosque alrededor (%)", "en": "Surrounding forest (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "let": {"m": "min(w,h)"},
+  "vars": {
+    "cloth": "#4f6b3a",
+    "leaf": {
+      "by": "variant",
+      "cases": {
+        "green": "Variants/Oak Tree (Large)",
+        "autumn": "Variants/Orange Autumn Tree",
+        "dead": "Variants/Withered Tree"
+      }
+    },
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "green": [
+          "Trees/Oak Tree",
+          "Trees/Forest Tree",
+          "Essentials/Tree",
+          "Trees/Wide Oak",
+          "Variants/Oak Tree (Large)"
+        ],
+        "autumn": [
+          "Trees/Autumn Tree",
+          "Variants/Orange Autumn Tree",
+          "Variants/Golden Autumn Tree",
+          "Trees/Crimson Tree"
+        ],
+        "dead": ["Trees/Dead Tree", "Trees/Forest Tree", "Variants/Withered Tree"]
+      }
+    },
+    "bush": {
+      "by": "variant",
+      "cases": {
+        "green": ["Nature/Fern", "Variants/Fern 2", "Essentials/Bush", "Nature/Red Mushrooms"],
+        "autumn": ["Variants/Autumn Bush", "Nature/Dry Leaves", "Nature/Fern", "Nature/Brown Mushrooms"],
+        "dead": ["Nature/Fern", "Variants/Dry Grass Tuft", "Nature/Brown Mushrooms", "Variants/Dark Fern"]
+      }
+    },
+    "moss": {"by": "variant", "cases": {"green": "#ffffff", "autumn": "#e8c878", "dead": "#c8c098"}}
+  },
+  "ground": [
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(m*0.43)*0.898", "h/2+(m*0.43)*0.000"],
+          ["w/2+(m*0.43)*0.896", "h/2+(m*0.43)*0.118"],
+          ["w/2+(m*0.43)*0.897", "h/2+(m*0.43)*0.240"],
+          ["w/2+(m*0.43)*0.882", "h/2+(m*0.43)*0.365"],
+          ["w/2+(m*0.43)*0.845", "h/2+(m*0.43)*0.488"],
+          ["w/2+(m*0.43)*0.796", "h/2+(m*0.43)*0.611"],
+          ["w/2+(m*0.43)*0.735", "h/2+(m*0.43)*0.735"],
+          ["w/2+(m*0.43)*0.653", "h/2+(m*0.43)*0.851"],
+          ["w/2+(m*0.43)*0.540", "h/2+(m*0.43)*0.936"],
+          ["w/2+(m*0.43)*0.407", "h/2+(m*0.43)*0.983"],
+          ["w/2+(m*0.43)*0.269", "h/2+(m*0.43)*1.005"],
+          ["w/2+(m*0.43)*0.135", "h/2+(m*0.43)*1.025"],
+          ["w/2+(m*0.43)*0.000", "h/2+(m*0.43)*1.044"],
+          ["w/2+(m*0.43)*-0.137", "h/2+(m*0.43)*1.041"],
+          ["w/2+(m*0.43)*-0.269", "h/2+(m*0.43)*1.003"],
+          ["w/2+(m*0.43)*-0.387", "h/2+(m*0.43)*0.935"],
+          ["w/2+(m*0.43)*-0.495", "h/2+(m*0.43)*0.857"],
+          ["w/2+(m*0.43)*-0.595", "h/2+(m*0.43)*0.775"],
+          ["w/2+(m*0.43)*-0.684", "h/2+(m*0.43)*0.684"],
+          ["w/2+(m*0.43)*-0.751", "h/2+(m*0.43)*0.576"],
+          ["w/2+(m*0.43)*-0.801", "h/2+(m*0.43)*0.463"],
+          ["w/2+(m*0.43)*-0.853", "h/2+(m*0.43)*0.353"],
+          ["w/2+(m*0.43)*-0.918", "h/2+(m*0.43)*0.246"],
+          ["w/2+(m*0.43)*-0.984", "h/2+(m*0.43)*0.130"],
+          ["w/2+(m*0.43)*-1.021", "h/2+(m*0.43)*0.000"],
+          ["w/2+(m*0.43)*-1.016", "h/2+(m*0.43)*-0.134"],
+          ["w/2+(m*0.43)*-0.979", "h/2+(m*0.43)*-0.262"],
+          ["w/2+(m*0.43)*-0.929", "h/2+(m*0.43)*-0.385"],
+          ["w/2+(m*0.43)*-0.870", "h/2+(m*0.43)*-0.502"],
+          ["w/2+(m*0.43)*-0.793", "h/2+(m*0.43)*-0.608"],
+          ["w/2+(m*0.43)*-0.696", "h/2+(m*0.43)*-0.696"],
+          ["w/2+(m*0.43)*-0.592", "h/2+(m*0.43)*-0.771"],
+          ["w/2+(m*0.43)*-0.490", "h/2+(m*0.43)*-0.849"],
+          ["w/2+(m*0.43)*-0.387", "h/2+(m*0.43)*-0.933"],
+          ["w/2+(m*0.43)*-0.269", "h/2+(m*0.43)*-1.005"],
+          ["w/2+(m*0.43)*-0.137", "h/2+(m*0.43)*-1.041"],
+          ["w/2+(m*0.43)*-0.000", "h/2+(m*0.43)*-1.037"],
+          ["w/2+(m*0.43)*0.133", "h/2+(m*0.43)*-1.013"],
+          ["w/2+(m*0.43)*0.264", "h/2+(m*0.43)*-0.985"],
+          ["w/2+(m*0.43)*0.393", "h/2+(m*0.43)*-0.950"],
+          ["w/2+(m*0.43)*0.515", "h/2+(m*0.43)*-0.892"],
+          ["w/2+(m*0.43)*0.621", "h/2+(m*0.43)*-0.810"],
+          ["w/2+(m*0.43)*0.714", "h/2+(m*0.43)*-0.714"],
+          ["w/2+(m*0.43)*0.801", "h/2+(m*0.43)*-0.614"],
+          ["w/2+(m*0.43)*0.878", "h/2+(m*0.43)*-0.507"],
+          ["w/2+(m*0.43)*0.927", "h/2+(m*0.43)*-0.384"],
+          ["w/2+(m*0.43)*0.935", "h/2+(m*0.43)*-0.251"],
+          ["w/2+(m*0.43)*0.916", "h/2+(m*0.43)*-0.121"]
+        ]
+      },
+      "asset": "Dark Lawn",
+      "color": "$moss",
+      "layer": -400
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(m*0.33)*1.036", "h/2+(m*0.33)*0.000"],
+          ["w/2+(m*0.33)*1.014", "h/2+(m*0.33)*0.133"],
+          ["w/2+(m*0.33)*0.968", "h/2+(m*0.33)*0.259"],
+          ["w/2+(m*0.33)*0.919", "h/2+(m*0.33)*0.381"],
+          ["w/2+(m*0.33)*0.863", "h/2+(m*0.33)*0.498"],
+          ["w/2+(m*0.33)*0.785", "h/2+(m*0.33)*0.603"],
+          ["w/2+(m*0.33)*0.684", "h/2+(m*0.33)*0.684"],
+          ["w/2+(m*0.33)*0.578", "h/2+(m*0.33)*0.753"],
+          ["w/2+(m*0.33)*0.479", "h/2+(m*0.33)*0.830"],
+          ["w/2+(m*0.33)*0.380", "h/2+(m*0.33)*0.917"],
+          ["w/2+(m*0.33)*0.265", "h/2+(m*0.33)*0.989"],
+          ["w/2+(m*0.33)*0.134", "h/2+(m*0.33)*1.015"],
+          ["w/2+(m*0.33)*0.000", "h/2+(m*0.33)*0.995"],
+          ["w/2+(m*0.33)*-0.126", "h/2+(m*0.33)*0.955"],
+          ["w/2+(m*0.33)*-0.246", "h/2+(m*0.33)*0.916"],
+          ["w/2+(m*0.33)*-0.362", "h/2+(m*0.33)*0.874"],
+          ["w/2+(m*0.33)*-0.471", "h/2+(m*0.33)*0.815"],
+          ["w/2+(m*0.33)*-0.569", "h/2+(m*0.33)*0.742"],
+          ["w/2+(m*0.33)*-0.670", "h/2+(m*0.33)*0.670"],
+          ["w/2+(m*0.33)*-0.787", "h/2+(m*0.33)*0.604"],
+          ["w/2+(m*0.33)*-0.912", "h/2+(m*0.33)*0.526"],
+          ["w/2+(m*0.33)*-1.011", "h/2+(m*0.33)*0.419"],
+          ["w/2+(m*0.33)*-1.061", "h/2+(m*0.33)*0.284"],
+          ["w/2+(m*0.33)*-1.069", "h/2+(m*0.33)*0.141"],
+          ["w/2+(m*0.33)*-1.062", "h/2+(m*0.33)*0.000"],
+          ["w/2+(m*0.33)*-1.052", "h/2+(m*0.33)*-0.138"],
+          ["w/2+(m*0.33)*-1.024", "h/2+(m*0.33)*-0.274"],
+          ["w/2+(m*0.33)*-0.963", "h/2+(m*0.33)*-0.399"],
+          ["w/2+(m*0.33)*-0.877", "h/2+(m*0.33)*-0.507"],
+          ["w/2+(m*0.33)*-0.787", "h/2+(m*0.33)*-0.604"],
+          ["w/2+(m*0.33)*-0.698", "h/2+(m*0.33)*-0.698"],
+          ["w/2+(m*0.33)*-0.598", "h/2+(m*0.33)*-0.779"],
+          ["w/2+(m*0.33)*-0.477", "h/2+(m*0.33)*-0.826"],
+          ["w/2+(m*0.33)*-0.347", "h/2+(m*0.33)*-0.837"],
+          ["w/2+(m*0.33)*-0.225", "h/2+(m*0.33)*-0.839"],
+          ["w/2+(m*0.33)*-0.113", "h/2+(m*0.33)*-0.862"],
+          ["w/2+(m*0.33)*-0.000", "h/2+(m*0.33)*-0.906"],
+          ["w/2+(m*0.33)*0.124", "h/2+(m*0.33)*-0.945"],
+          ["w/2+(m*0.33)*0.256", "h/2+(m*0.33)*-0.955"],
+          ["w/2+(m*0.33)*0.389", "h/2+(m*0.33)*-0.939"],
+          ["w/2+(m*0.33)*0.524", "h/2+(m*0.33)*-0.908"],
+          ["w/2+(m*0.33)*0.659", "h/2+(m*0.33)*-0.859"],
+          ["w/2+(m*0.33)*0.776", "h/2+(m*0.33)*-0.776"],
+          ["w/2+(m*0.33)*0.854", "h/2+(m*0.33)*-0.655"],
+          ["w/2+(m*0.33)*0.896", "h/2+(m*0.33)*-0.518"],
+          ["w/2+(m*0.33)*0.930", "h/2+(m*0.33)*-0.385"],
+          ["w/2+(m*0.33)*0.975", "h/2+(m*0.33)*-0.261"],
+          ["w/2+(m*0.33)*1.019", "h/2+(m*0.33)*-0.134"]
+        ]
+      },
+      "asset": "Root-Laced Earth",
+      "layer": -399
+    }
+  ],
+  "place": [
+    {
+      "id": "roota0",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*0.2620", "h/2+m*0.0000"],
+      "turn": -8.0,
+      "flip": false,
+      "scale": "m*0.0350",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota1",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*0.2372", "h/2+m*0.1525"],
+      "turn": 38.72727272727273,
+      "flip": true,
+      "scale": "m*0.0395",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota2",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*0.1088", "h/2+m*0.2383"],
+      "turn": 71.45454545454545,
+      "flip": false,
+      "scale": "m*0.0304",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota3",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.0401", "h/2+m*0.2791"],
+      "turn": 90.18181818181817,
+      "flip": true,
+      "scale": "m*0.0351",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota4",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.1716", "h/2+m*0.1980"],
+      "turn": 136.9090909090909,
+      "flip": false,
+      "scale": "m*0.0395",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota5",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.2706", "h/2+m*0.0794"],
+      "turn": 169.63636363636365,
+      "flip": true,
+      "scale": "m*0.0304",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota6",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.2514", "h/2+m*-0.0738"],
+      "turn": 188.36363636363635,
+      "flip": false,
+      "scale": "m*0.0352",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota7",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.1847", "h/2+m*-0.2131"],
+      "turn": 235.0909090909091,
+      "flip": true,
+      "scale": "m*0.0394",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota8",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*-0.0373", "h/2+m*-0.2593"],
+      "turn": 267.8181818181818,
+      "flip": false,
+      "scale": "m*0.0303",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota9",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*0.1171", "h/2+m*-0.2565"],
+      "turn": 286.5454545454545,
+      "flip": true,
+      "scale": "m*0.0353",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "roota10",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root", "Shading and Foliage/Giant Root 2"],
+      "at": ["w/2+m*0.2204", "h/2+m*-0.1416"],
+      "turn": 333.2727272727273,
+      "flip": false,
+      "scale": "m*0.0394",
+      "solid": false,
+      "layer": 60
+    },
+    {
+      "id": "rootb0",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*0.2208", "h/2+m*0.0804"],
+      "turn": 12.0,
+      "flip": false,
+      "scale": "m*0.0270",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb1",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*0.1275", "h/2+m*0.2208"],
+      "turn": 66.0,
+      "flip": true,
+      "scale": "m*0.0305",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb2",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*-0.0408", "h/2+m*0.2314"],
+      "turn": 106.0,
+      "flip": false,
+      "scale": "m*0.0235",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb3",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*-0.1953", "h/2+m*0.1639"],
+      "turn": 132.0,
+      "flip": true,
+      "scale": "m*0.0271",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb4",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*-0.2350", "h/2+m*0.0000"],
+      "turn": 186.0,
+      "flip": false,
+      "scale": "m*0.0305",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb5",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*-0.1953", "h/2+m*-0.1639"],
+      "turn": 225.99999999999997,
+      "flip": true,
+      "scale": "m*0.0234",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb6",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*-0.0408", "h/2+m*-0.2314"],
+      "turn": 252.0,
+      "flip": false,
+      "scale": "m*0.0271",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb7",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*0.1275", "h/2+m*-0.2208"],
+      "turn": 305.99999999999994,
+      "flip": true,
+      "scale": "m*0.0304",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "rootb8",
+      "where": "at",
+      "item": ["Shading and Foliage/Giant Root 2", "Shading and Foliage/Giant Root"],
+      "at": ["w/2+m*0.2208", "h/2+m*-0.0804"],
+      "turn": 346.0,
+      "flip": false,
+      "scale": "m*0.0234",
+      "solid": false,
+      "layer": 58
+    },
+    {
+      "id": "trunk",
+      "where": "at",
+      "item": "Shading and Foliage/Giant Trunk",
+      "at": ["w/2", "h/2"],
+      "scale": "m*0.0365",
+      "layer": 70,
+      "pad": "m*0.02"
+    },
+    {
+      "id": "lf0",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*0.1350", "h/2+m*0.0000"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf1",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*0.0842", "h/2+m*0.1055"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf2",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*-0.0300", "h/2+m*0.1316"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf3",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*-0.1216", "h/2+m*0.0586"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf4",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*-0.1216", "h/2+m*-0.0586"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf5",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*-0.0300", "h/2+m*-0.1316"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf6",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*0.0842", "h/2+m*-0.1055"],
+      "turn": [0, 360],
+      "scale": "m*0.074",
+      "solid": false,
+      "layer": 905
+    },
+    {
+      "id": "lf7",
+      "when": "variant!='dead'",
+      "where": "at",
+      "item": "$leaf",
+      "at": ["w/2+m*0.0000", "h/2+m*0.0000"],
+      "turn": [0, 360],
+      "scale": "m*0.098",
+      "solid": false,
+      "layer": 909
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h/2"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "m*0.25"
+    },
+    {
+      "id": "of0",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*0.320", "h/2+m*0.099"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of1",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*0.121", "h/2+m*0.312"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of2",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*-0.060", "h/2+m*0.330"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of3",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*-0.287", "h/2+m*0.173"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of4",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*-0.284", "h/2+m*-0.177"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of5",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*0.062", "h/2+m*-0.329"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "of6",
+      "when": "shrine && m>=7",
+      "where": "at",
+      "item": [
+        "Temple/Offering Bowl",
+        "Magic and Alchemy/Candle Cluster",
+        "Cave and Ruins/Many Candles",
+        "Shops and Graveyard/Flower Wreath"
+      ],
+      "at": ["w/2+m*0.260", "h/2+m*-0.211"],
+      "scale": "clamp(m*0.055,0.6,1.1)",
+      "solid": true,
+      "light": {"range": 2.2, "intensity": 0.44, "color": "#ff9c4a", "outdoor": true},
+      "color": "$cloth"
+    },
+    {
+      "id": "alt",
+      "when": "shrine",
+      "where": "at",
+      "item": "Stone and Fountains/Stone Table",
+      "at": ["w/2", "h/2+m*0.36"],
+      "scale": "clamp(m*0.06,0.6,1.2)",
+      "with": [{"item": "Storage and Kitchen/Fruit Bowl", "at": [0, 0], "scale": 0.6}]
+    },
+    {
+      "id": "tr",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "floor((w+h)*forest/190)",
+      "layer": 900,
+      "turn": [0, 360],
+      "scale": [0.85, 1.15],
+      "pad": -0.25,
+      "edge": 0.3
+    },
+    {
+      "where": "scatter",
+      "item": "$bush",
+      "count": "6+floor(area/14)",
+      "edge": "m*0.17",
+      "turn": [0, 360],
+      "scale": [0.8, 1.15]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Mossy Log",
+        "Nature/Fallen Log",
+        "Stone and Fountains/Mossy Boulder",
+        "Nature/Hollow Log",
+        "Trees/Tree Stump"
+      ],
+      "count": "2+floor(area/70)",
+      "edge": "m*0.15",
+      "jitter": 90
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "green": ["Nature/White Flowers", "Nature/Clover", "Nature/Leaf", "Nature/Yellow Flowers"],
+          "autumn": ["Nature/Leaf", "Nature/Dry Leaves", "Nature/Fallen Leaves"],
+          "dead": ["Nature/Twigs", "Nature/Dry Leaves", "Workshop/Sawdust"]
+        }
+      },
+      "count": "floor(area/6)",
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

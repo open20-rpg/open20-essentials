@@ -1,0 +1,231 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dairy",
+  "name": {"es": "Lechería", "en": "Dairy"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["queso", "leche", "manteca", "cheese", "milk", "butter", "creamery", "building"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "white",
+      "options": [
+        {"id": "white", "name": {"es": "Encalada", "en": "Whitewashed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "cheese",
+      "type": "number",
+      "name": {"es": "Quesos (%)", "en": "Cheeses (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 90
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"white": "#5a86a8", "stone": "#8a6a42", "blue": "#3f6a8f"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"white": "Blue-Grey Flagstones", "stone": "Grey Flagstones", "blue": "Limestone Slabs"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"white": "White Plaster Wall", "stone": "Limestone Wall", "blue": "Sky Plaster Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"white": "Blue Painted Door", "stone": "Oak Plank Door", "blue": "White Painted Door"}
+      },
+      "side": "s",
+      "at": "w*0.35",
+      "clear": 1.2
+    },
+    {"when": "windows", "item": "Shuttered Window", "side": "n", "clear": 0, "every": 4},
+    {"when": "windows", "item": "Shuttered Window", "side": "w", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "w>=4",
+      "area": {"type": "rect", "rect": ["w*0.06", "h*0.24", "w*0.42", "h*0.4"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"white": "Granite Slabs", "stone": "Granite Slabs", "blue": "Granite Slabs"}
+      },
+      "outline": true
+    }
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"white": "Thatch", "stone": "Mossy Shingles", "blue": "Blue Slate"}},
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "vats",
+      "when": "w>=4",
+      "where": "grid",
+      "item": "Shops and Graveyard/Flour Barrel",
+      "in": ["w*0.06", "h*0.24", "w*0.42", "h*0.4"],
+      "cell": ["max(1.4,w*0.2)", "max(1.2,min(h*0.36,2.2))"],
+      "scale": "clamp(min(w*0.17,h*0.24),0.85,2.3)",
+      "pad": 0.1,
+      "with": [
+        {
+          "item": "SRD Adventuring Gear/Pole",
+          "at": [0.35, -0.25],
+          "scale": 0.65,
+          "turn": -35,
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": "shelves",
+      "where": "wall",
+      "item": "Variants/Long Table (Pale)",
+      "side": "e",
+      "count": "fill",
+      "pad": 0.06,
+      "front": 0.45,
+      "chance": "cheese/100",
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.7, 0], "scale": 0.68, "turn": 0},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.23, 0], "scale": 0.68, "turn": 90},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.24, 0], "scale": 0.68, "turn": 200},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.7, 0], "scale": 0.68, "turn": 30}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "racks",
+      "when": "w>=8",
+      "where": "scatter",
+      "item": "Variants/Long Table (Pale)",
+      "in": ["w*0.49", "h*0.12", "w*0.38", "h*0.8"],
+      "count": "floor(w*h*cheese/3600)",
+      "pad": 0.3,
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.7, 0], "scale": 0.68, "turn": 40},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.23, 0], "scale": 0.68, "turn": 0},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.24, 0], "scale": 0.68, "turn": 120},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.7, 0], "scale": 0.68, "turn": 260}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "id": "churns",
+      "where": "wall",
+      "item": "Farm and Harbor/Butter Churn",
+      "side": "n",
+      "count": "2+floor(w/4)",
+      "align": "start",
+      "scale": 1.25,
+      "pad": 0.1,
+      "front": 0.2
+    },
+    {
+      "id": "cans",
+      "where": "wall",
+      "item": "Farm and Harbor/Milk Churn",
+      "side": ["w"],
+      "count": "3+floor(h/2)",
+      "align": "start",
+      "scale": 1.15,
+      "pad": 0.03
+    },
+    {
+      "id": "sink",
+      "where": "wall",
+      "item": "Storage and Kitchen/Sink",
+      "side": ["n", "w"],
+      "align": "end",
+      "front": 0.4
+    },
+    {
+      "id": "press",
+      "where": "wall",
+      "item": "Workshop/Workbench",
+      "side": ["s", "w"],
+      "align": "end",
+      "front": 0.5,
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.4, 0], "scale": 0.75},
+        {"item": "Pots and Vases/Stone Pot", "at": [-0.4, 0], "scale": 0.5},
+        {"item": "SRD Adventuring Gear/Blanket", "at": [0.45, 0], "scale": 0.55, "color": "#e8e0d0"}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Cabinet",
+      "side": ["s", "n"],
+      "align": "random",
+      "front": 0.3,
+      "with": [
+        {"item": "Pots and Vases/Jug", "at": [-0.3, 0], "scale": 0.65},
+        {"item": "Storage and Kitchen/Bread and Cheese", "at": [0.2, 0], "scale": 0.5}
+      ]
+    },
+    {
+      "id": "more",
+      "when": "area>=130",
+      "where": "scatter",
+      "item": "Variants/Long Table (Pale)",
+      "count": "floor(area*cheese/2600)",
+      "pad": 0.4,
+      "with": [
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.7, 0], "scale": 0.68, "turn": 40},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [-0.23, 0], "scale": 0.68, "turn": 0},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.24, 0], "scale": 0.68, "turn": 120},
+        {"item": "Shops and Graveyard/Cheese Wheel", "at": [0.7, 0], "scale": 0.68, "turn": 260}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Storage and Kitchen/Basket",
+        "Farm and Harbor/Milk Churn",
+        "Essentials/Barrel",
+        "Farm and Harbor/Egg Basket"
+      ],
+      "side": "any",
+      "count": "3+floor(area/24)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Storage and Kitchen/Bucket",
+        "Essentials/Stool",
+        "Farm and Harbor/Cat",
+        "Farm and Harbor/Milk Churn"
+      ],
+      "count": "2+floor(area/40)",
+      "jitter": 60,
+      "pad": 0.05,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/45)",
+      "align": "random",
+      "scale": 0.75,
+      "solid": false,
+      "light": {"range": 3.6, "intensity": 0.62, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}
