@@ -70,13 +70,13 @@
   ],
   "ground": [
     {
-      "area": {"type": "rect", "rect": ["hw-0.05", 0, "cw+0.9", "h"]},
+      "area": {"type": "rect", "rect": ["hw-0.05", "-h", "cw+0.9", "h*3"]},
       "asset": "Grey Flagstones",
       "layer": -430,
       "outline": true
     },
     {
-      "area": {"type": "rect", "rect": ["hw+0.4", 0, "cw", "h"]},
+      "area": {"type": "rect", "rect": ["hw+0.4", "-h", "cw", "h*3"]},
       "asset": "Sand Floor",
       "color": "#64aaff",
       "layer": -425,

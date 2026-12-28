@@ -25,12 +25,6 @@
       "max": 12,
       "step": 1,
       "default": 4
-    },
-    {
-      "id": "water",
-      "type": "toggle",
-      "name": {"es": "Dibujar el agua", "en": "Draw the water"},
-      "default": true
     }
   ],
   "vars": {"cloth": "#8a3a30"},
@@ -52,17 +46,6 @@
   },
   "floor": {"by": "variant", "cases": {"oak": "Ship Deck", "pale": "Pale Ship Deck"}},
   "wall": {"by": "variant", "cases": {"oak": "Dark Plank Wall", "pale": "Light Plank Wall"}},
-  "paths": [
-    {
-      "when": "water",
-      "asset": "Wide River",
-      "points": [["w/2", -2], ["w/2", "h/2"], ["w/2", "h+2"]],
-      "width": "w*2.3",
-      "layer": -420,
-      "transitionIn": "fade",
-      "transitionOut": "fade"
-    }
-  ],
   "place": [
     {
       "id": "mast1",
