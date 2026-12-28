@@ -73,16 +73,14 @@
     {
       "id": "stacks",
       "where": "grid",
-      "item": [
-        "Storage and Kitchen/Crate Stack",
-        "Storage and Kitchen/Sack Pile",
-        "Storage and Kitchen/Crate Stack",
-        "Farm and Harbor/Dock Crates",
-        "Workshop/Lumber Stack"
-      ],
+      "item": "Essentials/Crate",
+      "scale": [1.5, 1.65],
       "in": [1.25, 1.3, "w-2.5", "h-3"],
       "cell": [1.75, 1.7],
       "aisle": 2,
+      "with": [
+        {"item": ["Storage and Kitchen/Small Crate", "Essentials/Sack", "Workshop/Tool Chest"], "at": [0.12, -0.1], "jitter": 25, "chance": 0.55, "loose": true}
+      ],
       "chance": "stock/115",
       "jitter": 4,
       "pack": false

@@ -966,7 +966,7 @@
     {
       "when": "area>=190",
       "where": "scatter",
-      "item": ["Dungeon/Hanging Cage", "Storage and Kitchen/Crate Stack", "Dungeon/Hanging Cage"],
+      "item": ["Dungeon/Hanging Cage", "Essentials/Crate", "Dungeon/Hanging Cage"],
       "count": "floor(area/40)",
       "pad": 0.5,
       "scale": 1.4

@@ -168,7 +168,7 @@
       "item": [
         "Tavern and Treasure/Tall Bookcase",
         "Magic and Alchemy/Alchemy Table",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "side": "w",
       "count": "1+floor(h/9)",
@@ -181,7 +181,7 @@
       "item": [
         "Tavern and Treasure/Tall Bookcase",
         "Magic and Alchemy/Alchemy Table",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "side": "e",
       "count": "1+floor(h/9)",

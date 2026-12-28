@@ -98,7 +98,7 @@
     },
     {
       "where": "scatter",
-      "item": ["Town/Cart", "Dungeon/Hanging Cage", "Town/Broken Cart", "Storage and Kitchen/Crate Stack"],
+      "item": ["Town/Cart", "Dungeon/Hanging Cage", "Town/Broken Cart", "Essentials/Crate"],
       "count": "2+floor(area/60)",
       "edge": 1.6,
       "jitter": 30

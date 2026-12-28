@@ -189,7 +189,7 @@
     {
       "when": "area>=95",
       "where": "scatter",
-      "item": ["Weapons and War/Ballista", "Storage and Kitchen/Crate Stack", "Weapons and War/Weapon Rack"],
+      "item": ["Weapons and War/Ballista", "Essentials/Crate", "Weapons and War/Weapon Rack"],
       "count": "floor(area/18)",
       "pad": 0.55,
       "jitter": 30

@@ -229,7 +229,7 @@
     },
     {
       "where": "wall",
-      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Storage and Kitchen/Crate Stack"],
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Keg", "Essentials/Crate"],
       "in": "hall",
       "side": "any",
       "count": "floor(area/45)",

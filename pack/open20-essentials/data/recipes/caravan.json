@@ -96,7 +96,7 @@
       "item": [
         "Town/Market Stall",
         "Shops and Graveyard/Rug Pile",
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Camp and Travel/Round Tent"
       ],
       "count": "1+floor(area/60)",

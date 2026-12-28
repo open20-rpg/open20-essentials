@@ -81,7 +81,7 @@
     {
       "id": "pigeon",
       "where": "wall",
-      "item": "Tavern and Treasure/Scroll Rack",
+      "item": "Tavern and Treasure/Tall Bookcase",
       "in": "sort",
       "side": "n",
       "count": "fill",
@@ -113,7 +113,7 @@
     },
     {
       "where": "wall",
-      "item": "Storage and Kitchen/Crate Stack",
+      "item": "Essentials/Crate",
       "in": "sort",
       "side": ["e"],
       "align": "start",

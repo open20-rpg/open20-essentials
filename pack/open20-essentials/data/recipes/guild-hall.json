@@ -107,7 +107,7 @@
     },
     {
       "where": "wall",
-      "item": ["Decor and Castle/Wall Shelf", "Tavern and Treasure/Scroll Rack"],
+      "item": ["Decor and Castle/Wall Shelf", "Tavern and Treasure/Tall Bookcase"],
       "in": "north",
       "side": "n",
       "align": "center",

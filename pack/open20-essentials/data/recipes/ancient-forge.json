@@ -5,7 +5,7 @@
   "name": {"es": "Forja antigua", "en": "Ancient forge"},
   "category": {"es": "Mazmorra", "en": "Dungeon"},
   "tags": ["enanos", "lava", "yunque", "dwarven", "anvil", "fire", "smithy"],
-  "size": {"default": [13, 12], "min": [3, 3], "max": [40, 40]},
+  "size": {"default": [14, 12], "min": [3, 3], "max": [40, 40]},
   "props": [
     {
       "id": "variant",
@@ -31,17 +31,26 @@
     {"id": "pillars", "type": "toggle", "name": {"es": "Columnas", "en": "Pillars"}, "default": true}
   ],
   "let": {
-    "cy": "h*0.54",
-    "k": "clamp(min(w,h)*0.105,0.6,2.8)",
-    "lw": "clamp(min(w,h)*0.045,0.22,0.9)",
-    "rm": "clamp(min(w,h)*0.105,0.6,2.8)*2.05"
+    "m": "min(w,h)",
+    "R": "clamp(min(w,h)*0.27,1.1,6)",
+    "lw": "clamp(min(w,h)*0.085,0.45,1.5)",
+    "ax": "w*0.29",
+    "ay": "h*0.62",
+    "ar": "clamp(min(w,h)*0.165,0.8,3)"
   },
   "vars": {
     "cloth": "#7a3a22",
-    "lava": {"by": "state", "cases": {"lit": "#ff6a1c", "cold": "#6a5c56"}},
+    "flow": {"by": "state", "cases": {"lit": "Lava Flow", "cold": "Ash Trail"}},
+    "hot": {"by": "state", "cases": {"lit": "#ff8a2e", "cold": "#6a625e"}},
+    "hotter": {"by": "state", "cases": {"lit": "#ffb84a", "cold": "#7a716c"}},
+    "crust": {"by": "state", "cases": {"lit": "Lava Rock", "cold": "Ash Floor"}},
     "fr": {
       "by": "variant",
-      "cases": {"basalt": "Granite Ashlar", "granite": "Slate Slabs", "bronze": "Sandstone Blocks"}
+      "cases": {"basalt": "Slate Slabs", "granite": "Granite Ashlar", "bronze": "Sandstone Blocks"}
+    },
+    "bank": {
+      "by": "variant",
+      "cases": {"basalt": "Slate Flagstones Path", "granite": "Large Grey Flagstones", "bronze": "Sandstone Path"}
     }
   },
   "shape": {"type": "chamfer", "corner": "min(w,h)*0.2"},
@@ -53,78 +62,226 @@
     "by": "variant",
     "cases": {"basalt": "Basalt Wall", "granite": "Large Grey Blocks", "bronze": "Bronze Plate Wall"}
   },
-  "openings": [
-    {"item": "Dwarven Double Door", "side": "s", "clear": 1.4},
-    {"item": "Small Portcullis", "side": "w", "at": "cy-min(w,h)*0.2", "clear": 1.5},
-    {"item": "Small Portcullis", "side": "e", "at": "cy-min(w,h)*0.2", "clear": 1.5}
-  ],
+  "openings": [{"item": "Dwarven Double Door", "side": "s", "clear": 1.4, "at": "w*0.5"}],
   "ground": [
     {
-      "area": {"type": "rect", "rect": ["w/2-lw-0.18", "h*0.13", "2*lw+0.36", "cy-h*0.13"]},
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(R*1.3)*1.000", "max(0.12,0+(R*1.2)*0.000)"],
+          ["w/2+(R*1.3)*0.988", "max(0.12,0+(R*1.2)*0.156)"],
+          ["w/2+(R*1.3)*0.951", "max(0.12,0+(R*1.2)*0.309)"],
+          ["w/2+(R*1.3)*0.891", "max(0.12,0+(R*1.2)*0.454)"],
+          ["w/2+(R*1.3)*0.809", "max(0.12,0+(R*1.2)*0.588)"],
+          ["w/2+(R*1.3)*0.707", "max(0.12,0+(R*1.2)*0.707)"],
+          ["w/2+(R*1.3)*0.588", "max(0.12,0+(R*1.2)*0.809)"],
+          ["w/2+(R*1.3)*0.454", "max(0.12,0+(R*1.2)*0.891)"],
+          ["w/2+(R*1.3)*0.309", "max(0.12,0+(R*1.2)*0.951)"],
+          ["w/2+(R*1.3)*0.156", "max(0.12,0+(R*1.2)*0.988)"],
+          ["w/2+(R*1.3)*0.000", "max(0.12,0+(R*1.2)*1.000)"],
+          ["w/2+(R*1.3)*-0.156", "max(0.12,0+(R*1.2)*0.988)"],
+          ["w/2+(R*1.3)*-0.309", "max(0.12,0+(R*1.2)*0.951)"],
+          ["w/2+(R*1.3)*-0.454", "max(0.12,0+(R*1.2)*0.891)"],
+          ["w/2+(R*1.3)*-0.588", "max(0.12,0+(R*1.2)*0.809)"],
+          ["w/2+(R*1.3)*-0.707", "max(0.12,0+(R*1.2)*0.707)"],
+          ["w/2+(R*1.3)*-0.809", "max(0.12,0+(R*1.2)*0.588)"],
+          ["w/2+(R*1.3)*-0.891", "max(0.12,0+(R*1.2)*0.454)"],
+          ["w/2+(R*1.3)*-0.951", "max(0.12,0+(R*1.2)*0.309)"],
+          ["w/2+(R*1.3)*-0.988", "max(0.12,0+(R*1.2)*0.156)"],
+          ["w/2+(R*1.3)*-1.000", "max(0.12,0+(R*1.2)*0.000)"],
+          ["w/2+(R*1.3)*-0.988", "max(0.12,0+(R*1.2)*-0.156)"],
+          ["w/2+(R*1.3)*-0.951", "max(0.12,0+(R*1.2)*-0.309)"],
+          ["w/2+(R*1.3)*-0.891", "max(0.12,0+(R*1.2)*-0.454)"],
+          ["w/2+(R*1.3)*-0.809", "max(0.12,0+(R*1.2)*-0.588)"],
+          ["w/2+(R*1.3)*-0.707", "max(0.12,0+(R*1.2)*-0.707)"],
+          ["w/2+(R*1.3)*-0.588", "max(0.12,0+(R*1.2)*-0.809)"],
+          ["w/2+(R*1.3)*-0.454", "max(0.12,0+(R*1.2)*-0.891)"],
+          ["w/2+(R*1.3)*-0.309", "max(0.12,0+(R*1.2)*-0.951)"],
+          ["w/2+(R*1.3)*-0.156", "max(0.12,0+(R*1.2)*-0.988)"],
+          ["w/2+(R*1.3)*-0.000", "max(0.12,0+(R*1.2)*-1.000)"],
+          ["w/2+(R*1.3)*0.156", "max(0.12,0+(R*1.2)*-0.988)"],
+          ["w/2+(R*1.3)*0.309", "max(0.12,0+(R*1.2)*-0.951)"],
+          ["w/2+(R*1.3)*0.454", "max(0.12,0+(R*1.2)*-0.891)"],
+          ["w/2+(R*1.3)*0.588", "max(0.12,0+(R*1.2)*-0.809)"],
+          ["w/2+(R*1.3)*0.707", "max(0.12,0+(R*1.2)*-0.707)"],
+          ["w/2+(R*1.3)*0.809", "max(0.12,0+(R*1.2)*-0.588)"],
+          ["w/2+(R*1.3)*0.891", "max(0.12,0+(R*1.2)*-0.454)"],
+          ["w/2+(R*1.3)*0.951", "max(0.12,0+(R*1.2)*-0.309)"],
+          ["w/2+(R*1.3)*0.988", "max(0.12,0+(R*1.2)*-0.156)"]
+        ]
+      },
       "asset": "$fr",
       "outline": true,
-      "layer": -103
-    },
-    {
-      "area": {"type": "rect", "rect": ["0.02", "cy-lw-0.18", "w-0.04", "2*lw+0.36"]},
-      "asset": "$fr",
-      "outline": true,
-      "layer": -103
-    },
-    {
-      "area": {"type": "rect", "rect": ["w/2-lw", "h*0.13", "2*lw", "cy-h*0.13"]},
-      "asset": "Sand Floor",
-      "color": "$lava",
-      "outline": true,
-      "layer": -102
-    },
-    {
-      "area": {"type": "rect", "rect": ["0.02", "cy-lw", "w-0.04", "2*lw"]},
-      "asset": "Sand Floor",
-      "color": "$lava",
-      "outline": true,
-      "layer": -101
-    },
-    {
-      "area": {"type": "ellipse", "rect": ["w/2-rm-lw", "cy-rm-lw", "2*rm+2*lw", "2*rm+2*lw"]},
-      "asset": "Sand Floor",
-      "color": "$lava",
-      "outline": true,
+      "shadow": true,
       "layer": -100
     },
     {
-      "area": {"type": "ellipse", "rect": ["w/2-rm", "cy-rm", "2*rm", "2*rm"]},
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(R*1.08)*1.007", "max(0.12,0+(R*1.0)*0.000)"],
+          ["w/2+(R*1.08)*0.995", "max(0.12,0+(R*1.0)*0.158)"],
+          ["w/2+(R*1.08)*0.956", "max(0.12,0+(R*1.0)*0.311)"],
+          ["w/2+(R*1.08)*0.890", "max(0.12,0+(R*1.0)*0.454)"],
+          ["w/2+(R*1.08)*0.802", "max(0.12,0+(R*1.0)*0.583)"],
+          ["w/2+(R*1.08)*0.698", "max(0.12,0+(R*1.0)*0.698)"],
+          ["w/2+(R*1.08)*0.581", "max(0.12,0+(R*1.0)*0.799)"],
+          ["w/2+(R*1.08)*0.451", "max(0.12,0+(R*1.0)*0.885)"],
+          ["w/2+(R*1.08)*0.309", "max(0.12,0+(R*1.0)*0.952)"],
+          ["w/2+(R*1.08)*0.157", "max(0.12,0+(R*1.0)*0.992)"],
+          ["w/2+(R*1.08)*0.000", "max(0.12,0+(R*1.0)*1.001)"],
+          ["w/2+(R*1.08)*-0.155", "max(0.12,0+(R*1.0)*0.980)"],
+          ["w/2+(R*1.08)*-0.303", "max(0.12,0+(R*1.0)*0.934)"],
+          ["w/2+(R*1.08)*-0.443", "max(0.12,0+(R*1.0)*0.869)"],
+          ["w/2+(R*1.08)*-0.574", "max(0.12,0+(R*1.0)*0.791)"],
+          ["w/2+(R*1.08)*-0.699", "max(0.12,0+(R*1.0)*0.699)"],
+          ["w/2+(R*1.08)*-0.813", "max(0.12,0+(R*1.0)*0.590)"],
+          ["w/2+(R*1.08)*-0.909", "max(0.12,0+(R*1.0)*0.463)"],
+          ["w/2+(R*1.08)*-0.979", "max(0.12,0+(R*1.0)*0.318)"],
+          ["w/2+(R*1.08)*-1.018", "max(0.12,0+(R*1.0)*0.161)"],
+          ["w/2+(R*1.08)*-1.026", "max(0.12,0+(R*1.0)*0.000)"],
+          ["w/2+(R*1.08)*-1.006", "max(0.12,0+(R*1.0)*-0.159)"],
+          ["w/2+(R*1.08)*-0.963", "max(0.12,0+(R*1.0)*-0.313)"],
+          ["w/2+(R*1.08)*-0.898", "max(0.12,0+(R*1.0)*-0.458)"],
+          ["w/2+(R*1.08)*-0.812", "max(0.12,0+(R*1.0)*-0.590)"],
+          ["w/2+(R*1.08)*-0.706", "max(0.12,0+(R*1.0)*-0.706)"],
+          ["w/2+(R*1.08)*-0.581", "max(0.12,0+(R*1.0)*-0.799)"],
+          ["w/2+(R*1.08)*-0.443", "max(0.12,0+(R*1.0)*-0.869)"],
+          ["w/2+(R*1.08)*-0.298", "max(0.12,0+(R*1.0)*-0.917)"],
+          ["w/2+(R*1.08)*-0.150", "max(0.12,0+(R*1.0)*-0.948)"],
+          ["w/2+(R*1.08)*-0.000", "max(0.12,0+(R*1.0)*-0.966)"],
+          ["w/2+(R*1.08)*0.154", "max(0.12,0+(R*1.0)*-0.969)"],
+          ["w/2+(R*1.08)*0.309", "max(0.12,0+(R*1.0)*-0.952)"],
+          ["w/2+(R*1.08)*0.462", "max(0.12,0+(R*1.0)*-0.907)"],
+          ["w/2+(R*1.08)*0.604", "max(0.12,0+(R*1.0)*-0.831)"],
+          ["w/2+(R*1.08)*0.726", "max(0.12,0+(R*1.0)*-0.726)"],
+          ["w/2+(R*1.08)*0.825", "max(0.12,0+(R*1.0)*-0.600)"],
+          ["w/2+(R*1.08)*0.901", "max(0.12,0+(R*1.0)*-0.459)"],
+          ["w/2+(R*1.08)*0.957", "max(0.12,0+(R*1.0)*-0.311)"],
+          ["w/2+(R*1.08)*0.992", "max(0.12,0+(R*1.0)*-0.157)"]
+        ]
+      },
+      "asset": "$crust",
+      "outline": true,
+      "layer": -95
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(R*0.8)*0.993", "max(0.12,0+(R*0.76)*0.000)"],
+          ["w/2+(R*0.8)*0.968", "max(0.12,0+(R*0.76)*0.153)"],
+          ["w/2+(R*0.8)*0.934", "max(0.12,0+(R*0.76)*0.303)"],
+          ["w/2+(R*0.8)*0.887", "max(0.12,0+(R*0.76)*0.452)"],
+          ["w/2+(R*0.8)*0.817", "max(0.12,0+(R*0.76)*0.593)"],
+          ["w/2+(R*0.8)*0.713", "max(0.12,0+(R*0.76)*0.713)"],
+          ["w/2+(R*0.8)*0.580", "max(0.12,0+(R*0.76)*0.798)"],
+          ["w/2+(R*0.8)*0.431", "max(0.12,0+(R*0.76)*0.846)"],
+          ["w/2+(R*0.8)*0.282", "max(0.12,0+(R*0.76)*0.868)"],
+          ["w/2+(R*0.8)*0.140", "max(0.12,0+(R*0.76)*0.884)"],
+          ["w/2+(R*0.8)*0.000", "max(0.12,0+(R*0.76)*0.910)"],
+          ["w/2+(R*0.8)*-0.149", "max(0.12,0+(R*0.76)*0.944)"],
+          ["w/2+(R*0.8)*-0.314", "max(0.12,0+(R*0.76)*0.966)"],
+          ["w/2+(R*0.8)*-0.486", "max(0.12,0+(R*0.76)*0.953)"],
+          ["w/2+(R*0.8)*-0.647", "max(0.12,0+(R*0.76)*0.891)"],
+          ["w/2+(R*0.8)*-0.782", "max(0.12,0+(R*0.76)*0.782)"],
+          ["w/2+(R*0.8)*-0.883", "max(0.12,0+(R*0.76)*0.641)"],
+          ["w/2+(R*0.8)*-0.952", "max(0.12,0+(R*0.76)*0.485)"],
+          ["w/2+(R*0.8)*-0.999", "max(0.12,0+(R*0.76)*0.325)"],
+          ["w/2+(R*0.8)*-1.025", "max(0.12,0+(R*0.76)*0.162)"],
+          ["w/2+(R*0.8)*-1.024", "max(0.12,0+(R*0.76)*0.000)"],
+          ["w/2+(R*0.8)*-0.987", "max(0.12,0+(R*0.76)*-0.156)"],
+          ["w/2+(R*0.8)*-0.915", "max(0.12,0+(R*0.76)*-0.297)"],
+          ["w/2+(R*0.8)*-0.818", "max(0.12,0+(R*0.76)*-0.417)"],
+          ["w/2+(R*0.8)*-0.714", "max(0.12,0+(R*0.76)*-0.519)"],
+          ["w/2+(R*0.8)*-0.617", "max(0.12,0+(R*0.76)*-0.617)"],
+          ["w/2+(R*0.8)*-0.526", "max(0.12,0+(R*0.76)*-0.724)"],
+          ["w/2+(R*0.8)*-0.429", "max(0.12,0+(R*0.76)*-0.842)"],
+          ["w/2+(R*0.8)*-0.310", "max(0.12,0+(R*0.76)*-0.955)"],
+          ["w/2+(R*0.8)*-0.165", "max(0.12,0+(R*0.76)*-1.039)"],
+          ["w/2+(R*0.8)*-0.000", "max(0.12,0+(R*0.76)*-1.073)"],
+          ["w/2+(R*0.8)*0.167", "max(0.12,0+(R*0.76)*-1.052)"],
+          ["w/2+(R*0.8)*0.322", "max(0.12,0+(R*0.76)*-0.990)"],
+          ["w/2+(R*0.8)*0.462", "max(0.12,0+(R*0.76)*-0.906)"],
+          ["w/2+(R*0.8)*0.592", "max(0.12,0+(R*0.76)*-0.814)"],
+          ["w/2+(R*0.8)*0.716", "max(0.12,0+(R*0.76)*-0.716)"],
+          ["w/2+(R*0.8)*0.831", "max(0.12,0+(R*0.76)*-0.604)"],
+          ["w/2+(R*0.8)*0.924", "max(0.12,0+(R*0.76)*-0.471)"],
+          ["w/2+(R*0.8)*0.982", "max(0.12,0+(R*0.76)*-0.319)"],
+          ["w/2+(R*0.8)*1.003", "max(0.12,0+(R*0.76)*-0.159)"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "$hot",
+      "layer": -94
+    },
+    {
+      "area": {
+        "type": "poly",
+        "points": [
+          ["w/2+(R*0.5)*0.848", "max(0.12,0+(R*0.46)*0.000)"],
+          ["w/2+(R*0.5)*0.828", "max(0.12,0+(R*0.46)*0.131)"],
+          ["w/2+(R*0.5)*0.830", "max(0.12,0+(R*0.46)*0.270)"],
+          ["w/2+(R*0.5)*0.837", "max(0.12,0+(R*0.46)*0.427)"],
+          ["w/2+(R*0.5)*0.823", "max(0.12,0+(R*0.46)*0.598)"],
+          ["w/2+(R*0.5)*0.763", "max(0.12,0+(R*0.46)*0.763)"],
+          ["w/2+(R*0.5)*0.653", "max(0.12,0+(R*0.46)*0.899)"],
+          ["w/2+(R*0.5)*0.505", "max(0.12,0+(R*0.46)*0.992)"],
+          ["w/2+(R*0.5)*0.339", "max(0.12,0+(R*0.46)*1.044)"],
+          ["w/2+(R*0.5)*0.169", "max(0.12,0+(R*0.46)*1.066)"],
+          ["w/2+(R*0.5)*0.000", "max(0.12,0+(R*0.46)*1.068)"],
+          ["w/2+(R*0.5)*-0.166", "max(0.12,0+(R*0.46)*1.048)"],
+          ["w/2+(R*0.5)*-0.324", "max(0.12,0+(R*0.46)*0.997)"],
+          ["w/2+(R*0.5)*-0.462", "max(0.12,0+(R*0.46)*0.907)"],
+          ["w/2+(R*0.5)*-0.572", "max(0.12,0+(R*0.46)*0.787)"],
+          ["w/2+(R*0.5)*-0.652", "max(0.12,0+(R*0.46)*0.652)"],
+          ["w/2+(R*0.5)*-0.717", "max(0.12,0+(R*0.46)*0.521)"],
+          ["w/2+(R*0.5)*-0.785", "max(0.12,0+(R*0.46)*0.400)"],
+          ["w/2+(R*0.5)*-0.866", "max(0.12,0+(R*0.46)*0.281)"],
+          ["w/2+(R*0.5)*-0.951", "max(0.12,0+(R*0.46)*0.151)"],
+          ["w/2+(R*0.5)*-1.014", "max(0.12,0+(R*0.46)*0.000)"],
+          ["w/2+(R*0.5)*-1.030", "max(0.12,0+(R*0.46)*-0.163)"],
+          ["w/2+(R*0.5)*-0.989", "max(0.12,0+(R*0.46)*-0.321)"],
+          ["w/2+(R*0.5)*-0.902", "max(0.12,0+(R*0.46)*-0.459)"],
+          ["w/2+(R*0.5)*-0.792", "max(0.12,0+(R*0.46)*-0.575)"],
+          ["w/2+(R*0.5)*-0.680", "max(0.12,0+(R*0.46)*-0.680)"],
+          ["w/2+(R*0.5)*-0.570", "max(0.12,0+(R*0.46)*-0.785)"],
+          ["w/2+(R*0.5)*-0.454", "max(0.12,0+(R*0.46)*-0.892)"],
+          ["w/2+(R*0.5)*-0.321", "max(0.12,0+(R*0.46)*-0.987)"],
+          ["w/2+(R*0.5)*-0.167", "max(0.12,0+(R*0.46)*-1.051)"],
+          ["w/2+(R*0.5)*-0.000", "max(0.12,0+(R*0.46)*-1.070)"],
+          ["w/2+(R*0.5)*0.165", "max(0.12,0+(R*0.46)*-1.045)"],
+          ["w/2+(R*0.5)*0.321", "max(0.12,0+(R*0.46)*-0.989)"],
+          ["w/2+(R*0.5)*0.467", "max(0.12,0+(R*0.46)*-0.917)"],
+          ["w/2+(R*0.5)*0.606", "max(0.12,0+(R*0.46)*-0.834)"],
+          ["w/2+(R*0.5)*0.734", "max(0.12,0+(R*0.46)*-0.734)"],
+          ["w/2+(R*0.5)*0.835", "max(0.12,0+(R*0.46)*-0.607)"],
+          ["w/2+(R*0.5)*0.895", "max(0.12,0+(R*0.46)*-0.456)"],
+          ["w/2+(R*0.5)*0.907", "max(0.12,0+(R*0.46)*-0.295)"],
+          ["w/2+(R*0.5)*0.883", "max(0.12,0+(R*0.46)*-0.140)"]
+        ]
+      },
+      "asset": "Sand Floor",
+      "color": "$hotter",
+      "layer": -93
+    },
+    {
+      "area": {"type": "ellipse", "rect": ["ax-ar*1.22", "ay-ar*1.22", "2.44*ar", "2.44*ar"]},
       "asset": "$fr",
       "outline": true,
       "shadow": true,
       "layer": -99
     },
     {
-      "area": {"type": "ellipse", "rect": ["w/2-rm*0.72", "cy-rm*0.72", "1.44*rm", "1.44*rm"]},
-      "asset": {
-        "by": "variant",
-        "cases": {"basalt": "Slate Slabs", "granite": "Granite Ashlar", "bronze": "Terracotta Tiles"}
-      },
+      "area": {"type": "ellipse", "rect": ["ax-ar", "ay-ar", "2*ar", "2*ar"]},
+      "asset": "$fr",
+      "color": "#e8dccb",
       "outline": true,
+      "shadow": true,
       "layer": -98
     },
     {
-      "area": {"type": "rect", "rect": ["w/2-0.75", "cy+rm-0.25", 1.5, "lw+0.6"]},
-      "asset": "Iron Plates",
-      "outline": true,
-      "shadow": true,
-      "layer": -90
-    },
-    {
-      "area": {"type": "rect", "rect": ["w*0.13-0.5", "cy-lw-0.35", 1, "2*lw+0.7"]},
-      "asset": "Iron Plates",
-      "outline": true,
-      "shadow": true,
-      "layer": -90,
-      "when": "w>=8"
-    },
-    {
-      "area": {"type": "rect", "rect": ["w*0.87-0.5", "cy-lw-0.35", 1, "2*lw+0.7"]},
+      "area": {"type": "rect", "rect": ["w*0.8-0.7", "h*0.53-lw*0.95", 1.4, "lw*1.9"]},
       "asset": "Iron Plates",
       "outline": true,
       "shadow": true,
@@ -132,141 +289,266 @@
       "when": "w>=8"
     }
   ],
+  "paths": [
+    {
+      "asset": "$bank",
+      "points": [
+        ["w/2", "R*0.6"],
+        ["w/2", "h*0.4"],
+        ["w*0.53", "h*0.47"],
+        ["w*0.62", "h*0.52"],
+        ["w*0.78", "h*0.53"],
+        ["w-0.05", "h*0.55"]
+      ],
+      "width": "lw*1.95",
+      "layer": -97
+    },
+    {
+      "asset": "$flow",
+      "points": [
+        ["w/2", "R*0.6"],
+        ["w/2", "h*0.4"],
+        ["w*0.53", "h*0.47"],
+        ["w*0.62", "h*0.52"],
+        ["w*0.78", "h*0.53"],
+        ["w-0.05", "h*0.55"]
+      ],
+      "width": "lw",
+      "layer": -96
+    },
+    {
+      "asset": "Dark Minecart Track",
+      "when": "w>=10 && h>=10",
+      "points": [["w-0.4", "h*0.77"], ["w*0.8", "h*0.78"], ["w*0.68", "h*0.74"], ["w*0.62", "h*0.61"]],
+      "width": 0.95,
+      "layer": -91
+    }
+  ],
   "place": [
+    {
+      "id": "fu-",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Workshop/Bellows",
+      "at": ["w/2-R*1.72", "max(0.75,R*0.42)"],
+      "turn": 12,
+      "scale": "clamp(m*0.105,0.7,2)"
+    },
+    {
+      "id": "fu+",
+      "when": "w>=8",
+      "where": "at",
+      "item": "Workshop/Bellows",
+      "at": ["w/2+R*1.72", "max(0.75,R*0.42)"],
+      "turn": 168,
+      "scale": "clamp(m*0.105,0.7,2)"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "R*0.5"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "R*0.95"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w/2", "h*0.4"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "lw*0.9"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.62", "h*0.52"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "lw*0.9"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.7", "h*0.53"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "lw*0.9"
+    },
+    {
+      "where": "at",
+      "item": "Nature/Pebbles",
+      "at": ["w*0.9", "h*0.54"],
+      "flat": true,
+      "solid": true,
+      "scale": 0.05,
+      "pad": "lw*0.9"
+    },
     {
       "id": "anvil",
       "where": "at",
       "item": "Essentials/Anvil",
-      "at": ["w/2", "cy"],
-      "scale": "k*1.5",
-      "pad": "rm*0.45",
-      "light": {"range": "rm+1.5", "intensity": 0.48, "color": "#ffa060"}
+      "at": ["ax", "ay"],
+      "scale": "ar*1.05",
+      "turn": -12,
+      "pad": "ar*0.3",
+      "light": {"range": "ar+2", "intensity": 0.48, "color": "#ffa060"}
     },
     {
       "where": "at",
       "item": "SRD Weapons/Maul",
-      "at": ["w/2+rm*0.35", "cy+rm*0.5"],
-      "turn": -15,
-      "scale": "k*0.62",
+      "at": ["ax+ar*0.55", "ay+ar*0.45"],
+      "turn": -20,
+      "scale": "ar*0.42",
       "solid": false
     },
     {
-      "id": "forge",
       "where": "at",
-      "item": "Workshop/Forge",
-      "at": ["w/2", "max(0.12+k*0.95,h*0.11)"],
-      "scale": "k*1.55",
-      "pad": 0.1,
-      "light": {"range": "3+k*1.5", "intensity": 0.75, "color": "#ff8a3a", "at": [0, 0.2]}
-    },
-    {
-      "id": "fu-",
-      "when": "w>=7",
-      "where": "at",
-      "item": "Workshop/Bellows",
-      "at": ["w/2-k*1.85", "max(0.5,h*0.09)"],
-      "turn": 20,
-      "scale": "k*0.95"
-    },
-    {
-      "id": "fu+",
-      "when": "w>=7",
-      "where": "at",
-      "item": "Workshop/Bellows",
-      "at": ["w/2+k*1.85", "max(0.5,h*0.09)"],
-      "turn": 160,
-      "scale": "k*0.95"
+      "item": "Workshop/Tongs",
+      "at": ["ax-ar*0.35", "ay+ar*0.62"],
+      "turn": 15,
+      "scale": "ar*0.4",
+      "solid": false
     },
     {
       "when": "state=='lit'",
       "where": "at",
       "item": "Cave and Ruins/Scorch Mark",
-      "at": ["w*0.1", "cy"],
-      "scale": 0.4,
+      "at": ["w/2", "R*0.45"],
+      "scale": 0.3,
       "flat": true,
       "layer": -104,
       "solid": false,
-      "light": {"range": "2.6+lw*2", "intensity": 0.53, "color": "#ff6a2a"}
+      "light": {"range": "R*2+2", "intensity": 0.75, "color": "#ff7a30"}
     },
     {
       "when": "state=='lit'",
       "where": "at",
       "item": "Cave and Ruins/Scorch Mark",
-      "at": ["w*0.9", "cy"],
-      "scale": 0.4,
+      "at": ["w/2", "h*0.38"],
+      "scale": 0.3,
       "flat": true,
       "layer": -104,
       "solid": false,
-      "light": {"range": "2.6+lw*2", "intensity": 0.53, "color": "#ff6a2a"}
+      "light": {"range": "lw*2+1.6", "intensity": 0.44, "color": "#ff7a30"}
     },
     {
-      "id": "st0",
-      "when": "pillars && w>=9 && h>=8",
+      "when": "state=='lit'",
       "where": "at",
-      "item": "Stone and Fountains/Statue",
-      "at": ["w*0.2", "h*0.27"],
-      "scale": 1.45
+      "item": "Cave and Ruins/Scorch Mark",
+      "at": ["w*0.72", "h*0.52"],
+      "scale": 0.3,
+      "flat": true,
+      "layer": -104,
+      "solid": false,
+      "light": {"range": "lw*2+1.6", "intensity": 0.44, "color": "#ff7a30"}
     },
     {
-      "id": "st1",
-      "when": "pillars && w>=9 && h>=8",
+      "when": "state=='lit'",
       "where": "at",
-      "item": "Stone and Fountains/Statue",
-      "at": ["w*0.8", "h*0.27"],
-      "scale": 1.45
+      "item": "Cave and Ruins/Scorch Mark",
+      "at": ["w*0.93", "h*0.55"],
+      "scale": 0.3,
+      "flat": true,
+      "layer": -104,
+      "solid": false,
+      "light": {"range": "lw*2+1.6", "intensity": 0.44, "color": "#ff7a30"}
     },
     {
-      "id": "st2",
-      "when": "pillars && w>=9 && h>=8",
+      "id": "pi0",
+      "when": "pillars && m>=8",
       "where": "at",
-      "item": "Stone and Fountains/Statue",
-      "at": ["w*0.2", "h*0.8"],
-      "scale": 1.45
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.21", "h*0.31"],
+      "scale": "clamp(m*0.085,0.8,1.7)",
+      "pad": 0.05
     },
     {
-      "id": "st3",
-      "when": "pillars && w>=9 && h>=8",
+      "id": "pi1",
+      "when": "pillars && m>=8",
       "where": "at",
-      "item": "Stone and Fountains/Statue",
-      "at": ["w*0.8", "h*0.8"],
-      "scale": 1.45
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.79", "h*0.31"],
+      "scale": "clamp(m*0.085,0.8,1.7)",
+      "pad": 0.05
+    },
+    {
+      "id": "pi2",
+      "when": "pillars && m>=8",
+      "where": "at",
+      "item": "Stone and Fountains/Round Pillar",
+      "at": ["w*0.51", "h*0.74"],
+      "scale": "clamp(m*0.085,0.8,1.7)",
+      "pad": 0.05
+    },
+    {
+      "id": "cart",
+      "when": "w>=10 && h>=10",
+      "where": "at",
+      "item": "Cave and Ruins/Minecart with Ore",
+      "at": ["w*0.8", "h*0.78"],
+      "turn": 88,
+      "scale": 0.9
+    },
+    {
+      "id": "a2",
+      "when": "w>=10 && h>=10",
+      "where": "at",
+      "item": "Workshop/Anvil on Stump",
+      "at": ["w*0.72", "h*0.9"],
+      "scale": 0.95,
+      "pad": 0.1
+    },
+    {
+      "id": "q2",
+      "when": "w>=9 && h>=9",
+      "where": "at",
+      "item": "Workshop/Quench Trough",
+      "at": ["w*0.29", "h*0.62+ar*1.22+0.45"],
+      "scale": 0.9,
+      "pad": 0.05
     },
     {
       "id": "rk",
       "where": "wall",
-      "item": [
-        "Workshop/Quench Trough",
-        "Weapons and War/Weapon Rack",
-        "Weapons and War/Weapon Rack",
-        "Decor and Castle/Armor Display",
-        "Workshop/Tool Rack",
-        "Shops and Graveyard/Blacksmith Counter"
-      ],
-      "side": ["s", "w", "e", "n"],
-      "count": "3+floor((w+h)/5)",
+      "item": ["Shops and Graveyard/Blacksmith Counter", "Workshop/Workbench", "Workshop/Tool Chest"],
+      "side": ["w", "s", "e"],
+      "count": "2+floor((w+h)/8)",
       "align": "random",
-      "front": 0.3
+      "front": 0.35
     },
     {
+      "id": "ore",
       "where": "wall",
       "item": [
         "Workshop/Ingots",
         "Tavern and Treasure/Gold Bars",
         "Workshop/Coal Pile",
         "Cave and Ruins/Iron Ore Pile",
-        "Cave and Ruins/Gold Ore Pile",
-        "Workshop/Tool Chest",
+        "Workshop/Coal Pile",
         "Cave and Ruins/Copper Ore Pile"
       ],
       "side": "any",
-      "count": "4+floor((w+h)/4)",
+      "count": "5+floor((w+h)/4)",
       "align": "random",
-      "scale": 0.95
+      "scale": [0.8, 1.05]
+    },
+    {
+      "where": "corner",
+      "item": ["Workshop/Coal Pile", "Cave and Ruins/Iron Ore Pile", "Cave and Ruins/Rubble Medium"],
+      "corner": "any",
+      "count": 4,
+      "scale": 1.15,
+      "gap": 0.1
     },
     {
       "when": "area>=190",
       "where": "scatter",
-      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Crucible"],
       "in": ["w*0.06", "h*0.86", "w*0.32", "h*0.1"],
       "count": "1+floor(area/250)",
       "pad": 0.55
@@ -274,7 +556,7 @@
     {
       "when": "area>=190",
       "where": "scatter",
-      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Crucible"],
       "in": ["w*0.62", "h*0.86", "w*0.32", "h*0.1"],
       "count": "1+floor(area/250)",
       "pad": 0.55
@@ -282,38 +564,46 @@
     {
       "when": "area>=190",
       "where": "scatter",
-      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Forge"],
+      "item": ["Workshop/Anvil on Stump", "Workshop/Grindstone", "Workshop/Crucible"],
       "in": ["w*1.05", 0, "w*1.5", "h"],
       "count": "floor(area/28)",
       "pad": 0.55
     },
     {
       "where": "scatter",
-      "item": [
-        "Workshop/Hammer",
-        "Workshop/Tongs",
-        "Weapons and War/Warhammer",
-        "Workshop/Ingots",
-        "Weapons and War/Longsword"
-      ],
-      "count": "2+floor(area/28)",
-      "edge": 2,
+      "item": ["Workshop/Hammer", "Workshop/Tongs", "Weapons and War/Warhammer", "Workshop/Ingots"],
+      "count": "2+floor(area/34)",
+      "edge": 1.6,
       "jitter": 180,
       "scale": 0.85
     },
     {
+      "id": "old",
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Rubble Small",
+        "Shading and Foliage/Ground Cracks 2",
+        "Shading and Foliage/Loose Slabs 3"
+      ],
+      "count": "3+floor(area/22)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [0.6, 1],
+      "color": "#6f6a66"
+    },
+    {
       "where": "scatter",
       "item": "Cave and Ruins/Scorch Mark",
-      "count": "2+floor(area/50)",
+      "count": "3+floor(area/40)",
       "flat": true,
       "layer": -105,
       "turn": [0, 360],
-      "scale": [0.7, 1]
+      "scale": [0.6, 1]
     },
     {
       "where": "wall",
       "item": "Cave and Ruins/Wall Torch",
-      "side": "any",
+      "side": ["w", "s", "e"],
       "count": "2+floor((w+h)/9)",
       "align": "random",
       "light": {"range": 3.8, "intensity": 0.81, "color": "#ff9c4a", "at": [0, 0.2]}

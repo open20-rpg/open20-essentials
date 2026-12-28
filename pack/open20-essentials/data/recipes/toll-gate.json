@@ -532,7 +532,7 @@
         "Essentials/Crate",
         "Essentials/Barrel",
         "Town/Hitching Post",
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Storage and Kitchen/Sack Pile"
       ],
       "in": ["w*0.18", 0, "w*0.32", "y-rw*1.3"],

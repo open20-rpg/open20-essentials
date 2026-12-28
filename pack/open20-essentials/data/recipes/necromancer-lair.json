@@ -110,7 +110,7 @@
         "Tavern and Treasure/Tall Bookcase",
         "Tavern and Treasure/Specimen Jars",
         "Furniture/Potion Shelf",
-        "Tavern and Treasure/Scroll Rack"
+        "Tavern and Treasure/Tall Bookcase"
       ],
       "side": ["e", "n"],
       "count": "3+floor(area/45)",

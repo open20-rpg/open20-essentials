@@ -49,10 +49,10 @@
       "by": "variant",
       "cases": {
         "town": [
-          "Storage and Kitchen/Crate Stack",
+          "Essentials/Crate",
           "Essentials/Crate",
           "Essentials/Barrel",
-          "Farm and Harbor/Dock Crates",
+          "Essentials/Crate",
           "Storage and Kitchen/Sack Pile",
           "Town/Rope Coil"
         ],

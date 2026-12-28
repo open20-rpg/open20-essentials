@@ -195,10 +195,10 @@
         "Farm and Harbor/Fishing Net",
         "Town/Rope Coil",
         "Farm and Harbor/Life Ring",
-        "Storage and Kitchen/Crate Stack",
+        "Essentials/Crate",
         "Farm and Harbor/Lobster Trap",
         "Farm and Harbor/Oars",
-        "Farm and Harbor/Dock Crates"
+        "Essentials/Crate"
       ],
       "side": ["n", "s", "e"],
       "count": "4+floor(area/26)",

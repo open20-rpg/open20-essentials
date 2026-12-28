@@ -100,7 +100,7 @@
       "id": "type",
       "when": "w>=5",
       "where": "wall",
-      "item": "Tavern and Treasure/Scroll Rack",
+      "item": "Tavern and Treasure/Tall Bookcase",
       "side": ["w"],
       "count": "1+floor(h/4)",
       "align": "spread",
