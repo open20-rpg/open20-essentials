@@ -27,6 +27,16 @@
         {"id": "fountain", "name": {"es": "Fuente", "en": "Fountain"}},
         {"id": "tree", "name": {"es": "Árbol", "en": "Tree"}}
       ]
+    },
+    {
+      "id": "garth",
+      "type": "choice",
+      "name": {"es": "Patio", "en": "Courtyard"},
+      "default": "grass",
+      "options": [
+        {"id": "grass", "name": {"es": "Con césped", "en": "Grass"}},
+        {"id": "earth", "name": {"es": "De tierra", "en": "Bare earth"}}
+      ]
     }
   ],
   "let": {"g": "clamp(min(w,h)*0.17,1.7,3)"},
@@ -40,7 +50,11 @@
     {"item": "Pointed Stone Arch", "side": "e"}
   ],
   "ground": [
-    {"area": {"type": "rect", "rect": ["g", "g", "w-2*g", "h-2*g"]}, "asset": "Lawn", "outline": true},
+    {
+      "area": {"type": "rect", "rect": ["g", "g", "w-2*g", "h-2*g"]},
+      "asset": {"by": "garth", "cases": {"grass": "Lawn", "earth": "Packed Earth"}},
+      "outline": true
+    },
     {
       "area": {"type": "rect", "rect": ["w/2-0.6", "g", 1.2, "h-2*g"]},
       "asset": {"by": "variant", "cases": {"stone": "Small Flagstones", "sand": "Sandstone Blocks"}},
@@ -116,7 +130,8 @@
       "item": "Decor and Castle/Red Flower Bed",
       "in": ["g+0.15", "g+0.15", "w/2-g-0.9", "h/2-g-0.9"],
       "cell": [1.7, 1.35],
-      "scale": 0.9
+      "scale": 0.9,
+      "when": "garth=='grass'"
     },
     {
       "id": "bed1",
@@ -124,7 +139,8 @@
       "item": "Decor and Castle/White Flower Bed",
       "in": ["w/2+0.75", "g+0.15", "w/2-g-0.9", "h/2-g-0.9"],
       "cell": [1.7, 1.35],
-      "scale": 0.9
+      "scale": 0.9,
+      "when": "garth=='grass'"
     },
     {
       "id": "bed2",
@@ -132,7 +148,8 @@
       "item": "Decor and Castle/Yellow Flower Bed",
       "in": ["g+0.15", "h/2+0.75", "w/2-g-0.9", "h/2-g-0.9"],
       "cell": [1.7, 1.35],
-      "scale": 0.9
+      "scale": 0.9,
+      "when": "garth=='grass'"
     },
     {
       "id": "bed3",
@@ -140,7 +157,8 @@
       "item": "Decor and Castle/Blue Flower Bed",
       "in": ["w/2+0.75", "h/2+0.75", "w/2-g-0.9", "h/2-g-0.9"],
       "cell": [1.7, 1.35],
-      "scale": 0.9
+      "scale": 0.9,
+      "when": "garth=='grass'"
     },
     {
       "where": "wall",

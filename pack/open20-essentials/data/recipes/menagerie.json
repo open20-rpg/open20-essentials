@@ -44,10 +44,10 @@
     "cases": {"tower": "Dark Ashlar Wall", "palace": "Marble Wall", "wild": "Ivy Stone Wall"}
   },
   "zones": [
-    {"id": "c0", "when": "n>=1", "rect": ["0*w/n", 0, "w/n", "d"], "floor": "Lawn"},
+    {"id": "c0", "when": "n>=1", "rect": ["0*w/n", 0, "w/n", "d"], "floor": "Straw Floor"},
     {"id": "c1", "when": "n>=2", "rect": ["1*w/n", 0, "w/n", "d"], "floor": "Sand Floor"},
     {"id": "c2", "when": "n>=3", "rect": ["2*w/n", 0, "w/n", "d"], "floor": "Slate Slabs"},
-    {"id": "c3", "when": "n>=4", "rect": ["3*w/n", 0, "w/n", "d"], "floor": "Dark Lawn"},
+    {"id": "c3", "when": "n>=4", "rect": ["3*w/n", 0, "w/n", "d"], "floor": "Mossy Flagstones"},
     {"id": "c4", "when": "n>=5", "rect": ["4*w/n", 0, "w/n", "d"], "floor": "Lava Rock"},
     {"id": "c5", "when": "n>=6", "rect": ["5*w/n", 0, "w/n", "d"], "floor": "Hay Floor"},
     {"id": "c6", "when": "n>=7", "rect": ["6*w/n", 0, "w/n", "d"], "floor": "Packed Earth"},
