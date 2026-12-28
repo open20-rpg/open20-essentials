@@ -1,0 +1,177 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "living-room",
+  "name": {"es": "Sala de estar", "en": "Living room"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["casa", "salon", "house", "lounge"],
+  "size": {"default": [8, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "burgundy",
+      "options": [
+        {"id": "burgundy", "name": {"es": "Borgoña", "en": "Burgundy"}},
+        {"id": "forest", "name": {"es": "Verde bosque", "en": "Forest green"}},
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}}
+      ]
+    },
+    {
+      "id": "seats",
+      "type": "number",
+      "name": {"es": "Sillones", "en": "Armchairs"},
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"burgundy": "#7d2f35", "forest": "#3f5f3c", "blue": "#34587f"}},
+    "floor": {
+      "by": "variant",
+      "cases": {"burgundy": "Walnut Planks", "forest": "Herringbone Oak 45", "blue": "Maple Planks"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"burgundy": "Rose Plaster Wall", "forest": "Sage Plaster Wall", "blue": "Sky Plaster Wall"}
+    },
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "burgundy": "Decor and Castle/Medallion Rug",
+        "forest": "Decor and Castle/Green Medallion Rug",
+        "blue": "Decor and Castle/Blue Diamond Rug"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "Cherry Panel Door", "side": "s", "at": "w*0.25"},
+    {"when": "windows", "item": "Four Pane Window", "side": "w", "every": 3, "clear": 0},
+    {"when": "windows", "item": "Bay Window", "side": "e", "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "n",
+      "align": "center",
+      "front": 1,
+      "light": {"range": 5.5, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {"where": "at", "item": "$rug", "flat": true, "at": ["w/2", 2.75], "turn": 90, "color": "$cloth"},
+    {
+      "id": "tea",
+      "where": "at",
+      "item": "Furniture/Small Round Table",
+      "at": ["w/2", 2.7],
+      "with": [{"item": "Shops and Graveyard/Tea Set", "scale": 0.6, "at": [0, 0]}]
+    },
+    {
+      "id": "sofa",
+      "when": "h>=5.5",
+      "where": "at",
+      "item": "Furniture/Sofa",
+      "at": ["w/2", 4.05],
+      "turn": 180,
+      "color": "$cloth"
+    },
+    {
+      "when": "seats>=1",
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["w/2-1.75", 2.75],
+      "turn": -80,
+      "color": "$cloth",
+      "jitter": 8
+    },
+    {
+      "when": "seats>=2",
+      "where": "at",
+      "item": "Furniture/Armchair",
+      "at": ["w/2+1.75", 2.75],
+      "turn": 80,
+      "color": "$cloth",
+      "jitter": 8
+    },
+    {
+      "where": "wall",
+      "item": "Essentials/Bookshelf",
+      "side": "n",
+      "count": "2*floor((w-3)/4.2)",
+      "align": "spread",
+      "tall": true,
+      "front": 0.4
+    },
+    {
+      "when": "seats>=3",
+      "where": "wall",
+      "item": "Furniture/Armchair",
+      "side": ["s", "w", "e"],
+      "count": "seats-2",
+      "align": "random",
+      "color": "$cloth",
+      "turn": [-20, 20],
+      "gap": 0.1
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Grandfather Clock",
+      "side": ["s", "w"],
+      "align": "random",
+      "tall": true
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Side Table",
+      "side": ["e", "s", "w"],
+      "count": "1+floor(area/50)",
+      "align": "random",
+      "scale": 0.9,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Oil Lamp",
+          "light": {"range": 3, "intensity": 0.9, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Cabinet", "Tavern and Treasure/Trophy Shelf"],
+      "side": ["s", "e", "w"],
+      "count": "floor(area/40)",
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "when": "area>=48",
+      "where": "corner",
+      "item": "Tavern and Treasure/Chess Board",
+      "corner": ["se", "sw"],
+      "count": 1,
+      "gap": 0.35,
+      "with": [{"item": "Essentials/Chair", "side": ["left", "right"], "gap": 0.02}]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Pots and Vases/Potted Tree", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": "1+floor(area/50)"
+    },
+    {
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Book Pile", "Furniture/Footstool", "Farm and Harbor/Cat"],
+      "count": "floor(area/45)",
+      "jitter": 180,
+      "scale": 0.8,
+      "color": "$cloth"
+    }
+  ]
+}

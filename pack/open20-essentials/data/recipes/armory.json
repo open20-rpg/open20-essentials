@@ -1,0 +1,134 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "armory",
+  "name": {"es": "Armería", "en": "Armory"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["armas", "armaduras", "weapons", "armor"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Existencias (%)", "en": "Stock (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"red": "Grey Flagstones", "blue": "Granite Slabs", "green": "Large Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Large Grey Blocks", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {"item": "Iron Double Door", "side": "s", "clear": 1.2},
+    {"item": "Barred Window", "side": "n", "every": 4, "clear": 0}
+  ],
+  "place": [
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Decor and Castle/Weapon Display", "Weapons and War/Weapon Rack"],
+      "side": "n",
+      "count": "fill",
+      "gap": 0,
+      "pad": 0.05,
+      "chance": "stock/100",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "id": "arm",
+      "where": "wall",
+      "item": "Weapons and War/Armor Stand",
+      "side": ["w", "e"],
+      "count": "fill",
+      "pad": 0.18,
+      "chance": "stock/100",
+      "scale": 1.1,
+      "color": "$cloth"
+    },
+    {
+      "id": "mid",
+      "where": "grid",
+      "item": ["Workshop/Workbench", "Essentials/Long Table"],
+      "in": [1.8, 2, "w-3.6", "h-3.6"],
+      "cell": [2.8, 2],
+      "pack": true,
+      "front": 0.3,
+      "with": [
+        {
+          "item": ["Weapons and War/Longsword", "Weapons and War/Battle Axe", "Weapons and War/Mace"],
+          "at": [-0.45, -0.1]
+        },
+        {
+          "item": [
+            "Weapons and War/Heater Shield (Flat)",
+            "Weapons and War/Round Shield (Flat)",
+            "Weapons and War/Helmet",
+            "Weapons and War/Crossbow"
+          ],
+          "at": [0.5, 0],
+          "scale": 0.85,
+          "color": "$cloth"
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Arrow Barrel",
+        "Weapons and War/Spear Stand",
+        "Workshop/Tool Chest",
+        "Essentials/Crate",
+        "Tavern and Treasure/Iron-bound Chest"
+      ],
+      "side": "s",
+      "count": "fill",
+      "pad": 0.1,
+      "chance": "stock/100",
+      "scale": 0.9
+    },
+    {
+      "where": "corner",
+      "item": ["Shops and Graveyard/Arrow Barrel", "Essentials/Barrel"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Weapons and War/Quiver", "Weapons and War/Arrows", "Weapons and War/Helmet"],
+      "count": "floor(area/25)",
+      "solid": false,
+      "edge": 1,
+      "jitter": 180
+    }
+  ]
+}

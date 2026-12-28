@@ -1,0 +1,187 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "crypt",
+  "name": {"es": "Cripta", "en": "Crypt"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["tumbas", "sarcofago", "muertos", "tomb", "undead", "sarcophagus"],
+  "size": {"default": [10, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "Antigua", "en": "Ancient"}},
+        {"id": "noble", "name": {"es": "Noble", "en": "Noble"}},
+        {"id": "ruined", "name": {"es": "En ruinas", "en": "Ruined"}}
+      ]
+    },
+    {
+      "id": "tombs",
+      "type": "number",
+      "name": {"es": "Sarcófagos (%)", "en": "Sarcophagi (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 90
+    },
+    {"id": "webs", "type": "toggle", "name": {"es": "Telarañas", "en": "Cobwebs"}, "default": true}
+  ],
+  "vars": {
+    "cloth": "#4b2f4f",
+    "glow": {"by": "variant", "cases": {"stone": "#ffb45c", "noble": "#ffd08a", "ruined": "#7fd8ff"}},
+    "cand": {
+      "by": "variant",
+      "cases": {
+        "stone": "Magic and Alchemy/Skull Candle",
+        "noble": "Magic and Alchemy/Candle Cluster",
+        "ruined": "Tavern and Treasure/Melted Candles"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Dungeon Stone", "noble": "Marble", "ruined": "Broken Mossy Flagstones"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Dark Stone Wall", "noble": "White Ashlar Wall", "ruined": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"stone": "Pivot Stone Door", "noble": "Bronze Double Door", "ruined": "Broken Arch"}
+      },
+      "side": "s",
+      "clear": 1.2
+    }
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-1.5", 0.7, 3, 3.2]},
+      "asset": {
+        "by": "variant",
+        "cases": {"stone": "Slate Slabs", "noble": "Black and White Checker", "ruined": "Slate Slabs"}
+      },
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "main",
+      "where": "at",
+      "item": "Stone and Fountains/Sarcophagus",
+      "at": ["w/2", 2.1],
+      "scale": 1.3,
+      "pad": 0.1,
+      "light": {"range": 4, "intensity": 0.8, "color": "$glow"},
+      "with": [
+        {"item": "$cand", "at": [-1.05, 1], "light": {"range": 2.6, "intensity": 0.8, "color": "$glow"}},
+        {"item": "$cand", "at": [1.05, 1], "light": {"range": 2.6, "intensity": 0.8, "color": "$glow"}}
+      ]
+    },
+    {
+      "id": "rows",
+      "where": "grid",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "stone": "Stone and Fountains/Sarcophagus",
+          "noble": "Stone and Fountains/Sarcophagus",
+          "ruined": [
+            "Stone and Fountains/Sarcophagus",
+            "Shops and Graveyard/Coffin with Skeleton",
+            "Shops and Graveyard/Open Coffin"
+          ]
+        }
+      },
+      "in": [1.1, "4.2", "w-2.2", "h-5.3"],
+      "cell": [2.4, 2.7],
+      "aisle": 2,
+      "pack": true,
+      "chance": "tombs/100"
+    },
+    {
+      "where": "wall",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "stone": ["Shops and Graveyard/Coffin", "Shops and Graveyard/Open Coffin"],
+          "noble": "Shops and Graveyard/Coffin",
+          "ruined": [
+            "Shops and Graveyard/Coffin with Skeleton",
+            "Shops and Graveyard/Coffin",
+            "Shops and Graveyard/Open Coffin"
+          ]
+        }
+      },
+      "in": [0, 0, "w", "4.2"],
+      "side": ["w", "e"],
+      "count": "floor(w/4)",
+      "align": "random"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Urn",
+        "Tavern and Treasure/Ornate Urn",
+        "Stone and Fountains/Statue",
+        "Temple/Reliquary"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "2+floor(area/22)",
+      "align": "random"
+    },
+    {
+      "where": "corner",
+      "item": "Stone and Fountains/Stone Brazier",
+      "corner": ["nw", "ne"],
+      "light": {"range": 4, "intensity": 1, "color": "$glow"}
+    },
+    {
+      "when": "webs",
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 3,
+      "face": "in",
+      "solid": false,
+      "gap": -0.02,
+      "layer": 700
+    },
+    {
+      "where": "wall",
+      "item": "$cand",
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "light": {"range": 2.6, "intensity": 0.85, "color": "$glow"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Pile",
+        "Shops and Graveyard/Bone Scatter",
+        "Dungeon/Skull Pile",
+        "Cave and Ruins/Rubble Small",
+        "Dungeon/Skeleton"
+      ],
+      "count": "floor(area/16)",
+      "edge": 1.4,
+      "jitter": 180,
+      "scale": 0.85
+    },
+    {
+      "where": "scatter",
+      "item": ["Shading and Foliage/Ground Cracks 2", "Cave and Ruins/Cracked Tiles"],
+      "count": "floor(area/30)",
+      "flat": true,
+      "jitter": 180
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bedroom",
+  "name": {"es": "Dormitorio", "en": "Bedroom"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["cama", "casa", "bed", "house"],
+  "size": {"default": [6, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "rustic",
+      "options": [
+        {"id": "rustic", "name": {"es": "Rústico", "en": "Rustic"}},
+        {"id": "cozy", "name": {"es": "Acogedor", "en": "Cozy"}},
+        {"id": "dark", "name": {"es": "Sombrío", "en": "Gloomy"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Camas", "en": "Beds"},
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {"id": "fireplace", "type": "toggle", "name": {"es": "Chimenea", "en": "Fireplace"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "floor": {"by": "variant", "cases": {"rustic": "Oak Planks", "cozy": "Herringbone Wood", "dark": "Dark Planks"}},
+    "wall": {
+      "by": "variant",
+      "cases": {"rustic": "Timber Frame Wall", "cozy": "White Plaster Wall", "dark": "Dark Stone Wall"}
+    },
+    "bed": {
+      "by": "variant",
+      "cases": {"rustic": "Furniture/Double Bed", "cozy": "Furniture/Double Bed", "dark": "Furniture/Double Bed"}
+    },
+    "cloth": {"by": "variant", "cases": {"rustic": "#8a3b2e", "cozy": "#3f6f8f", "dark": "#5a2f4f"}},
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "rustic": "Furniture/Bearskin Rug",
+        "cozy": "Decor and Castle/Medallion Rug",
+        "dark": "Decor and Castle/Diamond Rug"
+      }
+    },
+    "shelf": {
+      "by": "variant",
+      "cases": {
+        "rustic": "Essentials/Bookshelf",
+        "cozy": "Variants/Bookshelf (Pale)",
+        "dark": "Variants/Bookshelf (Dark)"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"rustic": "Oak Plank Door", "cozy": "White Painted Door", "dark": "Ebony Plank Door"}
+      },
+      "side": "s",
+      "at": "w*0.32"
+    },
+    {
+      "when": "windows",
+      "item": {
+        "by": "variant",
+        "cases": {"rustic": "Four Pane Window", "cozy": "Lattice Window", "dark": "Dark Frame Window"}
+      },
+      "side": "n",
+      "every": 3,
+      "clear": 0
+    },
+    {
+      "when": "windows && h>=6",
+      "item": {
+        "by": "variant",
+        "cases": {"rustic": "Four Pane Window", "cozy": "Lattice Window", "dark": "Dark Frame Window"}
+      },
+      "side": "e",
+      "clear": 0
+    }
+  ],
+  "place": [
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": "$bed",
+      "side": "n",
+      "count": "min(beds, floor(w/3))",
+      "align": "spread",
+      "color": "$cloth",
+      "front": 0.4
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed",
+      "by": ["right", "left"],
+      "count": 2,
+      "each": true,
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"},
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "when": "fireplace",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": ["w", "e"],
+      "align": "center",
+      "front": 0.7,
+      "light": {"range": 4.5, "intensity": 1.1, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Wardrobe",
+      "side": ["e", "w", "s"],
+      "align": "random",
+      "tall": true,
+      "front": 0.5
+    },
+    {
+      "when": "w>=5",
+      "where": "wall",
+      "item": ["Decor and Castle/Foot Chest", "Essentials/Chest"],
+      "side": ["s", "e"],
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "id": "desk",
+      "when": "area>=30",
+      "where": "wall",
+      "item": "Furniture/Desk",
+      "side": ["s", "e", "w"],
+      "align": "random",
+      "front": 0.8,
+      "scale": 0.9,
+      "with": [
+        {"item": "Essentials/Chair", "side": "front", "gap": -0.25, "jitter": 20},
+        {"item": "Tavern and Treasure/Quill and Inkwell", "at": [-0.4, -0.05]},
+        {"item": "Tavern and Treasure/Letters", "at": [0.25, 0], "scale": 0.8},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"},
+          "at": [0.6, -0.2]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "$shelf",
+      "side": ["w", "e"],
+      "align": "random",
+      "count": "floor(area/45)",
+      "tall": true,
+      "front": 0.5
+    },
+    {
+      "when": "area>=42",
+      "where": "wall",
+      "item": "Furniture/Armchair",
+      "side": ["w", "s"],
+      "align": "random",
+      "color": "$cloth",
+      "turn": [-15, 15],
+      "gap": 0.1
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Potted Tree", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": "1+floor(area/40)",
+      "scale": 0.9
+    },
+    {"when": "area>=36", "where": "wall", "item": "Decor and Castle/Standing Mirror", "side": "any"},
+    {
+      "where": "at",
+      "item": "$rug",
+      "flat": true,
+      "at": ["w/2", "h*0.62"],
+      "turn": 90,
+      "scale": "clamp(w/6,0.8,1.25)",
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Book Pile", "Camp and Travel/Satchel"],
+      "count": "floor(area/36)",
+      "edge": 0.3,
+      "jitter": 30,
+      "scale": 0.85
+    }
+  ]
+}

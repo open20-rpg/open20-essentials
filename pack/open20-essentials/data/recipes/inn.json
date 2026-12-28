@@ -1,0 +1,452 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "inn",
+  "name": {"es": "Posada con habitaciones", "en": "Inn with guest rooms"},
+  "category": {"es": "Tabernas", "en": "Taverns"},
+  "tags": ["hotel", "habitaciones", "dormir", "rooms", "guests", "building"],
+  "size": {"default": [16, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "log", "name": {"es": "De troncos", "en": "Log"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"n": "clamp(floor(w/3.6),2,8)", "d": "max(3.4,h*0.36)"},
+  "vars": {"cloth": {"by": "variant", "cases": {"timber": "#8a3b2e", "stone": "#3f5f8f", "log": "#4f6b3a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"timber": "Oak Planks", "stone": "Large Flagstones", "log": "Split Log Floor"}
+  },
+  "wall": {"by": "variant", "cases": {"timber": "Timber Frame Wall", "stone": "Fieldstone Wall", "log": "Log Wall"}},
+  "zones": [
+    {"id": "g0", "when": "n>=1", "rect": ["0*w/n", 0, "w/n", "d"]},
+    {"id": "g1", "when": "n>=2", "rect": ["1*w/n", 0, "w/n", "d"]},
+    {"id": "g2", "when": "n>=3", "rect": ["2*w/n", 0, "w/n", "d"]},
+    {"id": "g3", "when": "n>=4", "rect": ["3*w/n", 0, "w/n", "d"]},
+    {"id": "g4", "when": "n>=5", "rect": ["4*w/n", 0, "w/n", "d"]},
+    {"id": "g5", "when": "n>=6", "rect": ["5*w/n", 0, "w/n", "d"]},
+    {"id": "g6", "when": "n>=7", "rect": ["6*w/n", 0, "w/n", "d"]},
+    {"id": "g7", "when": "n>=8", "rect": ["7*w/n", 0, "w/n", "d"]},
+    {"id": "hall", "rect": [0, "d", "w", "h-d"]}
+  ],
+  "partitions": [
+    {"id": "front", "points": [[0, "d"], ["w", "d"]]},
+    {"id": "s1", "when": "n>=2", "points": [["1*w/n", 0], ["1*w/n", "d"]]},
+    {"id": "s2", "when": "n>=3", "points": [["2*w/n", 0], ["2*w/n", "d"]]},
+    {"id": "s3", "when": "n>=4", "points": [["3*w/n", 0], ["3*w/n", "d"]]},
+    {"id": "s4", "when": "n>=5", "points": [["4*w/n", 0], ["4*w/n", "d"]]},
+    {"id": "s5", "when": "n>=6", "points": [["5*w/n", 0], ["5*w/n", "d"]]},
+    {"id": "s6", "when": "n>=7", "points": [["6*w/n", 0], ["6*w/n", "d"]]},
+    {"id": "s7", "when": "n>=8", "points": [["7*w/n", 0], ["7*w/n", "d"]]}
+  ],
+  "openings": [
+    {"on": "front", "when": "n>=1", "item": "Pine Plank Door", "at": "(0+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=2", "item": "Pine Plank Door", "at": "(1+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=3", "item": "Pine Plank Door", "at": "(2+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=4", "item": "Pine Plank Door", "at": "(3+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=5", "item": "Pine Plank Door", "at": "(4+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=6", "item": "Pine Plank Door", "at": "(5+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=7", "item": "Pine Plank Door", "at": "(6+0.68)*w/n", "clear": 0.8},
+    {"on": "front", "when": "n>=8", "item": "Pine Plank Door", "at": "(7+0.68)*w/n", "clear": 0.8},
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"timber": "Oak Double Door", "stone": "Studded Double Door", "log": "Pine Double Door"}
+      },
+      "side": "s",
+      "clear": 1.3
+    },
+    {"when": "windows && n>=1", "item": "Two Pane Window", "side": "n", "at": "(0+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=2", "item": "Two Pane Window", "side": "n", "at": "(1+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=3", "item": "Two Pane Window", "side": "n", "at": "(2+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=4", "item": "Two Pane Window", "side": "n", "at": "(3+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=5", "item": "Two Pane Window", "side": "n", "at": "(4+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=6", "item": "Two Pane Window", "side": "n", "at": "(5+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=7", "item": "Two Pane Window", "side": "n", "at": "(6+0.7)*w/n", "clear": 0},
+    {"when": "windows && n>=8", "item": "Two Pane Window", "side": "n", "at": "(7+0.7)*w/n", "clear": 0},
+    {"when": "windows", "item": "Lattice Window", "side": "s", "every": 3.6, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Thatch", "stone": "Slate", "log": "Mossy Shingles"}},
+    "overhang": 0.5
+  },
+  "place": [
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g0",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g0",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g0",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g1",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g1",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g1",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g2",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g2",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g2",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g3",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g3",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g3",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g4",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g4",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g4",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g5",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g5",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g5",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g6",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g6",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g6",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": "Essentials/Bed",
+      "in": "g7",
+      "side": "w",
+      "align": "start",
+      "front": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": ["Furniture/Nightstand", "Furniture/Side Table"],
+      "in": "g7",
+      "side": "n",
+      "align": "end",
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": ["Essentials/Chest", "Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": "g7",
+      "side": ["e", "s"],
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "in": "hall",
+      "side": "w",
+      "align": "center",
+      "front": 0.9,
+      "light": {"range": 6, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Bearskin Rug",
+      "to": "fire",
+      "by": "front",
+      "flat": true,
+      "gap": 0.15,
+      "scale": 0.8
+    },
+    {
+      "id": "bar",
+      "where": "wall",
+      "item": "Furniture/Bar Counter",
+      "in": "hall",
+      "side": "e",
+      "align": "center",
+      "gap": 1.1,
+      "with": [
+        {
+          "item": "Tavern and Treasure/Cushioned Bar Stool",
+          "side": "front",
+          "count": 4,
+          "gap": 0.1,
+          "color": "$cloth"
+        },
+        {"item": "Tavern and Treasure/Tankards", "at": [-0.9, 0]},
+        {"item": "Shops and Graveyard/Ledger", "at": [0, 0], "scale": 0.6},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.7, 0],
+          "light": {"range": 3, "intensity": 0.85, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Wine Rack", "Storage and Kitchen/Keg", "Shops and Graveyard/Pantry Shelf"],
+      "in": "hall",
+      "side": "e",
+      "count": "1+floor(h/5)",
+      "align": "spread",
+      "scale": 0.8,
+      "solid": true
+    },
+    {
+      "where": "grid",
+      "item": ["Tavern and Treasure/Round Table (Meal)", "Tavern and Treasure/Round Table (Ale)"],
+      "in": ["1.2", "d+0.7", "w-4", "h-d-1.6"],
+      "cell": [3, 2.8],
+      "chance": 0.85,
+      "jitter": 15,
+      "with": [
+        {"item": "Essentials/Chair", "ring": true, "count": 4, "gap": -0.05, "jitter": 15},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.05, 0],
+          "light": {"range": 2.8, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Coat Rack",
+        "Essentials/Barrel",
+        "Essentials/Potted Plant",
+        "Tavern and Treasure/Menu Board"
+      ],
+      "in": "hall",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "in": "hall",
+      "side": ["s", "w", "n"],
+      "count": "2+floor(w/6)",
+      "align": "random",
+      "light": {"range": 3.8, "intensity": 0.9, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

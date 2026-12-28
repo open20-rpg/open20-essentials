@@ -1,0 +1,179 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "noble-bedroom",
+  "name": {"es": "Alcoba noble", "en": "Noble bedchamber"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["cama", "castillo", "rico", "palace", "bed"],
+  "size": {"default": [9, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "crimson",
+      "options": [
+        {"id": "crimson", "name": {"es": "Carmesí", "en": "Crimson"}},
+        {"id": "royal", "name": {"es": "Azul real", "en": "Royal blue"}},
+        {"id": "violet", "name": {"es": "Violeta", "en": "Violet"}}
+      ]
+    },
+    {"id": "bath", "type": "toggle", "name": {"es": "Bañera", "en": "Bathtub"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"crimson": "#8f2733", "royal": "#2f4f8f", "violet": "#643a80"}},
+    "bed": {
+      "by": "variant",
+      "cases": {
+        "crimson": "Decor and Castle/Canopy Bed",
+        "royal": "Decor and Castle/Blue Canopy Bed",
+        "violet": "Decor and Castle/Purple Canopy Bed"
+      }
+    },
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "crimson": "Decor and Castle/Medallion Rug",
+        "royal": "Decor and Castle/Blue Diamond Rug",
+        "violet": "Decor and Castle/Purple Medallion Rug"
+      }
+    },
+    "carpet": {"by": "variant", "cases": {"crimson": "Red Carpet", "royal": "Blue Carpet", "violet": "Purple Carpet"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": "Framed Parquet Dark",
+  "wall": {
+    "by": "variant",
+    "cases": {"crimson": "Castle Ashlar Wall", "royal": "White Ashlar Wall", "violet": "Limestone Wall"},
+    "else": "Castle Ashlar Wall"
+  },
+  "zones": [{"id": "dais", "rect": ["w/2-min(1.95,w*0.3)", 0, "2*min(1.95,w*0.3)", 3.1]}],
+  "openings": [
+    {"item": "Walnut Double Door", "side": "s"},
+    {"when": "windows", "item": "Stained Glass Window", "side": "n", "at": "w*0.14", "clear": 0},
+    {"when": "windows", "item": "Stained Glass Window", "side": "n", "at": "w*0.86", "clear": 0},
+    {"when": "windows", "item": "Wide Window", "side": "e", "at": "h*0.35", "clear": 0}
+  ],
+  "ground": [{"area": "dais", "asset": "$carpet", "inset": 0.12, "outline": true, "shadow": true}],
+  "place": [
+    {
+      "id": "bed",
+      "where": "wall",
+      "item": "$bed",
+      "side": "n",
+      "align": "center",
+      "color": "$cloth",
+      "front": 0.4
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "bed",
+      "count": 2,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "light": {"range": 3.2, "intensity": 0.9, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {"where": "near", "item": "Decor and Castle/Foot Chest", "to": "bed", "by": "front", "gap": 0.05},
+    {
+      "where": "at",
+      "item": "$rug",
+      "flat": true,
+      "at": ["w/2", "h*0.66"],
+      "turn": 90,
+      "scale": "clamp(w/8,0.9,1.4)",
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": "w",
+      "align": "center",
+      "front": 0.8,
+      "scale": "clamp(h/9,0.75,1)",
+      "light": {"range": 5.5, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "id": "bath",
+      "when": "bath && area>=60",
+      "where": "corner",
+      "item": "Furniture/Bathtub",
+      "corner": "ne",
+      "front": 0.3,
+      "gap": 0.15,
+      "with": [{"item": "Furniture/Folding Screen", "at": [-0.1, 1.05], "color": "$cloth"}]
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Vanity Table",
+      "side": "e",
+      "align": 0.5,
+      "front": 0.7,
+      "with": [{"item": "Furniture/Footstool", "side": "front", "color": "$cloth", "gap": -0.1}]
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Wardrobe",
+      "side": ["s", "w", "e"],
+      "align": "end",
+      "tall": true,
+      "front": 0.5
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Dresser",
+      "side": ["s", "w"],
+      "align": "start",
+      "front": 0.4,
+      "with": [
+        {
+          "item": ["Decor and Castle/Red Rose Arrangement", "Decor and Castle/White Flower Arrangement"],
+          "at": [0, 0],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "when": "area>=90",
+      "where": "wall",
+      "item": "Tavern and Treasure/Study Desk",
+      "side": ["s", "w", "e"],
+      "align": "random",
+      "front": 0.9,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "front", "gap": -0.2, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Open Book", "at": [0, 0]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"},
+          "at": [0.7, -0.2]
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": ["sw", "se"],
+      "light": {"range": 3.2, "intensity": 0.9, "color": "#ffb45c"}
+    },
+    {"where": "wall", "item": "Decor and Castle/Standing Mirror", "side": "any", "align": "random"},
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Harp", "Decor and Castle/Globe", "Decor and Castle/Grandfather Clock"],
+      "side": "any",
+      "align": "random",
+      "count": "floor(area/70)",
+      "front": 0.3
+    },
+    {
+      "where": "corner",
+      "item": "Decor and Castle/Potted Palm",
+      "corner": "any",
+      "count": "1+floor(area/80)"
+    }
+  ]
+}

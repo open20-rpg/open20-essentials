@@ -1,0 +1,182 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "mine",
+  "name": {"es": "Mina", "en": "Mine"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["vagonetas", "mineral", "ore", "rails", "cueva", "cave"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {
+      "id": "ore",
+      "type": "choice",
+      "name": {"es": "Mineral", "en": "Ore"},
+      "default": "gold",
+      "options": [
+        {"id": "gold", "name": {"es": "Oro", "en": "Gold"}},
+        {"id": "iron", "name": {"es": "Hierro", "en": "Iron"}},
+        {"id": "copper", "name": {"es": "Cobre", "en": "Copper"}},
+        {"id": "silver", "name": {"es": "Plata", "en": "Silver"}}
+      ]
+    },
+    {
+      "id": "ores",
+      "type": "number",
+      "name": {"es": "Vetas (%)", "en": "Ore (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "vars": {
+    "cloth": "#6b4a34",
+    "pile": {
+      "by": "ore",
+      "cases": {
+        "gold": "Cave and Ruins/Gold Ore Pile",
+        "iron": "Cave and Ruins/Iron Ore Pile",
+        "copper": "Cave and Ruins/Copper Ore Pile",
+        "silver": "Cave and Ruins/Silver Ore Pile"
+      }
+    }
+  },
+  "shape": {"type": "blob", "roughness": 0.13},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Rough Stone", "mossy": "Root-Laced Earth", "sandy": "Sand Floor", "ice": "Ice Floor"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {
+      "grey": "Cave Rock Wall",
+      "mossy": "Mossy Cave Wall",
+      "sandy": "Sandy Cave Wall",
+      "ice": "Icy Cave Wall"
+    }
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "paths": [
+    {
+      "asset": "Minecart Track",
+      "points": [["w*0.09", "h*0.52"], ["w*0.4", "h*0.52"], ["w*0.91", "h*0.52"]],
+      "width": 1
+    }
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": ["Cave and Ruins/Minecart with Ore", "Cave and Ruins/Minecart with Gold"],
+      "at": ["w*0.35", "h*0.52"],
+      "turn": 90,
+      "scale": 1.1
+    },
+    {
+      "when": "w>=9",
+      "where": "at",
+      "item": "Cave and Ruins/Minecart",
+      "at": ["w*0.72", "h*0.52"],
+      "turn": 90,
+      "scale": 1.1
+    },
+    {
+      "where": "grid",
+      "item": "Cave and Ruins/Mine Support",
+      "in": ["w*0.12", "h*0.52-1.6", "w*0.76", 0.5],
+      "cell": [3, 0.5],
+      "scale": 1.1,
+      "solid": true,
+      "pad": -0.1
+    },
+    {
+      "where": "grid",
+      "item": "Cave and Ruins/Mine Support",
+      "in": ["w*0.12", "h*0.52+1.1", "w*0.76", 0.5],
+      "cell": [3, 0.5],
+      "scale": 1.1,
+      "solid": true,
+      "pad": -0.1
+    },
+    {
+      "where": "wall",
+      "item": "$pile",
+      "side": "any",
+      "count": "2+floor(area*ores/1000)",
+      "align": "random",
+      "scale": [1, 1.4],
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Mining Tools",
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Cave and Ruins/Timber Props",
+        "Workshop/Lumber Stack"
+      ],
+      "side": "any",
+      "count": "2+floor(area/28)",
+      "align": "random",
+      "front": 0.1
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Hook Lantern", "Cave and Ruins/Standing Torch"],
+      "side": "any",
+      "count": "3+floor(area/28)",
+      "align": "random",
+      "light": {"range": 4.2, "intensity": 1, "color": "#ffb050"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "1+floor(area/30)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": ["Workshop/Pickaxe", "Workshop/Shovel", "Storage and Kitchen/Bucket"],
+      "count": "1+floor(area/40)",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

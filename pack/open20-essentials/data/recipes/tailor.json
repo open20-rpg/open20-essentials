@@ -1,0 +1,175 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "tailor",
+  "name": {"es": "Sastrería", "en": "Tailor shop"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["ropa", "telas", "clothes", "fabric", "shop", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "rose", "name": {"es": "Rosa", "en": "Rose"}},
+        {"id": "dark", "name": {"es": "Señorial", "en": "Stately"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "mannequins",
+      "type": "number",
+      "name": {"es": "Maniquíes", "en": "Mannequins"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "vars": {
+    "floor": {"by": "variant", "cases": {"blue": "Maple Planks", "rose": "Cherry Planks", "dark": "Chevron Walnut"}},
+    "wall": {
+      "by": "variant",
+      "cases": {"blue": "Sky Plaster Wall", "rose": "Rose Plaster Wall", "dark": "Brown Brick Wall"}
+    },
+    "cloth": {"by": "variant", "cases": {"blue": "#3a5f96", "rose": "#a84f6b", "dark": "#4b3a6b"}},
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "blue": "Decor and Castle/Blue Diamond Rug",
+        "rose": "Decor and Castle/Medallion Rug",
+        "dark": "Decor and Castle/Purple Medallion Rug"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "White Painted Door", "side": "s"},
+    {"item": "Bay Window", "side": "s", "at": "w*0.17", "clear": 0},
+    {"item": "Bay Window", "side": "s", "at": "w*0.83", "clear": 0},
+    {"item": "Four Pane Window", "side": "e", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"blue": "Blue Painted Shingles", "rose": "Terracotta Pantiles", "dark": "Slate"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "counter",
+      "where": "at",
+      "item": "Shops and Graveyard/Tailor Counter",
+      "at": ["w*0.32", "max(2.3,h*0.36)"],
+      "front": 0.8,
+      "color": "$cloth",
+      "with": [{"item": "Essentials/Stool", "side": "back", "gap": 0.2}]
+    },
+    {
+      "where": "at",
+      "item": "$rug",
+      "flat": true,
+      "at": ["w*0.62", "h*0.62"],
+      "turn": 90,
+      "color": "$cloth",
+      "scale": "clamp(w/9,0.8,1.2)"
+    },
+    {
+      "id": "loom",
+      "where": "wall",
+      "item": "Workshop/Loom",
+      "side": "n",
+      "align": "end",
+      "front": 0.8,
+      "with": [{"item": "Essentials/Stool", "side": "front", "gap": 0.05}]
+    },
+    {
+      "where": "wall",
+      "item": "Workshop/Spinning Wheel",
+      "side": ["e", "n"],
+      "align": "random",
+      "front": 0.5
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Fabric Stack",
+        "Shops and Graveyard/Blue Fabric Bolt",
+        "Shops and Graveyard/Purple Fabric Bolt",
+        "Shops and Graveyard/Green Fabric Bolt"
+      ],
+      "side": ["n", "w"],
+      "count": "3+floor(w/4)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 1.1,
+      "gap": 0.03
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Clothes Rack",
+      "side": ["e", "w", "n"],
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "color": "$cloth",
+      "front": 0.4,
+      "tall": true
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Mannequin",
+      "side": ["s", "e", "w"],
+      "count": "mannequins",
+      "align": "random",
+      "scale": 1.2,
+      "color": "$cloth",
+      "pad": 0.1
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Folding Screen",
+      "side": ["e", "w"],
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Decor and Castle/Standing Mirror",
+      "side": ["e", "w", "s"],
+      "align": "random",
+      "scale": 1.2
+    },
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Potted Tree", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.8
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Fabric Stack", "Storage and Kitchen/Basket", "Shops and Graveyard/Rug Pile"],
+      "side": "any",
+      "count": "floor(area/30)",
+      "align": "random",
+      "color": "$cloth",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.8,
+      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bakery",
+  "name": {"es": "Panadería", "en": "Bakery"},
+  "category": {"es": "Tiendas y oficios", "en": "Shops and crafts"},
+  "tags": ["pan", "horno", "bread", "shop", "building"],
+  "size": {"default": [9, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "warm",
+      "options": [
+        {"id": "warm", "name": {"es": "Cálida", "en": "Warm"}},
+        {"id": "white", "name": {"es": "Encalada", "en": "Whitewashed"}},
+        {"id": "brick", "name": {"es": "De ladrillo", "en": "Brick"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "ovens",
+      "type": "number",
+      "name": {"es": "Hornos", "en": "Ovens"},
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"warm": "Large Terracotta", "white": "Cream Flagstones", "brick": "Brick Floor"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"warm": "Ochre Plaster Wall", "white": "White Plaster Wall", "brick": "Red Brick Wall"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "Oak Panel Door", "side": "s", "at": "w*0.3"},
+    {"item": "Wide Window", "side": "s", "at": "w*0.72", "clear": 0},
+    {"item": "Oak Plank Door", "side": "e", "at": 1.6}
+  ],
+  "ground": [{"area": {"type": "rect", "rect": [0, "h*0.6", "w", "h*0.4"]}, "asset": "Oak Planks", "outline": true}],
+  "roof": {
+    "when": "roof",
+    "style": {
+      "by": "variant",
+      "cases": {"warm": "Orange Clay Tiles", "white": "Fresh Thatch", "brick": "Red Flat Tiles"}
+    },
+    "overhang": 0.4
+  },
+  "place": [
+    {
+      "id": "oven",
+      "where": "wall",
+      "item": "Storage and Kitchen/Oven",
+      "side": "n",
+      "count": "ovens",
+      "align": "spread",
+      "scale": 1.1,
+      "front": 0.9,
+      "light": {"range": 4.5, "intensity": 1.2, "color": "#ff8f3f", "at": [0, 0.45]}
+    },
+    {
+      "id": "dough",
+      "where": "grid",
+      "item": "Shops and Graveyard/Dough Table",
+      "in": [0.8, 2.2, "w-1.6", "h*0.6-2.1"],
+      "cell": [2.4, 1.1],
+      "rows": 1,
+      "cols": "max(1,floor(w/5))",
+      "pack": true,
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Pie",
+            "Shops and Graveyard/Apple Pie",
+            "Storage and Kitchen/Bread and Cheese"
+          ],
+          "at": [-0.4, 0],
+          "scale": 0.6
+        },
+        {"item": "Magic and Alchemy/Mortar and Pestle", "at": [0.4, -0.1], "scale": 0.8}
+      ]
+    },
+    {
+      "id": "counter",
+      "where": "grid",
+      "item": "Shops and Graveyard/Baker Counter",
+      "in": [1.2, "h*0.6-0.05", "w-2.4", 0.85],
+      "cell": [1.85, 0.8],
+      "pack": true,
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Bread Basket",
+            "Shops and Graveyard/Cherry Pie",
+            "Shops and Graveyard/Berry Pie",
+            "Shops and Graveyard/Apple Pie"
+          ],
+          "at": [-0.45, 0],
+          "scale": 0.65
+        },
+        {
+          "item": ["Shops and Graveyard/Cash Box", "Storage and Kitchen/Bread and Cheese"],
+          "at": [0.45, 0],
+          "scale": 0.55
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Shops and Graveyard/Flour Barrel",
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Sack Pile",
+        "Shops and Graveyard/Grain Barrel"
+      ],
+      "in": [0, 0, "w", "h*0.6"],
+      "side": ["w", "e", "n"],
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {"where": "wall", "item": "Shops and Graveyard/Bread Peel", "side": "n", "align": "random", "turn": 90},
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Display Table",
+      "side": ["w", "e", "s"],
+      "in": [0, "h*0.62", "w", "h*0.38"],
+      "align": "random",
+      "with": [
+        {"item": "Tavern and Treasure/Bread Basket", "at": [-0.35, 0], "scale": 0.7},
+        {
+          "item": ["Tavern and Treasure/Cheese Wheel", "Shops and Graveyard/Berry Pie"],
+          "at": [0.35, 0],
+          "scale": 0.7
+        }
+      ],
+      "color": "#7a4a34"
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Pantry Shelf",
+      "side": ["w", "e"],
+      "align": "random",
+      "count": "1+floor(area/70)",
+      "tall": true
+    },
+    {"where": "wall", "item": "Storage and Kitchen/Firewood", "side": "n", "align": "random", "scale": 0.75},
+    {
+      "where": "corner",
+      "item": ["Pots and Vases/Red Flower Pot", "Pots and Vases/Yellow Flower Pot"],
+      "corner": ["sw", "se"]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "side": "any",
+      "count": "2+floor(area/60)",
+      "align": "random",
+      "scale": 0.8,
+      "light": {"range": 3.4, "intensity": 0.9, "color": "#ffb45c", "at": [0, 0.1]}
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Egg Basket", "Farm and Harbor/Milk Churn"],
+      "count": "floor(area/45)",
+      "scale": 0.8
+    }
+  ]
+}

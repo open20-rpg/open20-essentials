@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "treasury",
+  "name": {"es": "Tesoro", "en": "Treasury"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["oro", "cofres", "boveda", "gold", "vault", "loot"],
+  "size": {"default": [8, 7], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "royal",
+      "options": [
+        {"id": "royal", "name": {"es": "Real", "en": "Royal"}},
+        {"id": "dwarven", "name": {"es": "Enano", "en": "Dwarven"}},
+        {"id": "cursed", "name": {"es": "Maldito", "en": "Cursed"}}
+      ]
+    },
+    {
+      "id": "wealth",
+      "type": "number",
+      "name": {"es": "Riqueza (%)", "en": "Wealth (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    },
+    {"id": "mimic", "type": "toggle", "name": {"es": "Mímico", "en": "Mimic"}, "default": false}
+  ],
+  "vars": {
+    "cloth": "#7d2734",
+    "glow": {"by": "variant", "cases": {"royal": "#ffd27a", "dwarven": "#ffb45c", "cursed": "#8dff9a"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {"by": "variant", "cases": {"royal": "Marble", "dwarven": "Basalt Ashlar", "cursed": "Mossy Flagstones"}},
+  "wall": {
+    "by": "variant",
+    "cases": {"royal": "White Ashlar Wall", "dwarven": "Large Grey Blocks", "cursed": "Mossy Stone Wall"}
+  },
+  "openings": [{"item": "Vault Door", "side": "s"}],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w/2-1.6", "h*0.36-1.1", 3.2, 2.2]},
+      "asset": {"by": "variant", "cases": {"dwarven": "Gold Temple Floor", "cursed": "Runes"}, "else": "Red Carpet"},
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "hoard",
+      "where": "at",
+      "item": "Tavern and Treasure/Large Gold Pile",
+      "at": ["w/2", "h*0.36"],
+      "scale": 1.25,
+      "light": {"range": 5, "intensity": 1, "color": "$glow"},
+      "with": [
+        {"item": "Tavern and Treasure/Crown on Cushion", "at": [0, -0.05], "scale": 0.8, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Chalice", "at": [0.6, 0.45]},
+        {"item": "Tavern and Treasure/Scepter", "at": [-0.55, 0.5], "turn": 30}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Treasure Chest",
+        "Tavern and Treasure/Iron Treasure Chest",
+        "Tavern and Treasure/Ornate Chest",
+        "Tavern and Treasure/Silver Chest",
+        "Tavern and Treasure/Dark Ornate Chest",
+        "Tavern and Treasure/Treasure Chest (Gold Only)"
+      ],
+      "side": ["n", "w", "e"],
+      "count": "fill",
+      "pad": 0.12,
+      "chance": "wealth/100"
+    },
+    {
+      "when": "mimic",
+      "where": "wall",
+      "item": "Tavern and Treasure/Mimic",
+      "side": "any",
+      "align": "random"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Tavern and Treasure/Gold Bars",
+        "Shops and Graveyard/Display Table",
+        "Decor and Castle/Armor Display",
+        "Tavern and Treasure/Jewelry Box",
+        "Tavern and Treasure/Ornate Urn"
+      ],
+      "side": "any",
+      "count": "2+floor(area*wealth/1500)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Gold Pile",
+        "Tavern and Treasure/Small Gold Pile",
+        "Tavern and Treasure/Silver Pile",
+        "Tavern and Treasure/Coin Stacks",
+        "Tavern and Treasure/Ruby Pile",
+        "Tavern and Treasure/Emerald Pile",
+        "Tavern and Treasure/Sapphire Pile"
+      ],
+      "count": "2+floor(area*wealth/700)",
+      "jitter": 180,
+      "scale": [0.8, 1.1]
+    },
+    {
+      "where": "scatter",
+      "item": "Tavern and Treasure/Scattered Coins",
+      "count": "1+floor(area*wealth/1000)",
+      "solid": false,
+      "jitter": 180
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": "any",
+      "count": 4,
+      "light": {"range": 3.6, "intensity": 1, "color": "$glow"}
+    }
+  ]
+}

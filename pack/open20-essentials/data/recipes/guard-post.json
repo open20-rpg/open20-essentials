@@ -1,0 +1,106 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "guard-post",
+  "name": {"es": "Puesto de guardia", "en": "Guard post"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["guardias", "puerta", "control", "guards", "gate", "building"],
+  "size": {"default": [6, 5], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false}
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}}},
+  "shape": {"type": "rect"},
+  "floor": "Grey Flagstones",
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Grey Stone Wall", "green": "Mossy Fieldstone"}
+  },
+  "openings": [
+    {"item": "Banded Door", "side": "s"},
+    {"item": "Banded Door", "side": "n", "at": "w*0.75", "when": "h>=4"},
+    {"item": "Cross Arrow Slit", "side": "w", "every": 2, "clear": 0},
+    {"item": "Cross Arrow Slit", "side": "e", "every": 2, "clear": 0}
+  ],
+  "roof": {"when": "roof", "style": "Slate", "overhang": 0.4, "type": "hip"},
+  "place": [
+    {
+      "id": "t",
+      "where": "at",
+      "item": ["Tavern and Treasure/Tavern Table (Dice)", "Tavern and Treasure/Tavern Table (Cards)"],
+      "at": ["w*0.42", "h*0.45"],
+      "with": [
+        {"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.1, 0.1],
+          "light": {"range": 3.4, "intensity": 0.95, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/Weapon Rack",
+      "side": ["n", "w"],
+      "align": "start",
+      "front": 0.3,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Spear Stand", "Weapons and War/Armor Stand"],
+      "side": ["e", "n"],
+      "align": "random",
+      "count": "1+floor(area/25)",
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Brazier",
+      "corner": ["se", "sw"],
+      "count": 1,
+      "light": {"range": 4, "intensity": 1.1, "color": "#ff8f3f"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Essentials/Crate",
+        "Shops and Graveyard/Arrow Barrel"
+      ],
+      "side": "any",
+      "count": "1+floor(area/14)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Weapons and War/War Banner",
+      "side": "n",
+      "align": "center",
+      "scale": 0.8,
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": 2,
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+    }
+  ]
+}

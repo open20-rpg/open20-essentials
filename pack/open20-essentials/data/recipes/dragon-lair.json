@@ -1,0 +1,187 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "dragon-lair",
+  "name": {"es": "Guarida de dragón", "en": "Dragon lair"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["tesoro", "nido", "hoard", "treasure", "cueva", "cave"],
+  "size": {"default": [14, 12], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {
+      "id": "hoard",
+      "type": "number",
+      "name": {"es": "Tesoro (%)", "en": "Hoard (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    },
+    {"id": "eggs", "type": "toggle", "name": {"es": "Huevos", "en": "Eggs"}, "default": true}
+  ],
+  "vars": {"cloth": "#7a2f2a"},
+  "shape": {"type": "blob", "roughness": 0.13},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Rough Stone", "mossy": "Root-Laced Earth", "sandy": "Sand Floor", "ice": "Ice Floor"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {
+      "grey": "Cave Rock Wall",
+      "mossy": "Mossy Cave Wall",
+      "sandy": "Sandy Cave Wall",
+      "ice": "Icy Cave Wall"
+    }
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "place": [
+    {
+      "id": "hoard",
+      "where": "at",
+      "item": "Tavern and Treasure/Large Gold Pile",
+      "at": ["w/2", "h*0.42"],
+      "scale": "clamp(min(w,h)*0.26,1.4,4)",
+      "light": {"range": 6, "intensity": 1.05, "color": "#ffc75c"},
+      "with": []
+    },
+    {
+      "where": "ring",
+      "item": [
+        "Tavern and Treasure/Large Gold Pile",
+        "Tavern and Treasure/Gold Pile",
+        "Tavern and Treasure/Treasure Chest",
+        "Tavern and Treasure/Gold Pile",
+        "Tavern and Treasure/Silver Pile"
+      ],
+      "count": "4+floor(hoard/14)",
+      "radius": "min(w,h)*0.21",
+      "face": "none",
+      "jitter": 180,
+      "scale": [1, 1.5],
+      "solid": false
+    },
+    {
+      "where": "ring",
+      "item": [
+        "Tavern and Treasure/Small Gold Pile",
+        "Tavern and Treasure/Coin Stacks",
+        "Tavern and Treasure/Ruby Pile",
+        "Tavern and Treasure/Emerald Pile",
+        "Tavern and Treasure/Scattered Coins",
+        "Tavern and Treasure/Crown",
+        "Tavern and Treasure/Sapphire Pile",
+        "Tavern and Treasure/Chalice"
+      ],
+      "count": "4+floor(hoard/8)",
+      "radius": "min(w,h)*0.3",
+      "from": 13,
+      "face": "none",
+      "jitter": 180,
+      "solid": false
+    },
+    {
+      "id": "nest",
+      "when": "eggs",
+      "where": "wall",
+      "item": ["Cave and Ruins/Egg Clutch", "Shops and Graveyard/Egg Nest"],
+      "side": ["e", "w"],
+      "align": "random",
+      "gap": 0.5,
+      "scale": 1.5,
+      "light": {"range": 3, "intensity": 0.8, "color": "#ff8f4a"}
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Giant Ribcage", "Shops and Graveyard/Dragon Skull"],
+      "side": "any",
+      "count": "1+floor(area/110)",
+      "align": "random",
+      "gap": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Cave and Ruins/Cave Bones",
+        "Shops and Graveyard/Bone Pile",
+        "Dungeon/Skeleton",
+        "Shops and Graveyard/Bone Scatter 2"
+      ],
+      "count": "2+floor(area/24)",
+      "edge": 2,
+      "jitter": 180
+    },
+    {
+      "where": "scatter",
+      "item": ["Cave and Ruins/Scorch Mark", "Cave and Ruins/Burnt Floor"],
+      "count": "2+floor(area/36)",
+      "flat": true,
+      "turn": [0, 360],
+      "scale": [1, 1.6]
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Weapons and War/Longsword",
+        "Weapons and War/Heater Shield (Flat)",
+        "Weapons and War/Helmet",
+        "Weapons and War/Spear"
+      ],
+      "count": "1+floor(area/50)",
+      "edge": 2.5,
+      "jitter": 180,
+      "solid": false,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Red Crystal Formation", "Stone and Fountains/Stone Brazier"],
+      "side": "any",
+      "count": "3+floor(area/45)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.9, "color": "#ff7a3a"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "3+floor(area/20)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

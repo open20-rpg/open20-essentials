@@ -1,0 +1,166 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "stable",
+  "name": {"es": "Establo", "en": "Stable"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["caballos", "horses", "barn", "building"],
+  "size": {"default": [12, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "De madera", "en": "Timber"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "thatch", "name": {"es": "Adobe y paja", "en": "Mud and thatch"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "horses",
+      "type": "number",
+      "name": {"es": "Caballos (%)", "en": "Horses (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 65
+    }
+  ],
+  "let": {"n": "floor(w/2.1)", "pw": "w/n", "d": "2.9"},
+  "vars": {
+    "floor": {"by": "variant", "cases": {"timber": "Packed Earth", "stone": "Cobblestone", "thatch": "Dirt Floor"}},
+    "wall": {
+      "by": "variant",
+      "cases": {"timber": "Dark Plank Wall", "stone": "Mossy Stone Wall", "thatch": "Mud Wall"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "zones": [
+    {"id": "stalls", "rect": [0, 0, "w", "d"], "floor": "Straw Floor"},
+    {"id": "aisle", "rect": [0, "d+0.2", "w", "h-d-0.2"]}
+  ],
+  "openings": [
+    {"item": "Barn Door Open", "side": "s", "clear": 1.4},
+    {"item": "Barn Door", "side": "w", "at": "h*0.65", "when": "h>=7"},
+    {"item": "Shuttered Window", "side": "n", "every": 2.1, "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Dark Shingles", "stone": "Mossy Slate", "thatch": "Old Thatch"}},
+    "overhang": 0.45
+  },
+  "place": [
+    {
+      "id": "div",
+      "where": "grid",
+      "item": "Town/Fence",
+      "in": ["pw/2", 0, "w-pw", "d"],
+      "cell": ["pw", "d"],
+      "turn": 90,
+      "scale": 1.32,
+      "solid": false,
+      "layer": 100
+    },
+    {
+      "id": "gates",
+      "where": "grid",
+      "item": "Town/Fence Gate",
+      "in": [0, "d-0.1", "w", 0.4],
+      "cell": ["pw", 0.4],
+      "scale": 1.2,
+      "solid": false
+    },
+    {
+      "id": "horses",
+      "where": "grid",
+      "item": [
+        "Farm and Harbor/Horse",
+        "Farm and Harbor/White Horse",
+        "Farm and Harbor/Black Horse",
+        "Farm and Harbor/Pony"
+      ],
+      "in": [0, "0.15", "w", "d-0.35"],
+      "cell": ["pw", "d-0.35"],
+      "chance": "horses/100",
+      "turn": [176, 184],
+      "scale": 0.92,
+      "solid": false
+    },
+    {
+      "id": "straw",
+      "where": "grid",
+      "item": "Dungeon/Straw Pile",
+      "in": [0, "0.1", "w", "1"],
+      "cell": ["pw", 0.9],
+      "chance": 0.5,
+      "flat": true,
+      "scale": 0.9,
+      "turn": [0, 360]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Trough",
+      "in": "aisle",
+      "side": ["e", "w", "s"],
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": ["Town/Hay Pile", "Town/Square Hay Bale", "Town/Round Hay Bale"],
+      "in": "aisle",
+      "side": ["s", "e", "w"],
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Camp and Travel/Saddle",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Water Barrel",
+        "Storage and Kitchen/Grain Sack",
+        "Storage and Kitchen/Bucket",
+        "Workshop/Tool Rack"
+      ],
+      "in": "aisle",
+      "side": ["s", "e", "w"],
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "color": "#7a4a2a",
+      "scale": 0.85
+    },
+    {"where": "wall", "item": "Farm and Harbor/Hay Fork", "in": "aisle", "side": "s", "align": "random"},
+    {
+      "where": "corner",
+      "item": ["Town/Square Hay Bale", "Town/Round Hay Bale"],
+      "in": "aisle",
+      "corner": ["se", "sw"]
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Hook Lantern",
+      "in": "aisle",
+      "side": ["s", "e", "w"],
+      "count": "2+floor(w/8)",
+      "align": "random",
+      "scale": 0.8,
+      "light": {"range": 3.8, "intensity": 0.9, "color": "#ffb45c"}
+    },
+    {
+      "where": "scatter",
+      "item": "Dungeon/Straw Pile",
+      "in": "aisle",
+      "count": "floor(w/3)",
+      "flat": true,
+      "scale": [0.5, 0.8],
+      "turn": [0, 360]
+    }
+  ]
+}

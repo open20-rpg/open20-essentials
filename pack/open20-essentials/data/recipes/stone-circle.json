@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "stone-circle",
+  "name": {"es": "Círculo de piedras", "en": "Stone circle"},
+  "category": {"es": "Templos y criptas", "en": "Temples and crypts"},
+  "tags": ["druidas", "menhires", "megaliths", "druids", "fey"],
+  "size": {"default": [11, 11], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "druid",
+      "options": [
+        {"id": "druid", "name": {"es": "Druídico", "en": "Druidic"}},
+        {"id": "fey", "name": {"es": "Feérico", "en": "Fey"}},
+        {"id": "snow", "name": {"es": "Nevado", "en": "Snowy"}}
+      ]
+    },
+    {
+      "id": "stones",
+      "type": "number",
+      "name": {"es": "Piedras", "en": "Stones"},
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 11
+    },
+    {
+      "id": "trees",
+      "type": "toggle",
+      "name": {"es": "Árboles alrededor", "en": "Surrounding trees"},
+      "default": true
+    }
+  ],
+  "vars": {
+    "cloth": "#3f6b3a",
+    "glow": {"by": "variant", "cases": {"druid": "#9dff8a", "fey": "#ff9df0", "snow": "#8fd8ff"}},
+    "tree": {
+      "by": "variant",
+      "cases": {
+        "druid": ["Trees/Oak Tree", "Trees/Wide Oak", "Trees/Forest Tree"],
+        "fey": ["Variants/Fey Tree", "Trees/Blossom Tree", "Variants/Teal Tree"],
+        "snow": ["Variants/Snowy Pine", "Variants/Snowy Tree"]
+      }
+    }
+  },
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.1, "rect": ["w*0.14", "h*0.14", "w*0.72", "h*0.72"]},
+      "asset": {
+        "by": "variant",
+        "cases": {"druid": "Mossy Flagstones", "fey": "Broken Mossy Flagstones", "snow": "Rough Stone"}
+      },
+      "layer": -400
+    }
+  ],
+  "place": [
+    {
+      "id": "mid",
+      "where": "at",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "druid": "Stone and Fountains/Sacrificial Altar",
+          "fey": "Cave and Ruins/Glowing Pool",
+          "snow": "Stone and Fountains/Rune Stone"
+        }
+      },
+      "at": ["w/2", "h/2"],
+      "scale": 1.4,
+      "pad": 0.3,
+      "light": {"range": 5, "intensity": 1, "color": "$glow", "outdoor": true}
+    },
+    {
+      "id": "stones",
+      "where": "ring",
+      "item": [
+        "Stone and Fountains/Standing Stone",
+        "Stone and Fountains/Obelisk",
+        "Stone and Fountains/Small Standing Stone",
+        "Stone and Fountains/Rune Stone"
+      ],
+      "count": "stones",
+      "radius": "min(w,h)*0.33",
+      "face": "in",
+      "scale": [1.2, 1.6],
+      "jitter": 10,
+      "tall": true
+    },
+    {
+      "where": "ring",
+      "item": ["Magic and Alchemy/Candle Cluster", "Temple/Offering Bowl"],
+      "count": 6,
+      "radius": "min(w,h)*0.17",
+      "face": "none",
+      "light": {"range": 2, "intensity": 0.7, "color": "$glow", "outdoor": true}
+    },
+    {
+      "when": "trees",
+      "where": "scatter",
+      "item": "$tree",
+      "count": "floor((w+h)*0.45)",
+      "edge": 0.1,
+      "layer": 900,
+      "scale": [0.85, 1.15],
+      "turn": [0, 360],
+      "pad": -0.6
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "druid": ["Nature/Fern", "Nature/Red Mushrooms", "Essentials/Bush"],
+          "fey": [
+            "Variants/Pink Flowers",
+            "Variants/Purple Mushrooms",
+            "Magic and Alchemy/Glowing Mushrooms",
+            "Variants/Fey Bush"
+          ],
+          "snow": ["Variants/Snowy Bush", "Variants/Rock (Pale)"]
+        }
+      },
+      "count": "floor(area/9)",
+      "edge": 1.6,
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "druid": ["Nature/Clover", "Nature/Grass Tuft", "Nature/Pebbles"],
+          "fey": ["Variants/Purple Flowers", "Nature/White Flowers", "Nature/Clover"],
+          "snow": ["Nature/Pebbles", "Nature/Twigs"]
+        }
+      },
+      "count": "floor(area/8)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "bathroom",
+  "name": {"es": "Baño", "en": "Bathroom"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["bañera", "termas", "bath", "spa"],
+  "size": {"default": [6, 5], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Azulejos azules", "en": "Blue tiles"}},
+        {"id": "green", "name": {"es": "Azulejos verdes", "en": "Green tiles"}},
+        {"id": "marble", "name": {"es": "Mármol", "en": "Marble"}}
+      ]
+    },
+    {
+      "id": "tubs",
+      "type": "number",
+      "name": {"es": "Bañeras", "en": "Tubs"},
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    }
+  ],
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"blue": "Glazed Blue Tiles", "green": "Glazed Green Tiles", "marble": "Marble"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"blue": "White Brick Wall", "green": "Green Stone Wall", "marble": "White Ashlar Wall"}
+    },
+    "cloth": {"by": "variant", "cases": {"blue": "#3f7fa8", "green": "#4c8c62", "marble": "#a8456a"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "White Painted Door", "side": "s"},
+    {"item": "Round Window", "side": "n", "every": 3, "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "tub",
+      "where": "wall",
+      "item": "Furniture/Bathtub",
+      "side": ["n"],
+      "count": "tubs",
+      "align": "spread",
+      "front": 0.7,
+      "with": [
+        {
+          "item": ["Pots and Vases/Water Jug", "Pots and Vases/Wooden Tub", "Storage and Kitchen/Bucket"],
+          "at": [1.15, 0.1],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "where": "near",
+      "item": "Decor and Castle/Small Oval Rug",
+      "to": "tub",
+      "by": "front",
+      "each": true,
+      "flat": true,
+      "color": "$cloth",
+      "gap": 0.1
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Sink",
+      "side": ["e", "w"],
+      "align": "center",
+      "front": 0.6
+    },
+    {
+      "when": "area>=20",
+      "where": "wall",
+      "item": "Decor and Castle/Vanity Table",
+      "side": ["w", "s"],
+      "align": "center",
+      "front": 0.6,
+      "with": [{"item": "Furniture/Footstool", "side": "front", "color": "$cloth", "gap": -0.1}]
+    },
+    {
+      "when": "area>=24",
+      "where": "wall",
+      "item": "Furniture/Folding Screen",
+      "side": ["w", "e"],
+      "align": "end",
+      "color": "$cloth",
+      "turn": 0
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Pots and Vases/Fern Pot", "Pots and Vases/Potted Tree"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.8
+    },
+    {"where": "wall", "item": "Decor and Castle/Standing Mirror", "side": "any", "align": "random"},
+    {
+      "where": "wall",
+      "item": [
+        "Storage and Kitchen/Basket",
+        "Pots and Vases/Wooden Tub",
+        "Essentials/Stool",
+        "Pots and Vases/Stacked Pots"
+      ],
+      "side": "any",
+      "count": "1+floor(area/14)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "wall",
+      "item": ["Cave and Ruins/Candles", "Magic and Alchemy/Candle Cluster", "Cave and Ruins/Many Candles"],
+      "side": "any",
+      "count": "2+floor(area/16)",
+      "align": "random",
+      "light": {"range": 2.6, "intensity": 0.8, "color": "#ffb45c"},
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": "Nature/Puddle",
+      "count": "1+floor(area/25)",
+      "flat": true,
+      "scale": 0.6,
+      "jitter": 180
+    }
+  ]
+}

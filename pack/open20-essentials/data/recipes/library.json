@@ -1,0 +1,180 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "library",
+  "name": {"es": "Biblioteca", "en": "Library"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["libros", "estanterias", "books", "study", "archive"],
+  "size": {"default": [11, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "oak",
+      "options": [
+        {"id": "oak", "name": {"es": "Roble", "en": "Oak"}},
+        {"id": "dark", "name": {"es": "Antigua", "en": "Ancient"}},
+        {"id": "pale", "name": {"es": "Luminosa", "en": "Bright"}}
+      ]
+    },
+    {
+      "id": "stacks",
+      "type": "number",
+      "name": {"es": "Estanterías (%)", "en": "Shelves (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"oak": "#7a2f34", "dark": "#4a3163", "pale": "#33638a"}},
+    "floor": {
+      "by": "variant",
+      "cases": {"oak": "Herringbone Oak 45", "dark": "Ebony Planks", "pale": "Maple Planks"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"oak": "Castle Ashlar Wall", "dark": "Dark Ashlar Wall", "pale": "White Ashlar Wall"}
+    },
+    "shelf": {
+      "by": "variant",
+      "cases": {
+        "oak": "Furniture/Bookshelf",
+        "dark": "Variants/Bookshelf (Dark)",
+        "pale": "Variants/Bookshelf (Pale)"
+      }
+    },
+    "rug": {"by": "variant", "cases": {"oak": "Red Carpet", "dark": "Purple Carpet", "pale": "Blue Carpet"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"oak": "Oak Double Door", "dark": "Ebony Double Door", "pale": "Panelled Double Door"}
+      },
+      "side": "s"
+    },
+    {"when": "windows", "item": "Stained Glass Window", "side": "n", "clear": 0}
+  ],
+  "ground": [
+    {
+      "when": "w>=8 && h>=6",
+      "area": {"type": "rect", "rect": ["w/2-1.1", 1, 2.2, "h-1.6"]},
+      "asset": "$rug",
+      "outline": true
+    }
+  ],
+  "place": [
+    {
+      "id": "desk",
+      "when": "h>=5.5",
+      "where": "at",
+      "item": "Tavern and Treasure/Study Desk",
+      "at": ["w/2", 2.2],
+      "front": 0.6,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.15, "color": "$cloth"},
+        {"item": "Tavern and Treasure/Open Book", "at": [-0.35, 0]},
+        {"item": "Tavern and Treasure/Quill and Inkwell", "at": [0.3, -0.05]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.68, -0.2],
+          "light": {"range": 3.2, "intensity": 0.9, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {"where": "wall", "item": "$shelf", "side": "n", "count": "fill", "tall": true, "gap": 0},
+    {
+      "where": "wall",
+      "item": "$shelf",
+      "side": ["w", "e"],
+      "count": "fill",
+      "tall": true,
+      "gap": 0,
+      "chance": "stacks/100"
+    },
+    {
+      "id": "rowsw",
+      "when": "w>=9",
+      "where": "grid",
+      "item": "$shelf",
+      "in": [1.7, 2.6, "w/2-3.1", "h-4.6"],
+      "cell": [2.02, 1.75],
+      "pack": true,
+      "chance": "stacks/100",
+      "tall": true
+    },
+    {
+      "id": "rowse",
+      "when": "w>=9",
+      "where": "grid",
+      "item": "$shelf",
+      "in": ["w/2+1.4", 2.6, "w/2-3.1", "h-4.6"],
+      "cell": [2.02, 1.75],
+      "pack": true,
+      "chance": "stacks/100",
+      "tall": true
+    },
+    {
+      "id": "read",
+      "where": "grid",
+      "item": "Furniture/Square Table",
+      "in": [1.4, "h-2.4", "w-2.8", 1.6],
+      "cell": [3.4, 1.6],
+      "cols": 2,
+      "rows": 1,
+      "with": [
+        {"item": "Essentials/Chair", "side": ["left", "right"], "gap": -0.02, "jitter": 12},
+        {
+          "item": ["Tavern and Treasure/Book Pile", "Tavern and Treasure/Large Open Book"],
+          "at": [-0.15, 0],
+          "scale": 0.8
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.35, 0.25],
+          "light": {"range": 3, "intensity": 0.9, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Tavern and Treasure/Lectern with Book", "Decor and Castle/Globe", "Tavern and Treasure/Scroll Rack"],
+      "side": ["s", "e", "w"],
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "where": "corner",
+      "item": "Cave and Ruins/Gold Floor Candelabra",
+      "corner": ["sw", "se"],
+      "light": {"range": 3.4, "intensity": 0.95, "color": "#ffb45c"}
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Globe", "Decor and Castle/Potted Palm"],
+      "corner": ["nw", "ne"],
+      "count": 1
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Tavern and Treasure/Book Pile",
+        "Tavern and Treasure/Scattered Books",
+        "Tavern and Treasure/Tall Book Pile"
+      ],
+      "count": "floor(area/18)",
+      "edge": 0.8,
+      "jitter": 180,
+      "scale": 0.8,
+      "solid": false
+    }
+  ]
+}

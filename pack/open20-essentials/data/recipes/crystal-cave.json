@@ -1,0 +1,154 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "crystal-cave",
+  "name": {"es": "Gruta de cristal", "en": "Crystal cave"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["cristales", "gemas", "gems", "cueva", "cave"],
+  "size": {"default": [10, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {
+      "id": "color",
+      "type": "choice",
+      "name": {"es": "Color", "en": "Color"},
+      "default": "blue",
+      "options": [
+        {"id": "blue", "name": {"es": "Azul", "en": "Blue"}},
+        {"id": "purple", "name": {"es": "Violeta", "en": "Purple"}},
+        {"id": "green", "name": {"es": "Verde", "en": "Green"}},
+        {"id": "amber", "name": {"es": "Ámbar", "en": "Amber"}}
+      ]
+    },
+    {
+      "id": "crystals",
+      "type": "number",
+      "name": {"es": "Cristales (%)", "en": "Crystals (%)"},
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "vars": {
+    "cry": {
+      "by": "color",
+      "cases": {
+        "blue": "Cave and Ruins/Blue Crystal Formation",
+        "purple": "Cave and Ruins/Purple Crystal Formation",
+        "green": "Cave and Ruins/Green Crystal Formation",
+        "amber": "Cave and Ruins/Amber Crystal Formation"
+      }
+    },
+    "small": {
+      "by": "color",
+      "cases": {
+        "blue": "Cave and Ruins/Blue Light Crystal",
+        "purple": "Cave and Ruins/Pink Light Crystal",
+        "green": "Cave and Ruins/Green Light Crystal",
+        "amber": "Cave and Ruins/Amber Crystal Formation"
+      }
+    },
+    "glow": {
+      "by": "color",
+      "cases": {"blue": "#6fc6ff", "purple": "#cf8bff", "green": "#7dffb0", "amber": "#ffc05c"}
+    }
+  },
+  "shape": {"type": "blob", "roughness": 0.13},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Rough Stone", "mossy": "Root-Laced Earth", "sandy": "Sand Floor", "ice": "Ice Floor"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {
+      "grey": "Cave Rock Wall",
+      "mossy": "Mossy Cave Wall",
+      "sandy": "Sandy Cave Wall",
+      "ice": "Icy Cave Wall"
+    }
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "place": [
+    {
+      "id": "heart",
+      "where": "at",
+      "item": "$cry",
+      "at": ["w/2", "h*0.45"],
+      "scale": "clamp(min(w,h)*0.32,1.4,4)",
+      "pad": 0.15,
+      "light": {"range": 6.5, "intensity": 1.1, "color": "$glow"}
+    },
+    {
+      "where": "ring",
+      "item": "$cry",
+      "count": 5,
+      "radius": "min(w,h)*0.22",
+      "face": "none",
+      "jitter": 60,
+      "scale": [0.8, 1.2],
+      "light": {"range": 2, "intensity": 0.6, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": "$cry",
+      "side": "any",
+      "count": "3+floor(area*crystals/900)",
+      "align": "random",
+      "scale": [1.2, 2.2],
+      "turn": [-25, 25],
+      "gap": -0.08,
+      "light": {"range": 3, "intensity": 0.85, "color": "$glow"}
+    },
+    {
+      "where": "scatter",
+      "item": "$small",
+      "count": "2+floor(area*crystals/1200)",
+      "edge": 1.5,
+      "turn": [0, 360],
+      "light": {"range": 1.8, "intensity": 0.6, "color": "$glow"}
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "2+floor(area/20)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

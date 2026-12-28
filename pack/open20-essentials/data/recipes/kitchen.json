@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "kitchen",
+  "name": {"es": "Cocina", "en": "Kitchen"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["comida", "horno", "food", "house"],
+  "size": {"default": [7, 6], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "rustic",
+      "options": [
+        {"id": "rustic", "name": {"es": "Rústica", "en": "Rustic"}},
+        {"id": "manor", "name": {"es": "De mansión", "en": "Manor"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}}
+      ]
+    },
+    {
+      "id": "table",
+      "type": "toggle",
+      "name": {"es": "Mesa central", "en": "Central table"},
+      "default": true
+    },
+    {
+      "id": "stock",
+      "type": "number",
+      "name": {"es": "Provisiones", "en": "Supplies"},
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "floor": {
+      "by": "variant",
+      "cases": {"rustic": "Terracotta Tiles", "manor": "Black and White Checker", "stone": "Large Flagstones"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"rustic": "Ochre Plaster Wall", "manor": "White Brick Wall", "stone": "Fieldstone Wall"}
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {"item": "Pine Plank Door", "side": "s", "at": "w*0.7"},
+    {"when": "windows", "item": "Two Pane Window", "side": "n", "at": "w*0.8", "clear": 0},
+    {"when": "windows", "item": "Two Pane Window", "side": "e", "every": 3, "clear": 0}
+  ],
+  "place": [
+    {
+      "id": "oven",
+      "where": "wall",
+      "item": "Storage and Kitchen/Oven",
+      "side": "n",
+      "align": "start",
+      "front": 0.8,
+      "gap": 0,
+      "light": {"range": 4, "intensity": 1.1, "color": "#ff8f3f", "at": [0, 0.4]}
+    },
+    {
+      "id": "hearth",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": ["w"],
+      "align": "center",
+      "front": 0.7,
+      "light": {"range": 4.5, "intensity": 1.1, "color": "#ff9c4a", "at": [0, 0.3]},
+      "with": [{"item": "Shops and Graveyard/Hearth Pot", "at": [0, 0.5], "scale": 0.7, "loose": true}]
+    },
+    {
+      "id": "counter",
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "side": ["n", "e"],
+      "count": "1+floor(w/9)",
+      "align": "random",
+      "front": 0.7,
+      "with": [
+        {"item": "Shops and Graveyard/Veggie Board", "at": [-0.6, 0], "scale": 0.75},
+        {
+          "item": [
+            "Shops and Graveyard/Kettle",
+            "Shops and Graveyard/Plate Stack",
+            "Shops and Graveyard/Spice Jars"
+          ],
+          "at": [0.6, -0.05],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Sink",
+      "side": ["n", "e", "s"],
+      "align": "random",
+      "front": 0.6
+    },
+    {
+      "id": "table",
+      "when": "table && area>=20",
+      "where": "grid",
+      "item": "Shops and Graveyard/Dough Table",
+      "cols": "max(1,floor(w/6))",
+      "rows": 1,
+      "cell": [4, 2.4],
+      "margin": 0.6,
+      "pack": true,
+      "with": [
+        {"item": "Storage and Kitchen/Bread and Cheese", "at": [-0.4, 0.05], "scale": 0.7},
+        {
+          "item": ["Storage and Kitchen/Soup Bowl", "Storage and Kitchen/Fruit Bowl"],
+          "at": [0.45, 0],
+          "scale": 0.65
+        },
+        {"item": "Essentials/Stool", "side": "front", "count": 2, "gap": 0.05, "jitter": 20}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Shops and Graveyard/Pantry Shelf",
+      "side": ["e", "s", "w"],
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "tall": true,
+      "front": 0.5
+    },
+    {
+      "when": "area>=30",
+      "where": "wall",
+      "item": "Shops and Graveyard/Pot Rack",
+      "side": "any",
+      "align": "random",
+      "tall": true
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Barrel", "Storage and Kitchen/Water Barrel", "Shops and Graveyard/Flour Barrel"],
+      "corner": "any",
+      "count": 2,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Barrel",
+        "Storage and Kitchen/Grain Sack",
+        "Essentials/Crate",
+        "Essentials/Sack",
+        "Storage and Kitchen/Apple Basket",
+        "Storage and Kitchen/Small Crate"
+      ],
+      "side": "any",
+      "count": "stock",
+      "align": "random",
+      "scale": 0.85,
+      "jitter": 12,
+      "gap": 0.03
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Firewood",
+      "side": ["w", "n"],
+      "align": "random",
+      "scale": 0.8
+    }
+  ]
+}

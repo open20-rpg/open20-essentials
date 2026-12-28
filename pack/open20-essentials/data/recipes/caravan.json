@@ -1,0 +1,151 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "caravan",
+  "name": {"es": "Caravana", "en": "Caravan stop"},
+  "category": {"es": "Exteriores", "en": "Outdoors"},
+  "tags": ["carretas", "viajeros", "comerciantes", "wagons", "merchants", "travel"],
+  "size": {"default": [13, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "merchant",
+      "options": [
+        {"id": "merchant", "name": {"es": "Mercaderes", "en": "Merchants"}},
+        {"id": "nomad", "name": {"es": "Nómadas", "en": "Nomads"}}
+      ]
+    },
+    {
+      "id": "wagons",
+      "type": "number",
+      "name": {"es": "Carretas", "en": "Wagons"},
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "trees",
+      "type": "toggle",
+      "name": {"es": "Árboles alrededor", "en": "Surrounding trees"},
+      "default": true
+    }
+  ],
+  "vars": {"cloth": {"by": "variant", "cases": {"merchant": "#7c3f2a", "nomad": "#6a3f86"}}},
+  "ground": [
+    {
+      "area": {"type": "blob", "roughness": 0.12, "rect": ["w*0.06", "h*0.06", "w*0.88", "h*0.88"]},
+      "asset": "Packed Earth",
+      "layer": -400
+    }
+  ],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Camp and Travel/Cooking Fire",
+      "at": ["w/2", "h/2"],
+      "scale": 1.2,
+      "pad": 0.4,
+      "light": {"range": 6.5, "intensity": 1.25, "color": "#ff9c4a"}
+    },
+    {
+      "where": "ring",
+      "item": ["Camp and Travel/Camp Stool", "Camp and Travel/Log Seat", "Decor and Castle/Floor Cushion"],
+      "count": 5,
+      "radius": 1.5,
+      "from": 30,
+      "face": "in",
+      "jitter": 15,
+      "color": "$cloth"
+    },
+    {
+      "id": "wag",
+      "where": "ring",
+      "item": ["Town/Covered Wagon", "Town/Covered Wagon", "SRD Mounts and Vehicles/Wagon", "Town/Cart"],
+      "count": "wagons",
+      "radius": "min(w,h)*0.36",
+      "from": 15,
+      "face": "in",
+      "scale": 1.25,
+      "jitter": 14,
+      "pad": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": {
+        "by": "variant",
+        "cases": {
+          "merchant": [
+            "SRD Mounts and Vehicles/Draft Horse",
+            "Farm and Harbor/Brown Cow",
+            "SRD Mounts and Vehicles/Mule"
+          ],
+          "nomad": ["SRD Mounts and Vehicles/Camel", "SRD Mounts and Vehicles/Mule", "Farm and Harbor/Donkey"]
+        }
+      },
+      "count": "1+floor(wagons/2)",
+      "edge": 1.6,
+      "jitter": 70,
+      "pad": 0.1
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Town/Market Stall",
+        "Shops and Graveyard/Rug Pile",
+        "Storage and Kitchen/Crate Stack",
+        "Camp and Travel/Round Tent"
+      ],
+      "count": "1+floor(area/60)",
+      "jitter": 20,
+      "pad": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Town/Produce Crates",
+        "Camp and Travel/Backpack",
+        "Storage and Kitchen/Amphora"
+      ],
+      "count": "3+floor(area/22)",
+      "jitter": 40,
+      "scale": 0.9,
+      "color": "$cloth"
+    },
+    {
+      "when": "trees",
+      "where": "scatter",
+      "item": ["Essentials/Tree", "Trees/Oak Tree", "Trees/Forest Tree"],
+      "count": "floor((w+h)*0.35)",
+      "edge": 0.1,
+      "layer": 900,
+      "scale": [0.8, 1.1],
+      "turn": [0, 360],
+      "pad": -0.55
+    },
+    {
+      "where": "scatter",
+      "item": ["Essentials/Bush", "Essentials/Rock", "Nature/Tall Grass", "Nature/Fern"],
+      "count": "floor((w+h)*0.5)",
+      "edge": 0.4,
+      "turn": [0, 360],
+      "scale": [0.7, 1]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Grass Tuft", "Nature/Twigs"],
+      "count": "floor(area/9)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "banquet-hall",
+  "name": {"es": "Salón de banquetes", "en": "Banquet hall"},
+  "category": {"es": "Castillo", "en": "Castle"},
+  "tags": ["festin", "comida", "feast", "hall"],
+  "size": {"default": [14, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "red",
+      "options": [
+        {"id": "red", "name": {"es": "Casa roja", "en": "Red house"}},
+        {"id": "blue", "name": {"es": "Casa azul", "en": "Blue house"}},
+        {"id": "green", "name": {"es": "Casa verde", "en": "Green house"}}
+      ]
+    },
+    {"id": "fireplaces", "type": "toggle", "name": {"es": "Chimeneas", "en": "Fireplaces"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"red": "#8f2430", "blue": "#27488f", "green": "#2f6b42"}},
+    "carpet": {"by": "variant", "cases": {"red": "Red Carpet", "blue": "Blue Carpet", "green": "Green Carpet"}}
+  },
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"red": "Herringbone Walnut 45", "blue": "Framed Parquet", "green": "Wide Oak Boards"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"red": "Castle Ashlar Wall", "blue": "Blue Stone Wall", "green": "Mossy Stone Wall"}
+  },
+  "openings": [
+    {"item": "Studded Double Door", "side": "s", "clear": 1.4},
+    {"when": "windows", "item": "Stained Glass Window", "side": "n", "every": 3.2, "clear": 0},
+    {"item": "Oak Panel Door", "side": "e", "at": "h*0.8"}
+  ],
+  "ground": [
+    {
+      "area": {"type": "rect", "rect": ["w*0.15", 0.1, "w*0.7", 2.3]},
+      "asset": "$carpet",
+      "outline": true,
+      "shadow": true
+    }
+  ],
+  "place": [
+    {
+      "id": "high",
+      "where": "grid",
+      "item": "Decor and Castle/Banquet Table",
+      "in": ["w*0.15", 0.9, "w*0.7", 1.2],
+      "rows": 1,
+      "cols": "max(1,floor(w*0.5/2.5))",
+      "cell": [2.5, 1.1],
+      "pack": true,
+      "with": [
+        {
+          "item": "Decor and Castle/High-Backed Chair",
+          "side": "back",
+          "count": 3,
+          "gap": -0.08,
+          "color": "$cloth"
+        },
+        {
+          "item": [
+            "Tavern and Treasure/Roast Pig",
+            "Tavern and Treasure/Fish Platter",
+            "Storage and Kitchen/Fruit Bowl"
+          ],
+          "at": [0, 0],
+          "scale": 0.65
+        },
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0.95, 0],
+          "scale": 0.8,
+          "light": {"range": 3, "intensity": 0.85, "color": "#ffb45c"}
+        },
+        {"item": "Storage and Kitchen/Goblet", "at": [-0.8, 0.1]}
+      ],
+      "color": "$cloth"
+    },
+    {
+      "when": "fireplaces",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": ["w"],
+      "align": "center",
+      "front": 0.8,
+      "light": {"range": 6, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "when": "fireplaces && w>=14",
+      "where": "wall",
+      "item": "Decor and Castle/Great Fireplace",
+      "side": ["e"],
+      "align": "center",
+      "front": 0.8,
+      "light": {"range": 6, "intensity": 1.2, "color": "#ff9c4a", "at": [0, 0.4]}
+    },
+    {
+      "id": "tables",
+      "where": "grid",
+      "item": "Tavern and Treasure/Feast Table",
+      "in": [1.9, 3, "w-3.8", "h-4.2"],
+      "cell": [3.1, 2.9],
+      "pack": false,
+      "with": [
+        {
+          "item": "Essentials/Chair",
+          "side": ["front", "back"],
+          "count": 4,
+          "gap": -0.02,
+          "jitter": 10,
+          "chance": 0.92
+        },
+        {
+          "item": "Storage and Kitchen/Candelabra",
+          "at": [0, 0],
+          "scale": 0.7,
+          "light": {"range": 2.9, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ],
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Lion Banner", "Decor and Castle/Wall Tapestry"],
+      "side": "n",
+      "count": "fill",
+      "pad": 0.9,
+      "solid": true,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": ["Storage and Kitchen/Keg", "Essentials/Barrel", "Furniture/Cabinet", "Storage and Kitchen/Wine Rack"],
+      "side": ["s", "e", "w"],
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "side": "any",
+      "count": "2+floor((w+h)/7)",
+      "align": "random",
+      "light": {"range": 4, "intensity": 0.95, "color": "#ff9c4a", "at": [0, 0.2]}
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Decor and Castle/Armor Display"],
+      "corner": "any",
+      "count": 3
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Hound", "Tavern and Treasure/Spilled Ale"],
+      "count": "floor(area/60)",
+      "solid": false,
+      "jitter": 180
+    }
+  ]
+}

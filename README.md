@@ -18,6 +18,7 @@ Gratis, para Dungeondraft y para Open20 Battle Maps.
 - **Objetos**: más de 1.300, en 26 grupos (taberna, magia, templo, mazmorra, campamento, pueblo, granja, puerto y más).
 - **Suelos, terrenos, techos, paredes y caminos**: madera, piedra, baldosas, hierba, arena, nieve, tejas, pizarra…
 - **Puertas, ventanas, cuevas y luces**: antorchas, ventanas, luz de luna, niebla…
+- **Habitaciones y lugares amueblados**: 59 lugares listos para colocar en Open20 Battle Maps (taberna, cripta, herrería, campamento, guarida de dragón…) que se reacomodan a cualquier tamaño y forma.
 - **Equipo del SRD 5.2.1**: armas, armaduras, objetos mágicos, herramientas y monturas.
 
 <div align="center">

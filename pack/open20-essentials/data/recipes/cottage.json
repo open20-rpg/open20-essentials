@@ -1,0 +1,212 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "cottage",
+  "name": {"es": "Casa de pueblo", "en": "Village cottage"},
+  "category": {"es": "Hogar", "en": "Home"},
+  "tags": ["hogar", "casa", "cabaña", "house", "cabin", "building"],
+  "size": {"default": [10, 8], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "timber",
+      "options": [
+        {"id": "timber", "name": {"es": "Entramada", "en": "Timber-framed"}},
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "log", "name": {"es": "De troncos", "en": "Log"}}
+      ]
+    },
+    {"id": "roof", "type": "toggle", "name": {"es": "Techo", "en": "Roof"}, "default": false},
+    {
+      "id": "walls",
+      "type": "toggle",
+      "name": {"es": "Dormitorio aparte", "en": "Separate bedroom"},
+      "default": true
+    },
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "let": {"x": "w*0.6"},
+  "vars": {"cloth": {"by": "variant", "cases": {"timber": "#8a3b2e", "stone": "#3f6f8f", "log": "#4f6b3a"}}},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"timber": "Oak Planks", "stone": "Large Flagstones", "log": "Split Log Floor"}
+  },
+  "wall": {"by": "variant", "cases": {"timber": "Timber Frame Wall", "stone": "Fieldstone Wall", "log": "Log Wall"}},
+  "zones": [
+    {"id": "bed", "when": "w>=7", "rect": ["x", 0, "w-x", "h"]},
+    {"id": "living", "when": "w>=7", "rect": [0, 0, "x", "h"]}
+  ],
+  "partitions": [{"id": "mid", "when": "walls && w>=7", "points": [["x", 0], ["x", "h"]]}],
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"timber": "Oak Plank Door", "stone": "Studded Door", "log": "Pine Plank Door"}
+      },
+      "side": "s",
+      "at": "w*0.3",
+      "clear": 1.2
+    },
+    {"on": "mid", "item": "Curtain Doorway", "at": "h*0.62"},
+    {"when": "windows", "item": "Four Pane Window", "side": "n", "at": "w*0.14", "clear": 0},
+    {"when": "windows", "item": "Four Pane Window", "side": "e", "clear": 0},
+    {"when": "windows", "item": "Four Pane Window", "side": "s", "at": "w*0.8", "clear": 0},
+    {"when": "windows && h>=6", "item": "Two Pane Window", "side": "w", "at": "h*0.75", "clear": 0}
+  ],
+  "roof": {
+    "when": "roof",
+    "style": {"by": "variant", "cases": {"timber": "Thatch", "stone": "Slate", "log": "Mossy Shingles"}},
+    "overhang": 0.5
+  },
+  "place": [
+    {
+      "id": "fire",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "in": ["living", "room"],
+      "side": "n",
+      "align": "center",
+      "front": 0.8,
+      "light": {"range": 5.5, "intensity": 1.15, "color": "#ff9c4a", "at": [0, 0.35]},
+      "with": [{"item": "Shops and Graveyard/Hearth Pot", "at": [0, 0.5], "scale": 0.6, "loose": true}]
+    },
+    {
+      "id": "b",
+      "where": "wall",
+      "item": "Furniture/Double Bed",
+      "in": ["bed", "room"],
+      "side": "n",
+      "align": "center",
+      "front": 0.3,
+      "color": "$cloth"
+    },
+    {
+      "where": "near",
+      "item": "Furniture/Nightstand",
+      "to": "b",
+      "count": 2,
+      "scale": 0.85,
+      "with": [
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Wardrobe",
+      "in": ["bed", "room"],
+      "side": ["e", "s"],
+      "align": "random",
+      "front": 0.4
+    },
+    {
+      "where": "wall",
+      "item": ["Decor and Castle/Foot Chest", "Furniture/Dresser"],
+      "in": ["bed", "room"],
+      "side": ["s", "w", "e"],
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "when": "w>=7",
+      "where": "at",
+      "item": ["Decor and Castle/Small Oval Rug", "Decor and Castle/Braided Rug"],
+      "in": "bed",
+      "flat": true,
+      "at": ["x+(w-x)/2", "h*0.62"],
+      "turn": 90,
+      "color": "$cloth"
+    },
+    {
+      "when": "w>=6",
+      "where": "at",
+      "item": ["Decor and Castle/Braided Rug", "Decor and Castle/Oval Rug"],
+      "flat": true,
+      "at": ["x/2", "h*0.56"],
+      "scale": 1.2,
+      "color": "$cloth"
+    },
+    {
+      "id": "t",
+      "when": "w>=6",
+      "where": "at",
+      "item": "Essentials/Round Table",
+      "at": ["x/2", "h*0.56"],
+      "scale": 0.9,
+      "with": [
+        {"item": "Essentials/Chair", "ring": true, "count": 4, "gap": -0.08, "jitter": 14},
+        {
+          "item": ["Storage and Kitchen/Bread and Cheese", "Storage and Kitchen/Fruit Bowl"],
+          "at": [-0.1, 0.05],
+          "scale": 0.6
+        },
+        {
+          "item": "Storage and Kitchen/Candle",
+          "light": {"range": 2.4, "intensity": 0.8, "color": "#ffb45c"},
+          "at": [0.25, -0.2]
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": "Storage and Kitchen/Kitchen Counter",
+      "in": ["living", "room"],
+      "side": "w",
+      "align": "start",
+      "front": 0.6,
+      "scale": 0.9,
+      "with": [
+        {"item": "Shops and Graveyard/Veggie Board", "at": [-0.6, 0], "scale": 0.7},
+        {
+          "item": ["Shops and Graveyard/Kettle", "Shops and Graveyard/Plate Stack"],
+          "at": [0.6, 0],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Shops and Graveyard/Pantry Shelf", "Furniture/Cabinet"],
+      "in": ["living", "room"],
+      "side": ["s", "w", "e"],
+      "count": "1+floor(area/60)",
+      "align": "random",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Decor and Castle/Coat Rack",
+        "Storage and Kitchen/Firewood",
+        "Essentials/Barrel",
+        "Workshop/Spinning Wheel",
+        "Storage and Kitchen/Basket",
+        "Storage and Kitchen/Water Barrel"
+      ],
+      "in": ["living", "room"],
+      "side": "any",
+      "count": "2+floor(area/30)",
+      "align": "random",
+      "scale": 0.85
+    },
+    {
+      "where": "corner",
+      "item": ["Essentials/Potted Plant", "Pots and Vases/Fern Pot", "Pots and Vases/Red Flower Pot"],
+      "corner": "any",
+      "count": 2
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Cat", "Farm and Harbor/Orange Cat", "Furniture/Footstool"],
+      "count": 1,
+      "turn": [0, 360],
+      "scale": 0.9,
+      "color": "$cloth"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "crop-field",
+  "name": {"es": "Huerta", "en": "Crop field"},
+  "category": {"es": "Campo", "en": "Countryside"},
+  "tags": ["cultivos", "granja", "verduras", "farm", "vegetables", "crops"],
+  "size": {"default": [12, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "crop",
+      "type": "choice",
+      "name": {"es": "Cultivo", "en": "Crop"},
+      "default": "mixed",
+      "options": [
+        {"id": "mixed", "name": {"es": "Mixto", "en": "Mixed"}},
+        {"id": "wheat", "name": {"es": "Trigo", "en": "Wheat"}},
+        {"id": "corn", "name": {"es": "Maíz", "en": "Corn"}},
+        {"id": "cabbage", "name": {"es": "Repollo", "en": "Cabbage"}},
+        {"id": "pumpkin", "name": {"es": "Zapallo", "en": "Pumpkin"}}
+      ]
+    },
+    {
+      "id": "fence",
+      "type": "choice",
+      "name": {"es": "Cerca", "en": "Fence"},
+      "default": "wood",
+      "options": [
+        {"id": "wood", "name": {"es": "De troncos", "en": "Split-rail"}},
+        {"id": "wattle", "name": {"es": "De mimbre", "en": "Wattle"}},
+        {"id": "picket", "name": {"es": "Blanca", "en": "White picket"}},
+        {"id": "none", "name": {"es": "Sin cerca", "en": "None"}}
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "type": "toggle",
+      "name": {"es": "Espantapájaros", "en": "Scarecrow"},
+      "default": true
+    }
+  ],
+  "vars": {
+    "cloth": "#7a4a34",
+    "rows": {
+      "by": "crop",
+      "cases": {
+        "mixed": [
+          "Farm and Harbor/Carrot Rows",
+          "Farm and Harbor/Cabbage Rows",
+          "Farm and Harbor/Corn Rows",
+          "Farm and Harbor/Wheat Rows",
+          "Farm and Harbor/Pumpkin Patch"
+        ],
+        "wheat": "Farm and Harbor/Wheat Rows",
+        "corn": "Farm and Harbor/Corn Rows",
+        "cabbage": "Farm and Harbor/Cabbage Rows",
+        "pumpkin": "Farm and Harbor/Pumpkin Patch"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "Dirt Floor",
+  "wall": {
+    "by": "fence",
+    "cases": {"wood": "Split-Rail Fence", "wattle": "Wattle Fence", "picket": "White Picket Fence", "hedge": "Hedge"}
+  },
+  "wallInset": 0.1,
+  "openings": [{"when": "fence!='none'", "item": "Farm Gate", "side": "s", "clear": 1}],
+  "place": [
+    {
+      "id": "crow",
+      "when": "scarecrow",
+      "where": "at",
+      "item": "Farm and Harbor/Scarecrow",
+      "at": ["w/2", "h/2"],
+      "scale": 1.2,
+      "solid": false,
+      "layer": 300
+    },
+    {
+      "id": "rows",
+      "where": "grid",
+      "item": "$rows",
+      "in": [0.35, 0.35, "w-0.7", "h-1.5"],
+      "cell": [2.02, 1.8],
+      "pack": true,
+      "solid": true,
+      "pad": -0.03
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Town/Wheelbarrow",
+        "Storage and Kitchen/Water Barrel",
+        "Farm and Harbor/Hay Fork",
+        "Farm and Harbor/Wheat Sheaf",
+        "Town/Produce Crates",
+        "Farm and Harbor/Beehive Box"
+      ],
+      "side": "s",
+      "count": "1+floor(w/4)",
+      "align": "random",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Farm and Harbor/Crow", "Farm and Harbor/Chicken"],
+      "count": "1+floor(area/50)",
+      "solid": false,
+      "turn": [0, 360]
+    },
+    {
+      "where": "scatter",
+      "item": ["Nature/Pebbles", "Nature/Grass Tuft"],
+      "count": "floor(area/14)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 0.9]
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "prison",
+  "name": {"es": "Calabozo", "en": "Prison"},
+  "category": {"es": "Mazmorra", "en": "Dungeon"},
+  "tags": ["celdas", "carcel", "cells", "jail"],
+  "size": {"default": [13, 9], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "stone",
+      "options": [
+        {"id": "stone", "name": {"es": "De piedra", "en": "Stone"}},
+        {"id": "mossy", "name": {"es": "Húmeda", "en": "Damp"}},
+        {"id": "dark", "name": {"es": "Oscura", "en": "Dark"}}
+      ]
+    },
+    {
+      "id": "prisoners",
+      "type": "number",
+      "name": {"es": "Celdas en uso (%)", "en": "Cells in use (%)"},
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 70
+    }
+  ],
+  "let": {"n": "clamp(floor(w/3),1,10)", "d": "min(3.4,h*0.45)"},
+  "vars": {"cloth": "#6b3a2f"},
+  "shape": {"type": "rect"},
+  "floor": {
+    "by": "variant",
+    "cases": {"stone": "Dungeon Stone", "mossy": "Mossy Flagstones", "dark": "Basalt Ashlar"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {"stone": "Grey Stone Wall", "mossy": "Mossy Stone Wall", "dark": "Dark Stone Wall"}
+  },
+  "zones": [
+    {"id": "c0", "when": "n>=1", "rect": ["0*w/n", 0, "w/n", "d"]},
+    {"id": "c1", "when": "n>=2", "rect": ["1*w/n", 0, "w/n", "d"]},
+    {"id": "c2", "when": "n>=3", "rect": ["2*w/n", 0, "w/n", "d"]},
+    {"id": "c3", "when": "n>=4", "rect": ["3*w/n", 0, "w/n", "d"]},
+    {"id": "c4", "when": "n>=5", "rect": ["4*w/n", 0, "w/n", "d"]},
+    {"id": "c5", "when": "n>=6", "rect": ["5*w/n", 0, "w/n", "d"]},
+    {"id": "c6", "when": "n>=7", "rect": ["6*w/n", 0, "w/n", "d"]},
+    {"id": "c7", "when": "n>=8", "rect": ["7*w/n", 0, "w/n", "d"]},
+    {"id": "c8", "when": "n>=9", "rect": ["8*w/n", 0, "w/n", "d"]},
+    {"id": "c9", "when": "n>=10", "rect": ["9*w/n", 0, "w/n", "d"]},
+    {"id": "hall", "rect": [0, "d", "w", "h-d"]}
+  ],
+  "partitions": [
+    {"id": "bars", "points": [[0, "d"], ["w", "d"]], "wall": "Heavy Iron Bars"},
+    {"id": "s1", "when": "n>=2", "points": [["1*w/n", 0], ["1*w/n", "d"]]},
+    {"id": "s2", "when": "n>=3", "points": [["2*w/n", 0], ["2*w/n", "d"]]},
+    {"id": "s3", "when": "n>=4", "points": [["3*w/n", 0], ["3*w/n", "d"]]},
+    {"id": "s4", "when": "n>=5", "points": [["4*w/n", 0], ["4*w/n", "d"]]},
+    {"id": "s5", "when": "n>=6", "points": [["5*w/n", 0], ["5*w/n", "d"]]},
+    {"id": "s6", "when": "n>=7", "points": [["6*w/n", 0], ["6*w/n", "d"]]},
+    {"id": "s7", "when": "n>=8", "points": [["7*w/n", 0], ["7*w/n", "d"]]},
+    {"id": "s8", "when": "n>=9", "points": [["8*w/n", 0], ["8*w/n", "d"]]},
+    {"id": "s9", "when": "n>=10", "points": [["9*w/n", 0], ["9*w/n", "d"]]}
+  ],
+  "openings": [
+    {"on": "bars", "when": "n>=1", "item": "Cell Door", "at": "(0+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=2", "item": "Cell Door", "at": "(1+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=3", "item": "Cell Door", "at": "(2+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=4", "item": "Cell Door", "at": "(3+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=5", "item": "Cell Door", "at": "(4+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=6", "item": "Cell Door", "at": "(5+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=7", "item": "Cell Door", "at": "(6+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=8", "item": "Cell Door", "at": "(7+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=9", "item": "Cell Door", "at": "(8+0.5)*w/n", "clear": 0.8},
+    {"on": "bars", "when": "n>=10", "item": "Cell Door", "at": "(9+0.5)*w/n", "clear": 0.8},
+    {"item": "Iron Rivet Door", "side": "s"}
+  ],
+  "place": [
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c0",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=1",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c0",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=1",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c0",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=1",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c0",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c1",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=2",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c1",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=2",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c1",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=2",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c1",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c2",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=3",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c2",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=3",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c2",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=3",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c2",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c3",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=4",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c3",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=4",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c3",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=4",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c3",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c4",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=5",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c4",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=5",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c4",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=5",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c4",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c5",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=6",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c5",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=6",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c5",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=6",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c5",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c6",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=7",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c6",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=7",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c6",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=7",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c6",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c7",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=8",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c7",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=8",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c7",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=8",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c7",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=9",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c8",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=9",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c8",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=9",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c8",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=9",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c8",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "n>=10",
+      "where": "wall",
+      "item": ["Dungeon/Prison Cot", "Dungeon/Straw Pile", "Dungeon/Prison Cot"],
+      "in": "c9",
+      "side": "w",
+      "align": "start",
+      "turn": 0
+    },
+    {
+      "when": "n>=10",
+      "where": "wall",
+      "item": "Dungeon/Wall Shackles",
+      "in": "c9",
+      "side": "n",
+      "align": "end"
+    },
+    {
+      "when": "n>=10",
+      "where": "corner",
+      "item": "Dungeon/Prisoner Bucket",
+      "in": "c9",
+      "corner": ["se", "sw"],
+      "count": 1
+    },
+    {
+      "when": "n>=10",
+      "where": "scatter",
+      "item": ["Dungeon/Skeleton", "Shops and Graveyard/Bone Pile", "Dungeon/Ball and Chain", "Dungeon/Blood Stain"],
+      "in": "c9",
+      "count": 1,
+      "chance": "prisoners/100",
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "when": "w>=8",
+      "where": "wall",
+      "item": ["Tavern and Treasure/Tavern Table (Cards)", "Tavern and Treasure/Tavern Table (Dice)"],
+      "in": "hall",
+      "side": "e",
+      "align": "center",
+      "gap": 0.5,
+      "with": [
+        {"item": "Essentials/Stool", "side": ["front", "back"], "count": 2, "gap": 0, "jitter": 15},
+        {"item": "Storage and Kitchen/Key Ring", "at": [-0.5, 0.2], "scale": 0.7}
+      ]
+    },
+    {
+      "where": "wall",
+      "item": ["Weapons and War/Weapon Rack", "Weapons and War/Spear Stand"],
+      "in": "hall",
+      "side": ["s", "w"],
+      "align": "start",
+      "front": 0.3
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Dungeon/Stocks",
+        "Essentials/Barrel",
+        "Essentials/Crate",
+        "Dungeon/Hanging Cage",
+        "Tavern and Treasure/Iron-bound Chest"
+      ],
+      "in": "hall",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(w/5)",
+      "align": "random",
+      "scale": 0.95
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Wall Torch",
+      "in": "hall",
+      "side": ["s", "w", "e"],
+      "count": "2+floor(w/4)",
+      "align": "random",
+      "light": {"range": 4.2, "intensity": 1, "color": "#ff9240", "at": [0, 0.2]}
+    },
+    {
+      "where": "scatter",
+      "item": ["Dungeon/Floor Chains", "Cave and Ruins/Blood Splatter Small", "Shops and Graveyard/Bone Scatter"],
+      "in": "hall",
+      "count": "floor(w/5)",
+      "solid": false,
+      "jitter": 180
+    },
+    {
+      "where": "corner",
+      "item": "Dungeon/Cobweb",
+      "corner": "any",
+      "count": 2,
+      "face": "in",
+      "solid": false,
+      "gap": -0.02,
+      "layer": 700
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "goblin-den",
+  "name": {"es": "Guarida de goblins", "en": "Goblin den"},
+  "category": {"es": "Cuevas", "en": "Caves"},
+  "tags": ["goblins", "bandidos", "bandits", "hideout", "cueva", "cave"],
+  "size": {"default": [12, 10], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "grey",
+      "options": [
+        {"id": "grey", "name": {"es": "Roca gris", "en": "Grey rock"}},
+        {"id": "mossy", "name": {"es": "Musgosa", "en": "Mossy"}},
+        {"id": "sandy", "name": {"es": "Arenisca", "en": "Sandstone"}},
+        {"id": "ice", "name": {"es": "De hielo", "en": "Icy"}}
+      ]
+    },
+    {
+      "id": "beds",
+      "type": "number",
+      "name": {"es": "Pieles para dormir", "en": "Sleeping furs"},
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "vars": {"cloth": "#5d5a2c"},
+  "shape": {"type": "blob", "roughness": 0.13},
+  "floor": {
+    "by": "variant",
+    "cases": {"grey": "Rough Stone", "mossy": "Root-Laced Earth", "sandy": "Sand Floor", "ice": "Ice Floor"}
+  },
+  "wall": {
+    "by": "variant",
+    "cases": {
+      "grey": "Cave Rock Wall",
+      "mossy": "Mossy Cave Wall",
+      "sandy": "Sandy Cave Wall",
+      "ice": "Icy Cave Wall"
+    }
+  },
+  "wallInset": 0.3,
+  "openings": [{"item": "Broken Arch", "side": "s", "clear": 1.2}],
+  "place": [
+    {
+      "id": "fire",
+      "where": "at",
+      "item": "Camp and Travel/Cooking Fire",
+      "at": ["w/2", "h/2"],
+      "scale": 1.2,
+      "pad": 0.35,
+      "light": {"range": 6.5, "intensity": 1.25, "color": "#ff8f3f"}
+    },
+    {
+      "where": "ring",
+      "item": "Camp and Travel/Log Seat",
+      "count": 3,
+      "radius": 1.7,
+      "from": 20,
+      "face": "in",
+      "jitter": 12
+    },
+    {
+      "id": "beds",
+      "where": "wall",
+      "item": ["Camp and Travel/Sleeping Fur", "Dungeon/Straw Pile", "Camp and Travel/Sleeping Bag"],
+      "side": "any",
+      "count": "beds",
+      "align": "random",
+      "gap": 0.05,
+      "jitter": 12,
+      "pad": 0.05,
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Broken Table",
+      "side": ["n", "e", "w"],
+      "align": "random",
+      "front": 0.3,
+      "with": [{"item": "Storage and Kitchen/Mug", "at": [-0.2, 0]}]
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Dungeon/Hanging Cage",
+        "Weapons and War/Weapon Rack",
+        "Shops and Graveyard/Totem Top",
+        "Weapons and War/Spear Stand"
+      ],
+      "side": "any",
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "color": "$cloth"
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Essentials/Crate",
+        "Essentials/Barrel",
+        "Storage and Kitchen/Sack Pile",
+        "Tavern and Treasure/Treasure Sack",
+        "Tavern and Treasure/Iron-bound Chest",
+        "Dungeon/Broken Barrel"
+      ],
+      "side": "any",
+      "count": "2+floor(area/22)",
+      "align": "random",
+      "jitter": 20
+    },
+    {
+      "where": "wall",
+      "item": "Cave and Ruins/Standing Torch",
+      "side": "any",
+      "count": "2+floor(area/35)",
+      "align": "random",
+      "light": {"range": 3.6, "intensity": 0.95, "color": "#ff8f3f"}
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Shops and Graveyard/Bone Pile",
+        "Shops and Graveyard/Skull and Bones",
+        "Cave and Ruins/Cave Bones",
+        "Tavern and Treasure/Scattered Coins",
+        "Shops and Graveyard/Ham Leg"
+      ],
+      "count": "2+floor(area/16)",
+      "solid": false,
+      "jitter": 180,
+      "scale": 0.9
+    },
+    {
+      "where": "wall",
+      "item": [
+        "Cave and Ruins/Rock Formation",
+        "Cave and Ruins/Stalagmite Cluster",
+        "Cave and Ruins/Large Rock Formation",
+        "Cave and Ruins/Stalagmite",
+        "Cave and Ruins/Small Stalagmites"
+      ],
+      "side": "any",
+      "count": "2+floor(area/30)",
+      "align": "random",
+      "scale": [0.9, 1.3],
+      "turn": [0, 360],
+      "gap": -0.05
+    },
+    {
+      "where": "scatter",
+      "item": [
+        "Nature/Pebbles",
+        "Cave and Ruins/Rubble Small",
+        "Cave and Ruins/Broken Stalagmite",
+        "Variants/Pebble Patch"
+      ],
+      "count": "1+floor(area/14)",
+      "solid": false,
+      "shadow": false,
+      "turn": [0, 360],
+      "scale": [0.6, 1]
+    }
+  ]
+}

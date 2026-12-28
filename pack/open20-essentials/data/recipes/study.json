@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/open20-rpg/open20-essentials/main/recipes/schema.json",
+  "format": 1,
+  "id": "study",
+  "name": {"es": "Despacho", "en": "Study"},
+  "category": {"es": "Saber y magia", "en": "Lore and magic"},
+  "tags": ["escritorio", "oficina", "office", "desk"],
+  "size": {"default": [6, 5], "min": [3, 3], "max": [40, 40]},
+  "props": [
+    {
+      "id": "variant",
+      "type": "choice",
+      "name": {"es": "Variante", "en": "Variant"},
+      "default": "gentleman",
+      "options": [
+        {"id": "gentleman", "name": {"es": "Señorial", "en": "Stately"}},
+        {"id": "scholar", "name": {"es": "Erudito", "en": "Scholarly"}},
+        {"id": "captain", "name": {"es": "Capitán", "en": "Captain"}}
+      ]
+    },
+    {"id": "fireplace", "type": "toggle", "name": {"es": "Chimenea", "en": "Fireplace"}, "default": true},
+    {"id": "windows", "type": "toggle", "name": {"es": "Ventanas", "en": "Windows"}, "default": true}
+  ],
+  "vars": {
+    "cloth": {"by": "variant", "cases": {"gentleman": "#6d2a30", "scholar": "#3c5c3a", "captain": "#2d4f7a"}},
+    "floor": {
+      "by": "variant",
+      "cases": {"gentleman": "Chevron Walnut", "scholar": "Oak Planks", "captain": "Ship Deck"}
+    },
+    "wall": {
+      "by": "variant",
+      "cases": {"gentleman": "Brown Brick Wall", "scholar": "Sage Plaster Wall", "captain": "Dark Plank Wall"}
+    },
+    "rug": {
+      "by": "variant",
+      "cases": {
+        "gentleman": "Decor and Castle/Medallion Rug",
+        "scholar": "Decor and Castle/Green Medallion Rug",
+        "captain": "Decor and Castle/Blue Diamond Rug"
+      }
+    },
+    "desk": {
+      "by": "variant",
+      "cases": {
+        "gentleman": "Tavern and Treasure/Study Desk",
+        "scholar": "Tavern and Treasure/Reading Desk",
+        "captain": "Tavern and Treasure/Map Table"
+      }
+    }
+  },
+  "shape": {"type": "rect"},
+  "floor": "$floor",
+  "wall": "$wall",
+  "openings": [
+    {
+      "item": {
+        "by": "variant",
+        "cases": {"gentleman": "Walnut Panel Door", "scholar": "Oak Panel Door", "captain": "Round Door"}
+      },
+      "side": "s",
+      "at": "w*0.25"
+    },
+    {
+      "when": "windows",
+      "item": {
+        "by": "variant",
+        "cases": {"gentleman": "Bay Window", "scholar": "Four Pane Window", "captain": "Round Window"}
+      },
+      "side": "n",
+      "clear": 0
+    }
+  ],
+  "place": [
+    {
+      "where": "at",
+      "item": "$rug",
+      "flat": true,
+      "at": ["w/2", "h*0.52"],
+      "turn": 90,
+      "scale": "clamp(w/7,0.7,1.2)",
+      "color": "$cloth"
+    },
+    {
+      "id": "desk",
+      "where": "at",
+      "item": "$desk",
+      "at": ["w/2", "max(1.9,h*0.42)"],
+      "front": 0.7,
+      "with": [
+        {"item": "Decor and Castle/High-Backed Chair", "side": "back", "gap": -0.12, "color": "$cloth"},
+        {
+          "item": [
+            "Shops and Graveyard/Ledger",
+            "Tavern and Treasure/Open Book",
+            "Tavern and Treasure/Papers and Hourglass"
+          ],
+          "at": [-0.3, 0.05]
+        },
+        {"item": "Tavern and Treasure/Quill and Inkwell", "at": [0.35, 0]},
+        {
+          "item": "Storage and Kitchen/Candle",
+          "at": [0.65, -0.2],
+          "light": {"range": 3.2, "intensity": 0.95, "color": "#ffb45c"}
+        }
+      ]
+    },
+    {
+      "when": "fireplace",
+      "where": "wall",
+      "item": "Furniture/Fireplace",
+      "side": "w",
+      "align": "center",
+      "front": 0.6,
+      "light": {"range": 4.8, "intensity": 1.1, "color": "#ff9c4a", "at": [0, 0.35]}
+    },
+    {
+      "where": "wall",
+      "item": ["Essentials/Bookshelf", "Tavern and Treasure/Tall Bookcase"],
+      "side": ["n", "e"],
+      "count": "fill",
+      "gap": 0,
+      "chance": 0.85
+    },
+    {
+      "where": "wall",
+      "item": "Furniture/Armchair",
+      "side": ["s", "e"],
+      "align": "end",
+      "turn": [-20, 10],
+      "gap": 0.1,
+      "color": "$cloth"
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Globe", "Decor and Castle/Grandfather Clock"],
+      "corner": ["ne", "nw"],
+      "count": 1
+    },
+    {
+      "where": "wall",
+      "item": ["Furniture/Side Table", "Furniture/Cabinet"],
+      "side": ["s", "e", "w"],
+      "count": "1+floor(area/40)",
+      "align": "random",
+      "with": [
+        {
+          "item": [
+            "Tavern and Treasure/Wine Bottles",
+            "Decor and Castle/Table Clock",
+            "Tavern and Treasure/Compass"
+          ],
+          "at": [0, 0],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "where": "corner",
+      "item": ["Decor and Castle/Potted Palm", "Pots and Vases/Fern Pot"],
+      "corner": "any",
+      "count": "1+floor(area/45)",
+      "scale": 0.9
+    },
+    {
+      "where": "scatter",
+      "item": ["Tavern and Treasure/Book Pile", "Tavern and Treasure/Letters"],
+      "count": "1+floor(area/30)",
+      "edge": 0.6,
+      "solid": false,
+      "jitter": 180,
+      "scale": 0.8
+    }
+  ]
+}
